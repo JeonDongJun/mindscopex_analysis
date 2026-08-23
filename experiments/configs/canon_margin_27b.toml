@@ -1,0 +1,30 @@
+# Canonical-trap teacher-forced margins on Qwen3.5-27b. Forward passes only over
+# 64 cases (23 seeds x original/backgrounded/focused), so the run is dominated by
+# the model load. Analysis slices by condition and by the frontier status stored
+# in each case note.
+[run]
+name = "canon_margin_27b"
+job = "research_experiments"
+
+[experiment]
+kind = "phenomenon"
+
+[model]
+profile = "27b"
+dtype = "auto"
+device_map = "auto"
+
+[data]
+dataset = "canonical_traps_v1"
+limit_per_family = 0
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -64,6 +64,20 @@ RUN_PRESETS = {
     "crt_fresh_v2": {"dataset": "crt_fresh_v2", "limit_per_family": None},
     # Goal-affordance traps (240 = 60 scenarios x 4 conditions; binary_choice scoring).
     "goal_affordance_traps_v1": {"dataset": "goal_affordance_traps_v1", "limit_per_family": None},
+    # v2: stipulated-constraint traps built to survive past 9B. Same four-condition
+    # schema; families are the design levers, not surface topics.
+    "goal_affordance_traps_v2": {"dataset": "goal_affordance_traps_v2", "limit_per_family": None},
+    "goal_affordance_traps_v2_micro": {
+        "dataset": "goal_affordance_traps_v2_micro",
+        "limit_per_family": None,
+    },
+    # v2.1: three immediacy-dose levels plus two validity controls per scenario.
+    "goal_affordance_traps_v21": {
+        "dataset": "goal_affordance_traps_v21",
+        "limit_per_family": None,
+    },
+    # Canonical-answer traps: modified famous problems, memorized-answer lure.
+    "canonical_traps_v1": {"dataset": "canonical_traps_v1", "limit_per_family": None},
     # Back-compat aliases for the pre-rename preset names.
     "nature_smoke": {"dataset": "hagendorff_crt", "limit_per_family": 3},
     "nature_full": {"dataset": "hagendorff_crt", "limit_per_family": None},

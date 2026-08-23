@@ -1,0 +1,14 @@
+# Canonical traps across the Qwen scale: margins for the scale curve, then the
+# thinking-off behavioral check on the two scales the SAE study can use.
+#   ./experiments/run_colab.sh experiments/suites/canon_qwen.toml \
+#       -s mindscopex-canon -g G4 --exec-timeout 21600 --continue-on-error
+[suite]
+name = "canon_qwen"
+configs = [
+  "../configs/canon_margin_2b.toml",
+  "../configs/canon_margin_9b.toml",
+  "../configs/canon_margin_27b.toml",
+  "../configs/canon_margin_35b_a3b.toml",
+  "../configs/00_canon_9b.toml",
+  "../configs/00_canon_27b.toml",
+]

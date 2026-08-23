@@ -1,0 +1,29 @@
+# Canonical-trap constrained binary choice on Qwen3.5-27b, thinking OFF. The
+# behavioral readout that must agree in sign with the margin before anything is
+# called a trap (session discipline: single readouts lied three times).
+[run]
+name = "00_canon_27b"
+job = "crt_text_responses"
+
+[dataset]
+preset = "canonical_traps_v1"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false]
+output_mode = "binary_choice"
+max_new_tokens = 512
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
