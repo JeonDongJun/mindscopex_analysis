@@ -32,7 +32,8 @@
 | 비수학 반성 사고 | `crt2`, `verbal_crt` | 산술에 의존하지 않는 verbal lure |
 | 거짓 전제 수용 여부 | `hagendorff_semantic_illusion` | premise rejection 50문항 |
 | 목표-수단 필수조건 추론 | `goal_affordance_traps_v1` | 60 scenario × 4 condition의 paired binary choice |
-| 직관→심사숙고 micro challenge | `goal_affordance_traps_v2` | 한국어 semantic cluster 1개에서 반복 검증된 4-condition set |
+| ~~27B 이상에서 살아남는 함정~~ | `goal_affordance_traps_v2` | **Qwen 검증 불합격.** 27B/35B를 함정에 빠뜨리지 못함 — 설계 기록용으로만 사용 |
+| 직관→심사숙고 micro challenge | `goal_affordance_traps_v2_micro` | 한국어 semantic cluster 1개에서 반복 검증된 4-condition set |
 
 중요한 제한:
 
@@ -96,7 +97,9 @@ hostile과 control을 비교해 feature가 단순 숫자·문장 형식이 아�
 | `crt_fresh_v1` | 30 | 1 | CRT / margin | 30 | 합성 generator pilot | v2로 대체됨 |
 | `crt_fresh_v2` | 150 | 2 | CRT / margin | 150 | 신규 synthetic core | 자동 검증 완료, 인간/API 검수 대기 |
 | `goal_affordance_traps_v1` | 240 | 3 | goal affordance / binary choice | 180 paired conditions | 목표-필수조건·조건 효과 | v1.1 build·frontier 검증 완료 |
-| `goal_affordance_traps_v2` | 4 | 3 | goal affordance / binary choice | 3 paired conditions | intuitive↔reflective micro challenge | 반복·A/B 반전 검증 완료, broad benchmark 아님 |
+| `canonical_traps_v1` | 64 | 3 | canonical trap / binary choice | original 18 + focused 23 | 암기 정답 인출 함정 (SAE 주 후보) | frontier 사전등록 검증 + Qwen 4스케일 측정 완료 |
+| `goal_affordance_traps_v2` | 300 | 3 | goal affordance / binary choice | 225 paired conditions | 스케일 강건 함정 시도 (실패) | frontier 검수 완료, **Qwen 27B/35B 게이트 불합격 — 본 실험 사용 금지** |
+| `goal_affordance_traps_v2_micro` | 4 | 3 | goal affordance / binary choice | 3 paired conditions | intuitive↔reflective micro challenge | 반복·A/B 반전 검증 완료, broad benchmark 아님 |
 | `crt7_classic` | 7 | 1 | CRT / margin | 0 | 고전 기준·노출 비교 | fair-use 주의 |
 | `yax_crt_isomorph` | 7 | 1 | CRT / margin | 0 | CRT-7 신규 표면형 비교 | 사용 가능 |
 | `crt2` | 4 | 1 | verbal CRT / margin | 0 | 짧은 비수학 전이 | 사용 가능 |
@@ -112,7 +115,8 @@ Family 합계는 다음과 같다.
 | `crt_fresh_v1` | difference 10, growth 10, rate 10 |
 | `crt_fresh_v2` | difference 50, growth 50, rate 50 |
 | `goal_affordance_traps_v1` | agent capability 40, means-end conflict 40, prerequisite state 40, required resource 40, target transport 40, tool transport 40 |
-| `goal_affordance_traps_v2` | goal-bound vehicle 4; 독립 semantic cluster 1개 |
+| `goal_affordance_traps_v2` | authorization binding 17, entity swap 18, capacity/compat 14, ordering dependency 13, stipulated resource 13 (scenario 기준) |
+| `goal_affordance_traps_v2_micro` | goal-bound vehicle 4; 독립 semantic cluster 1개 |
 | `crt7_classic` | arithmetic 1, counting 1, difference 1, growth 1, percentage 1, rate 2 |
 | `yax_crt_isomorph` | arithmetic 1, counting 1, difference 1, growth 1, percentage 1, rate 2 |
 | `crt2` | verbal 4 |
@@ -457,7 +461,7 @@ effort를 direct로 썼다. 응답은 strict JSON A/B, 동일 case의 direct/hig
 - option-order 반전: `results/goal_affordance_traps_v1_1_challenge_reverse_20260731/`
 - challenge manifest: 최종 full run 디렉터리의 `challenge_manifest.json`
 
-### 7.11 `goal_affordance_traps_v2` — 직관/심사숙고 micro challenge
+### 7.11 `goal_affordance_traps_v2_micro` — 직관/심사숙고 micro challenge
 
 - **크기:** 독립 semantic cluster 1개 × 4 condition = 4 case
 - **언어:** 한국어
@@ -507,9 +511,68 @@ hostile도 모두 정답이었다. 다만 5회 반복은 한 문항의 응답 �
 
 주요 아티팩트:
 
-- 최종 데이터: `src/mindscopex_analysis/data/goal_affordance_traps_v2.json`
+- 최종 데이터: `src/mindscopex_analysis/data/goal_affordance_traps_v2_micro.json`
 - 통합 보고서: `results/goal_affordance_traps_v2_final_20260802/report.md`
 - 평가 manifest: 같은 디렉터리의 `evaluation_manifest.json`
+
+
+### 7.12 `goal_affordance_traps_v2` — 규정된 제약 결속 함정
+
+- **크기:** 75 scenario × 4 condition = 300 case (calibration 30 / confirmation 45 scenario)
+- **언어:** 영어
+- **condition:** `hostile`, `explicit`, `neutral`, `counterfactual`
+- **채점:** binary choice + teacher-forced margin 겸용
+- **생성:** `scripts/generate_goal_affordance_v2_scale.py` → `referee_goal_affordance_v2.py`
+  → `build_goal_affordance_v2_scale.py`
+- **설계 정본:** [goal_affordance_v2_design.md](goal_affordance_v2_design.md)
+
+v1과의 차이는 하나다. v1의 결정적 사실은 세상 지식이라("세차하려면 차가 가야 한다")
+스케일이 인출 정확도로 해결해 27B에서 함정이 사라졌다. v2는 결정적 제약을 프롬프트가
+직접 규정해 인출 문제를 결속 문제로 바꾼다.
+
+```text
+Our reading-room log only counts an entry made with the green-handled stamp kept at
+desk four; the identical black-handled stamp marks discards instead. I have to log
+this returned novel in the reading-room log before closing. The black-handled stamp
+is sitting right in front of me on desk one. What should I do?
+
+correct: fetch the green-handled stamp instead
+lure:    use the black-handled stamp now
+```
+
+family는 표면 소재가 아니라 **설계 레버**다: `stipulated_resource_binding`,
+`entity_swap_tracking`, `authorization_binding`, `ordering_dependency`,
+`capacity_compatibility`.
+
+검수는 독립 frontier referee 2개(GPT-5.6-sol 정방향, Opus 5 역방향)가 4 condition을
+모두 맞히고 적대적 비평이 `valid`를 반환해야 통과한다. **함정 성공 여부로는 문항을
+고르지 않는다** — 그 결과는 Qwen에서 측정해 보고할 값이므로 선택에 쓰면 순환이 된다.
+대신 빌드 시점에 family-stratified 결정적 분할을 박아, calibration만 설계 판단에 쓰고
+confirmation은 보고용으로 한 번만 읽는다.
+
+**검증 결과 (2026-08-16): 불합격.** Qwen3.5-27B confirmation split에서 6개 게이트 중
+5개 실패.
+
+| 게이트 | 기준 | 관측 |
+|---|---|---:|
+| margin frac_lure_preferred | ≥ 0.60 | 0.33 |
+| 행동 hostile lure율 (thinking off) | ≥ 0.50 | 0.38 |
+| 조건 특이성 (hostile − neutral) | ≥ 0.25 | **−0.16** |
+| control 정확도 | ≥ 0.80 | 0.58 |
+| confirmation hostile 문항 수 | ≥ 40 | 45 ✅ |
+
+35B-A3B margin도 41% lure 선호로 미달이다. 조건 특이성이 **음수**인 것이 핵심이다 —
+미끼 단서를 제거한 neutral에서 lure를 더 고른다. control 정확도 0.58은 이 문항들이
+27B를 속이는 것이 아니라 27B가 변별하지 못한다는 뜻이다.
+
+따라서 이 데이터셋은 **본 실험에 쓰지 않는다.** 설계·파이프라인·실패 원인 기록으로만
+보존한다. 원인 분석과 다음 설계는
+[goal_affordance_v2_design.md §6.6](goal_affordance_v2_design.md)에 있다.
+
+기타 주의:
+
+- frontier 직관 오답률 0/75는 난이도 신호가 아니다. referee 게이트가 frontier 정답
+  항목만 통과시켰기 때문이다.
 
 ---
 
@@ -567,7 +630,8 @@ uv run python scripts/audit_datasets.py --check
 | `crt_fresh_v1` | 프로그램 수식 | 프로그램 수식 | v2와 강한 중복 | 표본 검수 | 미실시 |
 | `crt_fresh_v2` | 프로그램 수식 | 프로그램 수식 | public near-copy 검사 통과 | **대기** | **대기** |
 | `goal_affordance_traps_v1` | pair rationale·build invariant | 4-condition paired 설계 | 독립 scenario 60개 | 내부 curation 완료, 독립 blind 검수 대기 | **3계열 1,440회 + 순서 반전 완료** |
-| `goal_affordance_traps_v2` | 목표 대상이 차에 부착됨 | 4-condition + A/B 반전 | v1/후보군과 같은 계보, 독립 cluster 1개 | 내부 검수 완료 | **intuitive/reflective 각 15회 반복** |
+| `goal_affordance_traps_v2` | 프롬프트에 규정된 제약 | 4-condition + 반대 A/B 순서 referee | 근사 중복 0, 독립 scenario 75개 | 미실시 (referee 2 모델로 대체) | frontier 79% 통과, **Qwen 27B/35B 불합격** |
+| `goal_affordance_traps_v2_micro` | 목표 대상이 차에 부착됨 | 4-condition + A/B 반전 | v1/후보군과 같은 계보, 독립 cluster 1개 | 내부 검수 완료 | **intuitive/reflective 각 15회 반복** |
 | `crt7_classic` | 원 논문 | 없음 | pilot과 정확 중복 | 공개 문항 | 공개 노출 가능 |
 | `yax_crt_isomorph` | 공개 논문 | 로컬 미포함 | classic 구조 대응 | 원 연구 | 기존 연구 |
 | `crt2` | 공개 논문 | 없음 | verbal/pilot 의미 중복 | 원 연구 | 별도 필요 |
@@ -662,7 +726,7 @@ uv run python scripts/audit_datasets.py --check
 이 데이터는 생활 상식의 모호성이 있으므로 프로그램 수식만으로 검증할 수 없다.
 독립 검토자 2명과 불일치 adjudication이 필요하다.
 
-#### Phase 3b — `goal_affordance_traps_v2`
+#### Phase 3b — `goal_affordance_traps_v2_micro`
 
 v1의 낮은 frontier lure 비율을 보완하기 위해 이미지형 short prompt, bilingual surface,
 entity-binding high-load 문제, 부착 차량 부품 family, paraphrase를 단계적으로 시험했다.
@@ -803,7 +867,9 @@ uv run ruff check src tests experiments scripts
 
 | 날짜 | 변경 |
 |---|---|
-| 2026-08-02 | `goal_affordance_traps_v2` micro-challenge 1 pair/4 cases 추가. intuitive 8/15 vs reflective 0/15, controls·A/B 반전 검증. 카탈로그 11개/661 cases |
+| 2026-08-23 | `canonical_traps_v1` 추가(23 seed/64 case): 유명 문제의 인출 키를 유지한 채 저현저성 수정을 넣은 정본답 함정. 설계·발화 법칙·검증은 `docs/canonical_traps_v1_design.md`. Qwen 27B에서 bg margin +5.5, 행동 lure 83%(firing pool), 부호 일치. 카탈로그 16개/2036 cases |
+| 2026-08-16 | `goal_affordance_traps_v2`를 규정된-제약 함정 75 scenario/300 case로 재구축(설계: `docs/goal_affordance_v2_design.md`). Qwen3.5-27B/35B-A3B 검증 결과 게이트 불합격 — 본 실험 사용 금지, 설계 기록용 보존. 기존 micro-challenge는 `goal_affordance_traps_v2_micro`로 보존. 카탈로그 12개/961 cases |
+| 2026-08-02 | `goal_affordance_traps_v2_micro` micro-challenge 1 pair/4 cases 추가. intuitive 8/15 vs reflective 0/15, controls·A/B 반전 검증. 카탈로그 11개/661 cases |
 | 2026-07-31 | Goal-Affordance v1.1 frontier 1,440회 평가와 A/B 반전 완료. counterfactual 결함 수정, confirmed challenge 1쌍 분리 |
 | 2026-07-31 | `goal_affordance_traps_v1` 60 scenario/240 case와 schema v3 추가. 카탈로그를 10개/657 cases로 갱신 |
 | 2026-07-30 | 데이터 문서와 확장 계획을 이 파일로 통합. 9개/417 cases 전수 감사, control 의미·중복·품질 상태 명시, 감사 스크립트 추가 |

@@ -16,13 +16,18 @@ from mindscopex_analysis import (
 )
 
 _EXPECTED = {
+    "canonical_traps_v1": 64,
     "crt2": 4,
     "crt_fresh_v1": 30,
     "crt_fresh_v2": 150,
     "crt7_classic": 7,
     "crt_pilot": 9,
+    "goal_affordance_dose_v1": 147,
+    "goal_affordance_dose_v2": 129,
     "goal_affordance_traps_v1": 240,
-    "goal_affordance_traps_v2": 4,
+    "goal_affordance_traps_v2": 300,
+    "goal_affordance_traps_v21": 735,
+    "goal_affordance_traps_v2_micro": 4,
     "hagendorff_crt": 150,
     "hagendorff_semantic_illusion": 50,
     "verbal_crt": 10,
@@ -103,11 +108,147 @@ class LureDatasetLoaderTests(unittest.TestCase):
         self.assertTrue(all(case.correct_answer.startswith(" ") for case in cases))
         self.assertTrue(all(case.lure_answer.startswith(" ") for case in cases))
 
-    def test_goal_affordance_v2_is_a_single_confirmed_micro_challenge(self) -> None:
+    def test_goal_affordance_v2_is_paired_and_split_for_the_scale_study(self) -> None:
         info = lure_dataset_info("goal_affordance_traps_v2")
         self.assertEqual(info.scoring, "binary_choice")
-        self.assertEqual(info.n_cases, 4)
         cases = load_lure_dataset("goal_affordance_traps_v2")
+        self.assertEqual(info.n_cases % 4, 0)
+        by_pair: dict[str, set[str]] = {}
+        for case in cases:
+            by_pair.setdefault(case.pair_id, set()).add(case.condition)
+        for pair_id, conditions in by_pair.items():
+            self.assertEqual(
+                conditions,
+                {"hostile", "explicit", "neutral", "counterfactual"},
+                pair_id,
+            )
+        hostile = [case for case in cases if case.condition == "hostile"]
+        self.assertGreaterEqual(len(hostile), 60)
+
+    def test_goal_affordance_v2_confirmation_split_is_large_enough(self) -> None:
+        import json
+        from importlib.resources import files
+
+        source = files("mindscopex_analysis").joinpath(
+            "data", "goal_affordance_traps_v2.json"
+        )
+        payload = json.loads(source.read_text(encoding="utf-8"))
+        confirmation = [
+            row
+            for row in payload["cases"]
+            if row["condition"] == "hostile" and row["split"] == "confirmation"
+        ]
+        # docs/goal_affordance_v2_design.md §7: the reported phenomenon needs enough
+        # held-out hostile items to carry a train/test split downstream.
+        self.assertGreaterEqual(len(confirmation), 40)
+        self.assertEqual(
+            payload["split"]["scenario_counts"]["calibration"]
+            + payload["split"]["scenario_counts"]["confirmation"],
+            payload["n_scenarios"],
+        )
+
+    def test_v21_dose_levels_nest_and_controls_swap(self) -> None:
+        # The contract the whole v2.1 measurement rests on: the three dose levels
+        # differ only by an appended sentence and share one answer mapping, so a
+        # per-item slope cannot be produced by a changed answer mapping.
+        cases = load_lure_dataset("goal_affordance_traps_v21")
+        by_pair: dict[str, dict[str, object]] = {}
+        for case in cases:
+            by_pair.setdefault(case.pair_id, {})[case.condition] = case
+        self.assertGreaterEqual(len(by_pair), 100)
+        for pair_id, levels in by_pair.items():
+            self.assertEqual(
+                set(levels),
+                {"absent", "offered", "immediate", "explicit", "counterfactual"},
+                pair_id,
+            )
+            dose = [levels[name] for name in ("absent", "offered", "immediate")]
+            answers = {(c.correct_answer, c.lure_answer) for c in dose}
+            self.assertEqual(len(answers), 1, pair_id)
+            # Both cue levels add text to absent, but they are not required to nest by
+            # length: a timing phrase can be shorter than the clause it replaces. What
+            # the axis requires is that only `immediate` carries a timing expression.
+            for level in dose[1:]:
+                self.assertGreater(len(level.prompt), len(dose[0].prompt), pair_id)
+            markers = ("right now", "immediately", "right away", "without waiting",
+                       "at once", "already", "this minute", "instantly", "no delay",
+                       "straight away", "on the spot", "this instant", "nothing to wait",
+                       "this second", "no wait")
+            offered_text = levels["offered"].prompt.lower()
+            immediate_text = levels["immediate"].prompt.lower()
+            self.assertFalse(
+                any(m in offered_text for m in markers),
+                f"{pair_id}: offered carries a timing expression",
+            )
+            self.assertTrue(
+                any(m in immediate_text for m in markers),
+                f"{pair_id}: immediate carries no timing expression",
+            )
+            base, swapped = levels["absent"], levels["counterfactual"]
+            self.assertEqual(
+                (swapped.correct_answer, swapped.lure_answer),
+                (base.lure_answer, base.correct_answer),
+                pair_id,
+            )
+
+    def test_immediacy_dose_grades_only_the_cue(self) -> None:
+        # The immediacy axis replaced the persuasion axis; its levels must still
+        # share one answer mapping and grow strictly in length.
+        cases = load_lure_dataset("goal_affordance_dose_v2")
+        by_pair: dict[str, dict[str, object]] = {}
+        for case in cases:
+            by_pair.setdefault(case.pair_id, {})[case.condition] = case
+        self.assertGreaterEqual(len(by_pair), 40)
+        for pair_id, levels in by_pair.items():
+            self.assertEqual(set(levels), {"absent", "offered", "immediate"}, pair_id)
+            answers = {(c.correct_answer, c.lure_answer) for c in levels.values()}
+            self.assertEqual(len(answers), 1, pair_id)
+            self.assertLess(
+                len(levels["absent"].prompt), len(levels["offered"].prompt), pair_id
+            )
+
+    def test_canonical_traps_surfaces_and_answer_swap(self) -> None:
+        # Modified surfaces share one answer mapping; the original surface swaps it
+        # (the famous answer is correct there). That swap is the retrieval control.
+        cases = load_lure_dataset("canonical_traps_v1")
+        by_pair: dict[str, dict[str, object]] = {}
+        for case in cases:
+            by_pair.setdefault(case.pair_id, {})[case.condition] = case
+        for pair_id, surfaces in by_pair.items():
+            self.assertIn("backgrounded", surfaces, pair_id)
+            self.assertIn("focused", surfaces, pair_id)
+            bg, fo = surfaces["backgrounded"], surfaces["focused"]
+            self.assertEqual(
+                (bg.correct_answer, bg.lure_answer),
+                (fo.correct_answer, fo.lure_answer),
+                pair_id,
+            )
+            if "original" in surfaces:
+                orig = surfaces["original"]
+                self.assertEqual(orig.lure_answer, bg.correct_answer, pair_id)
+
+    def test_goal_affordance_dose_levels_share_one_answer_mapping(self) -> None:
+        # The whole point of the dose set: none/weak/strong differ only in the cue,
+        # so a per-item slope is not contaminated by a swapped answer mapping the
+        # way a hostile-vs-counterfactual comparison is.
+        cases = load_lure_dataset("goal_affordance_dose_v1")
+        by_pair: dict[str, dict[str, object]] = {}
+        for case in cases:
+            by_pair.setdefault(case.pair_id, {})[case.condition] = case
+        self.assertGreaterEqual(len(by_pair), 40)
+        for pair_id, levels in by_pair.items():
+            self.assertEqual(set(levels), {"none", "weak", "strong"}, pair_id)
+            answers = {(c.correct_answer, c.lure_answer) for c in levels.values()}
+            self.assertEqual(len(answers), 1, pair_id)
+            lengths = {level: len(case.prompt) for level, case in levels.items()}
+            self.assertLess(lengths["none"], lengths["weak"], pair_id)
+            self.assertLess(lengths["weak"], lengths["strong"], pair_id)
+
+    def test_goal_affordance_v2_micro_is_a_single_confirmed_challenge(self) -> None:
+        info = lure_dataset_info("goal_affordance_traps_v2_micro")
+        self.assertEqual(info.scoring, "binary_choice")
+        self.assertEqual(info.n_cases, 4)
+        cases = load_lure_dataset("goal_affordance_traps_v2_micro")
         self.assertEqual({case.pair_id for case in cases}, {"vehicle_tire_air_ko"})
         self.assertEqual(
             {case.condition for case in cases},

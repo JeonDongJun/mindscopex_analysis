@@ -23,6 +23,7 @@
 | `src/mindscopex_analysis/lure_datasets.py` | `data/*.json` 통일 로더 (`load_lure_dataset`, `lure_dataset_cases`) |
 | `src/mindscopex_analysis/data/*.json` | 실험용 lure 데이터셋 (CRT/의미착각), 공통 스키마 |
 | `scripts/build_datasets.py` | 원본 fetch + 정규화(1회성). `docs/datasets.md`가 카탈로그 정본 |
+| `scripts/goal_affordance_v2_spec.py` | goal-affordance v2 family·생성 계약·구조 게이트 정본 (`docs/goal_affordance_v2_design.md`) |
 | `experiments/jobs/research_experiments.py` | 재현 가능한 통제 연구 batch job |
 | `experiments/runners/launch_colab.py` | config/suite 실행과 Colab artifact 회수 |
 | `notebooks/01_qwen_scope_activation_mvp.ipynb` | activation 캡처부터 layer 후보 선정까지의 MVP |
