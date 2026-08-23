@@ -1,0 +1,32 @@
+# Goal-affordance v2 reflective control on Qwen3.5-27B.
+# Same 480 cases with reasoning ON. The design predicts the hostile lure rate
+# drops sharply relative to the thinking-off run; if it does not, the items are
+# hard rather than intuitive-trap-shaped. Each case now emits a full thinking
+# block, so this run is much slower than its thinking-off twin -- keep it separate
+# so a timeout here cannot cost us the primary readout.
+[run]
+name = "00_goal_affordance_v2_reflective_27b"
+job = "crt_text_responses"
+
+[dataset]
+preset = "goal_affordance_traps_v2"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [true]
+output_mode = "binary_choice"
+max_new_tokens = 2048
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

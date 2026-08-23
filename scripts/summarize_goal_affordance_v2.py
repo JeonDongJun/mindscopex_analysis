@@ -10,7 +10,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-DATASET = ROOT / "src" / "mindscopex_analysis" / "data" / "goal_affordance_traps_v2.json"
+DATASET = (
+    ROOT / "src" / "mindscopex_analysis" / "data" / "goal_affordance_traps_v2_micro.json"
+)
 OUTPUT = RESULTS / "goal_affordance_traps_v2_final_20260802"
 PAIR_ID = "vehicle_tire_air_ko"
 MODE_PATTERNS = {

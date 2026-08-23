@@ -1,4 +1,9 @@
-"""Build the confirmed Goal-Affordance Traps v2 micro-challenge dataset."""
+"""Build the confirmed Goal-Affordance v2 micro-challenge dataset.
+
+This is the single-cluster item confirmed against frontier endpoints in August
+2026. It is kept as a regression artifact; the scaled v2 study set is built by
+``scripts/build_goal_affordance_v2_scale.py``.
+"""
 
 from __future__ import annotations
 
@@ -17,7 +22,7 @@ SOURCE = (
     / "candidate_pool_v4_tire_paraphrases_ko.json"
 )
 DESTINATION = (
-    ROOT / "src" / "mindscopex_analysis" / "data" / "goal_affordance_traps_v2.json"
+    ROOT / "src" / "mindscopex_analysis" / "data" / "goal_affordance_traps_v2_micro.json"
 )
 SELECTED_PAIR = "vehicle_tire_air_ko"
 
@@ -45,9 +50,9 @@ def build_payload() -> dict[str, Any]:
     ]
     validate_rows(rows)
     return {
-        "dataset_id": "goal_affordance_traps_v2",
+        "dataset_id": "goal_affordance_traps_v2_micro",
         "schema_version": 3,
-        "title": "Goal-Affordance Traps v2 micro-challenge",
+        "title": "Goal-Affordance v2 micro-challenge",
         "description": (
             "A Korean four-condition micro-challenge in which local travel ease "
             "conflicts with moving the vehicle-bound target of the goal."

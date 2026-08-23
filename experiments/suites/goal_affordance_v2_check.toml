@@ -1,0 +1,15 @@
+# Does the v2 trap actually catch Qwen3.5 at 27B and 35B-A3B?
+# Ordered cheapest-first so a session reset still leaves the headline numbers on
+# disk: forward-pass margin, then constrained thinking-off choice, then the slow
+# reflective control last.
+#   ./experiments/run_colab.sh experiments/suites/goal_affordance_v2_check.toml \
+#       -s mindscopex-v2 -g G4 --exec-timeout 21600 --continue-on-error
+[suite]
+name = "goal_affordance_v2_check"
+configs = [
+  "../configs/phenomenon_affordance_v2_27b.toml",
+  "../configs/phenomenon_affordance_v2_35b_a3b.toml",
+  "../configs/00_goal_affordance_v2_27b.toml",
+  "../configs/00_goal_affordance_v2_35b_a3b.toml",
+  "../configs/00_goal_affordance_v2_reflective_27b.toml",
+]

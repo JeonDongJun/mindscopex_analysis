@@ -75,7 +75,7 @@ class GoalAffordanceDatasetTests(unittest.TestCase):
             / "src"
             / "mindscopex_analysis"
             / "data"
-            / "goal_affordance_traps_v2.json"
+            / "goal_affordance_traps_v2_micro.json"
         )
         self.assertEqual(payload, json.loads(path.read_text(encoding="utf-8")))
         self.assertEqual(payload["n_independent_semantic_clusters"], 1)

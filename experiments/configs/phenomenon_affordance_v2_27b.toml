@@ -1,0 +1,31 @@
+# Goal-affordance v2 baseline lure margin on Qwen3.5-27B (96GB G4, on-GPU).
+# This is the measurement the SAE study actually consumes: teacher-forced
+# logprob(lure) - logprob(correct) on "<question>\nAnswer:". hostile only; the
+# other conditions are read from the 00 behavioral job.
+[run]
+name = "phenomenon_affordance_v2_27b"
+job = "research_experiments"
+
+[experiment]
+kind = "phenomenon"
+
+[model]
+profile = "27b"
+dtype = "auto"
+device_map = "auto"
+
+[data]
+dataset = "goal_affordance_traps_v2"
+conditions = ["hostile"]
+limit_per_family = 0
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
