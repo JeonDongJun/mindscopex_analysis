@@ -1,0 +1,61 @@
+# Degeneracy screen for the canonical-trap winner (feature id and layer filled in
+# from canon_sae_27b's study_feature.json before running). The affordance round
+# taught us the winner can be a positional/template feature; the reference set
+# here is the CRT corpus, which shares the "short question -> Answer:" template
+# but carries no famous-riddle retrieval, so a retrieval feature should fire on
+# trap prompts and stay quiet on the reference.
+[run]
+name = "diag_canon_27b"
+job = "feature_diagnostics"
+
+[feature]
+feature_id = 0   # filled from study_feature.json
+layer = 0        # filled from study_feature.json
+
+[model]
+profile = "27b"
+dtype = "auto"
+device_map = "auto"
+sae_device = "cpu"
+sae_dtype = "auto"
+
+[data]
+dataset = "canonical_traps_v1"
+conditions = ["backgrounded"]
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[reference]
+dataset = "hagendorff_crt"
+limit_per_family = 10
+
+[checks]
+logit_lens = true
+positions = true
+null = true
+siblings = false
+
+[logit_lens]
+top_n = 30
+reference_directions = 500
+seed = 0
+
+[null]
+panel_cases = 8
+gaussian_draws = 200
+peer_draws = 200
+seed = 0
+selection_k = 64
+bootstrap = 20000
+
+[siblings]
+top_n = 20
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

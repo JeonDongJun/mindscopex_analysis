@@ -1,0 +1,55 @@
+# SAE retrieval-feature study on canonical_traps_v1 — Qwen3.5-27B, the one scale
+# with a correctly paired SAE and a saturated retrieval prior (originals 100%,
+# backgrounded famous-preference 57% behaviorally, sign-consistent margins).
+#
+# Discovery runs on backgrounded surfaces only (the famous answer is wrong there,
+# margin = famous - correct). The specificity test then reuses the dataset's own
+# structure: the original surface swaps the answer mapping, so a genuine
+# retrieval feature must flip the sign of its ablation effect there (helping on
+# backgrounded, hurting on original), while the focused surface - where retrieval
+# is already suppressed by the wording - should barely move. A direction that is
+# merely damaging moves all three alike.
+[run]
+name = "canon_sae_27b"
+job = "research_experiments"
+
+[experiment]
+kind = "study_affordance"
+
+[model]
+profile = "27b"
+dtype = "auto"
+device_map = "auto"
+sae_device = "cpu"
+sae_dtype = "auto"
+
+[data]
+dataset = "canonical_traps_v1"
+conditions = ["backgrounded"]
+limit_per_family = 0
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[discover]
+candidate_top_n = 10
+min_active_cases = 3
+max_candidates = 16
+max_cases = 14
+coefficient = 1.0
+intervention_mode = "remove_activation"
+null_samples = 16
+null_seed = 0
+
+[condition_specificity]
+base_condition = "backgrounded"
+twin_condition = "original"
+neutral_condition = "focused"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -302,6 +302,41 @@ widgets 계열은 프론티어에서와 동일하게 전경화로도 안 꺼진�
 정답 매핑 동일), 통제 청결(original lure 6%), 27B에서 현상 최대. 다음 단계는
 `condition_specificity`형 대조를 bg vs focused로 걸어 "암기 해답 인출" 방향을 찾는 것.
 
+## 14. SAE 인출-feature 탐색 — 단일 latent 음성 (2026-08-23)
+
+`study_affordance` 파이프라인을 config만으로 재사용해 27B + SAE-Res-W80K-L0_50에서 돌렸다
+(`experiments/configs/canon_sae_27b.toml`): 발견은 backgrounded train 14케이스, 검증은
+held-out 8케이스 + bg/original(sign-flip twin)/focused(neutral) 3조건 특이성.
+
+| layer | feature | train delta | null_z |
+|---|---|---:|---:|
+| 15 | #81663 | +0.148 | +0.87 |
+| 31 | #19881 | +0.026 | +2.06 |
+| **47** | **#59769 (선택)** | +0.036 | +2.82 |
+| 63 | #40809 | +0.007 | +1.96 |
+
+선택된 #59769의 판정:
+
+| 검정 | 결과 | 판정 |
+|---|---|---|
+| held-out delta | **−0.013** (frac_pos 0.25) | 실패 — train 효과가 소멸·역전 |
+| sign-flip gap (bg − original) | −0.004, flipped 12.5% | 실패 — 특이성 없음 |
+| neutral(focused) delta | −0.032 | 세 조건이 같은 방향 = 일반 손상 패턴 |
+
+**결론: 스캔한 4개 layer의 단일 SAE latent 어느 것도 인출 행동을 매개하지 않는다.**
+train 최고 효과(+0.036 nat)조차 현상 크기(bg margin +5.5 nat)의 1% 미만이었다.
+
+부수 확증: L15 #81663이 affordance에 이어 **전혀 다른 데이터셋에서도** 최대-delta·최약-null
+후보로 재등장했다 — 8월 16일 degeneracy screen의 "위치/템플릿 feature" 진단이 데이터셋
+교차로 확인된 셈이다. ablation 순위 기반 발견이 이 feature를 반복적으로 낚는다는 것 자체가
+방법론적 경고다.
+
+이로써 세 현상(CRT, affordance 단서 효과, canonical 인출)에서 세 번의 단일-latent 음성이
+쌓였고, 마지막 것은 현상이 가장 강하고(5 nat, 이중 readout 일치) 대조가 가장 깨끗한
+데이터셋에서다. 남은 기계론적 선택지는 latent 하나가 아니라 **방향/부분공간**이다 —
+bg vs focused는 정답 매핑이 같은 짝이므로 두 조건의 평균 활성 차(difference-in-means)가
+자연스러운 다음 후보다.
+
 ## 관련 파일
 
 | 경로 | 내용 |
