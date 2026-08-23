@@ -1,0 +1,11 @@
+# Small-scale v2.1 validation: does a per-item cue dose slope actually appear,
+# and is 9B a usable proxy for selecting on it? 9B first because it is cheap and
+# because a flat slope there would already be informative.
+#   ./experiments/run_colab.sh experiments/suites/dose_probe.toml \
+#       -s mindscopex-dose -g G4 --exec-timeout 10800 --continue-on-error
+[suite]
+name = "dose_probe"
+configs = [
+  "../configs/dose_v1_9b.toml",
+  "../configs/dose_v1_27b.toml",
+]

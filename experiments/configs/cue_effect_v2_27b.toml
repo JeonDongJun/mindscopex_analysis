@@ -1,0 +1,32 @@
+# Per-item cue effect on Qwen3.5-27B: margin(hostile) vs margin(neutral).
+# v1 and v2 both showed condition manipulations barely move the aggregate choice
+# rate. Before designing v2.1 we need to know whether ANY item has a real cue
+# effect at the margin level, since that gap -- not the absolute failure rate --
+# is what a mechanistic contrast actually needs. Forward passes only.
+[run]
+name = "cue_effect_v2_27b"
+job = "research_experiments"
+
+[experiment]
+kind = "phenomenon"
+
+[model]
+profile = "27b"
+dtype = "auto"
+device_map = "auto"
+
+[data]
+dataset = "goal_affordance_traps_v2"
+conditions = ["hostile", "neutral"]
+limit_per_family = 0
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

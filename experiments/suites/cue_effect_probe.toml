@@ -1,0 +1,10 @@
+# Does the lure cue move the model at all, per item, at the margin level?
+# Both datasets on one 27B load. Forward-pass only, so this is cheap.
+#   ./experiments/run_colab.sh experiments/suites/cue_effect_probe.toml \
+#       -s mindscopex-cue -g G4 --exec-timeout 10800 --continue-on-error
+[suite]
+name = "cue_effect_probe"
+configs = [
+  "../configs/cue_effect_v2_27b.toml",
+  "../configs/cue_effect_v1_27b.toml",
+]

@@ -1,0 +1,29 @@
+# Per-item cue dose slope on Qwen3.5-27B: none -> weak -> strong.
+# All three levels share one answer mapping, so the slope measures the cue
+# response directly. Forward passes only (147 cases), so this is cheap.
+[run]
+name = "dose_v1_27b"
+job = "research_experiments"
+
+[experiment]
+kind = "phenomenon"
+
+[model]
+profile = "27b"
+dtype = "auto"
+device_map = "auto"
+
+[data]
+dataset = "goal_affordance_dose_v1"
+limit_per_family = 0
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,29 @@
+# Same cue dose slope on Qwen3.5-9B. v2.1 plans to select items on 9B and report
+# on 27B/35B, so this run also answers whether 9B is a usable proxy at all: the
+# two slopes have to correlate across items for cross-model selection to work.
+[run]
+name = "dose_v1_9b"
+job = "research_experiments"
+
+[experiment]
+kind = "phenomenon"
+
+[model]
+profile = "9b"
+dtype = "auto"
+device_map = "auto"
+
+[data]
+dataset = "goal_affordance_dose_v1"
+limit_per_family = 0
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

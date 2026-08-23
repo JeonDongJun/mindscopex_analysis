@@ -1,0 +1,29 @@
+# Immediacy-axis cue dose slope on Qwen3.5-9B.
+# Replaces the persuasion axis, whose top step (efficiency verdict) measured
+# +0.03 nats once lexical echo was held flat. Forward passes only (129 cases).
+[run]
+name = "dose_v2_9b"
+job = "research_experiments"
+
+[experiment]
+kind = "phenomenon"
+
+[model]
+profile = "9b"
+dtype = "auto"
+device_map = "auto"
+
+[data]
+dataset = "goal_affordance_dose_v2"
+limit_per_family = 0
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,11 @@
+# Does the immediacy axis produce a per-item gradient, and does it survive the
+# lexical control that the persuasion axis failed? 9B first (cheap, and also the
+# selection model the v2.1 plan depends on).
+#   ./experiments/run_colab.sh experiments/suites/dose_v2_probe.toml \
+#       -s mindscopex-dose2 -g G4 --exec-timeout 10800 --continue-on-error
+[suite]
+name = "dose_v2_probe"
+configs = [
+  "../configs/dose_v2_9b.toml",
+  "../configs/dose_v2_27b.toml",
+]
