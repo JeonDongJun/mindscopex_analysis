@@ -337,6 +337,49 @@ train 최고 효과(+0.036 nat)조차 현상 크기(bg margin +5.5 nat)의 1% �
 bg vs focused는 정답 매핑이 같은 짝이므로 두 조건의 평균 활성 차(difference-in-means)가
 자연스러운 다음 후보다.
 
+## 15. DIM 방향 실험 — 선형 probe는 성립, 인과는 미성립 (2026-08-23)
+
+§14의 결론대로 단일 latent 대신 방향을 시험했다 (`experiments/jobs/retrieval_direction.py`,
+`experiments/configs/retrieval_dim_27b.toml`). bg−focused 마지막-토큰 잔차의
+difference-in-means(DIM)를 train seed에서만 추출하고, held-out seed에서 양방향 조작
+(projection 제거, ±α 보정 이동, focused +α 재유도)을 무작위 방향 null 16개와 비교했다.
+α = train projection 간격(+3.18, L39).
+
+**probe로서는 성립한다.** test d′는 L7–31에서 +0.59~+0.68 — 미본 seed의 bg/focused를
+한 축이 유의하게 구분한다. L39 이후는 test d′ ≈ 0 (train 표면 과적합). 모드 신호는
+초·중반 표현이다.
+
+**인과로서는 미성립.** 사전등록 4개 게이트 판정:
+
+| 게이트 | 결과 | 판정 |
+|---|---|---|
+| ① bg 제거 > null | projection_remove +0.081, pct 1.00 — 그러나 focused +0.130 / original +0.125가 더 큼 | 무효 — 조건 무차별 = 일반 손상 |
+| ② original sign-flip | projection_remove +0.125 (역방향) / 보정 이동 **−0.025** (정방향) | 이동만 통과 |
+| ③ focused +α 재유도 | +0.001, pct 0.12 | 실패 |
+| ④ 단서효과 감쇠 | 2.109 → 2.158 | 실패 |
+
+projection_remove의 양수 delta 3종은 축의 공유 성분까지 지우는 off-manifold 손상으로
+읽힌다(설계 결함 — 이후 실험에서는 보정 이동을 기본으로). 유일한 양성 신호는 **보정
+이동의 대칭 sign-flip**: bg −α → famous 선호 −0.026 (null 15/16, pct 0.94), original −α →
+famous 선호 −0.025 (6/8 방향 일치). 표면과 무관하게 "암기 답 인출"만 약해지는, 방향이
+맞는 인과 핸들이다. 다만 크기가 현상(±5 nat)의 **0.5%** — 마지막 토큰의 이 1차원 축에는
+인과 질량이 거의 없다.
+
+SAE 분해: DIM은 어느 단일 latent와도 정렬되지 않는다 (max |cos| L15/31/47에서
+0.20–0.25, L63만 0.44인데 그 layer는 probe가 일반화 안 됨). §14의 단일-latent 음성과
+독립적으로 합치한다. L15 #7038, L31 #26848은 cosine·차등활성 양쪽 상위 — 후속 후보로만
+기록한다.
+
+**해석과 다음 단계.** 재유도 실패가 가장 정보량이 크다: focused 프롬프트를 마지막
+토큰에서 선형 축으로 인출 모드로 되돌릴 수 없다 — 함정은 그 이전 위치에서 이미
+해제되어 있다. 우선순위대로:
+1. **표면 간 전체-상태 패칭**(같은 seed의 bg↔focused 마지막-토큰 잔차를 layer별로
+   통째로 이식): 전이되면 "마지막 토큰에 있으나 비선형/다차원" → 부분공간 방법,
+   전이 안 되면 "위치가 아님" → 위치 탐색. (b)/(c)를 한 번에 판별하는 최소 실험.
+2. 인출-키 토큰 span·전체 토큰 위치에서의 이동 개입 (모드는 키를 읽는 동안 설정될 것).
+3. probe가 일반화되는 L7–31 다층 동시 이동.
+4. attribution patching으로 margin 차이의 발생 위치를 먼저 국소화한 뒤 방향 재추출.
+
 ## 관련 파일
 
 | 경로 | 내용 |
@@ -345,3 +388,5 @@ bg vs focused는 정답 매핑이 같은 짝이므로 두 조건의 평균 활�
 | `scripts/pilot_reasoning_gap_v22.py` | 강제선택 (재사용) |
 | `scripts/audit_v22_pilot_items.py` | 자유응답·critique (재사용) |
 | `scripts/analyze_canonical_traps.py` | 자유응답 정규화·dose 기울기·게이트 판정 |
+| `experiments/jobs/retrieval_direction.py` | DIM 추출·양방향 조작·null·SAE 분해 (§15) |
+| `experiments/configs/retrieval_dim_27b.toml` | §15 실험 config |

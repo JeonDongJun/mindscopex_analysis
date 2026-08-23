@@ -31,6 +31,7 @@ JOB_PATHS = {
     "multisite_ablation": "experiments/jobs/multisite_ablation.py",
     "reasoning_trajectory": "experiments/jobs/reasoning_trajectory.py",
     "research_experiments": "experiments/jobs/research_experiments.py",
+    "retrieval_direction": "experiments/jobs/retrieval_direction.py",
 }
 HARDWARE_RE = re.compile(r"\bHardware:\s*([^|]+)", re.IGNORECASE)
 

@@ -1,0 +1,40 @@
+# Difference-in-means retrieval direction on canonical traps, Qwen3.5-27B.
+# Direction = mean(last-token residual | backgrounded train) - mean(| focused
+# train); same answer mapping on both surfaces, so the direction cannot encode
+# the answer, only the processing mode. Held-out test is bidirectional
+# (projection removal + alpha addition) with random-unit-direction nulls, plus
+# an SAE decomposition of the direction at the published layers.
+[run]
+name = "retrieval_dim_27b"
+job = "retrieval_direction"
+
+[model]
+profile = "27b"
+dtype = "auto"
+device_map = "auto"
+
+[data]
+dataset = "canonical_traps_v1"
+base_condition = "backgrounded"
+contrast_condition = "focused"
+twin_condition = "original"
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[dim]
+layers = [7, 15, 23, 31, 39, 47, 55, 63]
+null_samples = 16
+null_seed = 0
+
+[sae]
+layers = [15, 31, 47, 63]
+top_k = 20
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
