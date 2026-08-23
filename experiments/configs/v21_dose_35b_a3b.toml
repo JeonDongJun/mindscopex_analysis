@@ -1,0 +1,29 @@
+# Goal-Affordance v2.1 cue-dose margins on Qwen3.5-35b_a3b.
+# All five conditions: three dose levels carry the slope, explicit and
+# counterfactual are validity controls. Forward passes only.
+[run]
+name = "v21_dose_35b_a3b"
+job = "research_experiments"
+
+[experiment]
+kind = "phenomenon"
+
+[model]
+profile = "35b-a3b"
+dtype = "auto"
+device_map = "auto"
+
+[data]
+dataset = "goal_affordance_traps_v21"
+limit_per_family = 0
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

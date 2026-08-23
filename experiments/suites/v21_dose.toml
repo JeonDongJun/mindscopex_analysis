@@ -1,0 +1,11 @@
+# v2.1 cue-dose margins across the Qwen scale. Cheapest model first so a session
+# reset still leaves usable numbers on disk.
+#   ./experiments/run_colab.sh experiments/suites/v21_dose.toml \
+#       -s mindscopex-v21 -g G4 --exec-timeout 21600 --continue-on-error
+[suite]
+name = "v21_dose"
+configs = [
+  "../configs/v21_dose_9b.toml",
+  "../configs/v21_dose_27b.toml",
+  "../configs/v21_dose_35b_a3b.toml",
+]
