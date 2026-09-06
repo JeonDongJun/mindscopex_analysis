@@ -731,7 +731,9 @@ def render_markdown(result: Mapping[str, Any]) -> str:
     for row in result["pairs"]:
         margins = row["margins"]
         behavior = row["behavior"]
-        if behavior["required"]:
+        if behavior["required"] and not behavior["observed"]:
+            direct = "NOT RUN"
+        elif behavior["required"]:
             direct = _format_gate(behavior["pass"])
         else:
             direct = "—"

@@ -147,6 +147,7 @@ class CleanTwinScreeningTests(unittest.TestCase):
         self.assertTrue(result["pairs"][0]["behavior"]["required"])
         self.assertFalse(result["pairs"][0]["behavior"]["observed"])
         self.assertFalse(result["pairs"][0]["selected"])
+        self.assertIn("NOT RUN", render_markdown(result))
 
     def test_thinking_recovery_is_separate_and_reports_cap_quality(self) -> None:
         direct = [
