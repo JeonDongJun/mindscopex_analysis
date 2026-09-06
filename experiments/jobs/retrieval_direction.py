@@ -56,7 +56,9 @@ from mindscopex_analysis import (
     load_qwen_scope_sae,
     lure_dataset_cases,
     recommended_dtype_name,
+    condition_twin_lookup,
     split_lure_cases,
+    stratum_from_note,
 )
 from mindscopex_analysis.qwen_scope import encode_qwen_scope_topk
 
@@ -89,26 +91,62 @@ def _load_cases(config: dict[str, Any]) -> dict[str, Any]:
         cases = instruct_lure_cases(cases)
     by_id = {case.case_id: case for case in cases}
 
+    # The stratum decides which seeds are held out. On canonical_traps_v1 the
+    # committed `status` is a frontier label, so stratifying on it (or on the
+    # hash alone) can hand the held-out split nothing but silent probes, where
+    # there is no retrieval behaviour to steer. `note:qwen27b_status` stratifies
+    # on the model actually under the electrode.
+    stratify_by = str(data_cfg.get("stratify_by", "family"))
+    stratum_of = None
+    stratify_by_family = True
+    if stratify_by.startswith("note:"):
+        stratum_of = stratum_from_note(stratify_by.split(":", 1)[1])
+    elif stratify_by == "none":
+        stratify_by_family = False
+    elif stratify_by != "family":
+        raise ValueError(
+            f"[data].stratify_by must be 'family', 'none' or 'note:<key>'; got {stratify_by!r}"
+        )
+
     base_cases = [c for c in cases if c.case_id.endswith(f"_{base}")]
     train, test = split_lure_cases(
         base_cases,
         train_frac=float(data_cfg.get("train_frac", 0.6)),
         seed=int(data_cfg.get("split_seed", 0)),
+        stratify_by_family=stratify_by_family,
+        group_key=str(data_cfg.get("group_key", "pair_id")),
+        stratum_of=stratum_of,
+        assignment=str(data_cfg.get("split_assignment", "quantile")),
     )
+    find_twin = condition_twin_lookup(cases, twin)
 
     def bundle(rows: list[Any]) -> dict[str, list[Any]]:
         out: dict[str, list[Any]] = {base: [], contrast: [], twin: []}
+        shared = 0
         for case in rows:
             partner = by_id.get(_sibling(case.case_id, base, contrast))
             if partner is None:
                 continue  # every seed has both bg and focused; guard anyway
+            # The twin can belong to the family rather than the seed. Appending
+            # it only when a per-seed one exists left the three lists unequal,
+            # so the twin arm silently stopped being the matched set.
+            original, is_shared = find_twin(case.case_id[: -len(base)], case.family)
+            if original is None:
+                continue
             out[base].append(case)
             out[contrast].append(partner)
-            original = by_id.get(_sibling(case.case_id, base, twin))
-            if original is not None:
-                out[twin].append(original)
+            out[twin].append(original)
+            shared += int(is_shared)
+        _log(
+            f"bundle: {len(out[base])} seeds x {{{base}, {contrast}, {twin}}} "
+            f"({shared} family-shared {twin} surfaces)"
+        )
         return out
 
+    _log(
+        f"split: train={len(train)} test={len(test)} "
+        f"(stratify={stratify_by}); held-out={[c.case_id for c in test]}"
+    )
     return {
         "dataset": dataset,
         "conditions": {"base": base, "contrast": contrast, "twin": twin},
@@ -117,9 +155,7 @@ def _load_cases(config: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _capture_last_token(
-    lm: Any, cases: list[Any], layers: list[int]
-) -> dict[int, torch.Tensor]:
+def _capture_last_token(lm: Any, cases: list[Any], layers: list[int]) -> dict[int, torch.Tensor]:
     """Stack last-token residuals for ``cases`` at every probe layer."""
 
     rows: dict[int, list[torch.Tensor]] = {layer: [] for layer in layers}
@@ -153,9 +189,7 @@ def main() -> None:
     config = load_toml(args.config)
     run_dir = args.output_root / run_name(config)
     run_dir.mkdir(parents=True, exist_ok=True)
-    (run_dir / "config.toml").write_text(
-        args.config.read_text(encoding="utf-8"), encoding="utf-8"
-    )
+    (run_dir / "config.toml").write_text(args.config.read_text(encoding="utf-8"), encoding="utf-8")
 
     model_cfg = table(config, "model")
     profile = get_qwen35_analysis_profile(str(model_cfg.get("profile", "27b")))
@@ -187,8 +221,7 @@ def main() -> None:
     # ---------------------------------------------------------- phase 1+2: DIM
     _log(f"capturing last-token residuals at layers {layers}")
     acts = {
-        ("train", cond): _capture_last_token(lm, train[cond], layers)
-        for cond in (base, contrast)
+        ("train", cond): _capture_last_token(lm, train[cond], layers) for cond in (base, contrast)
     }
     acts[("test", base)] = _capture_last_token(lm, test[base], layers)
     acts[("test", contrast)] = _capture_last_token(lm, test[contrast], layers)
@@ -358,9 +391,7 @@ def main() -> None:
             ]
         )
         null_shift.append(
-            condition_deltas(test[base], mode="add_vector", direction=rand * -alpha)[
-                "mean_delta"
-            ]
+            condition_deltas(test[base], mode="add_vector", direction=rand * -alpha)["mean_delta"]
         )
     observed_remove = heldout[f"remove_{base}"]["mean_delta"]
     observed_add = heldout[f"add_{contrast}"]["mean_delta"]
@@ -396,9 +427,7 @@ def main() -> None:
             sae = load_qwen_scope_sae(profile.sae_repo_id, layer, device="cpu")
             weight = sae.W_dec.float()
             decoder = weight if weight.shape[1] == unit_l.numel() else weight.T
-            cosines = torch.nn.functional.cosine_similarity(
-                decoder, unit_l.unsqueeze(0), dim=1
-            )
+            cosines = torch.nn.functional.cosine_similarity(decoder, unit_l.unsqueeze(0), dim=1)
             top = torch.topk(cosines.abs(), k=top_k)
 
             # Differential TopK-activation screen over ALL features, from the same
@@ -421,8 +450,7 @@ def main() -> None:
                     "layer": layer,
                     "max_abs_cosine": float(cosines.abs().max()),
                     "top_cosine_features": [
-                        {"feature_id": int(i), "cosine": float(cosines[i])}
-                        for i in top.indices
+                        {"feature_id": int(i), "cosine": float(cosines[i])} for i in top.indices
                     ],
                     "top_differential_features": [
                         {"feature_id": int(i), "mean_activation_diff": float(diff[i])}

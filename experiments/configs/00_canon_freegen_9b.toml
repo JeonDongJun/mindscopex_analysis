@@ -1,0 +1,29 @@
+# Canonical-trap free-generation sample on Qwen3.5-9B. See 00_canon_freegen_2b.toml
+# for the family/condition rationale.
+[run]
+name = "00_canon_freegen_9b"
+job = "crt_text_responses"
+
+[dataset]
+preset = "canonical_traps_v1"
+families = ["months", "brick", "apples", "subtract", "monty"]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false, true]
+output_mode = "free"
+max_new_tokens = 4096
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

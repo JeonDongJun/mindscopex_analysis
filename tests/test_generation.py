@@ -19,6 +19,7 @@ from mindscopex_analysis import (
     summarize_crt_accuracy_by_family,
     text_contains_answer,
 )
+from mindscopex_analysis.generation import generate_constrained_choice_response
 
 
 class _FakeTokenizer:
@@ -38,6 +39,13 @@ class _FakeTokenizer:
 
     def decode(self, _token_ids, **_kwargs):
         return self.decoded_text
+
+    def encode(self, text, **_kwargs):
+        if text == "<think>":
+            return [7]
+        if text == "</think>":
+            return [8]
+        return [4]
 
 
 class _SequenceTokenizer(_FakeTokenizer):
@@ -60,6 +68,38 @@ class _FakeModel(torch.nn.Module):
     def generate(self, input_ids, attention_mask, **_kwargs):
         self.assert_attention_mask = attention_mask
         suffix = torch.tensor([[3, 9]], device=input_ids.device)
+        return torch.cat([input_ids, suffix], dim=1)
+
+
+class _ExactTokenTokenizer(_FakeTokenizer):
+    def encode(self, text, **_kwargs):
+        mapping = {
+            "<think>": [10],
+            "</think>": [11],
+            "5 cents": [50],
+            "10 cents": [60],
+        }
+        return mapping.get(text, [70])
+
+    def decode(self, token_ids, **_kwargs):
+        ids = token_ids.tolist() if isinstance(token_ids, torch.Tensor) else list(token_ids)
+        if ids == [20, 21, 11]:
+            return "first second</think>"
+        return "first second</think>5 cents<|im_end|>"
+
+
+class _ExactFreeModel(_FakeModel):
+    def generate(self, input_ids, attention_mask, **_kwargs):
+        suffix = torch.tensor([[20, 21, 11, 50, 9]], device=input_ids.device)
+        return torch.cat([input_ids, suffix], dim=1)
+
+
+class _ExactConstrainedModel(_FakeModel):
+    def generate(self, input_ids, attention_mask=None, **kwargs):
+        if kwargs.get("do_sample"):
+            suffix = torch.tensor([[20, 21, 11, 9]], device=input_ids.device)
+        else:
+            suffix = torch.tensor([[50, 9]], device=input_ids.device)
         return torch.cat([input_ids, suffix], dim=1)
 
 
@@ -150,6 +190,56 @@ class AnswerClassificationTests(unittest.TestCase):
         self.assertFalse(response.final_answer_format_ok)
         self.assertEqual(response.final_answer_format_issue, "label_or_explanation")
 
+    def test_free_generation_counts_exact_tokens_before_think_close(self) -> None:
+        response = generate_qwen_text_response(
+            _ExactFreeModel(),
+            _ExactTokenTokenizer(),
+            BAT_BALL_CASE,
+            model_id="Qwen/fake",
+            enable_thinking=True,
+            max_new_tokens=8,
+            do_sample=False,
+        )
+
+        self.assertEqual(response.reasoning_tokens, 2)
+        self.assertEqual(response.as_dict()["reasoning_tokens"], 2)
+        self.assertEqual(response.summary_row()["reasoning_tokens"], 2)
+
+    def test_constrained_generation_counts_only_free_reasoning_tokens(self) -> None:
+        thinking = generate_constrained_choice_response(
+            _ExactConstrainedModel(),
+            _ExactTokenTokenizer(),
+            BAT_BALL_CASE,
+            model_id="Qwen/fake",
+            enable_thinking=True,
+            think_max_tokens=8,
+        )
+        direct = generate_constrained_choice_response(
+            _ExactConstrainedModel(),
+            _ExactTokenTokenizer(),
+            BAT_BALL_CASE,
+            model_id="Qwen/fake",
+            enable_thinking=False,
+            think_max_tokens=8,
+        )
+
+        self.assertEqual(thinking.reasoning_tokens, 2)
+        self.assertTrue(thinking.thinking_completed)
+        self.assertEqual(direct.reasoning_tokens, 0)
+
+    def test_unspecified_generation_mode_has_unknown_reasoning_tokens(self) -> None:
+        response = generate_qwen_text_response(
+            _FakeModel(),
+            _FakeTokenizer("5 cents<|im_end|>"),
+            BAT_BALL_CASE,
+            model_id="Qwen/fake",
+            enable_thinking=None,
+            max_new_tokens=4,
+            do_sample=False,
+        )
+
+        self.assertIsNone(response.reasoning_tokens)
+
     def test_restores_qwen35_thinking_open_tag_from_generation_prompt(self) -> None:
         response = generate_qwen_text_response(
             _FakeModel(),
@@ -182,6 +272,7 @@ class AnswerClassificationTests(unittest.TestCase):
         self.assertFalse(response.reasoning_detected)
         self.assertTrue(response.thinking_protocol_ok)
         self.assertTrue(response.final_answer_format_ok)
+        self.assertEqual(response.reasoning_tokens, 0)
 
     def test_thinking_protocol_reports_missing_close_after_prompted_open(self) -> None:
         response = generate_qwen_text_response(

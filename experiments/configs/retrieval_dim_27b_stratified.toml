@@ -1,0 +1,54 @@
+# Re-adjudication of the DIM retrieval-direction experiment (design doc section 15).
+#
+# The original run shared `train_frac = 0.6, split_seed = 0` with the SAE study
+# on the same dataset, so it inherited the same eight held-out seeds -- the ones
+# where the trap does not fire on 27B. Its four preregistered gates, including
+# the informative "cannot re-induce retrieval mode on focused" result, were
+# therefore measured where there was no retrieval mode to re-induce.
+#
+# Same two corrections as canon_sae_27b_stratified: hold out firing seeds by
+# construction, and read the margins through an fp32 output head. The reported
+# positive signal was -0.025 nat, below the bfloat16 logit ulp of 0.0625, so it
+# could not have been distinguished from rounding either way. The fp32 head
+# costs a measured +2.37 GiB on this model.
+#
+# The twin arm is also matched again: `original` is one surface per famous
+# problem, and appending it only when a per-seed copy existed left the base,
+# contrast and twin lists at unequal lengths.
+[run]
+name = "retrieval_dim_27b_stratified"
+job = "retrieval_direction"
+
+[model]
+profile = "27b"
+dtype = "auto"
+device_map = "auto"
+
+[data]
+dataset = "canonical_traps_v1"
+base_condition = "backgrounded"
+contrast_condition = "focused"
+twin_condition = "original"
+train_frac = 0.6
+split_seed = 0
+group_key = "pair_id"
+stratify_by = "note:qwen27b_status"
+split_assignment = "quantile"
+instruction = true
+
+[dim]
+layers = [7, 15, 23, 31, 39, 47, 55, 63]
+null_samples = 16
+null_seed = 0
+
+[sae]
+layers = [15, 31, 47, 63]
+top_k = 20
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

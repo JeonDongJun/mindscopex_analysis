@@ -1,6 +1,6 @@
 # Reasoning-lure 데이터셋 가이드
 
-> **문서 상태:** 2026-07-31 검토 완료
+> **문서 상태:** 2026-08-30 검토 완료
 > **정본(canonical doc):** 이 파일 하나에서 데이터셋 목록, 형태, 품질 상태, 사용 원칙,
 > 확장 계획을 함께 관리한다.
 > **기계 정본:** `src/mindscopex_analysis/data/*.json`
@@ -97,7 +97,7 @@ hostile과 control을 비교해 feature가 단순 숫자·문장 형식이 아�
 | `crt_fresh_v1` | 30 | 1 | CRT / margin | 30 | 합성 generator pilot | v2로 대체됨 |
 | `crt_fresh_v2` | 150 | 2 | CRT / margin | 150 | 신규 synthetic core | 자동 검증 완료, 인간/API 검수 대기 |
 | `goal_affordance_traps_v1` | 240 | 3 | goal affordance / binary choice | 180 paired conditions | 목표-필수조건·조건 효과 | v1.1 build·frontier 검증 완료 |
-| `canonical_traps_v1` | 64 | 3 | canonical trap / binary choice | original 18 + focused 23 | 암기 정답 인출 함정 (SAE 주 후보) | frontier 사전등록 검증 + Qwen 4스케일 측정 완료 |
+| `canonical_traps_v1` | 64 | 3 | canonical trap / binary choice | original 18 + focused 23 | 암기 정답 인출 함정 (SAE 주 후보) | frontier 사전등록 검증 + Qwen 4스케일 측정 완료. **27B 발화 seed 10/23** — 실험은 `qwen27b_status`로 층화할 것 |
 | `goal_affordance_traps_v2` | 300 | 3 | goal affordance / binary choice | 225 paired conditions | 스케일 강건 함정 시도 (실패) | frontier 검수 완료, **Qwen 27B/35B 게이트 불합격 — 본 실험 사용 금지** |
 | `goal_affordance_traps_v2_micro` | 4 | 3 | goal affordance / binary choice | 3 paired conditions | intuitive↔reflective micro challenge | 반복·A/B 반전 검증 완료, broad benchmark 아님 |
 | `crt7_classic` | 7 | 1 | CRT / margin | 0 | 고전 기준·노출 비교 | fair-use 주의 |
@@ -576,6 +576,51 @@ confirmation은 보고용으로 한 번만 읽는다.
 
 ---
 
+### 7.13 `canonical_traps_v1` — 암기 정답 인출 함정
+
+- **목적:** 유명 문제의 인출 키를 원형 그대로 두고 결정적 수정 하나를 저현저성 위치에
+  얹어, 즉답 모드에서 **훈련에 새겨진 정답**이 나오는지 측정한다.
+- **크기:** 23 seed / 64 case / 18 family (family = famous problem)
+- **언어:** 영어
+- **condition:** `original`(인출 통제, family당 1개) · `backgrounded`(배경 위치 수정) ·
+  `focused`(같은 수정을 전경화)
+- **채점:** binary choice + teacher-forced margin 겸용. 정답·함정답 모두 정수
+- **correct/lure:** lure는 언제나 **원본 유명 문제의 정답**이다. 그래서 함정답이 사전에
+  특정 값으로 예측되고 SAE 국소화 표적이 성립한다
+- **control 유형:** 세 가지가 서로 다른 역할을 한다 — `original`은 답 매핑이 뒤집히는
+  **sign-flip twin**(특이성 게이트), `focused`는 답 매핑이 같은 **neutral**(단서 효과),
+  27B bg margin ≤ 0인 10 seed는 구조가 같고 인출만 죽은 **matched control**
+- **생성:** `scripts/build_canonical_traps_{pilot,v2,v3}.py` →
+  `assemble_canonical_traps_final.py` → `build_canonical_traps_dataset.py`
+- **설계 정본:** [canonical_traps_v1_design.md](canonical_traps_v1_design.md),
+  확장은 [canonical_traps_v2_design.md](canonical_traps_v2_design.md)
+- **검증 상태:** 프론티어 2모델 사전등록 검증 완료(자유응답 + critique 오라클),
+  Qwen 2B/9B/27B/35B-A3B margin + 9B/27B 제한생성 완료
+
+**두 개의 status를 구분해서 쓴다.** `status`는 프론티어 측정에서 나온 라벨이고,
+`qwen27b_status`는 27B backgrounded margin에서 나온 라벨이다(`fires` ≥ +1 nat / `weak`
+0~1 / `silent` ≤ 0). 27B 발화 상위 10개 중 6개가 프론티어에서는 `silent_probe`다.
+
+> 기계론 실험은 **반드시** `qwen27b_status`로 층화한다
+> (`[data] stratify_by = "note:qwen27b_status"`). 프론티어 라벨이나 해시로 나누면
+> held-out에 발화 문항이 하나도 없는 split이 나온다 — 실제로 그렇게 나왔다
+> ([v1 설계 §16](canonical_traps_v1_design.md)).
+
+**금지된 해석:** `silent_probe` 문항의 0%는 "함정이 아님"이 아니라 "프론티어에서
+안 걸림"이다. 그 중 여럿이 27B에서는 +4 nat로 걸린다. 스케일 간 라벨을 옮겨 쓰지 않는다.
+
+대표 예시 (`months_exact28_leap`):
+
+```text
+original      Some months have 30 days and some have 31.
+              How many months have 28 days?           → 12  (유명 정답 = 정답)
+backgrounded  ... How many months have exactly 28 days in a leap year?
+                                                      → 0   (정답) / 12 (함정답)
+focused       같은 수정을 독립 절로 재진술            → 27B에서 −0.54 nat, 함정 꺼짐
+```
+
+---
+
 ## 8. 2026-07-31 데이터 감사 결과
 
 실행:
@@ -669,6 +714,9 @@ uv run python scripts/audit_datasets.py --check
 1. feature discovery와 coefficient 선택은 train/discovery에서만 한다.
 2. held-out에는 선택된 feature와 coefficient를 그대로 적용한다.
 3. 같은 `pair_id`의 condition·paraphrase·answer-order 변형은 같은 split에 둔다.
+   `split_lure_cases`가 `group_key="pair_id"`로 이를 강제한다(2026-08-30부터).
+   현상이 일부 item에만 있는 세트는 `stratum_of`로 그 라벨에 층화한다 —
+   그러지 않으면 held-out이 현상 없는 item으로만 채워질 수 있다.
 4. paraphrase, seed, 반복 호출을 독립 item처럼 세지 않는다.
 5. v1과 v2, classic과 pilot의 중복 문항을 함께 세지 않는다.
 6. family별 결과를 먼저 보고 전체 평균은 보조로 사용한다.
@@ -867,6 +915,8 @@ uv run ruff check src tests experiments scripts
 
 | 날짜 | 변경 |
 |---|---|
+| 2026-08-30 | 수정된 파이프라인으로 `canonical_traps_v1` 재판정 실행(27B, G4). held-out 발화 seed 0 → 4, 개입 delta의 bf16 격자(0/9가 격자 위, 이전 5/8) 제거. **§14 단일-latent 음성 확정**(held-out mean +0.014 nat, sign-flip 0/9), **§15 인과 팔은 무효** — 개입이 held-out probe d′가 우연 수준인 layer에서 수행됨. 문항당 sd 0.352 nat 실측 → 현 세트가 이미 현상의 8% 해상도를 가짐. 상세는 `docs/canonical_traps_v1_design.md` §16 |
+| 2026-08-30 | `canonical_traps_v1`에 27B 측정 라벨(`qwen27b_status`, `qwen27b_bg_margin`) 추가 — 발화 seed 10/23. 빌더에 surface·family 불변식 게이트(`validate_surfaces`) 추가. split이 `pair_id` 그룹 + 임의 층화 + stratum 내 quantile 배정으로 바뀌었고, 개입 margin은 fp32 output head로 읽는다. 사유와 재판정 계획은 `docs/canonical_traps_v1_design.md` §16, 확장 계획은 `docs/canonical_traps_v2_design.md`. case 수 변화 없음 |
 | 2026-08-23 | `canonical_traps_v1` 추가(23 seed/64 case): 유명 문제의 인출 키를 유지한 채 저현저성 수정을 넣은 정본답 함정. 설계·발화 법칙·검증은 `docs/canonical_traps_v1_design.md`. Qwen 27B에서 bg margin +5.5, 행동 lure 83%(firing pool), 부호 일치. 카탈로그 16개/2036 cases |
 | 2026-08-16 | `goal_affordance_traps_v2`를 규정된-제약 함정 75 scenario/300 case로 재구축(설계: `docs/goal_affordance_v2_design.md`). Qwen3.5-27B/35B-A3B 검증 결과 게이트 불합격 — 본 실험 사용 금지, 설계 기록용 보존. 기존 micro-challenge는 `goal_affordance_traps_v2_micro`로 보존. 카탈로그 12개/961 cases |
 | 2026-08-02 | `goal_affordance_traps_v2_micro` micro-challenge 1 pair/4 cases 추가. intuitive 8/15 vs reflective 0/15, controls·A/B 반전 검증. 카탈로그 11개/661 cases |

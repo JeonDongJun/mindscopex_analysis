@@ -1,0 +1,66 @@
+# Re-adjudication of the canonical-trap SAE search (design doc section 14).
+#
+# The original run's negative is not interpretable: `split_lure_cases` bucketed
+# on `case_id`, and the eight held-out seeds it produced were seven frontier
+# silent probes plus one subthreshold seed. Three of them had a NEGATIVE 27B
+# backgrounded margin -- the model already prefers the correct answer there, so
+# there was no retrieval preference for an ablation to remove. Every seed where
+# the phenomenon is strong landed in train.
+#
+# Two changes, no new data:
+#   stratify_by = "note:qwen27b_status" holds out firing seeds by construction,
+#   on the model that carries the SAE rather than on the frontier label;
+#   the output head now runs in fp32 (models.use_fp32_output_head), because the
+#   original deltas were quantised to one bfloat16 logit ulp -- five of eight
+#   were exactly 0 or +-0.125. Measured cost on this model: +2.37 GiB (the head
+#   is 248,320 x 5,120 and is not tied to the input embedding).
+#
+# The specificity stage also reaches every seed now: `original` belongs to the
+# famous problem, so the widgets seeds, which share one, are no longer dropped.
+[run]
+name = "canon_sae_27b_stratified"
+job = "research_experiments"
+
+[experiment]
+kind = "study_affordance"
+
+[model]
+profile = "27b"
+dtype = "auto"
+device_map = "auto"
+sae_device = "cpu"
+sae_dtype = "auto"
+
+[data]
+dataset = "canonical_traps_v1"
+conditions = ["backgrounded"]
+limit_per_family = 0
+train_frac = 0.6
+split_seed = 0
+group_key = "pair_id"
+stratify_by = "note:qwen27b_status"
+split_assignment = "quantile"
+instruction = true
+
+[discover]
+candidate_top_n = 10
+min_active_cases = 3
+max_candidates = 16
+max_cases = 14
+coefficient = 1.0
+intervention_mode = "remove_activation"
+null_samples = 16
+null_seed = 0
+
+[condition_specificity]
+base_condition = "backgrounded"
+twin_condition = "original"
+neutral_condition = "focused"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

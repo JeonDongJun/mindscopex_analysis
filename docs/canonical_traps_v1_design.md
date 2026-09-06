@@ -380,6 +380,183 @@ SAE 분해: DIM은 어느 단일 latent와도 정렬되지 않는다 (max |cos| 
 3. probe가 일반화되는 L7–31 다층 동시 이동.
 4. attribution patching으로 margin 차이의 발생 위치를 먼저 국소화한 뒤 방향 재추출.
 
+## 16. 측정 결함과 §14·§15 재판정 (2026-08-30)
+
+§14와 §15의 음성 결론을 재검토하다가, 두 결론이 **현상이 존재하지 않는 문항에서**
+측정됐다는 것을 확인했다. 데이터 문제가 아니라 파이프라인 결함이다.
+
+### 결함 1 — held-out split에 발화 seed가 하나도 없었다
+
+`split_lure_cases`가 `case_id` 해시로 분할했고, backgrounded 23케이스가 train 15 /
+test 8로 갈렸다. held-out 8개는 frontier `silent_probe` 7 + `subthreshold` 1이었고,
+`validated_firing` 3 seed는 전부 train에 있었다.
+
+held-out 8개의 27B backgrounded margin:
+
+| case | bg margin | | case | bg margin |
+|---|---:|---|---|---:|
+| letter_o | +4.62 | | brick_kg | +0.62 |
+| pills_delay | +3.52 | | fathers_neighbour | **−1.62** |
+| race_third | +2.50 | | wolf_capacity2 | **−3.00** |
+| dead_cat_appos | +1.50 | | feathers_pound_half | **−4.75** |
+
+세 개는 margin이 음수다 — 모델이 이미 정답을 선호하므로 **지울 lure 선호가 없다.**
+
+`retrieval_dim_27b.toml`도 같은 dataset·`train_frac`·`split_seed`를 써서 문자 그대로
+같은 8개를 held-out으로 받았다(`heldout.json`으로 확인). 따라서 §14의 단일-latent 음성과
+§15의 사전등록 4게이트 판정은 **아직 판정된 것이 아니다.**
+
+### 결함 2 — 개입 delta가 측정 해상도보다 작았다
+
+`causal_heldout.csv`의 margin_delta 8개 중 5개가 정확히 0 또는 ±0.125였고, baseline
+margin도 2.5 / 3.0 / 4.625 / 4.75처럼 1/16 격자에 붙어 있었다. logit이 bfloat16으로
+쓰이기 때문이다 — 값 16 근처에서 1 ulp = 0.0625. §15가 유일한 양성 신호로 보고한
+**−0.025 nat는 이 격자보다 작다.**
+
+toy head 재현(`tests/test_models.py::Fp32OutputHeadTests`), 입력 hidden은 양쪽 동일:
+
+| 편집 크기 | 참값 | bf16 head | fp32 head |
+|---|---:|---:|---:|
+| 1e-2 | −0.0358 | −0.0391 | −0.0358 |
+| 3e-3 | −0.0107 | −0.0156 | −0.0107 |
+| 1e-3 | −0.0026 | **0.0000** | −0.0026 |
+| 3e-4 | −0.0006 | **0.0000** | −0.0006 |
+
+### 결함 3 — 특이성 twin이 말없이 누락됐다
+
+`original`은 seed가 아니라 **famous problem의 속성**이라 famous problem당 하나만 있다
+(23 seed / 18 original). twin lookup이 seed 단위 `{pair}_original`만 찾았기 때문에
+original이 없는 5 seed가 특이성 테스트에서 조용히 drop됐다 — 그 중 둘이 27B에서 가장 세게
+발화하는 `widgets_each`(+4.12)와 `widgets_per_machine`(+4.25)이다. DIM job에서는 같은
+이유로 train bundle이 base 15 / contrast 15 / **twin 10**으로 어긋나 있었다.
+
+### 결함 4 — status 라벨과 측정 대상 모델이 불일치
+
+`status`는 프론티어 2모델 측정에서 왔지만 모든 기계론 실험은 27B에서 돈다. 27B bg margin
+상위 10개 중 6개가 `silent_probe` 라벨이다(letter_o +4.62, months_atmost28_leap +4.33,
+widgets_apiece +4.38, pills_delay +3.52, race_third +2.50, hole_dug_out +2.26). 프론티어
+라벨로 층화하면 실험이 쓸 수 있는 pool을 스스로 3개로 줄인다.
+
+### 수정 (Phase 0)
+
+| 수정 | 위치 |
+|---|---|
+| 분할 단위를 `pair_id`로, stratum을 임의 case 속성으로 | `research.py`: `split_lure_cases`, `case_group_key`, `stratum_from_note` |
+| stratum 내 quantile 배정 — 작은 stratum에서 비율과 대표성 보장 | 같음 |
+| 27B 측정 라벨을 데이터셋에 embed | `build_canonical_traps_dataset.py`: `qwen27b_status`, `qwen27b_bg_margin` |
+| surface·family 불변식 빌드 게이트 | 같음: `validate_surfaces` |
+| fp32 output head (tied embedding 안전, 로더 기본 on) | `models.py`: `use_fp32_output_head` |
+| family 공유 twin 해석 | `research.py`: `condition_twin_lookup` — 두 job에서 사용 |
+
+재판정 config: `experiments/configs/canon_sae_27b_stratified.toml`,
+`experiments/configs/retrieval_dim_27b_stratified.toml`.
+
+같은 64문항, 같은 `split_seed=0`으로 다시 나눈 결과:
+
+| | 수정 전 | 수정 후 |
+|---|---|---|
+| held-out n | 8 | 9 |
+| 그 중 27B 발화 seed | **0** | **4** (widgets_apiece +4.38, widgets_per_machine +4.25, pills_delay +3.52, hole_dug_out +2.26) |
+| DIM train bundle 정렬 | 15 / 15 / 10 | 14 / 14 / 14 |
+| 개입 delta 해상도 | 0.0625 nat | 측정 한계 아래 |
+
+### 재판정 결과 (2026-08-30, G4 단독 세션)
+
+`results/runs/20260830-134412_canon_sae_27b_stratified` 와
+`results/runs/20260830-135842_retrieval_dim_27b_stratified`. 두 job 모두 정상 완료.
+
+**해상도 수정은 확인됐다.** held-out margin delta 중 정확히 0이거나 1/16 격자 위인 것이
+5/8 → **0/9**. delta 크기가 ±0.125에서 ±0.74까지 벌어졌다 — 이제 반올림이 아니라 측정값이다.
+
+#### §14 — 음성이 살아남았고, 이번에는 해석 가능하다
+
+held-out 9개(발화 seed 4개 포함) mean delta **+0.014 nat**, frac_pos 0.33.
+현상 크기(bg margin +4 nat) 대비 0.3%.
+
+| seed | bg margin | ablation delta |
+|---|---:|---:|
+| widgets_apiece | +4.37 | −0.014 |
+| widgets_per_machine | +4.24 | −0.082 |
+| pills_delay | +3.54 | −0.484 |
+| hole_dug_out | +2.30 | +0.306 |
+| brick_kg | +0.62 | **+0.742** |
+
+**발화가 가장 센 seed가 가장 안 움직인다.** 최대 변화는 함정이 약한 brick_kg에서 나온다.
+
+특이성은 명확히 실패했다: `frac_flipped` **0.0** (0/9), `mean_sign_flip_gap` **−0.203**
+(진짜 인출 feature라면 양수). `mean_twin_delta`(+0.217)가 `mean_base_delta`(+0.014)보다
+크다 — 개입이 backgrounded보다 original을 더 흔든다. 인출 특이성이 아니라 일반 손상이다.
+
+선택 자체도 약하다. 최고 null_z가 +1.29(L15 #81663), 나머지는 +1.24 / −0.21 / +0.62.
+그리고 **또 L15 #81663이 뽑혔다** — 8월 16일 degeneracy screen이 위치/템플릿 feature로
+진단했고 affordance에서도 최대-delta 후보였던 그 feature다. 이전 실행은 L47 #59769를
+골랐으므로 train split이 바뀌자 선택이 바뀐 셈인데, **선택의 불안정성 자체가 발견 절차가
+잡음을 맞추고 있다는 증거**다.
+
+> 판정: 이 발견 절차가 스캔한 4개 layer에서 찾는 최선의 단일 latent는 인출 행동을
+> 매개하지 않는다. §14의 결론과 같지만, 이번에는 현상이 존재하는 held-out 문항에서
+> 수치 해상도 위로 측정됐다. "인출 feature가 없다"는 주장은 아니다 — n=9, 단일 feature,
+> 4개 layer다.
+
+#### §15 — probe는 더 강해졌고, 인과 팔은 아직 유효한 검정이 아니다
+
+**probe는 성립하며 이전보다 강하다.** 미본 seed에서:
+
+| layer | train d′ | **test d′** | test acc |
+|---|---:|---:|---:|
+| 7 | +1.12 | **+1.28** | 0.72 |
+| 15 | +1.68 | **+1.32** | 0.78 |
+| 31 | +1.24 | +0.96 | 0.67 |
+| 39 | +1.59 | +0.42 | 0.67 |
+| 47 | +2.12 | +0.17 | 0.56 |
+| **55** | +1.63 | **−0.01** | **0.50** |
+
+L7에서는 test d′가 train보다 크다 — 과적합이 아니라 진짜 일반화다. 이전 실행의
++0.59~0.68보다 뚜렷하다.
+
+**그런데 인과 게이트는 L55에서 돌았다.** `layer_star`를 **train 개입 delta**로만 고르기
+때문이다(`best = max(scan_rows, key=mean_delta)`, L55에서 +0.387). L55는 held-out probe가
+정확히 우연 수준(d′ −0.01, acc 0.50)인 layer다. 이전 실행도 같은 이유로 L39(test d′ 0.42)를
+골랐다. 즉 **두 번 다, 축이 held-out에서 모드 신호를 안 싣는 layer에서 인과를 시험했다.**
+
+그 조건에서의 게이트 판정(참고용):
+
+| 게이트 | 관측 | null pct | 판정 |
+|---|---:|---:|---|
+| ① bg projection 제거 | −0.005 | 0.00 | 실패 — 무작위 방향보다 나쁨 |
+| ② original sign-flip | bg −0.005 / original **−0.177** | — | 실패 — 부호 같고 original이 33배 |
+| ③ focused +α 재유도 | +0.042 | 0.00 | 실패 — 재유도의 반대 방향 |
+| ④ 단서효과 감쇠 | 1.151 → 1.103 | — | 방향은 맞으나 4%, null 없음 |
+
+**이전 실행의 유일한 양성 신호는 살아남지 못했다.** 보정 이동의 대칭 sign-flip은
+−0.025 nat / pct 0.94로 보고됐는데, 그 값은 당시 bf16 격자(0.0625)보다 작았다. fp32
+해상도로 발화 seed에서 다시 재면 **−0.011 / pct 0.19** — 무작위 방향과 구별되지 않는다.
+그 신호는 반올림이었다.
+
+SAE 분해는 여전히 어느 단일 latent와도 정렬되지 않는다 (max |cos| L15 0.17 / L31 0.28 /
+L47 0.19 / L63 0.33; L63은 probe가 일반화 안 되는 layer). L31 #26848(−0.278)이 이전
+실행에 이어 다시 상위로 나온다.
+
+> 판정: **§15의 인과 결론은 아직 내릴 수 없다.** 게이트가 전부 실패했지만, 검정이 축이
+> 작동하지 않는 layer에서 수행됐으므로 그 실패는 정보가 아니다. 확정된 것은 두 가지다 —
+> probe는 L7–31에서 일반화되고, 이전에 보고된 양성 인과 신호는 측정 해상도의 산물이었다.
+
+#### 남은 결함 — 개입 layer 선택 기준
+
+`layer_star`를 train 개입 delta로 고르는 것은 layer 수준의 selection-on-train-outcome이고,
+실측상 축이 죽은 layer를 고른다. 대안은 셋인데 각각 다른 대가가 있다.
+
+| 안 | 내용 | 문제 |
+|---|---|---|
+| A | held-out probe d′로 선택 | test로 선택하고 test에서 검정 = 누수 |
+| B | train probe d′로 선택 | L47(train 2.12 / test 0.17)을 골라 여전히 과적합 |
+| C | **probe된 8개 layer 전부에서 게이트를 돌리고 프로파일로 보고** | 선택 자체가 없어 누수 없음. 다중비교 보정 필요, 비용 ~8배 |
+
+23 seed 규모에서 3분할(train/val/test)은 너무 얇다. C가 이 규모에서 정직한 선택이고,
+§15의 후속 목록 3번("probe가 일반화되는 L7–31 다층 동시 이동")과도 방향이 같다.
+
+확장 계획은 `docs/canonical_traps_v2_design.md`에 있다.
+
 ## 관련 파일
 
 | 경로 | 내용 |

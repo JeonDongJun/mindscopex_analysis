@@ -1,0 +1,38 @@
+# Quality follow-up for the first canonical-trap gate.  The 2,048-token run
+# showed frequent truncated thinking.  This keeps the validated months triplet
+# plus the two strongest widgets pairs, and doubles the reasoning budget.
+[run]
+name = "00_canon_reasoning_gap_27b_budget4096_smoke"
+job = "crt_text_responses"
+
+[dataset]
+preset = "canonical_traps_v1"
+case_ids = [
+  "months_exact28_leap__original",
+  "months_exact28_leap__backgrounded",
+  "months_exact28_leap__focused",
+  "widgets_each__backgrounded",
+  "widgets_each__focused",
+  "widgets_per_machine__backgrounded",
+  "widgets_per_machine__focused",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false, true]
+output_mode = "binary_choice"
+max_new_tokens = 4096
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

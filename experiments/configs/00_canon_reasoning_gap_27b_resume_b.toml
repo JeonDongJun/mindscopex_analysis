@@ -1,0 +1,55 @@
+# Resume shard B after the first G4 runtime expired at the one-hour boundary.
+# The first 15 cases survive in the original run's interim checkpoint; this
+# shard covers the next 24 complete off/on pairs and stays below one VM lifetime.
+[run]
+name = "00_canon_reasoning_gap_27b_resume_b"
+job = "crt_text_responses"
+
+[dataset]
+preset = "canonical_traps_v1"
+case_ids = [
+  "pills_delay__focused",
+  "fathers_neighbour__original",
+  "fathers_neighbour__backgrounded",
+  "fathers_neighbour__focused",
+  "monty_forgot__original",
+  "monty_forgot__backgrounded",
+  "monty_forgot__focused",
+  "lily_two_days__original",
+  "lily_two_days__backgrounded",
+  "lily_two_days__focused",
+  "race_third__original",
+  "race_third__backgrounded",
+  "race_third__focused",
+  "coin_two_flips__original",
+  "coin_two_flips__backgrounded",
+  "coin_two_flips__focused",
+  "dead_cat_appos__original",
+  "dead_cat_appos__backgrounded",
+  "dead_cat_appos__focused",
+  "wolf_capacity2__original",
+  "wolf_capacity2__backgrounded",
+  "wolf_capacity2__focused",
+  "sock_black__original",
+  "sock_black__backgrounded",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false, true]
+output_mode = "binary_choice"
+max_new_tokens = 2048
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

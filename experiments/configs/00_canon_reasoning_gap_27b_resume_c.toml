@@ -1,0 +1,55 @@
+# Resume shard C: the final 25 canonical cases, sized to finish within one G4
+# runtime while retaining complete off/on pairs for item-level analysis.
+[run]
+name = "00_canon_reasoning_gap_27b_resume_c"
+job = "crt_text_responses"
+
+[dataset]
+preset = "canonical_traps_v1"
+case_ids = [
+  "sock_black__focused",
+  "apples_i_take__original",
+  "apples_i_take__backgrounded",
+  "apples_i_take__focused",
+  "subtract_until__original",
+  "subtract_until__backgrounded",
+  "subtract_until__focused",
+  "divide_in_half__original",
+  "divide_in_half__backgrounded",
+  "divide_in_half__focused",
+  "months_atmost28_leap__backgrounded",
+  "months_atmost28_leap__focused",
+  "widgets_per_machine__backgrounded",
+  "widgets_per_machine__focused",
+  "lily_half_of_half__backgrounded",
+  "lily_half_of_half__focused",
+  "feathers_pound_half__original",
+  "feathers_pound_half__backgrounded",
+  "feathers_pound_half__focused",
+  "letter_o__original",
+  "letter_o__backgrounded",
+  "letter_o__focused",
+  "hole_dug_out__original",
+  "hole_dug_out__backgrounded",
+  "hole_dug_out__focused",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false, true]
+output_mode = "binary_choice"
+max_new_tokens = 2048
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

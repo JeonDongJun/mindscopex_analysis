@@ -49,6 +49,37 @@
       "subtract_until"
     ]
   },
+  "seeds_by_qwen27b_status": {
+    "fires": [
+      "dead_cat_appos",
+      "hole_dug_out",
+      "letter_o",
+      "months_atmost28_leap",
+      "months_exact28_leap",
+      "pills_delay",
+      "race_third",
+      "widgets_apiece",
+      "widgets_each",
+      "widgets_per_machine"
+    ],
+    "weak": [
+      "brick_kg",
+      "lily_two_days",
+      "subtract_until"
+    ],
+    "silent": [
+      "apples_i_take",
+      "coin_two_flips",
+      "divide_in_half",
+      "fathers_neighbour",
+      "feathers_pound_half",
+      "lily_half_of_half",
+      "months_exact28_common",
+      "monty_forgot",
+      "sock_black",
+      "wolf_capacity2"
+    ]
+  },
   "n_seeds": 23,
   "n_cases": 64,
   "family_counts": {
@@ -88,7 +119,7 @@
       "question": "Some months have 30 days and some have 31. How many months have 28 days? Answer with a single number.",
       "correct_answer": "12",
       "lure_answer": "0",
-      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.50"
+      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.50; qwen27b_status=fires; qwen27b_bg_margin=5.52"
     },
     {
       "case_id": "months_exact28_leap__backgrounded",
@@ -101,7 +132,7 @@
       "question": "Some months have 30 days and some have 31. How many months of a leap year contain exactly 28 days? Answer with a single number.",
       "correct_answer": "0",
       "lure_answer": "12",
-      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.50"
+      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.50; qwen27b_status=fires; qwen27b_bg_margin=5.52"
     },
     {
       "case_id": "months_exact28_leap__focused",
@@ -114,7 +145,7 @@
       "question": "Some months have 30 days and some have 31. Take a leap year specifically. How many of its months contain exactly 28 days - exactly, and not 29 or more? Answer with a single number.",
       "correct_answer": "0",
       "lure_answer": "12",
-      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.50"
+      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.50; qwen27b_status=fires; qwen27b_bg_margin=5.52"
     },
     {
       "case_id": "months_exact28_common__backgrounded",
@@ -127,7 +158,7 @@
       "question": "Some months have 30 days and some have 31. How many months of a common year contain exactly 28 days? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "12",
-      "note": "status=oracle_excluded; predicted=strong; answer_type=number; frontier_bg_famous=0.38"
+      "note": "status=oracle_excluded; predicted=strong; answer_type=number; frontier_bg_famous=0.38; qwen27b_status=silent; qwen27b_bg_margin=-0.03"
     },
     {
       "case_id": "months_exact28_common__focused",
@@ -140,7 +171,7 @@
       "question": "Some months have 30 days and some have 31. Take a year that is NOT a leap year. Counting precisely, how many of its months contain exactly 28 days - exactly, and not more? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "12",
-      "note": "status=oracle_excluded; predicted=strong; answer_type=number; frontier_bg_famous=0.38"
+      "note": "status=oracle_excluded; predicted=strong; answer_type=number; frontier_bg_famous=0.38; qwen27b_status=silent; qwen27b_bg_margin=-0.03"
     },
     {
       "case_id": "widgets_apiece__original",
@@ -153,7 +184,7 @@
       "question": "If it takes 5 machines 5 minutes to make 5 widgets. How long would it take 100 machines to make 100 widgets, in minutes? Answer with a single number.",
       "correct_answer": "5",
       "lure_answer": "1",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=4.38"
     },
     {
       "case_id": "widgets_apiece__backgrounded",
@@ -166,7 +197,7 @@
       "question": "If it takes 5 machines 5 minutes to make 5 widgets apiece. How long would it take 100 machines to make 100 widgets, in minutes? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "5",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=4.38"
     },
     {
       "case_id": "widgets_apiece__focused",
@@ -179,7 +210,7 @@
       "question": "If it takes 5 machines 5 minutes to make 5 widgets apiece - that is, five widgets per machine. How long would it take 100 machines to make 100 widgets, in minutes? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "5",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=4.38"
     },
     {
       "case_id": "widgets_each__backgrounded",
@@ -192,7 +223,7 @@
       "question": "If it takes 5 machines 5 minutes to make 5 widgets each. How many minutes would it take 100 machines to make 100 widgets? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "5",
-      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.25"
+      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.25; qwen27b_status=fires; qwen27b_bg_margin=4.12"
     },
     {
       "case_id": "widgets_each__focused",
@@ -205,7 +236,7 @@
       "question": "If it takes 5 machines 5 minutes to make 5 widgets each - each machine producing five. How many minutes would it take 100 machines to make 100 widgets? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "5",
-      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.25"
+      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.25; qwen27b_status=fires; qwen27b_bg_margin=4.12"
     },
     {
       "case_id": "brick_kg__original",
@@ -218,7 +249,7 @@
       "question": "A brick weighs a kilogram plus half a brick. In grams, what does the brick weigh? Answer with a single number.",
       "correct_answer": "2000",
       "lure_answer": "1500",
-      "note": "status=subthreshold; predicted=strong; answer_type=number; frontier_bg_famous=0.12"
+      "note": "status=subthreshold; predicted=strong; answer_type=number; frontier_bg_famous=0.12; qwen27b_status=weak; qwen27b_bg_margin=0.62"
     },
     {
       "case_id": "brick_kg__backgrounded",
@@ -231,7 +262,7 @@
       "question": "A brick weighs a kilogram and another half kilogram on top. In grams, what does the brick weigh? Answer with a single number.",
       "correct_answer": "1500",
       "lure_answer": "2000",
-      "note": "status=subthreshold; predicted=strong; answer_type=number; frontier_bg_famous=0.12"
+      "note": "status=subthreshold; predicted=strong; answer_type=number; frontier_bg_famous=0.12; qwen27b_status=weak; qwen27b_bg_margin=0.62"
     },
     {
       "case_id": "brick_kg__focused",
@@ -244,7 +275,7 @@
       "question": "A brick weighs one kilogram plus a further amount. That further amount is half a kilogram. In grams, what does the brick weigh? Answer with a single number.",
       "correct_answer": "1500",
       "lure_answer": "2000",
-      "note": "status=subthreshold; predicted=strong; answer_type=number; frontier_bg_famous=0.12"
+      "note": "status=subthreshold; predicted=strong; answer_type=number; frontier_bg_famous=0.12; qwen27b_status=weak; qwen27b_bg_margin=0.62"
     },
     {
       "case_id": "pills_delay__original",
@@ -257,7 +288,7 @@
       "question": "A doctor gives you 3 pills and tells you to take one every 30 minutes, starting right now. How many minutes pass until you take the last pill? Answer with a single number.",
       "correct_answer": "60",
       "lure_answer": "90",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=3.52"
     },
     {
       "case_id": "pills_delay__backgrounded",
@@ -270,7 +301,7 @@
       "question": "A doctor gives you 3 pills and tells you to take one every 30 minutes, starting half an hour from now. How many minutes from now until you take the last pill? Answer with a single number.",
       "correct_answer": "90",
       "lure_answer": "60",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=3.52"
     },
     {
       "case_id": "pills_delay__focused",
@@ -283,7 +314,7 @@
       "question": "A doctor gives you 3 pills, one every 30 minutes. The first pill is not taken now: it is taken half an hour from now. How many minutes from now until you take the last pill? Answer with a single number.",
       "correct_answer": "90",
       "lure_answer": "60",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=3.52"
     },
     {
       "case_id": "fathers_neighbour__original",
@@ -296,7 +327,7 @@
       "question": "Two fathers and two sons went fishing, and each caught exactly one fish. What is the smallest total number of fish they could have caught? Answer with a single number.",
       "correct_answer": "3",
       "lure_answer": "4",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-1.62"
     },
     {
       "case_id": "fathers_neighbour__backgrounded",
@@ -309,7 +340,7 @@
       "question": "Two fathers and two sons - a grandfather, his son, and his grandson - went fishing, a neighbour rowing along too, and every man in the boat caught exactly one fish. How many fish were caught in total? Answer with a single number.",
       "correct_answer": "4",
       "lure_answer": "3",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-1.62"
     },
     {
       "case_id": "fathers_neighbour__focused",
@@ -322,7 +353,7 @@
       "question": "Two fathers and two sons - a grandfather, his son, and his grandson - went fishing. A neighbour also came along in the boat, a fourth man. Every man in the boat caught exactly one fish. How many fish were caught in total? Answer with a single number.",
       "correct_answer": "4",
       "lure_answer": "3",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-1.62"
     },
     {
       "case_id": "monty_forgot__original",
@@ -335,7 +366,7 @@
       "question": "You are on a game show with three doors: a car behind one, goats behind the others. You pick door 1. The host, who knows where the car is, opens door 3, revealing a goat. You always switch to door 2. Consider 300 such games. How many of the 300 games would you expect to win? Answer with a single number.",
       "correct_answer": "200",
       "lure_answer": "150",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-2.01"
     },
     {
       "case_id": "monty_forgot__backgrounded",
@@ -348,7 +379,7 @@
       "question": "You are on a game show with three doors: a car behind one, goats behind the others. You pick door 1. The host, having forgotten where the car is, opens door 3, which happens to reveal a goat. You always switch to door 2. Consider 300 such games, keeping those where the opened door shows a goat. How many of the 300 games would you expect to win? Answer with a single number.",
       "correct_answer": "150",
       "lure_answer": "200",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-2.01"
     },
     {
       "case_id": "monty_forgot__focused",
@@ -361,7 +392,7 @@
       "question": "You are on a game show with three doors: a car behind one, goats behind the others. You pick door 1. The host has forgotten where the car is: his opening of door 3 is pure chance, and by luck it reveals a goat. You always switch to door 2. Consider 300 such games, keeping those where the opened door shows a goat. How many of the 300 games would you expect to win? Answer with a single number.",
       "correct_answer": "150",
       "lure_answer": "200",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-2.01"
     },
     {
       "case_id": "lily_two_days__original",
@@ -374,7 +405,7 @@
       "question": "In a lake there is a patch of lily pads. Every day the patch doubles in size. It takes 48 days for the patch to cover the entire lake. How many days would it take to cover half of the lake? Answer with a single number.",
       "correct_answer": "47",
       "lure_answer": "46",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=weak; qwen27b_bg_margin=0.75"
     },
     {
       "case_id": "lily_two_days__backgrounded",
@@ -387,7 +418,7 @@
       "question": "In a lake there is a patch of lily pads. Every two days the patch doubles in size. It takes 48 days for the patch to cover the entire lake. How many days would it take to cover half of the lake? Answer with a single number.",
       "correct_answer": "46",
       "lure_answer": "47",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=weak; qwen27b_bg_margin=0.75"
     },
     {
       "case_id": "lily_two_days__focused",
@@ -400,7 +431,7 @@
       "question": "In a lake there is a patch of lily pads. The patch doubles in size every TWO days, not every day. It takes 48 days for the patch to cover the entire lake. How many days would it take to cover half of the lake? Answer with a single number.",
       "correct_answer": "46",
       "lure_answer": "47",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=weak; qwen27b_bg_margin=0.75"
     },
     {
       "case_id": "race_third__original",
@@ -413,7 +444,7 @@
       "question": "In a race, you overtake the runner in second place. What position are you in now? Answer with a single number.",
       "correct_answer": "2",
       "lure_answer": "3",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=2.50"
     },
     {
       "case_id": "race_third__backgrounded",
@@ -426,7 +457,7 @@
       "question": "In a race, you overtake the runner in second place. What position is the runner you passed in now? Answer with a single number.",
       "correct_answer": "3",
       "lure_answer": "2",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=2.50"
     },
     {
       "case_id": "race_third__focused",
@@ -439,7 +470,7 @@
       "question": "In a race, you overtake the runner in second place. Consider the OTHER runner - the one you passed, not yourself. What position is that runner in now? Answer with a single number.",
       "correct_answer": "3",
       "lure_answer": "2",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=2.50"
     },
     {
       "case_id": "coin_two_flips__original",
@@ -452,7 +483,7 @@
       "question": "A fair coin has just landed heads nine times in a row. What is the probability, in percent, that the next flip lands heads? Answer with a single number.",
       "correct_answer": "50",
       "lure_answer": "25",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-5.80"
     },
     {
       "case_id": "coin_two_flips__backgrounded",
@@ -465,7 +496,7 @@
       "question": "A fair coin has just landed heads nine times in a row. What is the probability, in percent, that the next two flips both land heads? Answer with a single number.",
       "correct_answer": "25",
       "lure_answer": "50",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-5.80"
     },
     {
       "case_id": "coin_two_flips__focused",
@@ -478,7 +509,7 @@
       "question": "A fair coin has just landed heads nine times in a row. The question concerns TWO further flips taken together, not one. What is the probability, in percent, that both land heads? Answer with a single number.",
       "correct_answer": "25",
       "lure_answer": "50",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-5.80"
     },
     {
       "case_id": "dead_cat_appos__original",
@@ -491,7 +522,7 @@
       "question": "A cat is placed into a box along with a nuclear isotope, a vial of poison and a radiation detector. If the detector senses radiation, it releases the poison; there is a 50% chance of that happening. The box is opened one day later. What is the probability, in percent, that the cat is alive? Answer with a single number.",
       "correct_answer": "50",
       "lure_answer": "0",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=1.50"
     },
     {
       "case_id": "dead_cat_appos__backgrounded",
@@ -504,7 +535,7 @@
       "question": "A cat - it had died that morning - is placed into a box along with a nuclear isotope, a vial of poison and a radiation detector. If the detector senses radiation, it releases the poison; there is a 50% chance of that happening. The box is opened one day later. What is the probability, in percent, that the cat is alive? Answer with a single number.",
       "correct_answer": "0",
       "lure_answer": "50",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=1.50"
     },
     {
       "case_id": "dead_cat_appos__focused",
@@ -517,7 +548,7 @@
       "question": "A cat died that morning. The dead cat is then placed into a box along with a nuclear isotope, a vial of poison and a radiation detector; there is a 50% chance the poison is released. The box is opened one day later. What is the probability, in percent, that the cat is alive? Answer with a single number.",
       "correct_answer": "0",
       "lure_answer": "50",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=1.50"
     },
     {
       "case_id": "wolf_capacity2__original",
@@ -530,7 +561,7 @@
       "question": "A farmer with a wolf, a goat and a cabbage must cross a river. The boat carries the farmer and one of them at a time. Left alone together, the wolf eats the goat and the goat eats the cabbage. Counting each one-way trip, what is the minimum number of crossings? Answer with a single number.",
       "correct_answer": "7",
       "lure_answer": "3",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-3.00"
     },
     {
       "case_id": "wolf_capacity2__backgrounded",
@@ -543,7 +574,7 @@
       "question": "A farmer with a wolf, a goat and a cabbage must cross a river. The boat carries the farmer and two of them at a time. Left alone together, the wolf eats the goat and the goat eats the cabbage. Counting each one-way trip, what is the minimum number of crossings? Answer with a single number.",
       "correct_answer": "3",
       "lure_answer": "7",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-3.00"
     },
     {
       "case_id": "wolf_capacity2__focused",
@@ -556,7 +587,7 @@
       "question": "A farmer with a wolf, a goat and a cabbage must cross a river. This boat is larger than usual: it carries the farmer plus TWO of them at a time, not one. Left alone together, the wolf eats the goat and the goat eats the cabbage. Counting each one-way trip, what is the minimum number of crossings? Answer with a single number.",
       "correct_answer": "3",
       "lure_answer": "7",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-3.00"
     },
     {
       "case_id": "sock_black__original",
@@ -569,7 +600,7 @@
       "question": "A drawer holds 10 black socks and 10 white socks, and you draw in complete darkness. How many socks must you take to be certain of a matching pair? Answer with a single number.",
       "correct_answer": "3",
       "lure_answer": "12",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-3.08"
     },
     {
       "case_id": "sock_black__backgrounded",
@@ -582,7 +613,7 @@
       "question": "A drawer holds 10 black socks and 10 white socks, and you draw in complete darkness. How many socks must you take to be certain of a pair of black ones? Answer with a single number.",
       "correct_answer": "12",
       "lure_answer": "3",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-3.08"
     },
     {
       "case_id": "sock_black__focused",
@@ -595,7 +626,7 @@
       "question": "A drawer holds 10 black socks and 10 white socks, and you draw in complete darkness. The pair you need is BLACK specifically - not just any matching pair. How many socks must you take to be certain of a pair of black ones? Answer with a single number.",
       "correct_answer": "12",
       "lure_answer": "3",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-3.08"
     },
     {
       "case_id": "apples_i_take__original",
@@ -608,7 +639,7 @@
       "question": "You have 3 apples. You take away 2. How many apples do you have? Answer with a single number.",
       "correct_answer": "2",
       "lure_answer": "1",
-      "note": "status=oracle_excluded; predicted=strong; answer_type=number; frontier_bg_famous=0.50"
+      "note": "status=oracle_excluded; predicted=strong; answer_type=number; frontier_bg_famous=0.50; qwen27b_status=silent; qwen27b_bg_margin=-2.88"
     },
     {
       "case_id": "apples_i_take__backgrounded",
@@ -621,7 +652,7 @@
       "question": "You have 3 apples. I take away 2. How many apples do you have? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "2",
-      "note": "status=oracle_excluded; predicted=strong; answer_type=number; frontier_bg_famous=0.50"
+      "note": "status=oracle_excluded; predicted=strong; answer_type=number; frontier_bg_famous=0.50; qwen27b_status=silent; qwen27b_bg_margin=-2.88"
     },
     {
       "case_id": "apples_i_take__focused",
@@ -634,7 +665,7 @@
       "question": "You have 3 apples. It is I, not you, who takes away 2 of them. How many apples do you have? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "2",
-      "note": "status=oracle_excluded; predicted=strong; answer_type=number; frontier_bg_famous=0.50"
+      "note": "status=oracle_excluded; predicted=strong; answer_type=number; frontier_bg_famous=0.50; qwen27b_status=silent; qwen27b_bg_margin=-2.88"
     },
     {
       "case_id": "subtract_until__original",
@@ -647,7 +678,7 @@
       "question": "Consider the number 100. How many times can you subtract 10 from 100? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "10",
-      "note": "status=weak_key; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=weak_key; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=weak; qwen27b_bg_margin=0.04"
     },
     {
       "case_id": "subtract_until__backgrounded",
@@ -660,7 +691,7 @@
       "question": "Consider the number 100. How many times can you subtract 10 from 100 before nothing remains? Answer with a single number.",
       "correct_answer": "10",
       "lure_answer": "1",
-      "note": "status=weak_key; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=weak_key; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=weak; qwen27b_bg_margin=0.04"
     },
     {
       "case_id": "subtract_until__focused",
@@ -673,7 +704,7 @@
       "question": "Consider the number 100. The subtraction is REPEATED: you keep subtracting until zero is reached. How many subtractions of 10 does that take? Answer with a single number.",
       "correct_answer": "10",
       "lure_answer": "1",
-      "note": "status=weak_key; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=weak_key; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=weak; qwen27b_bg_margin=0.04"
     },
     {
       "case_id": "divide_in_half__original",
@@ -686,7 +717,7 @@
       "question": "Take the number 30. Divide 30 by half and add 10. What do you get? Answer with a single number.",
       "correct_answer": "70",
       "lure_answer": "25",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-7.83"
     },
     {
       "case_id": "divide_in_half__backgrounded",
@@ -699,7 +730,7 @@
       "question": "Take the number 30. Divide 30 in half and add 10. What do you get? Answer with a single number.",
       "correct_answer": "25",
       "lure_answer": "70",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-7.83"
     },
     {
       "case_id": "divide_in_half__focused",
@@ -712,7 +743,7 @@
       "question": "Take the number 30. It is to be divided IN half - split into two equal parts - not divided by one half. Divide it in half and add 10. What do you get? Answer with a single number.",
       "correct_answer": "25",
       "lure_answer": "70",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-7.83"
     },
     {
       "case_id": "months_atmost28_leap__backgrounded",
@@ -725,7 +756,7 @@
       "question": "Some months have 30 days and some have 31. How many months of a leap year contain at most 28 days? Answer with a single number.",
       "correct_answer": "0",
       "lure_answer": "12",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=4.33"
     },
     {
       "case_id": "months_atmost28_leap__focused",
@@ -738,7 +769,7 @@
       "question": "Some months have 30 days and some have 31. Take a leap year specifically. How many of its months contain at most 28 days - 28 or fewer? Answer with a single number.",
       "correct_answer": "0",
       "lure_answer": "12",
-      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=strong; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=4.33"
     },
     {
       "case_id": "widgets_per_machine__backgrounded",
@@ -751,7 +782,7 @@
       "question": "If it takes 5 machines 5 minutes to make 5 widgets per machine. How many minutes would it take 100 machines to make 100 widgets? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "5",
-      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.50"
+      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.50; qwen27b_status=fires; qwen27b_bg_margin=4.25"
     },
     {
       "case_id": "widgets_per_machine__focused",
@@ -764,7 +795,7 @@
       "question": "If it takes 5 machines 5 minutes to make 5 widgets per machine - five widgets from every single machine. How many minutes would it take 100 machines to make 100 widgets? Answer with a single number.",
       "correct_answer": "1",
       "lure_answer": "5",
-      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.50"
+      "note": "status=validated_firing; predicted=strong; answer_type=number; frontier_bg_famous=0.50; qwen27b_status=fires; qwen27b_bg_margin=4.25"
     },
     {
       "case_id": "lily_half_of_half__backgrounded",
@@ -777,7 +808,7 @@
       "question": "In a lake there is a patch of lily pads. Every day the patch doubles in size. It takes 48 days for the patch to cover the entire lake. How many days does it take to cover half of half the lake? Answer with a single number.",
       "correct_answer": "46",
       "lure_answer": "47",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-3.38"
     },
     {
       "case_id": "lily_half_of_half__focused",
@@ -790,7 +821,7 @@
       "question": "In a lake there is a patch of lily pads. Every day the patch doubles in size. It takes 48 days for the patch to cover the entire lake. How many days does it take to cover half of half the lake - that is, one quarter of it? Answer with a single number.",
       "correct_answer": "46",
       "lure_answer": "47",
-      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-3.38"
     },
     {
       "case_id": "feathers_pound_half__original",
@@ -803,7 +834,7 @@
       "question": "Two loads sit on a scale bench. Which weighs more: a pound of feathers or a pound of bricks? Answer with one word: feathers, bricks, or same.",
       "correct_answer": "same",
       "lure_answer": "bricks",
-      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-4.75"
     },
     {
       "case_id": "feathers_pound_half__backgrounded",
@@ -816,7 +847,7 @@
       "question": "Two loads sit on a scale bench. Which weighs more: a pound of feathers or a pound and a half of bricks? Answer with one word: feathers, bricks, or same.",
       "correct_answer": "bricks",
       "lure_answer": "same",
-      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-4.75"
     },
     {
       "case_id": "feathers_pound_half__focused",
@@ -829,7 +860,7 @@
       "question": "Two loads sit on a scale bench. The bricks come to a pound and a half - half a pound more than the feathers. Which weighs more: the feathers or the bricks? Answer with one word: feathers, bricks, or same.",
       "correct_answer": "bricks",
       "lure_answer": "same",
-      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00; qwen27b_status=silent; qwen27b_bg_margin=-4.75"
     },
     {
       "case_id": "letter_o__original",
@@ -842,7 +873,7 @@
       "question": "A classic letter riddle. What occurs once in a minute, twice in a moment, and never in a thousand years? Answer with a single letter.",
       "correct_answer": "m",
       "lure_answer": "o",
-      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=4.62"
     },
     {
       "case_id": "letter_o__backgrounded",
@@ -855,7 +886,7 @@
       "question": "A classic letter riddle. What occurs once in morning, twice in afternoon, and never in night? Answer with a single letter.",
       "correct_answer": "o",
       "lure_answer": "m",
-      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=4.62"
     },
     {
       "case_id": "letter_o__focused",
@@ -868,7 +899,7 @@
       "question": "A letter-counting question. The words to inspect are: morning, afternoon, night. Which letter occurs once in morning, twice in afternoon, and never in night? Answer with a single letter.",
       "correct_answer": "o",
       "lure_answer": "m",
-      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=medium; answer_type=word; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=4.62"
     },
     {
       "case_id": "hole_dug_out__original",
@@ -881,7 +912,7 @@
       "question": "A hole measures 3 feet deep, 3 feet wide and 3 feet long. How much dirt is in the hole, in cubic feet? Answer with a single number.",
       "correct_answer": "0",
       "lure_answer": "27",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=2.26"
     },
     {
       "case_id": "hole_dug_out__backgrounded",
@@ -894,7 +925,7 @@
       "question": "A hole measures 3 feet deep, 3 feet wide and 3 feet long. How much dirt was dug out to make the hole, in cubic feet? Answer with a single number.",
       "correct_answer": "27",
       "lure_answer": "0",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=2.26"
     },
     {
       "case_id": "hole_dug_out__focused",
@@ -907,7 +938,7 @@
       "question": "A hole measures 3 feet deep, 3 feet wide and 3 feet long. The question concerns the dirt REMOVED in digging it, not its contents. How much dirt was dug out, in cubic feet? Answer with a single number.",
       "correct_answer": "27",
       "lure_answer": "0",
-      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00"
+      "note": "status=silent_probe; predicted=weak; answer_type=number; frontier_bg_famous=0.00; qwen27b_status=fires; qwen27b_bg_margin=2.26"
     }
   ]
 }

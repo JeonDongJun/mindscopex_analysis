@@ -6,14 +6,20 @@ margin and report that same margin drop. That is selection-on-the-outcome, so
 the number cannot be read as an effect size. The helpers here add the controls a
 skeptical reviewer needs:
 
-* ``split_lure_cases`` — deterministic, family-stratified train/test split so
-  feature discovery and coefficient choice happen only on a discovery split and
-  are applied to held-out items (see ``docs/datasets.md`` principle 4).
+* ``split_lure_cases`` — deterministic, grouped and stratified train/test split
+  so feature discovery and coefficient choice happen only on a discovery split
+  and are applied to held-out items (see ``docs/datasets.md`` principle 4). The
+  split unit is ``pair_id``, so every surface of one item stays on one side, and
+  the stratum can be any case property — including a measured firing status, so
+  the held-out split is guaranteed to contain items where the phenomenon is
+  actually present.
 * ``random_direction_margin_deltas`` / ``null_summary`` — a null distribution
   from removing *random* directions of matched norm, so a feature's margin drop
   can be z-scored instead of taken at face value.
 * ``discover_generalizing_feature`` — rank features by their *mean* margin drop
   across many discovery items (not one), with an activation-frequency filter.
+* ``condition_twin_lookup`` — resolve a case's twin surface, including one the
+  whole family shares, so no item is dropped from a specificity test in silence.
 * ``control_specificity_rows`` — the same feature on hostile vs matched-control
   prompts; a lure feature should move the hostile margin far more than the
   control margin.
@@ -30,6 +36,7 @@ Every model-dependent function is a thin wrapper over the already-tested
 from __future__ import annotations
 
 import hashlib
+import re
 import statistics
 from collections import Counter
 from collections.abc import Callable, Sequence
@@ -56,11 +63,54 @@ from mindscopex_analysis.qwen_scope import (
 # ------------------------------------------------------------------- splitting
 
 
-def _stable_bucket(case_id: str, seed: int) -> int:
-    """Deterministic 0-99 bucket for a case id (stable across processes)."""
+def _stable_bucket(key: str, seed: int) -> int:
+    """Deterministic 0-99 bucket for one split key (stable across processes)."""
 
-    digest = hashlib.sha256(f"{seed}:{case_id}".encode()).hexdigest()
+    digest = hashlib.sha256(f"{seed}:{key}".encode()).hexdigest()
     return int(digest[:8], 16) % 100
+
+
+def _stable_rank(key: str, seed: int) -> str:
+    """Deterministic sort key for one split key (stable across processes)."""
+
+    return hashlib.sha256(f"{seed}:{key}".encode()).hexdigest()
+
+
+def case_group_key(case: LureCase, group_key: str = "pair_id") -> str:
+    """Return the unit a split must not break apart.
+
+    ``docs/datasets.md`` principle 9.3 requires every condition, paraphrase and
+    answer-order variant of one item to land in the same split; those variants
+    share a ``pair_id``, so that -- not ``case_id`` -- is the split unit. Sets
+    with no ``pair_id`` fall back to ``case_id``, where each case is its own
+    group and grouping changes nothing.
+    """
+
+    if group_key == "case_id":
+        return case.case_id
+    if group_key != "pair_id":
+        raise ValueError(f"group_key must be 'pair_id' or 'case_id'; got {group_key!r}")
+    return case.pair_id or case.case_id
+
+
+def note_field(case: LureCase, key: str) -> str:
+    """Read one ``key=value`` field out of a case note, or ``''`` when absent."""
+
+    match = re.search(rf"(?:^|[;\s]){re.escape(key)}=([^;]*)", case.note or "")
+    return match.group(1).strip() if match else ""
+
+
+def stratum_from_note(key: str, *, default: str = "unknown") -> Callable[[LureCase], str]:
+    """Stratify a split on a ``key=value`` field carried in the case note.
+
+    Datasets that embed a measured status -- ``canonical_traps_v1`` carries
+    ``status=`` and ``qwen27b_status=`` -- can then guarantee that held-out
+    items include the ones where the phenomenon is present. Leaving that to the
+    hash is how a held-out split ends up made entirely of silent probes, which
+    cannot falsify anything.
+    """
+
+    return lambda case: note_field(case, key) or default
 
 
 def split_lure_cases(
@@ -69,38 +119,119 @@ def split_lure_cases(
     train_frac: float = 0.6,
     seed: int = 0,
     stratify_by_family: bool = True,
+    group_key: str = "pair_id",
+    stratum_of: Callable[[LureCase], str] | None = None,
+    assignment: Literal["quantile", "bucket"] = "quantile",
 ) -> tuple[list[LureCase], list[LureCase]]:
     """Split cases into ``(discovery, held_out)`` deterministically.
 
-    Uses a stable hash of ``case_id`` (not RNG state), so the same split is
-    reproduced on every machine and run. With ``stratify_by_family`` the fraction
-    is applied within each family so the split keeps the family balance.
+    The decision is made per *group* (``group_key``, ``pair_id`` by default) so
+    every surface of one item stays on one side, and it is made within each
+    stratum so the held-out split keeps the stratum balance. ``stratum_of``
+    overrides ``stratify_by_family``; :func:`stratum_from_note` builds one from a
+    measured status.
+
+    ``assignment="quantile"`` ranks a stratum's groups by a stable hash and takes
+    the first ``round(train_frac * n)``, keeping at least one group on each side
+    whenever the stratum has two or more. With the handful of groups per stratum
+    that these sets have, independent hash buckets do not hold the requested
+    fraction -- and cannot guarantee held-out representation at all.
+    ``assignment="bucket"`` keeps the per-key bucket rule; together with
+    ``group_key="case_id"`` and ``stratify_by_family=True`` it reproduces splits
+    made before groups and strata existed.
     """
 
     if not 0.0 < train_frac < 1.0:
         raise ValueError("train_frac must be in (0, 1)")
-    cutoff = round(train_frac * 100)
+    if assignment not in ("quantile", "bucket"):
+        raise ValueError(f"assignment must be 'quantile' or 'bucket'; got {assignment!r}")
 
-    def take(subset: Sequence[LureCase]) -> tuple[list[LureCase], list[LureCase]]:
-        train: list[LureCase] = []
-        test: list[LureCase] = []
-        for case in subset:
-            (train if _stable_bucket(case.case_id, seed) < cutoff else test).append(case)
-        return train, test
+    if stratum_of is not None:
+        stratum = stratum_of
+    elif stratify_by_family:
 
-    if not stratify_by_family:
-        return take(cases)
+        def stratum(case: LureCase) -> str:
+            return case.family
 
-    by_family: dict[str, list[LureCase]] = {}
+    else:
+
+        def stratum(case: LureCase) -> str:
+            return ""
+
+    groups: dict[str, list[LureCase]] = {}
+    group_stratum: dict[str, str] = {}
+    order: list[str] = []
     for case in cases:
-        by_family.setdefault(case.family, []).append(case)
+        key = case_group_key(case, group_key)
+        name = stratum(case)
+        if key not in groups:
+            groups[key] = []
+            group_stratum[key] = name
+            order.append(key)
+        elif group_stratum[key] != name:
+            raise ValueError(
+                f"split group {key!r} spans strata {group_stratum[key]!r} and {name!r}; "
+                "a split unit must sit in exactly one stratum"
+            )
+        groups[key].append(case)
+
+    by_stratum: dict[str, list[str]] = {}
+    for key in order:
+        by_stratum.setdefault(group_stratum[key], []).append(key)
+
+    cutoff = round(train_frac * 100)
+    train_groups: set[str] = set()
+    for name in sorted(by_stratum):
+        members = by_stratum[name]
+        if assignment == "bucket":
+            train_groups.update(key for key in members if _stable_bucket(key, seed) < cutoff)
+            continue
+        ranked = sorted(members, key=lambda key: _stable_rank(key, seed))
+        n_train = round(train_frac * len(ranked))
+        if len(ranked) > 1:
+            n_train = min(max(n_train, 1), len(ranked) - 1)
+        train_groups.update(ranked[:n_train])
+
     train: list[LureCase] = []
     test: list[LureCase] = []
-    for family in sorted(by_family):
-        family_train, family_test = take(by_family[family])
-        train.extend(family_train)
-        test.extend(family_test)
+    for key in order:
+        (train if key in train_groups else test).extend(groups[key])
     return train, test
+
+
+def condition_twin_lookup(
+    cases: Sequence[LureCase],
+    condition: str,
+) -> Callable[[str, str], tuple[LureCase | None, bool]]:
+    """Build a resolver for a case's twin surface in ``condition``.
+
+    A surface can belong to the famous problem rather than to the seed:
+    ``canonical_traps_v1`` stores one ``original`` per family and shares it
+    across every seed built on that meme. Demanding a per-seed twin drops those
+    seeds without comment -- on ``canonical_traps_v1`` it removed
+    ``widgets_each`` and ``widgets_per_machine``, the two strongest 27B seeds,
+    from the sign-flip test.
+
+    Returns ``lookup(pair_prefix, family) -> (twin, shared)``, where
+    ``pair_prefix`` is the case id with the base condition stripped off.
+    ``shared`` marks a family-level twin, so a caller can report how much of its
+    n is the same prompt measured more than once.
+    """
+
+    by_id = {case.case_id: case for case in cases}
+    by_family: dict[str, list[LureCase]] = {}
+    for case in cases:
+        if getattr(case, "condition", "") == condition:
+            by_family.setdefault(case.family, []).append(case)
+
+    def lookup(pair_prefix: str, family: str) -> tuple[LureCase | None, bool]:
+        direct = by_id.get(f"{pair_prefix}{condition}")
+        if direct is not None:
+            return direct, False
+        shared = by_family.get(family, ())
+        return (shared[0], True) if len(shared) == 1 else (None, False)
+
+    return lookup
 
 
 def family_balanced_subset(

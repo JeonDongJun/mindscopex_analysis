@@ -20,6 +20,18 @@
 | [random_direction_null.md](random_direction_null.md) | 현재 null의 범위와 selection-adjusted 확장 |
 | [qwen_scope_sae_catalog.md](qwen_scope_sae_catalog.md) | model/SAE checkpoint 호환성 |
 
+## 데이터셋 설계
+
+`datasets.md`가 카탈로그 정본이고, 아래는 각 세트를 왜 그렇게 만들었는지의 기록이다.
+
+| 문서 | 역할 |
+|---|---|
+| [canonical_traps_v1_design.md](canonical_traps_v1_design.md) | 암기 정답 인출 함정: 발화 법칙, 사전등록 검증, 측정 결함과 재판정(§16) |
+| [canonical_traps_v2_design.md](canonical_traps_v2_design.md) | 위 세트의 확장 계획 — 발화 held-out seed를 목표로 한 규모 산정 |
+| [goal_affordance_v2_design.md](goal_affordance_v2_design.md) | goal-affordance v2 family·생성 계약·구조 게이트 |
+| [goal_affordance_v2_1_design.md](goal_affordance_v2_1_design.md) | 단서 dose 축 |
+| [goal_affordance_v2_2_design.md](goal_affordance_v2_2_design.md) | reasoning-gap 레버 실패 기록 |
+
 ## 탐색용 노트북
 
 | 문서 | 역할 |

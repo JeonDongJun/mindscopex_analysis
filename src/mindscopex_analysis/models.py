@@ -169,6 +169,7 @@ def load_qwen_language_model(
     dtype: str | torch.dtype | None = None,
     trust_remote_code: bool = True,
     dispatch: bool = True,
+    fp32_output_head: bool = True,
     **kwargs: Any,
 ) -> Any:
     """Load a Qwen causal LM through NNsight's ``LanguageModel`` wrapper.
@@ -176,6 +177,12 @@ def load_qwen_language_model(
     NNsight's public examples currently use ``dispatch=True`` so weights are
     loaded immediately. The fallback attempts keep this helper usable across a
     small range of NNsight/Transformers signatures.
+
+    ``fp32_output_head`` runs the logit head in float32 (see
+    :func:`use_fp32_output_head`). It defaults on because every caller of this
+    loader reads answer-logprob margins, whose intervention deltas are otherwise
+    quantised to one bfloat16 logit ulp. It needs dispatched weights, so it is
+    skipped with ``dispatch=False``, and costs one extra vocab x d_model matrix.
     """
 
     try:
@@ -218,9 +225,13 @@ def load_qwen_language_model(
     errors: list[str] = []
     for attempt in attempts:
         try:
-            return LanguageModel(model_id, **attempt)
+            lm = LanguageModel(model_id, **attempt)
         except TypeError as exc:
             errors.append(f"{attempt}: {exc}")
+            continue
+        if fp32_output_head and attempt.get("dispatch", False):
+            print(f"[models] fp32 output head: {use_fp32_output_head(lm)}", flush=True)
+        return lm
 
     joined = "\n".join(errors[-3:])
     raise TypeError(f"Could not load {model_id!r} with NNsight. Last errors:\n{joined}")
@@ -280,6 +291,114 @@ def load_qwen_text_generation_model(
         model = AutoModelForCausalLM.from_pretrained(model_id, **model_kwargs)
     model.eval()
     return model, tokenizer
+
+
+# --------------------------------------------------------------- output head
+
+
+#: Where an NNsight wrapper keeps the wrapped module. ``Envoy._module`` is the
+#: 0.6 attribute; ``_model`` covers older releases. A causal LM's public
+#: ``.model`` is deliberately absent: that is its transformer trunk, which does
+#: not own ``lm_head``, so following it would look for the output head in the
+#: one place it is never found.
+NNSIGHT_MODULE_ATTRIBUTES = ("_module", "_model")
+
+
+def _underlying_module(lm: Any) -> Any:
+    """Return the torch module behind an NNsight wrapper, or the module itself."""
+
+    for attribute in NNSIGHT_MODULE_ATTRIBUTES:
+        candidate = getattr(lm, attribute, None)
+        if isinstance(candidate, torch.nn.Module):
+            return candidate
+    if isinstance(lm, torch.nn.Module):
+        return lm
+    raise TypeError(
+        f"Could not resolve a torch module from {type(lm).__name__}; "
+        f"tried {NNSIGHT_MODULE_ATTRIBUTES} and isinstance(torch.nn.Module)"
+    )
+
+
+def find_output_head(module: Any) -> tuple[str, Any]:
+    """Return ``(path, module)`` for the layer that writes the logits."""
+
+    getter = getattr(module, "get_output_embeddings", None)
+    head = getter() if callable(getter) else None
+    if head is not None and getattr(head, "weight", None) is not None:
+        for name, child in module.named_modules():
+            if child is head:
+                return name or "lm_head", head
+        return "lm_head", head
+
+    named = [
+        (name, child)
+        for name, child in module.named_modules()
+        if name.rsplit(".", 1)[-1] == "lm_head" and getattr(child, "weight", None) is not None
+    ]
+    if not named:
+        raise LookupError("Could not find an output head (`lm_head`) on this model")
+    return named[-1]
+
+
+def _cast_inputs_pre_hook(dtype: torch.dtype) -> Any:
+    def hook(_module: Any, args: tuple[Any, ...]) -> tuple[Any, ...] | None:
+        if not args or not isinstance(args[0], torch.Tensor) or args[0].dtype == dtype:
+            return None
+        return (args[0].to(dtype), *args[1:])
+
+    return hook
+
+
+def use_fp32_output_head(lm: Any, *, dtype: torch.dtype = torch.float32) -> dict[str, Any]:
+    """Make the output head emit ``dtype`` logits, and report what changed.
+
+    Answer-logprob margins and their intervention deltas are read at ~0.01 nat,
+    but a bfloat16 logit near 16 has an ulp of 0.0625, so a delta below that is
+    rounding rather than effect. (The canonical-trap SAE run is the worked
+    example: five of eight held-out margin deltas were exactly 0 or one ulp.)
+    Casting the head that writes the logits -- and the activations entering it --
+    removes that floor while leaving the transformer stack in its loaded dtype.
+
+    When the head shares its weight with the input embedding, casting in place
+    would drag the embedding along and break the stack, so the head weight is
+    replaced by an untied copy and the embedding is left alone. That costs one
+    extra vocab x d_model matrix; ``extra_bytes`` reports the cost either way.
+    """
+
+    module = _underlying_module(lm)
+    path, head = find_output_head(module)
+    original = head.weight.dtype
+    if original == dtype:
+        return {"applied": False, "reason": "already_in_dtype", "head_path": path}
+
+    getter = getattr(module, "get_input_embeddings", None)
+    embedding = getter() if callable(getter) else None
+    embedding_weight = getattr(embedding, "weight", None)
+    tied = embedding_weight is not None and embedding_weight.data_ptr() == head.weight.data_ptr()
+
+    width = torch.empty(0, dtype=dtype).element_size()
+    extra_bytes = head.weight.numel() * (width if tied else width - head.weight.element_size())
+
+    if tied:
+        head.weight = torch.nn.Parameter(head.weight.detach().to(dtype), requires_grad=False)
+    else:
+        head.to(dtype)
+    bias = getattr(head, "bias", None)
+    if bias is not None and bias.dtype != dtype:
+        head.bias = torch.nn.Parameter(bias.detach().to(dtype), requires_grad=False)
+
+    # Keep the handle alive on the module; dropping it would silently unregister
+    # the cast and feed the fp32 head a bfloat16 activation.
+    head._mindscopex_fp32_input_hook = head.register_forward_pre_hook(_cast_inputs_pre_hook(dtype))
+
+    return {
+        "applied": True,
+        "head_path": path,
+        "from_dtype": str(original),
+        "to_dtype": str(dtype),
+        "untied_from_embedding": tied,
+        "extra_bytes": int(extra_bytes),
+    }
 
 
 def clear_device_cache() -> None:

@@ -1,0 +1,30 @@
+# Decisive first gate for the canonical-trap route: on the exact model that
+# matches the available 27B SAE, compare answer-only and free-reasoning arms on
+# the same 64 binary-choice items.  The reasoning stage is allowed up to 2,048
+# tokens before the final answer is constrained to the correct/lure candidates.
+[run]
+name = "00_canon_reasoning_gap_27b"
+job = "crt_text_responses"
+
+[dataset]
+preset = "canonical_traps_v1"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false, true]
+output_mode = "binary_choice"
+max_new_tokens = 2048
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

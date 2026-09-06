@@ -1,0 +1,19 @@
+# Re-adjudication of the two canonical-trap mechanistic negatives (v1 design
+# sections 14 and 15) on the corrected pipeline: firing-stratified held-out
+# split, fp32 output head, family-resolved sign-flip twin.
+#
+# Both configs are Qwen3.5-27B: ~54GB of weights plus a measured +2.37 GiB for
+# the fp32 output head (~56.4GB), so G4 (96GB) or H100 (80GB) only -- an A100
+# here is 40GB and the NNsight loader does not honour max_memory, so there is
+# no offload path.
+#
+# The two jobs took 797s and ~720s on their first run, so one session covers both
+# well inside the ~1h runtime lifetime seen on this account.
+#   ./experiments/run_colab.sh experiments/suites/canon_readjudicate.toml \
+#       -s mindscopex-canon-readj -g G4 --exec-timeout 5400 --continue-on-error
+[suite]
+name = "canon_readjudicate"
+configs = [
+  "../configs/canon_sae_27b_stratified.toml",
+  "../configs/retrieval_dim_27b_stratified.toml",
+]

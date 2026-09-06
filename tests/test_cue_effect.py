@@ -3,6 +3,7 @@ from __future__ import annotations
 import unittest
 
 from experiments.jobs.research_experiments import _pair_with_controls
+from mindscopex_analysis import condition_twin_lookup
 from mindscopex_analysis.nulls import NullPanel
 
 
@@ -63,6 +64,68 @@ class PairWithControlsTests(unittest.TestCase):
         config = {"data": {**self.CONFIG["data"], "conditions": []}}
         with self.assertRaises(ValueError):
             _pair_with_controls(self._hostile(1), config, "neutral")
+
+
+class TwinLookupTests(unittest.TestCase):
+    """A surface owned by the family must still reach the seeds that share it."""
+
+    def _canonical(self) -> list:
+        from mindscopex_analysis import lure_dataset_cases
+
+        return lure_dataset_cases("canonical_traps_v1")
+
+    def test_finds_a_per_seed_twin_directly(self) -> None:
+        cases = self._canonical()
+        lookup = condition_twin_lookup(cases, "focused")
+
+        twin, shared = lookup("widgets_each__", "widgets")
+
+        self.assertEqual(twin.case_id, "widgets_each__focused")
+        self.assertFalse(shared)
+
+    def test_falls_back_to_the_family_original(self) -> None:
+        # widgets_each and widgets_per_machine carry no original of their own;
+        # the meme's single original is their sign-flip twin.
+        cases = self._canonical()
+        lookup = condition_twin_lookup(cases, "original")
+
+        for seed in ("widgets_each__", "widgets_per_machine__"):
+            twin, shared = lookup(seed, "widgets")
+            self.assertEqual(twin.case_id, "widgets_apiece__original")
+            self.assertTrue(shared)
+
+    def test_prefers_the_seed_original_over_the_family_one(self) -> None:
+        cases = self._canonical()
+        lookup = condition_twin_lookup(cases, "original")
+
+        twin, shared = lookup("widgets_apiece__", "widgets")
+
+        self.assertEqual(twin.case_id, "widgets_apiece__original")
+        self.assertFalse(shared)
+
+    def test_reaches_every_backgrounded_seed(self) -> None:
+        # The regression this fixes: five of twenty-three seeds, including the
+        # two strongest on 27B, had no reachable twin and were dropped.
+        cases = self._canonical()
+        lookup = condition_twin_lookup(cases, "original")
+
+        unreachable = [
+            case.case_id
+            for case in cases
+            if case.condition == "backgrounded"
+            and lookup(case.case_id[: -len("backgrounded")], case.family)[0] is None
+        ]
+
+        self.assertEqual(unreachable, [])
+
+    def test_returns_nothing_when_the_family_has_no_such_surface(self) -> None:
+        cases = self._canonical()
+        lookup = condition_twin_lookup(cases, "original")
+
+        twin, shared = lookup("nothing__", "no_such_family")
+
+        self.assertIsNone(twin)
+        self.assertFalse(shared)
 
 
 class NullPanelObjectiveTests(unittest.TestCase):

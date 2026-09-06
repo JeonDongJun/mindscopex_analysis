@@ -7,24 +7,53 @@ import torch
 from torch import nn
 
 from mindscopex_analysis import (
+    case_group_key,
     family_balanced_subset,
     find_decoder_block,
+    note_field,
     null_summary,
     split_lure_cases,
+    stratum_from_note,
     summarize_answer_labels,
 )
 from mindscopex_analysis.cases import LureCase
 from mindscopex_analysis.research import _binary_choice_completion, _generate_labels
 
 
-def _case(case_id: str, family: str) -> LureCase:
+def _case(
+    case_id: str,
+    family: str,
+    *,
+    pair_id: str = "",
+    condition: str = "hostile",
+    note: str = "",
+) -> LureCase:
     return LureCase(
         case_id=case_id,
         family=family,
         prompt=f"{case_id}?\nAnswer:",
         correct_answer=" a",
         lure_answer=" b",
+        pair_id=pair_id,
+        condition=condition,
+        note=note,
     )
+
+
+def _multi_surface_cases() -> list[LureCase]:
+    """One family, several seeds, three surfaces each -- the canonical shape."""
+
+    return [
+        _case(
+            f"seed{index:02d}__{condition}",
+            "meme",
+            pair_id=f"seed{index:02d}",
+            condition=condition,
+            note=f"status=x; qwen27b_status={'fires' if index < 4 else 'silent'}",
+        )
+        for index in range(8)
+        for condition in ("original", "backgrounded", "focused")
+    ]
 
 
 class SplitLureCasesTests(unittest.TestCase):
@@ -258,6 +287,121 @@ class FindDecoderBlockTests(unittest.TestCase):
         finally:
             handle.remove()
         self.assertEqual(seen, [1])
+
+
+class SplitGroupingTests(unittest.TestCase):
+    """A split must not put two surfaces of one item on opposite sides."""
+
+    def setUp(self) -> None:
+        self.cases = _multi_surface_cases()
+
+    def test_case_group_key_prefers_pair_id(self) -> None:
+        case = self.cases[0]
+        self.assertEqual(case_group_key(case), "seed00")
+        self.assertEqual(case_group_key(case, "case_id"), "seed00__original")
+
+    def test_case_group_key_falls_back_when_there_is_no_pair(self) -> None:
+        self.assertEqual(case_group_key(_case("solo", "f")), "solo")
+
+    def test_case_group_key_rejects_an_unknown_key(self) -> None:
+        with self.assertRaises(ValueError):
+            case_group_key(self.cases[0], "semantic_id")
+
+    def test_every_surface_of_one_item_lands_on_one_side(self) -> None:
+        train, test = split_lure_cases(self.cases, train_frac=0.6, seed=0)
+        train_pairs = {case.pair_id for case in train}
+        test_pairs = {case.pair_id for case in test}
+
+        self.assertEqual(train_pairs & test_pairs, set())
+        for side in (train, test):
+            counts = Counter(case.pair_id for case in side)
+            self.assertTrue(all(count == 3 for count in counts.values()), counts)
+
+    def test_grouping_on_case_id_splits_an_item_apart(self) -> None:
+        # The behaviour the default now prevents; kept so the regression is
+        # visible rather than assumed.
+        train, test = split_lure_cases(
+            self.cases, train_frac=0.6, seed=0, group_key="case_id", assignment="bucket"
+        )
+        train_pairs = {case.pair_id for case in train}
+        test_pairs = {case.pair_id for case in test}
+
+        self.assertNotEqual(train_pairs & test_pairs, set())
+
+
+class SplitStratumTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.cases = _multi_surface_cases()
+
+    def test_note_field_reads_a_key(self) -> None:
+        case = self.cases[0]
+        self.assertEqual(note_field(case, "qwen27b_status"), "fires")
+        self.assertEqual(note_field(case, "status"), "x")
+        self.assertEqual(note_field(case, "absent"), "")
+
+    def test_note_field_does_not_match_a_key_suffix(self) -> None:
+        case = _case("c", "f", note="qwen27b_status=fires")
+        self.assertEqual(note_field(case, "status"), "")
+
+    def test_holds_out_items_from_every_stratum(self) -> None:
+        train, test = split_lure_cases(
+            self.cases,
+            train_frac=0.6,
+            seed=0,
+            stratum_of=stratum_from_note("qwen27b_status"),
+        )
+
+        for side in (train, test):
+            strata = {note_field(case, "qwen27b_status") for case in side}
+            self.assertEqual(strata, {"fires", "silent"})
+
+    def test_quantile_assignment_holds_the_fraction_in_a_small_stratum(self) -> None:
+        # Four firing seeds at train_frac 0.6 must be 2 or 3 in train -- never
+        # all four, which is what independent hash buckets allowed.
+        for seed in range(12):
+            train, _ = split_lure_cases(
+                self.cases,
+                train_frac=0.6,
+                seed=seed,
+                stratum_of=stratum_from_note("qwen27b_status"),
+            )
+            firing = {
+                case.pair_id for case in train if note_field(case, "qwen27b_status") == "fires"
+            }
+            self.assertIn(len(firing), (2, 3), f"seed={seed}")
+
+    def test_stratum_defaults_when_the_note_has_no_field(self) -> None:
+        cases = [_case(f"c{i}", "f", pair_id=f"c{i}") for i in range(6)]
+        train, test = split_lure_cases(
+            cases, train_frac=0.5, seed=0, stratum_of=stratum_from_note("missing")
+        )
+        self.assertEqual(len(train) + len(test), 6)
+
+    def test_rejects_a_group_that_spans_two_strata(self) -> None:
+        cases = [
+            _case("s__a", "f", pair_id="s", note="qwen27b_status=fires"),
+            _case("s__b", "f", pair_id="s", note="qwen27b_status=silent"),
+        ]
+        with self.assertRaises(ValueError):
+            split_lure_cases(cases, train_frac=0.6, stratum_of=stratum_from_note("qwen27b_status"))
+
+    def test_rejects_an_unknown_assignment(self) -> None:
+        with self.assertRaises(ValueError):
+            split_lure_cases(self.cases, train_frac=0.6, assignment="random")
+
+    def test_bucket_assignment_reproduces_the_legacy_split(self) -> None:
+        import hashlib
+
+        cases = [_case(f"{f}_{i:03d}", f) for f in ("a", "b") for i in range(20)]
+        train, _ = split_lure_cases(
+            cases, train_frac=0.6, seed=0, group_key="case_id", assignment="bucket"
+        )
+        expected = {
+            case.case_id
+            for case in cases
+            if int(hashlib.sha256(f"0:{case.case_id}".encode()).hexdigest()[:8], 16) % 100 < 60
+        }
+        self.assertEqual({case.case_id for case in train}, expected)
 
 
 if __name__ == "__main__":

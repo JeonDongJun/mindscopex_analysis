@@ -6,6 +6,8 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import torch
+
 from mindscopex_analysis.models import (
     DEFAULT_ANALYSIS_PROFILE_KEY,
     DEFAULT_BLOCK_PATH_TEMPLATE,
@@ -16,6 +18,7 @@ from mindscopex_analysis.models import (
     get_qwen35_analysis_profile,
     load_qwen_language_model,
     load_qwen_text_generation_model,
+    use_fp32_output_head,
 )
 
 
@@ -147,11 +150,133 @@ class Qwen35LoadingTests(unittest.TestCase):
             sys.modules,
             {"nnsight": fake_nnsight, "transformers": fake_transformers},
         ):
-            load_qwen_language_model("Qwen/Qwen3.5-2B-Base", dtype=None)
+            load_qwen_language_model("Qwen/Qwen3.5-2B-Base", dtype=None, fp32_output_head=False)
 
         self.assertEqual(calls[0][0], "Qwen/Qwen3.5-2B-Base")
         self.assertIs(calls[0][1]["automodel"], _AutoModelForMultimodalLM)
         self.assertEqual(calls[0][1]["dispatch"], True)
+
+
+class _ToyCausalLM(torch.nn.Module):
+    """Minimal causal-LM shape: an embedding, a trunk, and an output head."""
+
+    def __init__(self, *, hidden: int, vocab: int, tied: bool, dtype: torch.dtype) -> None:
+        super().__init__()
+        self.embed = torch.nn.Embedding(vocab, hidden, dtype=dtype)
+        # Named `model` on purpose: a real causal LM's trunk is reachable that
+        # way and does not own the head, so the resolver must not follow it.
+        self.model = torch.nn.Linear(hidden, hidden, bias=False, dtype=dtype)
+        self.lm_head = torch.nn.Linear(hidden, vocab, bias=False, dtype=dtype)
+        if tied:
+            self.lm_head.weight = self.embed.weight
+
+    def get_input_embeddings(self):
+        return self.embed
+
+    def get_output_embeddings(self):
+        return self.lm_head
+
+
+def _margin(logits: torch.Tensor, correct: int, lure: int) -> float:
+    with torch.no_grad():
+        logprobs = torch.log_softmax(logits.float(), dim=-1)
+        return float(logprobs[lure] - logprobs[correct])
+
+
+class Fp32OutputHeadTests(unittest.TestCase):
+    def _model(self, *, tied: bool) -> _ToyCausalLM:
+        torch.manual_seed(0)
+        model = _ToyCausalLM(hidden=64, vocab=512, tied=tied, dtype=torch.bfloat16)
+        with torch.no_grad():
+            # Scale so logits land near 16, where a bfloat16 ulp is 0.0625 --
+            # the resolution the canonical-trap deltas were measured at.
+            model.lm_head.weight.mul_(4.0)
+        return model
+
+    def test_casts_untied_head_and_reports_cost(self) -> None:
+        model = self._model(tied=False)
+        report = use_fp32_output_head(model)
+
+        self.assertTrue(report["applied"])
+        self.assertEqual(report["head_path"], "lm_head")
+        self.assertFalse(report["untied_from_embedding"])
+        self.assertEqual(model.lm_head.weight.dtype, torch.float32)
+        self.assertEqual(model.embed.weight.dtype, torch.bfloat16)
+        self.assertEqual(model.model.weight.dtype, torch.bfloat16)
+        self.assertEqual(report["extra_bytes"], 512 * 64 * 2)
+
+    def test_unties_a_shared_head_without_touching_the_embedding(self) -> None:
+        model = self._model(tied=True)
+        embedding_ptr = model.embed.weight.data_ptr()
+        report = use_fp32_output_head(model)
+
+        self.assertTrue(report["untied_from_embedding"])
+        self.assertEqual(model.lm_head.weight.dtype, torch.float32)
+        self.assertEqual(model.embed.weight.dtype, torch.bfloat16)
+        self.assertEqual(model.embed.weight.data_ptr(), embedding_ptr)
+        self.assertNotEqual(model.lm_head.weight.data_ptr(), embedding_ptr)
+        self.assertEqual(report["extra_bytes"], 512 * 64 * 4)
+
+    def test_is_idempotent(self) -> None:
+        model = self._model(tied=False)
+        use_fp32_output_head(model)
+        again = use_fp32_output_head(model)
+
+        self.assertFalse(again["applied"])
+        self.assertEqual(again["reason"], "already_in_dtype")
+
+    def test_head_accepts_the_stack_dtype_after_the_cast(self) -> None:
+        model = self._model(tied=False)
+        use_fp32_output_head(model)
+        hidden = torch.randn(1, 64, dtype=torch.bfloat16)
+
+        logits = model.lm_head(hidden)
+
+        self.assertEqual(logits.dtype, torch.float32)
+
+    def test_removes_the_bfloat16_resolution_floor(self) -> None:
+        torch.manual_seed(1)
+        hidden = torch.randn(64, dtype=torch.bfloat16)
+        correct, lure = 3, 7
+
+        model = self._model(tied=False)
+        exact_weight = model.lm_head.weight.double()
+        exact = _margin(exact_weight @ hidden.double(), correct, lure)
+        before = _margin(model.lm_head(hidden), correct, lure)
+
+        use_fp32_output_head(model)
+        after = _margin(model.lm_head(hidden), correct, lure)
+
+        self.assertGreater(abs(before - exact), 10 * abs(after - exact))
+        self.assertLess(abs(after - exact), 1e-4)
+
+    def test_resolves_the_head_through_a_real_nnsight_wrapper(self) -> None:
+        # The mock below fixes the shape; this fixes the attribute NAME against
+        # the installed NNsight. 0.6 keeps the wrapped module on Envoy._module,
+        # not _model, and guessing wrong makes every margin job die at load.
+        try:
+            from nnsight import LanguageModel
+        except ImportError:
+            self.skipTest("nnsight is not installed")
+
+        model = self._model(tied=False)
+        report = use_fp32_output_head(LanguageModel(model))
+
+        self.assertTrue(report["applied"])
+        self.assertEqual(model.lm_head.weight.dtype, torch.float32)
+
+    def test_resolves_the_head_through_an_nnsight_style_wrapper(self) -> None:
+        model = self._model(tied=False)
+        wrapper = SimpleNamespace(_module=model)
+
+        report = use_fp32_output_head(wrapper)
+
+        self.assertTrue(report["applied"])
+        self.assertEqual(model.lm_head.weight.dtype, torch.float32)
+
+    def test_rejects_an_object_with_no_module(self) -> None:
+        with self.assertRaises(TypeError):
+            use_fp32_output_head(SimpleNamespace())
 
 
 if __name__ == "__main__":

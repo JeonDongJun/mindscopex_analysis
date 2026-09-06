@@ -36,7 +36,6 @@ from experiments.runners.config import (  # noqa: E402
 from mindscopex_analysis import (
     CRT_FINAL_ANSWER_SYSTEM_PROMPT,
     DEFAULT_QWEN_CHAT_MODEL_IDS,
-    QWEN_LARGE_CHAT_MODEL_IDS,
     clear_device_cache,
     generate_crt_response_suite,
     load_qwen_text_generation_model,
@@ -152,6 +151,35 @@ def _resolve_model_ids(raw: Any) -> list[str]:
     return raw
 
 
+def _filter_cases_by_ids(cases: list[Any], raw_case_ids: Any) -> list[Any]:
+    """Select cases in explicit config order after the broader dataset filters."""
+
+    if raw_case_ids is None:
+        return cases
+    if not isinstance(raw_case_ids, list) or not all(
+        isinstance(case_id, str) for case_id in raw_case_ids
+    ):
+        raise TypeError("[dataset].case_ids must be a list of strings")
+
+    seen: set[str] = set()
+    duplicates: list[str] = []
+    for case_id in raw_case_ids:
+        if case_id in seen and case_id not in duplicates:
+            duplicates.append(case_id)
+        seen.add(case_id)
+    if duplicates:
+        raise ValueError(f"[dataset].case_ids contains duplicate IDs: {duplicates}")
+
+    by_id = {case.case_id: case for case in cases}
+    unknown = [case_id for case_id in raw_case_ids if case_id not in by_id]
+    if unknown:
+        raise ValueError(
+            "[dataset].case_ids contains IDs unavailable after the families/"
+            f"limit_per_family filters: {unknown}"
+        )
+    return [by_id[case_id] for case_id in raw_case_ids]
+
+
 def _load_cases(config: dict[str, Any]) -> tuple[list[Any], str, str, str]:
     dataset_cfg = table(config, "dataset")
     preset_name = str(dataset_cfg.get("preset", "hagendorff_smoke"))
@@ -167,6 +195,7 @@ def _load_cases(config: dict[str, Any]) -> tuple[list[Any], str, str, str]:
         families=tuple(families) if families else None,
         limit_per_family=limit_per_family,
     )
+    cases = _filter_cases_by_ids(cases, dataset_cfg.get("case_ids"))
     source = lure_dataset_info(dataset_name).source
     dataset_reference = source.get("doi") or source.get("project_url") or dataset_name
     return cases, preset_name, dataset_name, dataset_reference
@@ -319,9 +348,10 @@ def run(config_path: Path, output_root: Path) -> Path:
                     thinking_modes=thinking_modes,
                     use_chat_template=True,
                     system_prompt=system_prompt,
-                    max_new_tokens=(
-                        2048 if model_id in QWEN_LARGE_CHAT_MODEL_IDS else max_new_tokens
-                    ),
+                    # The config is the experiment record.  In particular, reasoning-
+                    # budget follow-ups on large models must not be silently reset to
+                    # 2,048 tokens here.
+                    max_new_tokens=max_new_tokens,
                     do_sample=do_sample,
                     seed=seed,
                     max_retries=max_retries,

@@ -58,6 +58,9 @@ class QwenTextResponse:
     # For constrained (binary_choice) generation: whether the free reasoning stage
     # emitted a complete </think> before the forced answer. None for free generation.
     thinking_completed: bool | None = None
+    # Exact generated tokens inside the thinking block, excluding protocol tags.
+    # Zero for explicit no-thinking mode; None when the mode is not specified.
+    reasoning_tokens: int | None = None
 
     @property
     def mode(self) -> str:
@@ -169,6 +172,7 @@ class QwenTextResponse:
             "mode": self.mode,
             "think_block": self.has_thinking_block,
             "reasoning_chars": len(self.thinking),
+            "reasoning_tokens": self.reasoning_tokens,
             "think_protocol_ok": self.thinking_protocol_ok,
             "protocol_issue": self.thinking_protocol_issue,
             "answer_only": self.final_answer_format_ok,
@@ -481,6 +485,12 @@ def generate_qwen_text_response(
     else:
         eos_set = {int(item) for item in eos_ids}
     ended_with_eos = bool(output_tokens and int(generated_ids[-1]) in eos_set)
+    reasoning_tokens = _reasoning_token_count(
+        generated_ids.tolist(),
+        token_backend,
+        enable_thinking=enable_thinking,
+        eos_ids=eos_set,
+    )
 
     return QwenTextResponse(
         model_id=model_id,
@@ -499,6 +509,7 @@ def generate_qwen_text_response(
         elapsed_seconds=elapsed,
         seed=int(seed),
         hit_max_tokens=output_tokens >= max_new_tokens and not ended_with_eos,
+        reasoning_tokens=reasoning_tokens,
     )
 
 
@@ -509,6 +520,46 @@ def _find_subsequence(seq: list[int], sub: list[int]) -> int | None:
         if seq[i : i + len(sub)] == sub:
             return i
     return None
+
+
+def _reasoning_token_count(
+    generated_ids: Sequence[int],
+    text_tokenizer: Any,
+    *,
+    enable_thinking: bool | None,
+    eos_ids: set[int] | Sequence[int] = (),
+) -> int | None:
+    """Count generated reasoning tokens without re-tokenizing decoded text.
+
+    Qwen may put ``<think>`` in the chat-template prompt or generate it itself.
+    The count starts after a generated opening tag when present and stops before
+    the generated closing tag.  A truncated thinking arm has no closing tag, so
+    its generated non-EOS tail is counted as reasoning.  Explicit no-thinking
+    mode is exactly zero; base/unspecified completion mode is not identifiable.
+    """
+
+    if enable_thinking is False:
+        return 0
+    if enable_thinking is None:
+        return None
+
+    ids = [int(token_id) for token_id in generated_ids]
+    close_ids = list(text_tokenizer.encode(_THINK_CLOSE, add_special_tokens=False))
+    if not close_ids:
+        return None
+    close_index = _find_subsequence(ids, close_ids)
+    if close_index is None:
+        eos_set = {int(token_id) for token_id in eos_ids}
+        while ids and ids[-1] in eos_set:
+            ids.pop()
+        end = len(ids)
+    else:
+        end = close_index
+
+    open_ids = list(text_tokenizer.encode("<think>", add_special_tokens=False))
+    open_index = _find_subsequence(ids[:end], open_ids) if open_ids else None
+    start = open_index + len(open_ids) if open_index is not None else 0
+    return max(0, end - start)
 
 
 def _constrained_answer_ids(
@@ -615,6 +666,7 @@ def generate_constrained_choice_response(
     thinking_text = ""
     thinking_completed: bool | None = None
     thinking_hit_max = False
+    reasoning_tokens = None if enable_thinking is None else 0
 
     started = time.perf_counter()
     if enable_thinking:
@@ -639,6 +691,12 @@ def generate_constrained_choice_response(
         )
         close_ids = list(text_tok.encode(_THINK_CLOSE, add_special_tokens=False))
         idx = _find_subsequence(reason_ids, close_ids)
+        reasoning_tokens = _reasoning_token_count(
+            reason_ids,
+            text_tok,
+            enable_thinking=enable_thinking,
+            eos_ids=eos_ids,
+        )
         if idx is not None:
             thinking_completed = True
             kept = reason_ids[: idx + len(close_ids)]
@@ -687,6 +745,7 @@ def generate_constrained_choice_response(
         seed=int(seed),
         hit_max_tokens=thinking_hit_max,
         thinking_completed=thinking_completed,
+        reasoning_tokens=reasoning_tokens,
     )
 
 

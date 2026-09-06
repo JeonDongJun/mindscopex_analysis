@@ -28,6 +28,7 @@ import shutil
 import subprocess
 import sys
 import time
+from collections import Counter
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -65,7 +66,9 @@ from mindscopex_analysis import (
     null_summary,
     random_direction_null_for_feature,
     recommended_dtype_name,
+    condition_twin_lookup,
     split_lure_cases,
+    stratum_from_note,
     steer_generation_labels,
 )
 
@@ -246,7 +249,41 @@ def _load_splits(config: dict[str, Any]) -> dict[str, Any]:
         cases = instruct_lure_cases(cases)
     train_frac = float(data_cfg.get("train_frac", 0.6))
     split_seed = int(data_cfg.get("split_seed", 0))
-    train, test = split_lure_cases(cases, train_frac=train_frac, seed=split_seed)
+    group_key = str(data_cfg.get("group_key", "pair_id"))
+    assignment = str(data_cfg.get("split_assignment", "quantile"))
+
+    # "family" keeps the historical stratum. "note:<key>" stratifies on a
+    # measured field in the case note -- canonical_traps_v1 carries
+    # `qwen27b_status`, so the held-out split can be guaranteed to contain
+    # items where the phenomenon is present on the model under study rather
+    # than leaving that to the hash.
+    stratify_by = str(data_cfg.get("stratify_by", "family"))
+    stratum_of = None
+    stratify_by_family = True
+    if stratify_by.startswith("note:"):
+        stratum_of = stratum_from_note(stratify_by.split(":", 1)[1])
+    elif stratify_by == "none":
+        stratify_by_family = False
+    elif stratify_by != "family":
+        raise ValueError(
+            f"[data].stratify_by must be 'family', 'none' or 'note:<key>'; got {stratify_by!r}"
+        )
+
+    train, test = split_lure_cases(
+        cases,
+        train_frac=train_frac,
+        seed=split_seed,
+        stratify_by_family=stratify_by_family,
+        group_key=group_key,
+        stratum_of=stratum_of,
+        assignment=assignment,
+    )
+    strata = Counter((stratum_of(case) if stratum_of else case.family) for case in test)
+    _log(
+        f"split: train={len(train)} test={len(test)} "
+        f"(group={group_key}, stratify={stratify_by}, {assignment}); "
+        f"held-out strata={dict(sorted(strata.items()))}"
+    )
     return {
         "dataset": dataset,
         "all": cases,
@@ -254,6 +291,9 @@ def _load_splits(config: dict[str, Any]) -> dict[str, Any]:
         "test": test,
         "train_frac": train_frac,
         "split_seed": split_seed,
+        "group_key": group_key,
+        "stratify_by": stratify_by,
+        "split_assignment": assignment,
     }
 
 
@@ -1029,27 +1069,39 @@ def run_condition_specificity(
     all_cases = lure_dataset_cases(splits["dataset"])
     if bool(table(config, "data").get("instruction", True)):
         all_cases = instruct_lure_cases(all_cases)
-    by_id = {case.case_id: case for case in all_cases}
 
     neutral_condition = str(cfg.get("neutral_condition", "neutral"))
     suffix = f"_{base_condition}"
+    find_twin = condition_twin_lookup(all_cases, twin_condition)
+    find_neutral = condition_twin_lookup(all_cases, neutral_condition)
     base_cases: list[Any] = []
     twin_cases: list[Any] = []
     neutral_cases: list[Any] = []
+    shared_twin: list[bool] = []
+    dropped: list[str] = []
     for case in splits["test"]:
         if not case.case_id.endswith(suffix):
             continue
-        pair_id = case.case_id[: -len(suffix)]
-        twin = by_id.get(f"{pair_id}_{twin_condition}")
-        neutral = by_id.get(f"{pair_id}_{neutral_condition}")
-        if twin is not None and neutral is not None:
-            base_cases.append(case)
-            twin_cases.append(twin)
-            neutral_cases.append(neutral)
+        pair_id = case.case_id[: -len(base_condition)]
+        twin, twin_is_shared = find_twin(pair_id, case.family)
+        neutral, _ = find_neutral(pair_id, case.family)
+        if twin is None or neutral is None:
+            dropped.append(case.case_id)
+            continue
+        base_cases.append(case)
+        twin_cases.append(twin)
+        neutral_cases.append(neutral)
+        shared_twin.append(twin_is_shared)
     if not base_cases:
         raise ValueError(f"No {base_condition}/{twin_condition} pairs in the held-out split")
+    if dropped:
+        _log(f"condition_specificity: dropped {len(dropped)} case(s) with no twin: {dropped}")
 
-    _log(f"condition_specificity: {len(base_cases)} pairs x 3 conditions")
+    n_distinct_twins = len({case.case_id for case in twin_cases})
+    _log(
+        f"condition_specificity: {len(base_cases)} pairs x 3 conditions "
+        f"({sum(shared_twin)} family-shared twins, {n_distinct_twins} distinct)"
+    )
     shared: dict[str, Any] = {
         "layer": int(feature["layer"]),
         "sae": info["sae"],
@@ -1067,9 +1119,10 @@ def run_condition_specificity(
         base_effect["per_case"],
         twin_effect["per_case"],
         neutral_effect["per_case"],
+        shared_twin,
         strict=True,
     )
-    for base_row, twin_row, neutral_row in triples:
+    for base_row, twin_row, neutral_row, twin_is_shared in triples:
         base_delta = float(base_row["margin_delta"])
         twin_delta = float(twin_row["margin_delta"])
         neutral_delta = float(neutral_row["margin_delta"])
@@ -1077,8 +1130,9 @@ def run_condition_specificity(
         flipped += int(is_flipped)
         rows.append(
             {
-                "pair_id": base_row["case_id"][: -len(suffix)],
+                "pair_id": base_row["case_id"][: -len(suffix)].rstrip("_"),
                 "family": base_row["family"],
+                "twin_is_family_shared": twin_is_shared,
                 "base_margin_delta": base_delta,
                 "twin_margin_delta": twin_delta,
                 "neutral_margin_delta": neutral_delta,
@@ -1097,6 +1151,7 @@ def run_condition_specificity(
         [
             "pair_id",
             "family",
+            "twin_is_family_shared",
             "base_margin_delta",
             "twin_margin_delta",
             "neutral_margin_delta",
@@ -1111,6 +1166,9 @@ def run_condition_specificity(
         "twin_condition": twin_condition,
         "neutral_condition": neutral_condition,
         "n_pairs": n,
+        "n_family_shared_twins": sum(shared_twin),
+        "n_distinct_twins": n_distinct_twins,
+        "n_dropped_without_twin": len(dropped),
         "mean_base_delta": base_effect["mean_margin_delta"],
         "mean_twin_delta": twin_effect["mean_margin_delta"],
         "mean_neutral_delta": neutral_effect["mean_margin_delta"],
