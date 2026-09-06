@@ -68,3 +68,57 @@ calibration 14문항 margin
 - calibration: `src/mindscopex_analysis/data/canonical_clean_twins_calibration_v1.json`
 - confirmation: `src/mindscopex_analysis/data/canonical_clean_twins_confirmation_v1.json`
 - 자동 선별: `scripts/screen_clean_twin_candidates.py`
+
+## 2026-09-06 실행 결과
+
+문구와 최초 기준은 commit `da26121`에서 결과를 보기 전에 고정했다. 원래의 전체답
+teacher-forced margin 기준으로는 calibration에서 `dead_cat_appos` 한 쌍만 통과했다.
+
+| 단계 | trap | clean twin | 결과 |
+|---|---:|---:|---|
+| calibration 전체답 margin | +1.540 | -1.474 | 통과 |
+| confirmation 전체답 margin | +1.540 | -0.464 | 고정 기준 -0.5에 미달 |
+| calibration 실제-choice margin | +1.960 | -4.644 | 통과 |
+| confirmation 실제-choice margin | +1.960 | -1.078 | 통과 |
+
+confirmation의 실제 제한생성은 trap에서 함정답, clean twin에서 정답을 냈다. calibration도
+같은 패턴이었고 입력 길이 차이는 각각 1토큰과 0토큰이었다. reasoning ON trap은 seed
+42/43/44에서 모두 정답이었다. 2,048토큰에서 잘린 두 실행만 4,096으로 다시 돌린 최종 자연
+종료 reasoning 길이는 **1,140 / 2,268 / 2,579토큰**이다.
+
+나머지 여섯 calibration 쌍은 명확한 문장에서도 실제-choice margin이 양수여서 탈락했다.
+
+| 의미 문항 | trap | clean twin |
+|---|---:|---:|
+| race | +1.809 | +0.338 |
+| pills | +4.410 | +1.363 |
+| hole (sensitivity) | +6.110 | +6.131 |
+| letter | +5.699 | +5.509 |
+| months | +6.658 | +8.577 |
+| widgets (sensitivity) | +3.264 | +4.090 |
+
+### 실행 중 발견한 측정 결함
+
+최초 margin은 실제 제한생성과 세 점이 달랐다.
+
+1. plain-text instruction을 붙였고, 실제 출력은 Qwen chat template의 thinking-OFF 문맥을 썼다.
+2. 최초 margin은 앞 공백이 있는 답을 점수화했고, 제한생성은 공백을 제거한 답 후보를 썼다.
+3. 최초 margin은 답 문자열 전체 확률을 더했지만, 제한생성은 두 답이 처음 갈라지는 토큰을
+   greedy하게 고른다. `0`과 `50`처럼 토큰 수가 다르면 두 값은 특히 달라진다.
+
+이를 고친 `crt_choice_margins` job은 실제 chat 문맥과 첫 갈림 토큰을 그대로 사용하며,
+calibration 14개 모두에서 제한생성의 선택 방향과 일치했다. 이 측정은 결과를 본 뒤 만든
+진단이므로 최초 confirmation을 소급해 성공으로 바꾸지는 않는다. 다음 데이터 iteration부터
+**미리 등록한 주 margin**으로 사용한다.
+
+## 현재 해석과 다음 기준
+
+- 지금 확보한 것은 7개 중 **한 의미 문항**의 강한 양성 예다. `dead_cat_appos` 하나로 일반
+  "직관 feature"나 SAE 인과 효과를 주장할 수 없다.
+- 같은 문항의 두 clean wording은 강건성 확인이지 독립 표본 추가가 아니다.
+- 다음 iteration은 표현만 더 늘리지 말고 새로운 의미 seed를 추가한다. 실제-choice margin,
+  reasoning-OFF 행동, reasoning-ON 회복 순으로 선별한다.
+- 주 분석 seed가 최소 3개가 되기 전에는 SAE 탐색은 디버깅으로만 부르고, 안정적인 방향 학습은
+  8–10개 이상의 여러 family를 목표로 한다.
+- steering과 다른 benchmark 성능 향상은 아직 측정하지 않았다. 이 단계는 충분한 seed를 확보한
+  뒤 discovery/held-out을 분리하고 시작한다.
