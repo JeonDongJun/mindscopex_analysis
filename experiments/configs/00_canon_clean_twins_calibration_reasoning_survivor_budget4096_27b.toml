@@ -1,0 +1,29 @@
+# Cap-only follow-up: calibration reasoning seeds 43 and 44 both answered
+# correctly but hit the pre-registered 2,048-token cap. Re-run only those seeds.
+[run]
+name = "00_canon_clean_twins_calibration_reasoning_survivor_budget4096_27b"
+job = "crt_text_responses"
+
+[dataset]
+preset = "canonical_clean_twins_calibration_v1"
+case_ids = ["clean_twin_calibration_dead_cat_appos__trap"]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [43, 44]
+thinking_modes = [true]
+output_mode = "binary_choice"
+max_new_tokens = 4096
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
