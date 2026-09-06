@@ -33,6 +33,17 @@ def _cases(*case_ids: str) -> list[SimpleNamespace]:
 
 
 class CaseIdFilterTests(unittest.TestCase):
+    def test_clean_twin_presets_are_registered(self) -> None:
+        for role in ("calibration", "confirmation"):
+            dataset_id = f"canonical_clean_twins_{role}_v1"
+            cases, preset, dataset, _reference = job._load_cases(
+                {"dataset": {"preset": dataset_id}}
+            )
+
+            self.assertEqual(preset, dataset_id)
+            self.assertEqual(dataset, dataset_id)
+            self.assertEqual(len(cases), 14)
+
     def test_preserves_the_explicit_config_order(self) -> None:
         selected = job._filter_cases_by_ids(_cases("a", "b", "c"), ["c", "a"])
 

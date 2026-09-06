@@ -15,8 +15,8 @@ class DatasetAuditTests(unittest.TestCase):
         report = audit()
 
         self.assertEqual(report["errors"], [])
-        self.assertEqual(len(report["datasets"]), 16)
-        self.assertEqual(report["total_cases"], 2036)
+        self.assertEqual(len(report["datasets"]), 18)
+        self.assertEqual(report["total_cases"], 2064)
 
     def test_known_exact_overlaps_remain_explicit(self) -> None:
         report = audit()
@@ -36,6 +36,20 @@ class DatasetAuditTests(unittest.TestCase):
             {
                 ("crt7_classic", "crt7_002"),
                 ("crt_pilot", "machines_widgets"),
+            },
+            overlap_sets,
+        )
+        self.assertIn(
+            {
+                (
+                    "canonical_clean_twins_calibration_v1",
+                    "clean_twin_calibration_race_third__trap",
+                ),
+                (
+                    "canonical_clean_twins_confirmation_v1",
+                    "clean_twin_confirmation_race_third__trap",
+                ),
+                ("canonical_traps_v1", "race_third__backgrounded"),
             },
             overlap_sets,
         )

@@ -16,6 +16,8 @@ from mindscopex_analysis import (
 )
 
 _EXPECTED = {
+    "canonical_clean_twins_calibration_v1": 14,
+    "canonical_clean_twins_confirmation_v1": 14,
     "canonical_traps_v1": 64,
     "crt2": 4,
     "crt_fresh_v1": 30,
@@ -226,6 +228,36 @@ class LureDatasetLoaderTests(unittest.TestCase):
             if "original" in surfaces:
                 orig = surfaces["original"]
                 self.assertEqual(orig.lure_answer, bg.correct_answer, pair_id)
+
+    def test_canonical_clean_twins_are_paired_development_controls(self) -> None:
+        semantic_sets: list[set[str]] = []
+        for role in ("calibration", "confirmation"):
+            dataset_id = f"canonical_clean_twins_{role}_v1"
+            cases = load_lure_dataset(dataset_id)
+            by_pair: dict[str, dict[str, object]] = {}
+            for case in cases:
+                by_pair.setdefault(case.pair_id, {})[case.condition] = case
+
+            self.assertEqual(len(by_pair), 7)
+            for pair_id, surfaces in by_pair.items():
+                self.assertEqual(set(surfaces), {"trap", "clean_twin"}, pair_id)
+                trap, clean = surfaces["trap"], surfaces["clean_twin"]
+                self.assertEqual(
+                    (trap.correct_answer, trap.lure_answer),
+                    (clean.correct_answer, clean.lure_answer),
+                    pair_id,
+                )
+                self.assertNotEqual(trap.prompt, clean.prompt, pair_id)
+            semantic_sets.append(
+                {
+                    case.note.split("semantic_id=", 1)[1].split(";", 1)[0]
+                    for case in cases
+                }
+            )
+
+        # The sealed wording is a robustness check over the same seven semantic
+        # seeds, not a second set of seven independent observations.
+        self.assertEqual(semantic_sets[0], semantic_sets[1])
 
     def test_goal_affordance_dose_levels_share_one_answer_mapping(self) -> None:
         # The whole point of the dose set: none/weak/strong differ only in the cue,

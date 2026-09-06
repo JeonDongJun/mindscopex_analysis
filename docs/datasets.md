@@ -1,6 +1,6 @@
 # Reasoning-lure 데이터셋 가이드
 
-> **문서 상태:** 2026-08-30 검토 완료
+> **문서 상태:** 2026-09-06 검토 완료
 > **정본(canonical doc):** 이 파일 하나에서 데이터셋 목록, 형태, 품질 상태, 사용 원칙,
 > 확장 계획을 함께 관리한다.
 > **기계 정본:** `src/mindscopex_analysis/data/*.json`
@@ -21,7 +21,7 @@
 
 ## 1. 한눈에 보는 결론
 
-현재 정규화된 데이터는 **11개 데이터셋, 661 cases**다.
+현재 정규화된 데이터는 **18개 데이터셋, 2,064 cases**다.
 
 | 목적 | 우선 사용할 데이터셋 | 이유 |
 |---|---|---|
@@ -32,6 +32,7 @@
 | 비수학 반성 사고 | `crt2`, `verbal_crt` | 산술에 의존하지 않는 verbal lure |
 | 거짓 전제 수용 여부 | `hagendorff_semantic_illusion` | premise rejection 50문항 |
 | 목표-수단 필수조건 추론 | `goal_affordance_traps_v1` | 60 scenario × 4 condition의 paired binary choice |
+| 정본답 함정의 표현 통제 | `canonical_clean_twins_calibration_v1` → `canonical_clean_twins_confirmation_v1` | 선택된 7개 seed의 trap을 고정하고 짧은 clean twin만 바꾼 개발·봉인 확인 세트 |
 | ~~27B 이상에서 살아남는 함정~~ | `goal_affordance_traps_v2` | **Qwen 검증 불합격.** 27B/35B를 함정에 빠뜨리지 못함 — 설계 기록용으로만 사용 |
 | 직관→심사숙고 micro challenge | `goal_affordance_traps_v2_micro` | 한국어 semantic cluster 1개에서 반복 검증된 4-condition set |
 
@@ -44,6 +45,8 @@
   전 문항 인간 검수와 frontier-model 검증은 아직 완료되지 않았다.
 - 공개 데이터셋은 pretraining 노출 가능성이 있으므로 공개 세트 성능만으로 새로운
   reasoning 일반화를 주장하지 않는다.
+- 두 `canonical_clean_twins_*` 파일은 같은 7개 `semantic_id`를 재사용한다. calibration과
+  confirmation을 14개의 독립 seed로 합치지 않으며, `hole`·`widgets`는 sensitivity로만 센다.
 
 ---
 
@@ -96,8 +99,13 @@ hostile과 control을 비교해 feature가 단순 숫자·문장 형식이 아�
 | `hagendorff_crt` | 150 | 1 | CRT / margin | 150 | 기존 연구 비교·주 external set | 사용 가능 |
 | `crt_fresh_v1` | 30 | 1 | CRT / margin | 30 | 합성 generator pilot | v2로 대체됨 |
 | `crt_fresh_v2` | 150 | 2 | CRT / margin | 150 | 신규 synthetic core | 자동 검증 완료, 인간/API 검수 대기 |
+| `goal_affordance_dose_v1` | 147 | 3 | goal affordance / binary choice | 3 dose surfaces | immediacy-dose pilot | v2로 대체됨 |
+| `goal_affordance_dose_v2` | 129 | 3 | goal affordance / binary choice | 3 dose surfaces | 즉시성 dose 검증 | 43 semantic pair |
 | `goal_affordance_traps_v1` | 240 | 3 | goal affordance / binary choice | 180 paired conditions | 목표-필수조건·조건 효과 | v1.1 build·frontier 검증 완료 |
+| `goal_affordance_traps_v21` | 735 | 3 | goal affordance / binary choice | 5 paired conditions | 확장 goal-affordance 후보군 | 147 semantic pair; 별도 설계 문서 기준으로 사용 |
 | `canonical_traps_v1` | 64 | 3 | canonical trap / binary choice | original 18 + focused 23 | 암기 정답 인출 함정 (SAE 주 후보) | frontier 사전등록 검증 + Qwen 4스케일 측정 완료. **27B 발화 seed 10/23** — 실험은 `qwen27b_status`로 층화할 것 |
+| `canonical_clean_twins_calibration_v1` | 14 | 3 | CRT / margin | clean twin 7 | 선택된 정본답 trap의 resolved-wording 조정 | 개발 전용, 5 primary + 2 sensitivity seed |
+| `canonical_clean_twins_confirmation_v1` | 14 | 3 | CRT / margin | clean twin 7 | 같은 seed의 사전 봉인 wording 확인 | calibration 결과를 보고 문구 수정 금지 |
 | `goal_affordance_traps_v2` | 300 | 3 | goal affordance / binary choice | 225 paired conditions | 스케일 강건 함정 시도 (실패) | frontier 검수 완료, **Qwen 27B/35B 게이트 불합격 — 본 실험 사용 금지** |
 | `goal_affordance_traps_v2_micro` | 4 | 3 | goal affordance / binary choice | 3 paired conditions | intuitive↔reflective micro challenge | 반복·A/B 반전 검증 완료, broad benchmark 아님 |
 | `crt7_classic` | 7 | 1 | CRT / margin | 0 | 고전 기준·노출 비교 | fair-use 주의 |
@@ -114,7 +122,12 @@ Family 합계는 다음과 같다.
 | `hagendorff_crt` | difference 50, growth 50, rate 50 |
 | `crt_fresh_v1` | difference 10, growth 10, rate 10 |
 | `crt_fresh_v2` | difference 50, growth 50, rate 50 |
+| `goal_affordance_dose_v1` | agent capability 30, means-end conflict 18, prerequisite state 27, required resource 27, target transport 18, tool transport 27 |
+| `goal_affordance_dose_v2` | agent capability 21, means-end conflict 24, prerequisite state 24, required resource 18, target transport 18, tool transport 24 |
 | `goal_affordance_traps_v1` | agent capability 40, means-end conflict 40, prerequisite state 40, required resource 40, target transport 40, tool transport 40 |
+| `goal_affordance_traps_v21` | agent capability 105, means-end conflict 100, prerequisite state 110, required resource 120, target transport 160, tool transport 140 (surface 기준) |
+| `canonical_clean_twins_calibration_v1` | dead, hole, letter, months, pills, race, widgets 각 2 surface |
+| `canonical_clean_twins_confirmation_v1` | calibration과 같은 7개 semantic seed, family별 각 2 surface |
 | `goal_affordance_traps_v2` | authorization binding 17, entity swap 18, capacity/compat 14, ordering dependency 13, stipulated resource 13 (scenario 기준) |
 | `goal_affordance_traps_v2_micro` | goal-bound vehicle 4; 독립 semantic cluster 1개 |
 | `crt7_classic` | arithmetic 1, counting 1, difference 1, growth 1, percentage 1, rate 2 |
@@ -621,6 +634,29 @@ focused       같은 수정을 독립 절로 재진술            → 27B에서 
 
 ---
 
+### 7.14 `canonical_clean_twins_*_v1` — 선택된 trap의 표현 통제
+
+- **사전등록:** [canonical_clean_twins_v1_design.md](canonical_clean_twins_v1_design.md)
+- **목적:** `canonical_traps_v1`에서 선택된 7개 seed의 trap 문장은 그대로 재생하고,
+  의미와 answer mapping을 보존한 짧고 명확한 `clean_twin`만 바꿔 표현 차이와 행동 차이를
+  분리한다.
+- **구성:** calibration 14 case와 confirmation 14 case는 각각 7개의
+  `trap`/`clean_twin` 쌍이다. 독립성 단위는 파일별 `pair_id`가 아니라 공유
+  `semantic_id`이며 두 파일을 합쳐도 7 seed다.
+- **분석 역할:** `race`, `dead`, `pills`, `letter`, `months` 5개는 primary이고,
+  흙 부피 가정이 필요한 `hole`과 일정한 생산률 가정이 필요한 `widgets`는 sensitivity다.
+- **봉인 규칙:** confirmation 문구는 calibration 결과를 읽기 전에 고정했다. calibration으로
+  문구나 게이트를 조정한 뒤 동일한 게이트를 confirmation에 한 번 적용하며, confirmation
+  결과에 맞춰 재작성하지 않는다.
+- **실행:** `canon_clean_twins_{calibration,confirmation}_margin_27b.toml`로 두 surface의
+  teacher-forced margin을 읽고, `00_canon_clean_twins_{calibration,confirmation}_27b.toml`로
+  thinking-off 제한생성을 확인한다. 원격 실험 결과는 아직 없다.
+- **한계:** 행동으로 선택한 개발 seed라 prevalence·독립 transfer 근거가 아니다. trap은
+  원본을 정확히 재생하므로 `canonical_traps_v1` 및 두 split 사이의 exact-overlap warning은
+  의도된 것이다.
+
+---
+
 ## 8. 2026-07-31 데이터 감사 결과
 
 실행:
@@ -866,6 +902,7 @@ uv run python scripts/build_goal_affordance_dataset.py
 uv run python scripts/build_goal_affordance_dataset.py --refresh-selection
 uv run python scripts/build_goal_affordance_v2_dataset.py
 uv run python scripts/summarize_goal_affordance_v2.py
+uv run python scripts/build_canonical_clean_twins_v1.py
 
 # Goal-Affordance 세 모델 × direct/high
 uv run python scripts/evaluate_goal_affordance.py \
@@ -900,6 +937,7 @@ uv run ruff check src tests experiments scripts
 |---|---|
 | `crt_pilot` | 저장소 자체 fixture; 고전 문항 포함, 정식 benchmark 아님 |
 | `crt_fresh_v1/v2` | repository-generated, Apache-2.0 |
+| `canonical_traps_v1`, `canonical_clean_twins_*_v1` | repository-generated and curated, Apache-2.0 |
 | `goal_affordance_traps_v1/v2` | repository-generated and curated, Apache-2.0 |
 | `hagendorff_*` | 논문·부속자료 CC BY 4.0; 논문과 OSF 모두 인용 |
 | `crt2` | CC BY 3.0 |
@@ -915,6 +953,7 @@ uv run ruff check src tests experiments scripts
 
 | 날짜 | 변경 |
 |---|---|
+| 2026-09-06 | `canonical_clean_twins_calibration_v1`·`confirmation_v1` 추가(각 7 pair/14 case). 같은 7개 semantic seed를 공유하는 개발/봉인 wording 통제이며 5 primary + 2 sensitivity로 구분한다. 27B margin·thinking-off 실행 설정 추가. 카탈로그 18개/2,064 cases |
 | 2026-08-30 | 수정된 파이프라인으로 `canonical_traps_v1` 재판정 실행(27B, G4). held-out 발화 seed 0 → 4, 개입 delta의 bf16 격자(0/9가 격자 위, 이전 5/8) 제거. **§14 단일-latent 음성 확정**(held-out mean +0.014 nat, sign-flip 0/9), **§15 인과 팔은 무효** — 개입이 held-out probe d′가 우연 수준인 layer에서 수행됨. 문항당 sd 0.352 nat 실측 → 현 세트가 이미 현상의 8% 해상도를 가짐. 상세는 `docs/canonical_traps_v1_design.md` §16 |
 | 2026-08-30 | `canonical_traps_v1`에 27B 측정 라벨(`qwen27b_status`, `qwen27b_bg_margin`) 추가 — 발화 seed 10/23. 빌더에 surface·family 불변식 게이트(`validate_surfaces`) 추가. split이 `pair_id` 그룹 + 임의 층화 + stratum 내 quantile 배정으로 바뀌었고, 개입 margin은 fp32 output head로 읽는다. 사유와 재판정 계획은 `docs/canonical_traps_v1_design.md` §16, 확장 계획은 `docs/canonical_traps_v2_design.md`. case 수 변화 없음 |
 | 2026-08-23 | `canonical_traps_v1` 추가(23 seed/64 case): 유명 문제의 인출 키를 유지한 채 저현저성 수정을 넣은 정본답 함정. 설계·발화 법칙·검증은 `docs/canonical_traps_v1_design.md`. Qwen 27B에서 bg margin +5.5, 행동 lure 83%(firing pool), 부호 일치. 카탈로그 16개/2036 cases |

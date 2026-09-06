@@ -77,6 +77,17 @@ RUN_PRESETS = {
     },
     # Canonical-answer traps: modified famous problems, memorized-answer lure.
     "canonical_traps_v1": {"dataset": "canonical_traps_v1", "limit_per_family": None},
+    # Development-only clean twins for the selected canonical-trap seeds. The
+    # confirmation wording is sealed before calibration results are inspected;
+    # both files reuse the same semantic seeds and are not independent samples.
+    "canonical_clean_twins_calibration_v1": {
+        "dataset": "canonical_clean_twins_calibration_v1",
+        "limit_per_family": None,
+    },
+    "canonical_clean_twins_confirmation_v1": {
+        "dataset": "canonical_clean_twins_confirmation_v1",
+        "limit_per_family": None,
+    },
     # Back-compat aliases for the pre-rename preset names.
     "nature_smoke": {"dataset": "hagendorff_crt", "limit_per_family": 3},
     "nature_full": {"dataset": "hagendorff_crt", "limit_per_family": None},

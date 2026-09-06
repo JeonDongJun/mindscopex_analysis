@@ -1,0 +1,29 @@
+# Sealed-confirmation counterpart of the clean-twin margin calibration. Do not
+# inspect or revise these wordings in response to calibration outcomes; apply
+# the same frozen margin gate to both datasets.
+[run]
+name = "canon_clean_twins_confirmation_margin_27b"
+job = "research_experiments"
+
+[experiment]
+kind = "phenomenon"
+
+[model]
+profile = "27b"
+dtype = "auto"
+device_map = "auto"
+
+[data]
+dataset = "canonical_clean_twins_confirmation_v1"
+limit_per_family = 0
+train_frac = 0.6
+split_seed = 0
+instruction = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
