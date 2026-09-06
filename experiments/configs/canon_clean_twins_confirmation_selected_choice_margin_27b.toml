@@ -1,0 +1,28 @@
+# Protocol-aligned diagnostic for the one semantic seed selected on calibration.
+# This post-hoc method check does not retroactively rescue the frozen sequence gate.
+[run]
+name = "canon_clean_twins_confirmation_selected_choice_margin_27b"
+job = "crt_choice_margins"
+
+[dataset]
+id = "canonical_clean_twins_confirmation_v1"
+case_ids = [
+  "clean_twin_confirmation_dead_cat_appos__trap",
+  "clean_twin_confirmation_dead_cat_appos__clean_twin",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

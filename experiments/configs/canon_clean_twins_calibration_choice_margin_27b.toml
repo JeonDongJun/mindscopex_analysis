@@ -1,0 +1,25 @@
+# Diagnostic, protocol-aligned choice margins. Unlike the original sequence
+# margin, this scores the exact first branch used by thinking-off constrained
+# generation under the Qwen chat template.
+[run]
+name = "canon_clean_twins_calibration_choice_margin_27b"
+job = "crt_choice_margins"
+
+[dataset]
+id = "canonical_clean_twins_calibration_v1"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

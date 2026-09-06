@@ -29,6 +29,10 @@ _MODULE_EXPORTS = {
         "load_pilot_crt_cases",
         "semantic_lure_cases",
     ),
+    "choice_scoring": (
+        "ConstrainedChoiceMargin",
+        "constrained_choice_margin",
+    ),
     "datasets": (
         "HAGENDORFF_CRT150_DOI",
         "HAGENDORFF_CRT150_OSF_URL",
@@ -68,6 +72,7 @@ _MODULE_EXPORTS = {
         "generate_crt_response_suite",
         "generate_qwen_text_response",
         "generate_qwen_text_response_with_retries",
+        "prepare_qwen_inputs",
         "qwen_recommended_sampling_kwargs",
         "response_retry_reason",
         "save_crt_markdown_report",

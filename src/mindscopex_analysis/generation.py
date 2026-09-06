@@ -367,7 +367,7 @@ def _input_device(model: Any) -> torch.device:
         return next(model.parameters()).device
 
 
-def _prepare_inputs(
+def prepare_qwen_inputs(
     tokenizer: Any,
     prompt: str,
     *,
@@ -433,7 +433,7 @@ def generate_qwen_text_response(
     if max_new_tokens < 1:
         raise ValueError("max_new_tokens must be positive")
 
-    inputs = _prepare_inputs(
+    inputs = prepare_qwen_inputs(
         tokenizer,
         case.prompt,
         system_prompt=system_prompt,
@@ -645,7 +645,7 @@ def generate_constrained_choice_response(
     if candidate_ids[0] == candidate_ids[1]:
         raise ValueError(f"case {case.case_id!r} has token-identical correct/lure answers")
 
-    inputs = _prepare_inputs(
+    inputs = prepare_qwen_inputs(
         tokenizer,
         case.prompt,
         system_prompt=system_prompt,
