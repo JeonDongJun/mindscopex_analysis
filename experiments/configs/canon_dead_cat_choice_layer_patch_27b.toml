@@ -1,0 +1,30 @@
+# Coarse causal-localization pilot on the sole strict clean-twin survivor.
+# This replaces the complete last-prompt-token residual between the matched
+# trap and clean prompts. It localizes candidate layers; it is not yet an SAE
+# feature intervention or evidence of a general "intuition" direction.
+[run]
+name = "canon_dead_cat_choice_layer_patch_27b"
+job = "choice_layer_patching"
+
+[dataset]
+id = "canonical_clean_twins_calibration_v1"
+pair_id = "clean_twin_calibration_dead_cat_appos"
+trap_condition = "trap"
+clean_condition = "clean_twin"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+layers = [7, 15, 23, 31, 39, 47, 55, 63]
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

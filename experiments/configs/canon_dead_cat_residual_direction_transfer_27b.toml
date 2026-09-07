@@ -1,0 +1,40 @@
+# Exploratory same-family wording pilot. The evaluation trap is byte-identical
+# to the source trap, while the evaluation clean wording differs. Consequently
+# this is an implementation/dose-response check, not sealed transfer evidence.
+[run]
+name = "canon_dead_cat_residual_direction_transfer_27b"
+job = "residual_direction_transfer"
+
+[source_dataset]
+id = "canonical_clean_twins_calibration_v1"
+pair_id = "clean_twin_calibration_dead_cat_appos"
+trap_condition = "trap"
+clean_condition = "clean_twin"
+
+[evaluation_dataset]
+id = "canonical_clean_twins_confirmation_v1"
+pair_id = "clean_twin_confirmation_dead_cat_appos"
+trap_condition = "trap"
+clean_condition = "clean_twin"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+layers = [47, 49, 50, 51, 55]
+
+[intervention]
+alphas = [0.25, 0.5, 0.75, 1.0]
+primary_layer = 50
+primary_alpha = 1.0
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

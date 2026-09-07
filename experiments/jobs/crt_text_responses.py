@@ -88,6 +88,22 @@ RUN_PRESETS = {
         "dataset": "canonical_clean_twins_confirmation_v1",
         "limit_per_family": None,
     },
+    "canonical_trap_candidates_calibration_v1": {
+        "dataset": "canonical_trap_candidates_calibration_v1",
+        "limit_per_family": None,
+    },
+    "canonical_trap_candidates_confirmation_v1": {
+        "dataset": "canonical_trap_candidates_confirmation_v1",
+        "limit_per_family": None,
+    },
+    "canonical_trap_microsearch_calibration_v1": {
+        "dataset": "canonical_trap_microsearch_calibration_v1",
+        "limit_per_family": None,
+    },
+    "canonical_trap_microsearch_confirmation_v1": {
+        "dataset": "canonical_trap_microsearch_confirmation_v1",
+        "limit_per_family": None,
+    },
     # Back-compat aliases for the pre-rename preset names.
     "nature_smoke": {"dataset": "hagendorff_crt", "limit_per_family": 3},
     "nature_full": {"dataset": "hagendorff_crt", "limit_per_family": None},

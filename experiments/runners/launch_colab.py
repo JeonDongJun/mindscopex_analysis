@@ -23,6 +23,7 @@ from experiments.runners.config import job_name, load_toml, run_name, table  # n
 from experiments.runners.remote_bootstrap import render_bootstrap  # noqa: E402
 
 JOB_PATHS = {
+    "choice_layer_patching": "experiments/jobs/choice_layer_patching.py",
     "crt_choice_margins": "experiments/jobs/crt_choice_margins.py",
     "crt_text_responses": "experiments/jobs/crt_text_responses.py",
     "cross_layer_siblings": "experiments/jobs/cross_layer_siblings.py",
@@ -31,6 +32,10 @@ JOB_PATHS = {
     "feature_modules": "experiments/jobs/feature_modules.py",
     "multisite_ablation": "experiments/jobs/multisite_ablation.py",
     "reasoning_trajectory": "experiments/jobs/reasoning_trajectory.py",
+    "residual_direction_transfer": "experiments/jobs/residual_direction_transfer.py",
+    "residual_direction_token_controls": (
+        "experiments/jobs/residual_direction_token_controls.py"
+    ),
     "research_experiments": "experiments/jobs/research_experiments.py",
     "retrieval_direction": "experiments/jobs/retrieval_direction.py",
 }

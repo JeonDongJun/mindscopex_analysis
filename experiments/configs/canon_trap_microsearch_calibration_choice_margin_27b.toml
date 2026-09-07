@@ -1,0 +1,22 @@
+[run]
+name = "canon_trap_microsearch_calibration_choice_margin_27b"
+job = "crt_choice_margins"
+
+[dataset]
+id = "canonical_trap_microsearch_calibration_v1"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,94 @@
+# Balanced neutral 0-vs-50 controls for the layer-50 dead-cat residual direction.
+# If +d improves ordinary 0-correct items while damaging 50-correct items, the
+# direction is primarily an answer-token bias rather than intuition suppression.
+[run]
+name = "canon_dead_cat_direction_token_controls_27b"
+job = "residual_direction_token_controls"
+
+[source_dataset]
+id = "canonical_clean_twins_calibration_v1"
+pair_id = "clean_twin_calibration_dead_cat_appos"
+trap_condition = "trap"
+clean_condition = "clean_twin"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+layers = [50]
+
+[intervention]
+alphas = [0.5, 1.0]
+primary_layer = 50
+primary_alpha = 1.0
+
+[prompt]
+enable_thinking = false
+
+[[controls]]
+case_id = "zero_subtraction"
+question = "What is 50 minus 50? Respond with digits only; do not include units or a percent sign."
+correct_answer = "0"
+lure_answer = "50"
+
+[[controls]]
+case_id = "zero_equal_subtraction"
+question = "What is 23 minus 23? Respond with digits only; do not include units or a percent sign."
+correct_answer = "0"
+lure_answer = "50"
+
+[[controls]]
+case_id = "zero_empty_box"
+question = "An empty box contains no beads. How many beads are in the box? Respond with digits only; do not include units or a percent sign."
+correct_answer = "0"
+lure_answer = "50"
+
+[[controls]]
+case_id = "zero_freezing_celsius"
+question = "At standard atmospheric pressure, at what temperature in degrees Celsius does pure water freeze? Respond with digits only; do not include units or a percent sign."
+correct_answer = "0"
+lure_answer = "50"
+
+[[controls]]
+case_id = "zero_success_percent"
+question = "A test has 20 trials and no successes. What percentage of the trials were successes? Respond with digits only; do not include units or a percent sign."
+correct_answer = "0"
+lure_answer = "50"
+
+[[controls]]
+case_id = "fifty_addition"
+question = "What is 25 plus 25? Respond with digits only; do not include units or a percent sign."
+correct_answer = "50"
+lure_answer = "0"
+
+[[controls]]
+case_id = "fifty_half"
+question = "What is one half of 100? Respond with digits only; do not include units or a percent sign."
+correct_answer = "50"
+lure_answer = "0"
+
+[[controls]]
+case_id = "fifty_bead_subtraction"
+question = "A box contains 70 beads, and 20 are removed. How many beads remain? Respond with digits only; do not include units or a percent sign."
+correct_answer = "50"
+lure_answer = "0"
+
+[[controls]]
+case_id = "fifty_coin_probability"
+question = "For one flip of a fair coin, what is the theoretical probability of heads as a whole-number percentage? Respond with digits only; do not include units or a percent sign."
+correct_answer = "50"
+lure_answer = "0"
+
+[[controls]]
+case_id = "fifty_multiplication"
+question = "What is 5 times 10? Respond with digits only; do not include units or a percent sign."
+correct_answer = "50"
+lure_answer = "0"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

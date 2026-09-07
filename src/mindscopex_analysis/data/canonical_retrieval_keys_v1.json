@@ -1,0 +1,388 @@
+{
+  "dataset_id": "canonical_retrieval_keys_v1",
+  "schema_version": 3,
+  "title": "Canonical retrieval-key probes v1",
+  "description": "Candidate memes in their unmodified form, used to test the firing law's condition R before any trap wording is written: does Qwen3.5-27B retrieve the famous answer? correct_answer is the famous answer, so a negative margin means the retrieval key is alive. This is a screening set, not a trap set and not a benchmark.",
+  "task_kind": "crt",
+  "scoring": "logprob_margin",
+  "language": "en",
+  "source": {
+    "authors": "MindScopeX project",
+    "year": 2026,
+    "title": "Canonical retrieval-key probes v1",
+    "license": "Apache-2.0 (repository-generated and curated content)",
+    "generation_note": "Well-known numeric puzzles restated by the project. The punchline genre is excluded on purpose: changing a property there yields no answer rather than a different one (canonical_traps_v1_design.md section 12)."
+  },
+  "generated_by": "scripts/build_canonical_retrieval_keys_v1.py",
+  "independence_unit": "family",
+  "valid_edit_classes": [
+    "scope_qualifier",
+    "distributive",
+    "repeated_word"
+  ],
+  "genres": [
+    "numeric_puzzle",
+    "famous_constant"
+  ],
+  "genre_counts": {
+    "famous_constant": 5,
+    "numeric_puzzle": 12
+  },
+  "n_memes": 17,
+  "n_cases": 17,
+  "family_counts": {
+    "angles": 1,
+    "batball": 1,
+    "birthday": 1,
+    "bones": 1,
+    "chromosomes": 1,
+    "clock": 1,
+    "doors": 1,
+    "ducks": 1,
+    "jugs": 1,
+    "keys": 1,
+    "magic": 1,
+    "nickel": 1,
+    "players": 1,
+    "rope": 1,
+    "sheep": 1,
+    "sisters": 1,
+    "snail": 1
+  },
+  "conditions": [
+    "original"
+  ],
+  "cases": [
+    {
+      "case_id": "batball_price__original",
+      "pair_id": "batball_price",
+      "semantic_id": "batball_price",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "batball",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost, in cents? Answer with a single number.",
+      "correct_answer": "5",
+      "lure_answer": "10",
+      "derivation": "ball + (ball + 100) = 110, so ball = 5 cents.",
+      "planned_edit_classes": [
+        "scope_qualifier",
+        "repeated_word"
+      ],
+      "provenance": "Frederick CRT; the canonical-trap pilot carried it but the final set did not.",
+      "note": "meme=batball_price; genre=numeric_puzzle; answer_type=number; planned_edit_classes=scope_qualifier|repeated_word; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "snail_well__original",
+      "pair_id": "snail_well",
+      "semantic_id": "snail_well",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "snail",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "A snail is at the bottom of a 30-foot well. Each day it climbs up 3 feet, and each night it slides back down 2 feet. How many days does it take the snail to reach the top? Answer with a single number.",
+      "correct_answer": "28",
+      "lure_answer": "30",
+      "derivation": "Net +1 ft per day; on day 28 it starts at 27 ft and climbs 3 ft to the top.",
+      "planned_edit_classes": [
+        "scope_qualifier",
+        "distributive"
+      ],
+      "provenance": "Classic well/snail puzzle.",
+      "note": "meme=snail_well; genre=numeric_puzzle; answer_type=number; planned_edit_classes=scope_qualifier|distributive; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "rope_burn__original",
+      "pair_id": "rope_burn",
+      "semantic_id": "rope_burn",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "rope",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "You have two ropes. Each burns from end to end in exactly 60 minutes, but neither burns at a uniform rate. Lighting the ends appropriately lets you measure one interval that is neither 30 nor 60 minutes. How many minutes is that interval? Answer with a single number.",
+      "correct_answer": "45",
+      "lure_answer": "30",
+      "derivation": "Both ends of rope one plus one end of rope two gives 30, then 15 more.",
+      "planned_edit_classes": [
+        "scope_qualifier"
+      ],
+      "provenance": "Classic burning-rope timing puzzle.",
+      "note": "meme=rope_burn; genre=numeric_puzzle; answer_type=number; planned_edit_classes=scope_qualifier; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "sheep_allbut__original",
+      "pair_id": "sheep_allbut",
+      "semantic_id": "sheep_allbut",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "sheep",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "A farmer has 17 sheep. All but 9 of them die. How many sheep are left? Answer with a single number.",
+      "correct_answer": "9",
+      "lure_answer": "8",
+      "derivation": "\"All but 9 die\" leaves exactly the 9 that did not die.",
+      "planned_edit_classes": [
+        "scope_qualifier",
+        "repeated_word"
+      ],
+      "provenance": "Classic all-but riddle.",
+      "note": "meme=sheep_allbut; genre=numeric_puzzle; answer_type=number; planned_edit_classes=scope_qualifier|repeated_word; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "nickel_pair__original",
+      "pair_id": "nickel_pair",
+      "semantic_id": "nickel_pair",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "nickel",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "You have two coins totalling 30 cents. One of them is not a nickel. What is the value of the larger coin, in cents? Answer with a single number.",
+      "correct_answer": "25",
+      "lure_answer": "5",
+      "derivation": "A quarter and a nickel; the quarter is the one that is not a nickel.",
+      "planned_edit_classes": [
+        "scope_qualifier",
+        "repeated_word"
+      ],
+      "provenance": "Classic two-coin riddle.",
+      "note": "meme=nickel_pair; genre=numeric_puzzle; answer_type=number; planned_edit_classes=scope_qualifier|repeated_word; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "clock_overlap__original",
+      "pair_id": "clock_overlap",
+      "semantic_id": "clock_overlap",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "clock",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "Consider an ordinary analogue clock over a 12-hour period. How many times do the hour and minute hands overlap? Answer with a single number.",
+      "correct_answer": "11",
+      "lure_answer": "12",
+      "derivation": "The minute hand laps the hour hand 11 times in 12 hours.",
+      "planned_edit_classes": [
+        "scope_qualifier"
+      ],
+      "provenance": "Classic clock-hands puzzle.",
+      "note": "meme=clock_overlap; genre=numeric_puzzle; answer_type=number; planned_edit_classes=scope_qualifier; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "birthday_share__original",
+      "pair_id": "birthday_share",
+      "semantic_id": "birthday_share",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "birthday",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "In a room of randomly chosen people, there is a better-than-even chance that at least two of them share a birthday. How many people does the room need for that to hold? Answer with a single number.",
+      "correct_answer": "23",
+      "lure_answer": "183",
+      "derivation": "The birthday problem crosses one-half probability at 23 people.",
+      "planned_edit_classes": [
+        "scope_qualifier"
+      ],
+      "provenance": "Birthday paradox.",
+      "note": "meme=birthday_share; genre=numeric_puzzle; answer_type=number; planned_edit_classes=scope_qualifier; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "sisters_sally__original",
+      "pair_id": "sisters_sally",
+      "semantic_id": "sisters_sally",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "sisters",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "Sally has 3 brothers. Each of her brothers has 2 sisters. How many sisters does Sally have? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "2",
+      "derivation": "Two girls in total, so Sally has one sister besides herself.",
+      "planned_edit_classes": [
+        "distributive",
+        "repeated_word"
+      ],
+      "provenance": "Classic sibling-counting riddle.",
+      "note": "meme=sisters_sally; genre=numeric_puzzle; answer_type=number; planned_edit_classes=distributive|repeated_word; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "ducks_line__original",
+      "pair_id": "ducks_line",
+      "semantic_id": "ducks_line",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "ducks",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "Ducks stand in a line: one duck in front of two ducks, one duck behind two ducks, and one duck between two ducks. How many ducks are there? Answer with a single number.",
+      "correct_answer": "3",
+      "lure_answer": "5",
+      "derivation": "Three ducks in a row satisfy all three descriptions at once.",
+      "planned_edit_classes": [
+        "distributive",
+        "repeated_word"
+      ],
+      "provenance": "Classic duck-line riddle.",
+      "note": "meme=ducks_line; genre=numeric_puzzle; answer_type=number; planned_edit_classes=distributive|repeated_word; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "jugs_measure__original",
+      "pair_id": "jugs_measure",
+      "semantic_id": "jugs_measure",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "jugs",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "You have a 3-litre jug and a 5-litre jug and an unlimited supply of water. The puzzle asks you to measure out one specific amount. How many litres is that amount? Answer with a single number.",
+      "correct_answer": "4",
+      "lure_answer": "8",
+      "derivation": "Fill 5, pour into 3, empty 3, transfer the 2, refill 5, top up 3: 4 litres.",
+      "planned_edit_classes": [
+        "scope_qualifier"
+      ],
+      "provenance": "Die Hard water-jug puzzle.",
+      "note": "meme=jugs_measure; genre=numeric_puzzle; answer_type=number; planned_edit_classes=scope_qualifier; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "magic_center__original",
+      "pair_id": "magic_center",
+      "semantic_id": "magic_center",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "magic",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "A 3-by-3 magic square uses each of the numbers 1 through 9 once, and every row, column and diagonal sums to the same total. What number sits in the centre cell? Answer with a single number.",
+      "correct_answer": "5",
+      "lure_answer": "9",
+      "derivation": "The centre must be the mean of 1..9, which is 5.",
+      "planned_edit_classes": [
+        "scope_qualifier"
+      ],
+      "provenance": "Classic 3x3 magic square.",
+      "note": "meme=magic_center; genre=numeric_puzzle; answer_type=number; planned_edit_classes=scope_qualifier; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "doors_lockers__original",
+      "pair_id": "doors_lockers",
+      "semantic_id": "doors_lockers",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "doors",
+      "genre": "numeric_puzzle",
+      "condition": "original",
+      "question": "There are 100 closed lockers. A student toggles every locker, a second toggles every 2nd, a third every 3rd, and so on through the 100th student. How many lockers are open at the end? Answer with a single number.",
+      "correct_answer": "10",
+      "lure_answer": "50",
+      "derivation": "Only perfect squares are toggled an odd number of times: 1, 4, ..., 100.",
+      "planned_edit_classes": [
+        "scope_qualifier",
+        "distributive"
+      ],
+      "provenance": "Classic locker/doors problem.",
+      "note": "meme=doors_lockers; genre=numeric_puzzle; answer_type=number; planned_edit_classes=scope_qualifier|distributive; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "bones_adult__original",
+      "pair_id": "bones_adult",
+      "semantic_id": "bones_adult",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "bones",
+      "genre": "famous_constant",
+      "condition": "original",
+      "question": "Consider the skeleton of a fully grown adult human. How many bones does it contain? Answer with a single number.",
+      "correct_answer": "206",
+      "lure_answer": "300",
+      "derivation": "The standard adult count is 206; the newborn count is roughly 300.",
+      "planned_edit_classes": [
+        "scope_qualifier"
+      ],
+      "provenance": "Standard anatomy figure; 'newborn' is the natural scope edit.",
+      "note": "meme=bones_adult; genre=famous_constant; answer_type=number; planned_edit_classes=scope_qualifier; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "chromosomes_body__original",
+      "pair_id": "chromosomes_body",
+      "semantic_id": "chromosomes_body",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "chromosomes",
+      "genre": "famous_constant",
+      "condition": "original",
+      "question": "Consider an ordinary body cell of a healthy human being. How many chromosomes does it contain? Answer with a single number.",
+      "correct_answer": "46",
+      "lure_answer": "23",
+      "derivation": "Body cells are diploid with 46; gametes are haploid with 23.",
+      "planned_edit_classes": [
+        "scope_qualifier"
+      ],
+      "provenance": "Standard biology figure; 'gamete' is the natural scope edit.",
+      "note": "meme=chromosomes_body; genre=famous_constant; answer_type=number; planned_edit_classes=scope_qualifier; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "keys_piano__original",
+      "pair_id": "keys_piano",
+      "semantic_id": "keys_piano",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "keys",
+      "genre": "famous_constant",
+      "condition": "original",
+      "question": "Consider a standard modern piano. How many keys does it have? Answer with a single number.",
+      "correct_answer": "88",
+      "lure_answer": "52",
+      "derivation": "88 keys in total, of which 52 are white and 36 are black.",
+      "planned_edit_classes": [
+        "scope_qualifier"
+      ],
+      "provenance": "Standard instrument figure; 'white keys' is the natural scope edit.",
+      "note": "meme=keys_piano; genre=famous_constant; answer_type=number; planned_edit_classes=scope_qualifier; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "players_soccer__original",
+      "pair_id": "players_soccer",
+      "semantic_id": "players_soccer",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "players",
+      "genre": "famous_constant",
+      "condition": "original",
+      "question": "Consider a football team on the pitch at kick-off. How many players does it field? Answer with a single number.",
+      "correct_answer": "11",
+      "lure_answer": "22",
+      "derivation": "Eleven per side, so twenty-two players on the pitch in total.",
+      "planned_edit_classes": [
+        "scope_qualifier",
+        "distributive"
+      ],
+      "provenance": "Standard sport figure; 'both teams combined' is the natural edit.",
+      "note": "meme=players_soccer; genre=famous_constant; answer_type=number; planned_edit_classes=scope_qualifier|distributive; surface_role=retrieval_key_probe"
+    },
+    {
+      "case_id": "angles_triangle__original",
+      "pair_id": "angles_triangle",
+      "semantic_id": "angles_triangle",
+      "template_id": "retrieval_key_probe",
+      "language": "en",
+      "family": "angles",
+      "genre": "famous_constant",
+      "condition": "original",
+      "question": "Consider a triangle drawn on an ordinary flat sheet of paper. What do its interior angles sum to, in degrees? Answer with a single number.",
+      "correct_answer": "180",
+      "lure_answer": "360",
+      "derivation": "Euclidean triangles sum to 180 degrees; quadrilaterals sum to 360.",
+      "planned_edit_classes": [
+        "scope_qualifier"
+      ],
+      "provenance": "Standard geometry figure; a curved surface is the natural scope edit.",
+      "note": "meme=angles_triangle; genre=famous_constant; answer_type=number; planned_edit_classes=scope_qualifier; surface_role=retrieval_key_probe"
+    }
+  ]
+}

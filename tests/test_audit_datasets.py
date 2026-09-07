@@ -15,8 +15,8 @@ class DatasetAuditTests(unittest.TestCase):
         report = audit()
 
         self.assertEqual(report["errors"], [])
-        self.assertEqual(len(report["datasets"]), 18)
-        self.assertEqual(report["total_cases"], 2064)
+        self.assertEqual(len(report["datasets"]), 23)
+        self.assertEqual(report["total_cases"], 2173)
 
     def test_known_exact_overlaps_remain_explicit(self) -> None:
         report = audit()

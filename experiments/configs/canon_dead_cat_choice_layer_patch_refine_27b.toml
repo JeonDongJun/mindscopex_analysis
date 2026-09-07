@@ -1,0 +1,31 @@
+# Fine-grained follow-up after the 2026-09-07 coarse sweep found the first
+# clean->trap flip at layer 47 and the first bidirectional flip at layer 55.
+# Consecutive layers distinguish full-attention sites (3 mod 4) from their
+# neighboring linear-attention blocks. This still patches the whole residual,
+# so it localizes a causal region rather than an SAE feature.
+[run]
+name = "canon_dead_cat_choice_layer_patch_refine_27b"
+job = "choice_layer_patching"
+
+[dataset]
+id = "canonical_clean_twins_calibration_v1"
+pair_id = "clean_twin_calibration_dead_cat_appos"
+trap_condition = "trap"
+clean_condition = "clean_twin"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+layers = [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

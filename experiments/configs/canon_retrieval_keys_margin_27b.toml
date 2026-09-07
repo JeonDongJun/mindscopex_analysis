@@ -1,0 +1,28 @@
+# Protocol-aligned first-branch choice margins for 17 unmodified candidate memes.
+#
+# correct_answer is the meme's famous answer, so a NEGATIVE margin means
+# Qwen3.5-27B retrieves it. The scorer uses the exact thinking-off chat prompt and
+# the first answer branch used by the later trap/clean screen; it does not compare
+# unequal full answer strings.
+[run]
+name = "canon_retrieval_keys_choice_margin_27b"
+job = "crt_choice_margins"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[dataset]
+id = "canonical_retrieval_keys_v1"
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

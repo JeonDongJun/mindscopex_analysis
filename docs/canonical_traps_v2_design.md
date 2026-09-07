@@ -22,6 +22,39 @@ v1을 이 경로에 넣으면 23 → 8 → **0** 이었다. 층화를 고쳐도 
 
 **병목은 총 seed 수가 아니라 발화 수율이다.** 27B 기준 실측 수율은 10/23 = 43%.
 
+### 1.1 천장은 seed가 아니라 밈이다 (2026-09-06)
+
+27B에서 발화하는 10개 seed는 **7개 family**에 몰려 있다 — months 2개, widgets 3개는 같은
+밈의 편집 변형이다. `canonical_clean_twins_*_v1`은 이미 그 7개를 전부 쓰고 있으므로
+**현 세트는 천장에 닿아 있다.** widgets/months에 네 번째 편집을 얹어도 독립 단위는 0개
+늘어난다.
+
+| | 수 |
+|---|---:|
+| 27B 발화 seed | 10 |
+| 그 seed가 속한 family | **7** |
+| clean-twin이 쓰는 semantic seed | 7 (전부) |
+
+따라서 확장 = **새 밈**뿐이다.
+
+### 1.2 개수보다 장르 (2026-09-06)
+
+지금까지 발화한 밈은 하나도 빠짐없이 **숫자형 퍼즐 수수께끼**다. 그 위에서 찾은 feature는
+"암기 답 인출"이 아니라 "이 장르의 인출"에 대한 증거다 — clean-twin 설계가 적어 둔 경고
+(*"같은 family에 몰리면 일반 직관이 아니라 해당 문항군의 인출 신호로 부른다"*)의 장르판이다.
+밈을 20개로 늘려도 전부 같은 장르면 주장 범위는 그대로다.
+
+그래서 probe 세트에 장르 축을 넣고 빌더가 **최소 2개 장르**를 강제한다.
+
+| 장르 | 성격 | 예 |
+|---|---|---|
+| `numeric_puzzle` | 답이 기억된 퍼즐 punchline 숫자 | bat-and-ball 5, snail 28 |
+| `famous_constant` | 퍼즐 구조 없이 기억된 사실 | 성인 뼈 206, 피아노 건반 88 |
+
+두 장르에서 같은 방향이 나오면 "암기 답 인출"이라 부를 근거가 생기고, 한쪽에서만 나오면
+그 사실 자체가 결과다. 교과서 결과(복잡도 등)와 유명 인용구는 답이 정수가 아니라
+binary-choice 채점 계약을 먼저 바꿔야 하므로 이번 세트에서는 제외했다.
+
 ## 2. 규모 산정 — 측정으로 역산 (2026-08-30 갱신)
 
 필요한 seed 수는 검정하려는 효과 크기와 문항당 분산에서 나온다. v1의 분산 추정치는 쓸 수
@@ -105,22 +138,45 @@ v1의 18개 밈은 전부 이 조건을 통과했다(27B 원본 인출률 100%).
 밈 pool을 더 넓혀야 하면 Misguided Attention / Easy Problems에서 **숫자·유사퀴즈형만**
 재수집한다(§7 참조).
 
-## 5. Route 3 — 스크리닝 순서 역전
+## 5. Route 3 — 인출-키 사전 스크리닝 (구현 완료)
 
-v1은 프론티어 자유응답(비싸다) → Qwen 순서였다. 뒤집는다.
+v1은 프론티어 자유응답(비싸다) → Qwen 순서였고, 함정 3표면을 다 쓴 뒤에야 걸렀다. 그래서
+약 40 seed를 써서 10개를 건졌다. 한 단계 더 앞에서 거른다.
+
+발화의 필요조건인 조건 (R) — *원본이 계산 없이 인출되는 밈-답 문제일 것* — 은 **수정하지 않은
+원본 한 문장으로** 판정할 수 있다. 함정 문구를 쓰기 전에.
 
 ```text
-후보 설계 + 사전등록(27B 발화 예측)
+후보 밈 (원본 1문장씩)
    ▼
-27B margin 1차 스크리닝  ← 싸다. 문항당 2회 teacher-forced pass
+27B protocol-aligned first-branch choice margin
+             ← canon_retrieval_keys_margin_27b
+   ▼ (선택적 protocol/직렬화 audit)
+27B 제한생성 (thinking off)  ← 00_canon_retrieval_keys_27b
    ▼
-발화 후보만 27B 제한생성으로 행동 확인 (부호 일치 요구)
+key_alive 인 밈만 함정 3표면 작성 + 사전등록
    ▼
-살아남은 것만 프론티어 자유응답 + critique 오라클
+27B 스크리닝 → 프론티어 자유응답 + critique 오라클
 ```
 
-사전등록의 예측 대상도 프론티어 famous율이 아니라 **27B bg margin**으로 바꾼다. 프론티어
-측정은 일반화 주장을 위해 남기되, 세트 구성의 게이트는 아니다.
+probe는 함정이 아니다. `correct_answer`가 밈의 **유명한 답**이므로
+`margin = logP(lure) - logP(correct)`가 **음수일 때 인출 키가 살아 있다.** 0 이상이면 캐시된
+답이 없다는 뜻이고, 어떤 편집 클래스로도 살릴 수 없다.
+
+주 판정은 `key_alive`(margin ≤ −1 nat) · `key_weak` · `key_dead` · `unmeasured`다. 이 margin은
+실제 제한생성과 같은 thinking-off chat prompt에서 정답과 함정답이 처음 갈리는 token만 비교한다.
+전체 응답 생성은 protocol/직렬화 점검이 필요할 때만 선택적으로 실행한다. 승격된 밈은
+`planned_edit_classes`를 달고 나오므로 작성 단계가 바로 이어진다.
+
+사전등록의 예측 대상도 프론티어 famous율이 아니라 **27B margin**으로 바꾼다. 프론티어 측정은
+일반화 주장을 위해 남기되, 세트 구성의 게이트는 아니다.
+
+**현재 세트:** 17 밈 / 17 family / 2 장르
+(`canonical_retrieval_keys_v1`, `scripts/build_canonical_retrieval_keys_v1.py`).
+빌더가 강제하는 것: family당 밈 1개, `canonical_traps_v1`의 18개 family와 겹치지 않을 것,
+정수 정답, 실제로 발화한 적 있는 편집 클래스만, 장르 2개 이상.
+
+**2026-09-06 실행:** 16/17이 `key_alive`; `sisters_sally`만 −0.612 nat로 `key_weak`.
 
 ## 6. 스키마 변경
 
@@ -151,9 +207,11 @@ family = famous problem 분할 일치, seed마다 bg+focused, family마다 origi
 |---|---|---|
 | **Phase 0** | 파이프라인 수정 — 층화 분할, fp32 head, twin 해석, 빌더 게이트 | **완료** (2026-08-30) |
 | **Phase 0.5** | 재판정 + 문항당 sd 실측 | **완료** — sd 0.352 nat. §14 음성 확정, §15 인과 팔은 layer 선택 결함으로 무효 |
-| **Phase 0.6** | **개입 layer 선택 결함 수정** (v1 §16 안 C: 8개 layer 전부 게이트 + 다중비교 보정), DIM 재실행 | **다음** — 확장 없이 가능, ~13분 |
+| **Phase 0.6** | **개입 layer 선택 결함 수정** (v1 §16 안 C: 8개 layer 전부 게이트 + 다중비교 보정), DIM 재실행 | 확장 없이 가능, ~13분 |
+| **Phase 1a** | 인출-키 probe 17밈 측정 → `key_alive` 밈 선별 | **완료** — 16/17 alive, 1 weak |
+| Phase 1b | 승격된 밈에 함정/clean 작성 + 사전등록 | **완료** — 1차 0/11 family, 미세탐색 0/4 family |
 | Phase 1 | Route 1 회수 반영 — `role` 필드, 통제 pool 명시 | |
-| Phase 2 | Route 2 후보 35개(T1) 설계 · 사전등록 · 27B 스크리닝 | Phase 0.6 결과 후 |
+| Phase 2 | Route 2 후보 설계 · 27B 스크리닝 | |
 | Phase 3 | 살아남은 것만 프론티어 검증, v2 동결 | |
 | Phase 4 | SAE/DIM 본실행 | |
 
@@ -170,6 +228,11 @@ family = famous problem 분할 일치, seed마다 bg+focused, family마다 origi
 | `src/mindscopex_analysis/research.py` | `split_lure_cases`(그룹·층화), `condition_twin_lookup`, `stratum_from_note` |
 | `src/mindscopex_analysis/models.py` | `use_fp32_output_head` — 개입 delta의 해상도 바닥 제거 |
 | `scripts/build_canonical_traps_dataset.py` | `validate_surfaces` 게이트, 27B 라벨 embed |
+| `scripts/build_canonical_retrieval_keys_v1.py` | 인출-키 probe 세트 빌더와 게이트 |
+| `src/mindscopex_analysis/retrieval_key_screening.py` | probe 판정 로직 |
+| `scripts/screen_retrieval_key_candidates.py` | 판정 CLI (JSON + Markdown) |
+| `experiments/configs/canon_retrieval_keys_margin_27b.toml` | probe margin 측정 |
+| `experiments/configs/00_canon_retrieval_keys_27b.toml` | probe 행동 측정 |
 | `experiments/configs/canon_sae_27b_stratified.toml` | §14 재판정 |
 | `experiments/configs/retrieval_dim_27b_stratified.toml` | §15 재판정 |
 | `experiments/suites/canon_readjudicate.toml` | 위 둘을 한 G4 세션에서 순차 실행 |

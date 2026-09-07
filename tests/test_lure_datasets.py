@@ -16,8 +16,13 @@ from mindscopex_analysis import (
 )
 
 _EXPECTED = {
+    "canonical_retrieval_keys_v1": 17,
     "canonical_clean_twins_calibration_v1": 14,
     "canonical_clean_twins_confirmation_v1": 14,
+    "canonical_trap_candidates_calibration_v1": 22,
+    "canonical_trap_candidates_confirmation_v1": 22,
+    "canonical_trap_microsearch_calibration_v1": 24,
+    "canonical_trap_microsearch_confirmation_v1": 24,
     "canonical_traps_v1": 64,
     "crt2": 4,
     "crt_fresh_v1": 30,

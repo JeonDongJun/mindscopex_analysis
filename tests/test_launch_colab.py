@@ -19,3 +19,20 @@ def test_requested_hardware_prefers_gpu_then_tpu_then_cpu() -> None:
 
 def test_choice_margin_job_is_remote_launchable() -> None:
     assert JOB_PATHS["crt_choice_margins"] == "experiments/jobs/crt_choice_margins.py"
+
+
+def test_choice_layer_patching_job_is_remote_launchable() -> None:
+    assert JOB_PATHS["choice_layer_patching"] == "experiments/jobs/choice_layer_patching.py"
+
+
+def test_residual_direction_transfer_job_is_remote_launchable() -> None:
+    assert (
+        JOB_PATHS["residual_direction_transfer"]
+        == "experiments/jobs/residual_direction_transfer.py"
+    )
+
+
+def test_residual_direction_token_controls_job_is_remote_launchable() -> None:
+    assert JOB_PATHS["residual_direction_token_controls"] == (
+        "experiments/jobs/residual_direction_token_controls.py"
+    )

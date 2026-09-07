@@ -62,6 +62,17 @@ class ConstrainedChoiceMargin:
         }
 
 
+@dataclass(frozen=True)
+class ConstrainedChoiceSpec:
+    """Tokenizer-level branches for one correct-vs-lure choice."""
+
+    correct_answer: str
+    lure_answer: str
+    common_prefix_ids: tuple[int, ...]
+    correct_options: tuple[int, ...]
+    lure_options: tuple[int, ...]
+
+
 def _input_device(model: Any) -> torch.device:
     try:
         return model.get_input_embeddings().weight.device
@@ -132,16 +143,11 @@ def _best_branch(logits: torch.Tensor, options: tuple[int, ...]) -> tuple[int, f
     return token_id, float(option_logits[index].detach().float().cpu().item())
 
 
-def constrained_choice_margin(
-    model: Any,
+def constrained_choice_spec(
     tokenizer: Any,
     case: LureCase,
-    *,
-    system_prompt: str = CRT_FINAL_ANSWER_SYSTEM_PROMPT,
-    enable_thinking: bool = False,
-    use_chat_template: bool = True,
-) -> ConstrainedChoiceMargin:
-    """Measure the exact greedy branch used by constrained binary generation."""
+) -> ConstrainedChoiceSpec:
+    """Build the exact tokenizer branches used by constrained generation."""
 
     token_backend = getattr(tokenizer, "tokenizer", tokenizer)
     correct_answer = case.correct_answer.strip()
@@ -160,7 +166,27 @@ def constrained_choice_margin(
     overlap = set(correct_options) & set(lure_options)
     if overlap:
         raise ValueError(f"case {case.case_id!r} has overlapping branch tokens: {sorted(overlap)}")
+    return ConstrainedChoiceSpec(
+        correct_answer=correct_answer,
+        lure_answer=lure_answer,
+        common_prefix_ids=tuple(common_prefix),
+        correct_options=correct_options,
+        lure_options=lure_options,
+    )
 
+
+def prepare_constrained_choice_inputs(
+    tokenizer: Any,
+    case: LureCase,
+    *,
+    device: torch.device,
+    system_prompt: str = CRT_FINAL_ANSWER_SYSTEM_PROMPT,
+    enable_thinking: bool = False,
+    use_chat_template: bool = True,
+) -> tuple[dict[str, torch.Tensor], ConstrainedChoiceSpec, int]:
+    """Prepare model inputs and return the unextended prompt-token count."""
+
+    spec = constrained_choice_spec(tokenizer, case)
     inputs = prepare_qwen_inputs(
         tokenizer,
         case.prompt,
@@ -168,20 +194,30 @@ def constrained_choice_margin(
         enable_thinking=enable_thinking,
         use_chat_template=use_chat_template,
     )
-    device = _input_device(model)
     input_tokens = int(inputs["input_ids"].shape[-1])
-    model_inputs = _extend_inputs(inputs, common_prefix, device)
-    with torch.inference_mode():
-        output = model(**model_inputs, use_cache=False)
-    logits = output.logits[0, -1].float()
-    correct_token, correct_logit = _best_branch(logits, correct_options)
-    lure_token, lure_logit = _best_branch(logits, lure_options)
+    model_inputs = _extend_inputs(inputs, list(spec.common_prefix_ids), device)
+    return model_inputs, spec, input_tokens
+
+
+def constrained_choice_from_logits(
+    case_id: str,
+    spec: ConstrainedChoiceSpec,
+    logits: torch.Tensor,
+    *,
+    input_tokens: int,
+) -> ConstrainedChoiceMargin:
+    """Score one next-token logit vector against a prepared choice spec."""
+
+    if logits.ndim != 1:
+        raise ValueError(f"expected a one-dimensional logit vector, got {tuple(logits.shape)}")
+    correct_token, correct_logit = _best_branch(logits, spec.correct_options)
+    lure_token, lure_logit = _best_branch(logits, spec.lure_options)
     return ConstrainedChoiceMargin(
-        case_id=case.case_id,
-        correct_answer=correct_answer,
-        lure_answer=lure_answer,
-        input_tokens=input_tokens,
-        common_prefix_ids=tuple(common_prefix),
+        case_id=case_id,
+        correct_answer=spec.correct_answer,
+        lure_answer=spec.lure_answer,
+        input_tokens=int(input_tokens),
+        common_prefix_ids=spec.common_prefix_ids,
         correct_branch_token_id=correct_token,
         lure_branch_token_id=lure_token,
         correct_branch_logit=correct_logit,
@@ -189,4 +225,42 @@ def constrained_choice_margin(
     )
 
 
-__all__ = ["ConstrainedChoiceMargin", "constrained_choice_margin"]
+def constrained_choice_margin(
+    model: Any,
+    tokenizer: Any,
+    case: LureCase,
+    *,
+    system_prompt: str = CRT_FINAL_ANSWER_SYSTEM_PROMPT,
+    enable_thinking: bool = False,
+    use_chat_template: bool = True,
+) -> ConstrainedChoiceMargin:
+    """Measure the exact greedy branch used by constrained binary generation."""
+
+    device = _input_device(model)
+    model_inputs, spec, input_tokens = prepare_constrained_choice_inputs(
+        tokenizer,
+        case,
+        device=device,
+        system_prompt=system_prompt,
+        enable_thinking=enable_thinking,
+        use_chat_template=use_chat_template,
+    )
+    with torch.inference_mode():
+        output = model(**model_inputs, use_cache=False)
+    logits = output.logits[0, -1].float()
+    return constrained_choice_from_logits(
+        case.case_id,
+        spec,
+        logits,
+        input_tokens=input_tokens,
+    )
+
+
+__all__ = [
+    "ConstrainedChoiceMargin",
+    "ConstrainedChoiceSpec",
+    "constrained_choice_from_logits",
+    "constrained_choice_margin",
+    "constrained_choice_spec",
+    "prepare_constrained_choice_inputs",
+]

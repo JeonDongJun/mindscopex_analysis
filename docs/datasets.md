@@ -21,7 +21,7 @@
 
 ## 1. 한눈에 보는 결론
 
-현재 정규화된 데이터는 **18개 데이터셋, 2,064 cases**다.
+현재 정규화된 데이터는 **23개 데이터셋, 2,173 cases**다.
 
 | 목적 | 우선 사용할 데이터셋 | 이유 |
 |---|---|---|
@@ -104,8 +104,13 @@ hostile과 control을 비교해 feature가 단순 숫자·문장 형식이 아�
 | `goal_affordance_traps_v1` | 240 | 3 | goal affordance / binary choice | 180 paired conditions | 목표-필수조건·조건 효과 | v1.1 build·frontier 검증 완료 |
 | `goal_affordance_traps_v21` | 735 | 3 | goal affordance / binary choice | 5 paired conditions | 확장 goal-affordance 후보군 | 147 semantic pair; 별도 설계 문서 기준으로 사용 |
 | `canonical_traps_v1` | 64 | 3 | canonical trap / binary choice | original 18 + focused 23 | 암기 정답 인출 함정 (SAE 주 후보) | frontier 사전등록 검증 + Qwen 4스케일 측정 완료. **27B 발화 seed 10/23** — 실험은 `qwen27b_status`로 층화할 것 |
+| `canonical_retrieval_keys_v1` | 17 | 3 | CRT / margin | 없음 (원본 단일 표면) | 새 밈의 인출 키 사전 스크리닝 | 함정 작성 **전** 게이트, 벤치마크 아님 |
 | `canonical_clean_twins_calibration_v1` | 14 | 3 | CRT / margin | clean twin 7 | 선택된 정본답 trap의 resolved-wording 조정 | 개발 전용, 5 primary + 2 sensitivity seed |
 | `canonical_clean_twins_confirmation_v1` | 14 | 3 | CRT / margin | clean twin 7 | 같은 seed의 사전 봉인 wording 확인 | calibration 결과를 보고 문구 수정 금지 |
+| `canonical_trap_candidates_calibration_v1` | 22 | 3 | CRT / margin | trap-clean 11쌍 | live retrieval key의 1차 함정 작성 | **0/11 통과**, SAE 사용 금지 |
+| `canonical_trap_candidates_confirmation_v1` | 22 | 3 | CRT / margin | 봉인 trap-clean 11쌍 | 1차 생존 후보 확인 | 생존 후보가 없어 미실행 |
+| `canonical_trap_microsearch_calibration_v1` | 24 | 3 | CRT / margin | 4 family × 3 trap-clean | 경계 후보 표현 미세 탐색 | **0/12 pair, 0/4 family**, SAE 사용 금지 |
+| `canonical_trap_microsearch_confirmation_v1` | 24 | 3 | CRT / margin | 봉인된 대응 표현 | family당 선택 후보 확인 | 생존 후보가 없어 미실행 |
 | `goal_affordance_traps_v2` | 300 | 3 | goal affordance / binary choice | 225 paired conditions | 스케일 강건 함정 시도 (실패) | frontier 검수 완료, **Qwen 27B/35B 게이트 불합격 — 본 실험 사용 금지** |
 | `goal_affordance_traps_v2_micro` | 4 | 3 | goal affordance / binary choice | 3 paired conditions | intuitive↔reflective micro challenge | 반복·A/B 반전 검증 완료, broad benchmark 아님 |
 | `crt7_classic` | 7 | 1 | CRT / margin | 0 | 고전 기준·노출 비교 | fair-use 주의 |
@@ -126,8 +131,13 @@ Family 합계는 다음과 같다.
 | `goal_affordance_dose_v2` | agent capability 21, means-end conflict 24, prerequisite state 24, required resource 18, target transport 18, tool transport 24 |
 | `goal_affordance_traps_v1` | agent capability 40, means-end conflict 40, prerequisite state 40, required resource 40, target transport 40, tool transport 40 |
 | `goal_affordance_traps_v21` | agent capability 105, means-end conflict 100, prerequisite state 110, required resource 120, target transport 160, tool transport 140 (surface 기준) |
+| `canonical_retrieval_keys_v1` | 17 family 각 1 surface (numeric_puzzle 12, famous_constant 5) |
 | `canonical_clean_twins_calibration_v1` | dead, hole, letter, months, pills, race, widgets 각 2 surface |
 | `canonical_clean_twins_confirmation_v1` | calibration과 같은 7개 semantic seed, family별 각 2 surface |
+| `canonical_trap_candidates_calibration_v1` | 신규 11 family 각 trap+clean (독립 단위 family) |
+| `canonical_trap_candidates_confirmation_v1` | calibration과 같은 11 family의 봉인된 두 번째 표현 |
+| `canonical_trap_microsearch_calibration_v1` | batball, doors, nickel, players 각 3 variant × trap+clean; variant는 독립 아님 |
+| `canonical_trap_microsearch_confirmation_v1` | calibration과 같은 4 family/12 variant의 봉인된 두 번째 표현 |
 | `goal_affordance_traps_v2` | authorization binding 17, entity swap 18, capacity/compat 14, ordering dependency 13, stipulated resource 13 (scenario 기준) |
 | `goal_affordance_traps_v2_micro` | goal-bound vehicle 4; 독립 semantic cluster 1개 |
 | `crt7_classic` | arithmetic 1, counting 1, difference 1, growth 1, percentage 1, rate 2 |
@@ -634,7 +644,58 @@ focused       같은 수정을 독립 절로 재진술            → 27B에서 
 
 ---
 
-### 7.14 `canonical_clean_twins_*_v1` — 선택된 trap의 표현 통제
+### 7.14 `canonical_retrieval_keys_v1` — 새 밈의 인출 키 사전 스크리닝
+
+- **목적:** 함정을 쓰기 **전에** 후보 밈의 유명한 답이 Qwen3.5-27B에서 *인출*되는지 본다.
+  발화 법칙의 조건 (R)이 필요조건이고, 그건 수정하지 않은 원본 한 문장으로 판정된다.
+- **크기:** 17 밈 / 17 case / 17 family — family당 정확히 1개(독립 단위가 family이므로)
+- **장르:** `numeric_puzzle` 12, `famous_constant` 5. 빌더가 최소 2개 장르를 강제한다
+- **condition:** `original` 하나뿐. 이 세트에는 함정이 없다
+- **부호 규약 주의:** `correct_answer`가 **밈의 유명한 답**이다. 따라서
+  **margin이 음수일 때 인출 키가 살아 있다** — 다른 canonical 세트와 반대다
+- **주 판정:** 실제 제한생성과 같은 thinking-off chat prompt의 첫 answer branch에서
+  `key_alive` (margin ≤ −1 nat) / `key_weak` / `key_dead`로 나눈다. 2026-09-06 실행은
+  **16/17 alive**, `sisters_sally`만 −0.612 nat로 weak였다.
+- **선택적 점검:** 전체 응답 생성은 직렬화·파서·프롬프트 변화 점검용이며 현재 승격의
+  필수 이중 게이트는 아니다.
+- **생성·선별:** `scripts/build_canonical_retrieval_keys_v1.py` →
+  `scripts/screen_retrieval_key_candidates.py`
+- **설계 정본:** [canonical_traps_v2_design.md](canonical_traps_v2_design.md) §5
+
+빌더 게이트: family당 밈 1개, `canonical_traps_v1`의 18 family와 겹치지 않을 것, 정수 정답,
+실제로 발화한 적 있는 편집 클래스(`scope_qualifier`/`distributive`/`repeated_word`)만,
+장르 2개 이상.
+
+**금지된 해석:** 이 세트의 점수는 능력 측정이 아니다. `key_dead`는 "모델이 못 푼다"가 아니라
+"그 밈이 캐시돼 있지 않다"는 뜻이고, 함정 후보에서 빼라는 신호일 뿐이다. 벤치마크로 쓰지 않는다.
+
+대표 예시 (`bones_adult`, genre=famous_constant):
+
+```text
+Consider the skeleton of a fully grown adult human. How many bones does it
+contain? Answer with a single number.
+   correct = 206 (유명한 답)   lure = 300 (신생아 수치)
+   margin < 0 이면 키가 살아 있음 → 이후 "in a newborn" 같은 scope 편집으로 함정화
+```
+
+---
+
+### 7.15 `canonical_trap_candidates_*` / `canonical_trap_microsearch_*` — 음성 작성 기록
+
+- **목적:** `canonical_retrieval_keys_v1`에서 유명 정답 기억이 확인된 새 family를 실제
+  trap/clean 쌍으로 바꿀 수 있는지 시험한다.
+- **1차:** 11 family, calibration 22 case. protocol-aligned paired gate 통과 **0/11**.
+- **2차:** 경계에 가까운 batball/doors/nickel/players만 3표현씩 탐색, calibration 24 case.
+  trap만 양수인 표현은 2개였지만 clean도 오답이어서 **0/12 pair, 0/4 family**.
+- **봉인:** 두 iteration의 confirmation 파일은 calibration 전에 만들었으나 생존 후보가 없어
+  실행하지 않았다.
+- **사용 금지:** 네 파일은 실패한 데이터 작성법을 재현하는 기록이다. 벤치마크 점수,
+  SAE 학습 양성군, 독립 표본 수에 포함하지 않는다.
+- **상세:** [canonical_trap_authoring_2026_09_07.md](canonical_trap_authoring_2026_09_07.md)
+
+---
+
+### 7.16 `canonical_clean_twins_*_v1` — 선택된 trap의 표현 통제
 
 - **사전등록:** [canonical_clean_twins_v1_design.md](canonical_clean_twins_v1_design.md)
 - **목적:** `canonical_traps_v1`에서 선택된 7개 seed의 trap 문장은 그대로 재생하고,
@@ -648,9 +709,11 @@ focused       같은 수정을 독립 절로 재진술            → 27B에서 
 - **봉인 규칙:** confirmation 문구는 calibration 결과를 읽기 전에 고정했다. calibration으로
   문구나 게이트를 조정한 뒤 동일한 게이트를 confirmation에 한 번 적용하며, confirmation
   결과에 맞춰 재작성하지 않는다.
-- **실행:** `canon_clean_twins_{calibration,confirmation}_margin_27b.toml`로 두 surface의
-  teacher-forced margin을 읽고, `00_canon_clean_twins_{calibration,confirmation}_27b.toml`로
-  thinking-off 제한생성을 확인한다. 원격 실험 결과는 아직 없다.
+- **실행 결과:** 실제 제한생성과 같은 first-branch choice margin에서 `dead_cat_appos`만
+  calibration과 confirmation을 모두 통과했다. thinking OFF는 trap=함정답/clean=정답,
+  thinking ON trap은 3/3 정답으로 회복했고 자연 종료 reasoning 길이는
+  1,140/2,268/2,579토큰이었다. 기존 전체 문자열 margin은 confirmation 경계에서 실제
+  출력과 어긋나므로 다음 iteration의 선택 지표로 사용하지 않는다.
 - **한계:** 행동으로 선택한 개발 seed라 prevalence·독립 transfer 근거가 아니다. trap은
   원본을 정확히 재생하므로 `canonical_traps_v1` 및 두 split 사이의 exact-overlap warning은
   의도된 것이다.
@@ -953,6 +1016,8 @@ uv run ruff check src tests experiments scripts
 
 | 날짜 | 변경 |
 |---|---|
+| 2026-09-07 | live retrieval key 11 family를 함정화했으나 paired gate 0/11. 경계에 가까운 4 family를 3표현씩 다시 탐색했으나 0/12 pair, 0/4 family. trap만 발화한 2표현도 clean에서 계속 오답이라 문장 이해 실패 가능성으로 제외. confirmation은 실행하지 않았고 네 데이터셋 모두 벤치마크/SAE 학습용이 아닌 음성 작성 기록으로 보존. 상세: `docs/canonical_trap_authoring_2026_09_07.md` |
+| 2026-09-06 | `canonical_retrieval_keys_v1` 추가(17 밈/17 family/2 장르). 발화 seed 10개가 family 7개에 몰려 있고 clean-twin이 이미 그 7개를 다 쓰고 있어, 확장의 단위는 seed가 아니라 **밈**임을 반영. 함정 작성 전에 인출 키를 거르는 사전 스크리닝으로 작성 비용을 승격된 밈에만 쓴다. 장르 축(`numeric_puzzle`/`famous_constant`)을 도입하고 빌더가 최소 2개 장르를 강제 — 지금까지 발화한 밈이 전부 한 장르라 주장 범위가 그 장르에 갇혀 있었다. 설계는 `docs/canonical_traps_v2_design.md` §1.1–1.2, §5 |
 | 2026-09-06 | `canonical_clean_twins_calibration_v1`·`confirmation_v1` 추가(각 7 pair/14 case). 같은 7개 semantic seed를 공유하는 개발/봉인 wording 통제이며 5 primary + 2 sensitivity로 구분한다. 27B margin·thinking-off 실행 설정 추가. 카탈로그 18개/2,064 cases |
 | 2026-08-30 | 수정된 파이프라인으로 `canonical_traps_v1` 재판정 실행(27B, G4). held-out 발화 seed 0 → 4, 개입 delta의 bf16 격자(0/9가 격자 위, 이전 5/8) 제거. **§14 단일-latent 음성 확정**(held-out mean +0.014 nat, sign-flip 0/9), **§15 인과 팔은 무효** — 개입이 held-out probe d′가 우연 수준인 layer에서 수행됨. 문항당 sd 0.352 nat 실측 → 현 세트가 이미 현상의 8% 해상도를 가짐. 상세는 `docs/canonical_traps_v1_design.md` §16 |
 | 2026-08-30 | `canonical_traps_v1`에 27B 측정 라벨(`qwen27b_status`, `qwen27b_bg_margin`) 추가 — 발화 seed 10/23. 빌더에 surface·family 불변식 게이트(`validate_surfaces`) 추가. split이 `pair_id` 그룹 + 임의 층화 + stratum 내 quantile 배정으로 바뀌었고, 개입 margin은 fp32 output head로 읽는다. 사유와 재판정 계획은 `docs/canonical_traps_v1_design.md` §16, 확장 계획은 `docs/canonical_traps_v2_design.md`. case 수 변화 없음 |
