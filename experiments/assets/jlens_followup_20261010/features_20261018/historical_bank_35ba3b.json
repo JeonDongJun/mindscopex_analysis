@@ -1,0 +1,119 @@
+{
+  "model_id": "Qwen/Qwen3.5-35B-A3B",
+  "model_revision": "59d61f3ce65a6d9863b86d2e96597125219dc754",
+  "bank_path": "experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_35ba3b.pt",
+  "bank_sha256": "a92ce095c467196b83f6db8b9ba58ba2d448d28bc95e387ceffc623ededbc04c",
+  "directions": [
+    {
+      "layer": 19,
+      "families": [
+        "overtaken_runner_target",
+        "remaining_debt_target"
+      ],
+      "fit_pair_ids": [
+        "jlens_followup_development_20261010_r02::overtaken_runner_target::s01",
+        "jlens_followup_development_20261010_r02::remaining_debt_target::s01"
+      ],
+      "fit_scope": "matched_historical_inputs_structural_contrast_other_model",
+      "candidate_id": "frozen_L19",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "direction_sha256": "03620ca065abb261ca4827a7fc450fd8aa4e3a4b1b0fa0b344d27fbb5a8ae5de",
+      "direction_l2": 0.5339268445968628
+    },
+    {
+      "layer": 29,
+      "families": [
+        "overtaken_runner_target",
+        "remaining_debt_target"
+      ],
+      "fit_pair_ids": [
+        "jlens_followup_development_20261010_r02::overtaken_runner_target::s01",
+        "jlens_followup_development_20261010_r02::remaining_debt_target::s01"
+      ],
+      "fit_scope": "matched_historical_inputs_structural_contrast_other_model",
+      "candidate_id": "frozen_L29",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "direction_sha256": "50117f22df0fa9a90d92713cbc27c7265553891eeda15985fbdb5f8676758560",
+      "direction_l2": 1.2359957695007324
+    },
+    {
+      "layer": 39,
+      "families": [
+        "overtaken_runner_target",
+        "remaining_debt_target"
+      ],
+      "fit_pair_ids": [
+        "jlens_followup_development_20261010_r02::overtaken_runner_target::s01",
+        "jlens_followup_development_20261010_r02::remaining_debt_target::s01"
+      ],
+      "fit_scope": "matched_historical_inputs_structural_contrast_other_model",
+      "candidate_id": "frozen_L39",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.float32",
+      "direction_sha256": "18c7717568600bf64e94f55d286d0252b4145f40a75e87c3f6aab84722714829",
+      "direction_l2": 4.1063737869262695
+    }
+  ],
+  "source_provenance": {
+    "source_run_dir": "results/runs/20261010-155025_research_20261010_jfollow_r02_clean_screen_35ba3b",
+    "source_archive_sha256": "f0d668fca8d18fcbbdb97efa02dc0d16c6b560fabf400977564d270b2d6a9d46",
+    "source_followup_sha256": "a7da4458e0f47821d91bbae7e3331369e876852490c6df437b26a05d42d60ef7",
+    "captured_states_sha256": "d36b8d151acc8d95f346f22835b5a8f2721c53d51b946abcfead46b4e09118d3",
+    "reference_9B_direction_run": "results/runs/20261017-125839_research_20261017_jfollow_r02_direction_transfer_9b",
+    "reference_9B_direction_archive_sha256": "912c43feab168eab82794b04df6993f81176c461c832012dcc59041d440880ab",
+    "source_pairs": [
+      {
+        "pair_id": "jlens_followup_development_20261010_r02::overtaken_runner_target::s01",
+        "family": "overtaken_runner_target",
+        "trap": "jlens_followup_development_20261010_r02::overtaken_runner_target::s01::original",
+        "clean": "jlens_followup_development_20261010_r02::overtaken_runner_target::s01::explicit_referent",
+        "clean_style": "explicit_referent",
+        "error_stratum": "OTHER",
+        "primary_type": "role",
+        "selection_scope": "DISC_exploratory_behavior_selection_not_final_evaluation",
+        "clean_selection_rule": "prespecified_style_preference_among_correct_clean_twins",
+        "completed_ON_solvability_verified": true,
+        "own_trap_label": "lure",
+        "own_clean_label": "correct"
+      },
+      {
+        "pair_id": "jlens_followup_development_20261010_r02::remaining_debt_target::s01",
+        "family": "remaining_debt_target",
+        "trap": "jlens_followup_development_20261010_r02::remaining_debt_target::s01::original",
+        "clean": "jlens_followup_development_20261010_r02::remaining_debt_target::s01::separated_facts",
+        "clean_style": "separated_facts",
+        "error_stratum": "designated_lure",
+        "primary_type": "role",
+        "selection_scope": "DISC_exploratory_behavior_selection_not_final_evaluation",
+        "clean_selection_rule": "prespecified_style_preference_among_correct_clean_twins",
+        "completed_ON_solvability_verified": true,
+        "own_trap_label": "correct",
+        "own_clean_label": "correct"
+      }
+    ],
+    "frozen_before_current_CONFIRM_generation": true,
+    "own_completed_ON_required_for_matched_other_model_contrast": false,
+    "model_reexecuted": false
+  },
+  "expected_initial_weight_snapshot": {
+    "non_head_weights_sha256": "cd9896c99d8091da78e116e6d674358baf93dc57fa85200a35f3ca2c8584e895",
+    "non_head_parameter_elements": 34598622576,
+    "head_weight_sha256": "1180bbb1ac42690df677cd52c07f1a69c655cffe2e4e81dd6ff2ac24e1d76f31",
+    "head_bias_sha256": null,
+    "head_weight_as_bf16_sha256": "1180bbb1ac42690df677cd52c07f1a69c655cffe2e4e81dd6ff2ac24e1d76f31",
+    "head_bias_as_bf16_sha256": null,
+    "head_dtype": "torch.bfloat16",
+    "head_shape": [
+      248320,
+      2048
+    ]
+  }
+}

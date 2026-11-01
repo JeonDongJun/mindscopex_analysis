@@ -3,3 +3,53 @@
 *.zpln filter=nbstripout
 *.ipynb diff=ipynb
 experiments/*.sh text eol=lf
+
+# Scientific protocols hash raw file bytes. Preserve their frozen LF sources
+# and assets across Windows/Linux checkouts instead of applying core.autocrlf.
+experiments/assets/jlens_followup_20261010/factorial_mechanism_20261031/c00/cohort.json -text
+experiments/assets/jlens_followup_20261010/factorial_mechanism_20261031/policies/6f3d80d92bd2df0aec71.json -text
+experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_27b.json -text
+experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_27b.pt -text
+experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_2b.json -text
+experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_2b.pt -text
+experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_35ba3b.json -text
+experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_35ba3b.pt -text
+experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_9b.json -text
+experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_9b.pt -text
+experiments/assets/multisize_sae_manifest_20261008.json -text
+experiments/assets/targeted_27b_sae_layer_manifest_20261007.json -text
+experiments/assets/targeted_qwen35_model_manifest_20261007.json -text
+experiments/configs/research_20261031_factorial_c00_mechanism_confirmation_35ba3b.toml -text
+experiments/configs/research_20261031_factorial_c00_mechanism_discovery_27b.toml -text
+experiments/configs/research_20261031_factorial_c00_mechanism_discovery_2b.toml -text
+experiments/configs/research_20261031_factorial_c00_mechanism_discovery_9b.toml -text
+experiments/jobs/cohort_reasoning_behavior.py -text
+experiments/jobs/free_generation_layer_patching.py -text
+experiments/jobs/free_generation_sae_falsification.py -text
+experiments/jobs/greedy_counterfactual_behavior.py -text
+experiments/jobs/greedy_prompt_budget_cross.py -text
+experiments/jobs/greedy_structural_numeric_screen.py -text
+experiments/jobs/greedy_structural_numeric_screen_v2.py -text
+experiments/jobs/jlens_followup_20261010.py -text
+experiments/jobs/jlens_generalization_20261010.py -text
+experiments/jobs/jlens_generalization_final_20261010.py -text
+experiments/jobs/jlens_generalization_v2_20261010.py -text
+experiments/jobs/lure_feature_iteration_v1.py -text
+experiments/jobs/lure_mechanism_factorial_v3_20261031.py -text
+experiments/jobs/lure_mechanism_factorial_v4_20261101.py -text
+experiments/jobs/lure_mechanism_search_v2_20261024.py -text
+experiments/jobs/sae_domain_transfer_preflight.py -text
+experiments/jobs/sae_output_sensitivity.py -text
+experiments/jobs/sae_precision_bridge.py -text
+experiments/jobs/sae_type_intervention.py -text
+experiments/jobs/targeted_multimodel_behavior_v2.py -text
+experiments/runners/overnight_research.py -text
+scripts/build_greedy_type_screen_20261006.py -text
+scripts/prepare_factorial_mechanism_dataset_20261031.py -text
+scripts/prepare_feature_iteration_dataset.py -text
+scripts/prepare_weekend_mechanism_dataset_20261024.py -text
+src/mindscopex_analysis/generation_patching.py -text
+src/mindscopex_analysis/native_local_jacobian.py -text
+src/mindscopex_analysis/qwen_scope_official.py -text
+# This older helper was pinned with CRLF bytes; its Git blob stays normalized.
+src/mindscopex_analysis/qwen_scope.py text eol=crlf

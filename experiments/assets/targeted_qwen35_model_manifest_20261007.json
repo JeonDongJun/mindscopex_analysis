@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "authority": "HuggingFace_official_public_repository_metadata",
+  "fetched_at_utc": "2026-10-06T14:38:40.850915+00:00",
+  "models": {
+    "Qwen/Qwen3.5-2B": {
+      "id": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "config_sha256": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+      "model_type": "qwen3_5",
+      "hidden_size": 2048,
+      "num_hidden_layers": 24,
+      "shards": [
+        {
+          "path": "model.safetensors-00001-of-00001.safetensors",
+          "size": 4548221488,
+          "sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1"
+        }
+      ],
+      "primary_source": "https://huggingface.co/api/models/Qwen/Qwen3.5-2B?blobs=true"
+    },
+    "Qwen/Qwen3.5-9B": {
+      "id": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "config_sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "model_type": "qwen3_5",
+      "hidden_size": 4096,
+      "num_hidden_layers": 32,
+      "shards": [
+        {
+          "path": "model.safetensors-00001-of-00004.safetensors",
+          "size": 5276436216,
+          "sha256": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e"
+        },
+        {
+          "path": "model.safetensors-00002-of-00004.safetensors",
+          "size": 5335161512,
+          "sha256": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330"
+        },
+        {
+          "path": "model.safetensors-00003-of-00004.safetensors",
+          "size": 5368717440,
+          "sha256": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec"
+        },
+        {
+          "path": "model.safetensors-00004-of-00004.safetensors",
+          "size": 3325995712,
+          "sha256": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+        }
+      ],
+      "primary_source": "https://huggingface.co/api/models/Qwen/Qwen3.5-9B?blobs=true"
+    },
+    "Qwen/Qwen3.5-27B": {
+      "id": "Qwen/Qwen3.5-27B",
+      "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+      "config_sha256": "f8d190c5b89c1521220f935d2567a587d6e291ed69066a45a106560b05a2174c",
+      "model_type": "qwen3_5",
+      "hidden_size": 5120,
+      "num_hidden_layers": 64,
+      "shards": [
+        {
+          "path": "model.safetensors-00001-of-00011.safetensors",
+          "size": 5263851872,
+          "sha256": "9019228d172c87d5603266c2d56672d119e838facffa164de803a1ebf0d716d2"
+        },
+        {
+          "path": "model.safetensors-00002-of-00011.safetensors",
+          "size": 5347741440,
+          "sha256": "890ef00c920b01c1c02755088c8d8ca5cdd6a1faa2a9a729eecd00857648b411"
+        },
+        {
+          "path": "model.safetensors-00003-of-00011.safetensors",
+          "size": 5347741504,
+          "sha256": "8aca03689ad0717fb91455809a6670eecca818bea8c0b6bd3a591a8807cc3223"
+        },
+        {
+          "path": "model.safetensors-00004-of-00011.safetensors",
+          "size": 5347741504,
+          "sha256": "20f539430c60fa611b3522b8408749a080b63f1fe034e551a6539ef864ca079a"
+        },
+        {
+          "path": "model.safetensors-00005-of-00011.safetensors",
+          "size": 5347741504,
+          "sha256": "57a0c074c654f05fc2d6b5112eeec387ac04986e928e42f502993e69aa03a49d"
+        },
+        {
+          "path": "model.safetensors-00006-of-00011.safetensors",
+          "size": 5347741504,
+          "sha256": "cfa4e6fbfc600854ef6c8e5465d0a1e43832a64b5e539f1e880333e3b1086703"
+        },
+        {
+          "path": "model.safetensors-00007-of-00011.safetensors",
+          "size": 5347741496,
+          "sha256": "d426963325b2319cb9e1442bc8b89b9a7748a8f7a907aa4041c11531cda6b014"
+        },
+        {
+          "path": "model.safetensors-00008-of-00011.safetensors",
+          "size": 5368714128,
+          "sha256": "fe60dbb9d25354c4eb2a9a59d9b1afd07741c8bebab5870f5eea6eadb4cf9a06"
+        },
+        {
+          "path": "model.safetensors-00009-of-00011.safetensors",
+          "size": 5347745520,
+          "sha256": "71a153d882242734a1fc7e000734727f00f6ec8ca70b044f5e44fcf97736ef8f"
+        },
+        {
+          "path": "model.safetensors-00010-of-00011.safetensors",
+          "size": 5347749200,
+          "sha256": "146745698b9f21940e2982beb1816a0eef3b80d77ab9cd884695b9a08c2697eb"
+        },
+        {
+          "path": "model.safetensors-00011-of-00011.safetensors",
+          "size": 2148512760,
+          "sha256": "d947ce7483c4109b55039f1359f4494d22390cf123568100abd89816802f097d"
+        }
+      ],
+      "primary_source": "https://huggingface.co/api/models/Qwen/Qwen3.5-27B?blobs=true"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+      "id": "Qwen/Qwen3.5-35B-A3B",
+      "revision": "59d61f3ce65a6d9863b86d2e96597125219dc754",
+      "config_sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944",
+      "model_type": "qwen3_5_moe",
+      "hidden_size": 2048,
+      "num_hidden_layers": 40,
+      "shards": [
+        {
+          "path": "model.safetensors-00001-of-00014.safetensors",
+          "size": 5368709816,
+          "sha256": "1b9f16fdae2411c0c50dbc7a5dacaebd033b28f3fd083e708f53cda3420e7247"
+        },
+        {
+          "path": "model.safetensors-00002-of-00014.safetensors",
+          "size": 5368709808,
+          "sha256": "79f06bc069d273b37ae7e1ef21eb24d8641ac74227b6139b00af55addf27e9ee"
+        },
+        {
+          "path": "model.safetensors-00003-of-00014.safetensors",
+          "size": 5368709808,
+          "sha256": "2cb56343806fd845eb2ca3ff5c46b1de409e05dc09d03edb86f7fb2d752b4f3d"
+        },
+        {
+          "path": "model.safetensors-00004-of-00014.safetensors",
+          "size": 5368709816,
+          "sha256": "39a39c799e52db2ca3d6123dad077b7dbfff3dbad4bcc9cbf66502db7be650a3"
+        },
+        {
+          "path": "model.safetensors-00005-of-00014.safetensors",
+          "size": 5368709816,
+          "sha256": "1a3b31ebb04bffa60d0ad5d9f2973d476d88959bb842ce003f068a6a9c5d4776"
+        },
+        {
+          "path": "model.safetensors-00006-of-00014.safetensors",
+          "size": 5368709816,
+          "sha256": "af5f17d292df6b200ee928d7dac30a66eab3e8f6d5d88a84fe1d27859d4a64fe"
+        },
+        {
+          "path": "model.safetensors-00007-of-00014.safetensors",
+          "size": 5368709808,
+          "sha256": "52885dbecd4e8e2e52e6cd50a1693a640ce622f219c35bf317aad89f72d956fc"
+        },
+        {
+          "path": "model.safetensors-00008-of-00014.safetensors",
+          "size": 5368709808,
+          "sha256": "43f232ba029dc4ca5ad994e38913c6ff74f110198e005ee2f35e42f9ce438cb3"
+        },
+        {
+          "path": "model.safetensors-00009-of-00014.safetensors",
+          "size": 5255463936,
+          "sha256": "8fa6a375dd539822b19ad18ad002f8acedd4920ff770bc284cfb428a213c9f17"
+        },
+        {
+          "path": "model.safetensors-00010-of-00014.safetensors",
+          "size": 5368710456,
+          "sha256": "d89e80aaf84c0b8a442162fc97c38fe7ce85d11ae728f67aa449350da86f8212"
+        },
+        {
+          "path": "model.safetensors-00011-of-00014.safetensors",
+          "size": 5368710464,
+          "sha256": "5b774025e5ed974256ce40498bfe4e1ad9ae8a4f13f9e9145666d24ea7404cae"
+        },
+        {
+          "path": "model.safetensors-00012-of-00014.safetensors",
+          "size": 5368710456,
+          "sha256": "d0f0bd7a5f09e6e05aee9a6ef5ba97fe678b0e19b891a81969682b0bdc9bb5c7"
+        },
+        {
+          "path": "model.safetensors-00013-of-00014.safetensors",
+          "size": 5367839544,
+          "sha256": "da8cc27a2a99eeba5674bfef03c80b3c4f08edfd839ad319a7702fcaedfd874f"
+        },
+        {
+          "path": "model.safetensors-00014-of-00014.safetensors",
+          "size": 2224764664,
+          "sha256": "d5e08a7dd670d7ef8da38e7af29cb8cdf42ecded5dfb2d9fcaf06cae79dfaa41"
+        }
+      ],
+      "primary_source": "https://huggingface.co/api/models/Qwen/Qwen3.5-35B-A3B?blobs=true"
+    }
+  },
+  "limitation": "Metadata freezes official snapshot byte identities, not native consumed-file attestation."
+}
