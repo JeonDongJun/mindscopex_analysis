@@ -1,5 +1,7 @@
 # MindScopeX Analysis
 
+**EMNLP 2027**  [연구 인수인계와 논문 후보 결과](docs/emnlp2027_handoff.md) | [실험 우선순위와 평가 절차](docs/emnlp2027_protocol.md) | [2B 재현 명령](docs/ct_or_reproduction.md#donor-2b)
+
 **CT-OR 실험 시작**  [새 환경 설치와 실행](docs/ct_or_reproduction.md) | [주요 실험 결과와 해석](docs/ct_or_results.md) | [Unified v0.5 데이터 구성](experiments/assets/ct_or_clear_unified_v050_20261128/README.md)
 
 현재 재실행 기준은 CT-OR Clear Unified v0.5.0-dev입니다. 아래 Frontier-Observed는 별도 선별판입니다.
