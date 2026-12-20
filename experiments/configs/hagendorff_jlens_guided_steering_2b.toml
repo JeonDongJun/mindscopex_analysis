@@ -1,0 +1,47 @@
+# Causal follow-up to the 2B Hagendorff J-lens pilot. Alpha is selected only
+# on the original 15 fit pairs and tested on the disjoint 30 evaluation pairs.
+[run]
+name = "hagendorff_jlens_guided_steering_2b"
+job = "jlens_guided_steering"
+
+[model]
+ids = ["Qwen/Qwen3.5-2B"]
+dtype = "auto"
+device_map = "auto"
+
+[dataset]
+id = "hagendorff_crt"
+families = ["crt_difference", "crt_rate", "crt_growth"]
+fit_per_family = 5
+eval_per_family = 10
+split_seed = 42
+
+[prompt]
+enable_thinking = false
+
+[localization]
+layer = 11
+position = -6
+
+[intervention]
+alphas = [0.25, 0.5, 1.0, 2.0, 4.0]
+random_draws = 10
+seed = 20260914
+max_control_accuracy_drop = 0.05
+
+[transfer_dataset]
+id = "crt_fresh_v2"
+per_family = 10
+seed = 31415
+
+[free_generation]
+enabled = true
+max_new_tokens = 64
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

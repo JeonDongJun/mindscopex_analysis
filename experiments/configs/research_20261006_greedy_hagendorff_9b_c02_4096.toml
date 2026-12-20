@@ -1,0 +1,32 @@
+# New greedy experiment. Earlier sampled runs are preserved.
+[run]
+name = "research_20261006_greedy_hagendorff_9b_c02_4096"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+case_ids = ["hagendorff_crt_difference_026", "hagendorff_crt_difference_027", "hagendorff_crt_difference_028", "hagendorff_crt_difference_029", "hagendorff_crt_difference_030", "hagendorff_crt_difference_031", "hagendorff_crt_difference_032", "hagendorff_crt_difference_033", "hagendorff_crt_difference_034", "hagendorff_crt_difference_035", "hagendorff_crt_difference_036", "hagendorff_crt_difference_037", "hagendorff_crt_difference_038", "hagendorff_crt_difference_039", "hagendorff_crt_difference_040", "hagendorff_crt_difference_041", "hagendorff_crt_difference_042", "hagendorff_crt_difference_043", "hagendorff_crt_difference_044", "hagendorff_crt_difference_045", "hagendorff_crt_difference_046", "hagendorff_crt_difference_047", "hagendorff_crt_difference_048", "hagendorff_crt_difference_049", "hagendorff_crt_difference_050"]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [false, true]
+output_mode = "free"
+max_new_tokens = 4096
+max_retries = 0
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

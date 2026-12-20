@@ -6,6 +6,7 @@ import json
 from typing import Any
 
 QWEN35_TRANSFORMERS_REVISION = "b70d02fc724d04c916832ca4ead03ff05e8fb1ee"
+JLENS_REVISION = "581d398613e5602a5af361e1c34d3a92ea82ba8e"
 
 
 def render_bootstrap(payload: dict[str, Any]) -> str:
@@ -14,6 +15,7 @@ def render_bootstrap(payload: dict[str, Any]) -> str:
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import shutil
 import subprocess
@@ -22,6 +24,7 @@ from pathlib import Path
 
 PAYLOAD = json.loads(r"""{serialized}""")
 QWEN35_TRANSFORMERS_REVISION = "{QWEN35_TRANSFORMERS_REVISION}"
+JLENS_REVISION = "{JLENS_REVISION}"
 
 
 def run(cmd, *, cwd=None):
@@ -94,6 +97,21 @@ def ensure_dependencies(repo_dir):
             "pillow",
         ])
     run([sys.executable, "-m", "pip", "install", "-q", "-e", "."], cwd=repo_dir)
+    if PAYLOAD.get("job") in (
+        "jacobian_lens_crt", "jlens_taxonomy_transfer", "jlens_direct_steering",
+        "jlens_dataset_sweep", "jlens_token_map",
+    ):
+        # Keep the model-compatible Transformers revision installed above.
+        # jlens itself is pinned to Anthropic's public reference release.
+        run([
+            sys.executable,
+            "-m",
+            "pip",
+            "install",
+            "-q",
+            "--no-deps",
+            "git+https://github.com/anthropics/jacobian-lens.git@" + JLENS_REVISION,
+        ])
 
 
 def main():
@@ -118,6 +136,32 @@ def main():
         job_log,
     )
 
+    def artifact_sha256(path):
+        digest = hashlib.sha256()
+        with path.open("rb") as stream:
+            for block in iter(lambda: stream.read(1048576), b""):
+                digest.update(block)
+        return digest.hexdigest()
+
+    # Record exact paths, lengths and digests before archiving. This contains
+    # artifact metadata only, never environment variables or credentials.
+    artifact_manifest = {{
+        "schema_version": 1, "run_name": PAYLOAD["run_name"], "job": PAYLOAD["job"],
+        "job_returncode": returncode, "remote_run_dir": str(run_dir.resolve()),
+        "files": [
+            {{"name": path.relative_to(run_dir).as_posix(), "size": path.stat().st_size,
+              "sha256": artifact_sha256(path)}}
+            for path in sorted(run_dir.rglob("*"))
+            if path.is_file() and not path.is_symlink() and path.name != "artifact_manifest.json"
+        ],
+    }}
+    manifest_path = run_dir / "artifact_manifest.json"
+    manifest_path.write_text(json.dumps(artifact_manifest, indent=2), encoding="utf-8")
+    print(
+        f"REMOTE_ARTIFACT_MANIFEST={{manifest_path}} files={{len(artifact_manifest['files'])}}",
+        flush=True,
+    )
+
     # Always archive whatever exists (incl. job.log) so partial artifacts and the
     # captured stdout/stderr survive even when the job crashed or OOM-ed.
     archive_base = output_root / PAYLOAD["run_name"]
@@ -126,14 +170,17 @@ def main():
     archive_path = Path(shutil.make_archive(str(archive_base), "zip", str(run_dir)))
     fallback_path = Path("/content") / f"{{PAYLOAD['run_name']}}_artifacts.zip"
     shutil.copy2(archive_path, fallback_path)
+    archive_digest = artifact_sha256(archive_path)
+    if artifact_sha256(fallback_path) != archive_digest:
+        raise RuntimeError("artifact fallback copy checksum mismatch")
     print(
         f"REMOTE_ARTIFACT_ZIP={{archive_path}} "
-        f"size={{archive_path.stat().st_size}}",
+        f"size={{archive_path.stat().st_size}} sha256={{archive_digest}}",
         flush=True,
     )
     print(
         f"REMOTE_ARTIFACT_FALLBACK={{fallback_path}} "
-        f"size={{fallback_path.stat().st_size}}",
+        f"size={{fallback_path.stat().st_size}} sha256={{archive_digest}}",
         flush=True,
     )
     if returncode != 0:

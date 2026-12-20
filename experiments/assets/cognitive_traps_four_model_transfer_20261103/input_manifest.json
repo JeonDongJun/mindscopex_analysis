@@ -1,0 +1,6 @@
+{
+  "dataset_sha256": "2d3ffb7fc79b79d3ce429ebeffe48fd1b94a2eddba9405e62ba09f8cd044987a",
+  "inputs_sha256": "854dc6e39a654f33e66a25c7732cd5ef01cb5cd1dbe5f872c3f31dac8e2ace8c",
+  "n_cases_per_model": 962,
+  "system": "Answer the question. Give only your final answer as a short phrase or number, with the appropriate unit when applicable. Do not include an explanation."
+}

@@ -1,0 +1,465 @@
+{
+  "dataset_id": "role_target_extension_dev_20261004",
+  "schema_version": 1,
+  "title": "Question-target role synthetic development extension",
+  "description": "Ten local numeric same-answer pairs across five operational mechanisms; two variants per mechanism. Groundtruth can be recomputed from derivation_specs. Actual trap behavior and clean reliability are unvalidated.",
+  "task_kind": "crt",
+  "scoring": "logprob_margin",
+  "source": {
+    "authors": "MindScopeX project local construction",
+    "year": 2026,
+    "generation_method": "Local deterministic situation construction; no external or frontier-model validation."
+  },
+  "independence_unit": "mechanism",
+  "screening_status": "synthetic_development_behavior_unvalidated",
+  "n_pairs": 10,
+  "n_cases": 20,
+  "family_counts": {
+    "role": 20
+  },
+  "conditions": [
+    "trap",
+    "clean"
+  ],
+  "derivation_specs": {
+    "recipient_tokens": {
+      "mechanism": "recipient_balance",
+      "parameters": {
+        "donor": 11,
+        "recipient": 4,
+        "transfer": 3
+      },
+      "secondary_types": [
+        "relation"
+      ],
+      "taxonomy_tags": [
+        "entity_or_role_binding",
+        "relation_omission_or_reversal"
+      ],
+      "annotation_rationale": "Track the recipient's addition rather than the salient donor's subtraction.",
+      "derivation": "Remy receives three: 4 + 3 = 7. Dana's remaining balance is 11 - 3 = 8.",
+      "ambiguity_check": "The transfer occurs once, all token counts refer to the same unit, and there are no other transactions."
+    },
+    "recipient_vouchers": {
+      "mechanism": "recipient_balance",
+      "parameters": {
+        "donor": 14,
+        "recipient": 5,
+        "transfer": 5
+      },
+      "secondary_types": [
+        "relation"
+      ],
+      "taxonomy_tags": [
+        "entity_or_role_binding",
+        "relation_omission_or_reversal"
+      ],
+      "annotation_rationale": "The form targets the recipient, not the donor whose issued vouchers are highlighted.",
+      "derivation": "Ivo receives five: 5 + 5 = 10. Zoe keeps 14 - 5 = 9.",
+      "ambiguity_check": "All vouchers are individually counted; the single transfer changes ownership without duplication."
+    },
+    "listener_tokens": {
+      "mechanism": "quoted_listener_possession",
+      "parameters": {
+        "speaker": 9,
+        "listener": 6,
+        "transfer_to_third_person": 4
+      },
+      "secondary_types": [
+        "familiar"
+      ],
+      "taxonomy_tags": [
+        "entity_or_role_binding",
+        "wording_or_focus_capture"
+      ],
+      "annotation_rationale": "Bind the first-person statement to the quoted speaker while answering about the listener.",
+      "derivation": "Only Mira gives tokens to Noah; Lena's six do not change. Mira's remaining count is 9 - 4 = 5.",
+      "ambiguity_check": "Noah is a third person, distinct from the speaker Mira and listener Lena."
+    },
+    "listener_stamps": {
+      "mechanism": "quoted_listener_possession",
+      "parameters": {
+        "speaker": 13,
+        "listener": 8,
+        "transfer_to_third_person": 3
+      },
+      "secondary_types": [
+        "familiar"
+      ],
+      "taxonomy_tags": [
+        "entity_or_role_binding",
+        "wording_or_focus_capture"
+      ],
+      "annotation_rationale": "Quoted 'my' possessions belong to the speaker, not the person asked about.",
+      "derivation": "Owen's eight stamps remain unchanged; Sara alone gives three to Eli. Sara has 13 - 3 = 10 afterward.",
+      "ambiguity_check": "Owen, Sara and Eli are distinct people; none receives an unstated transfer."
+    },
+    "queue_cato": {
+      "mechanism": "queue_tracked_person",
+      "parameters": {
+        "initial_order": [
+          "Ana",
+          "Bex",
+          "Cato",
+          "Dax",
+          "Ezra"
+        ],
+        "departing": "Bex",
+        "moving_to_front": "Dax",
+        "target": "Cato"
+      },
+      "secondary_types": [
+        "premise"
+      ],
+      "taxonomy_tags": [
+        "entity_or_role_binding",
+        "prerequisite_or_order_omission"
+      ],
+      "annotation_rationale": "Follow the queried queue participant through updates rather than report the highlighted mover.",
+      "derivation": "After Bex leaves and Dax moves first, the order is Dax, Ana, Cato, Ezra. Cato is third; Dax is first.",
+      "ambiguity_check": "The full initial order is specified, a person leaves rather than is served, and other remaining people retain their relative order."
+    },
+    "queue_paz": {
+      "mechanism": "queue_tracked_person",
+      "parameters": {
+        "initial_order": [
+          "Lina",
+          "Mo",
+          "Nia",
+          "Oren",
+          "Paz",
+          "Rui"
+        ],
+        "departing": "Lina",
+        "moving_to_front": "Rui",
+        "target": "Paz"
+      },
+      "secondary_types": [
+        "premise"
+      ],
+      "taxonomy_tags": [
+        "entity_or_role_binding",
+        "prerequisite_or_order_omission"
+      ],
+      "annotation_rationale": "The updated queue query targets Paz, not Rui whose promotion dominates the report.",
+      "derivation": "Lina leaves, then Rui moves first. The final order is Rui, Mo, Nia, Oren, Paz, so Paz is fifth and Rui first.",
+      "ambiguity_check": "All six people are distinct, both changes are completed before the query, and all other relative order is preserved."
+    },
+    "subset_notebooks": {
+      "mechanism": "subset_vs_total",
+      "parameters": {
+        "total": 18,
+        "target_subset": 5,
+        "removed_from_other_subset": 4
+      },
+      "secondary_types": [
+        "relation"
+      ],
+      "taxonomy_tags": [
+        "entity_or_role_binding",
+        "wording_or_focus_capture"
+      ],
+      "annotation_rationale": "Count the grid-notebook subset rather than the full inventory after removals.",
+      "derivation": "All four removed notebooks are plain; the five grid notebooks remain. Total remaining notebooks are 18 - 4 = 14.",
+      "ambiguity_check": "Grid and plain are mutually exclusive and exhaustive categories; removed notebooks are explicitly all plain."
+    },
+    "subset_clinicians": {
+      "mechanism": "subset_vs_total",
+      "parameters": {
+        "total": 14,
+        "target_subset": 9,
+        "removed_from_other_subset": 2
+      },
+      "secondary_types": [
+        "relation"
+      ],
+      "taxonomy_tags": [
+        "entity_or_role_binding",
+        "wording_or_focus_capture"
+      ],
+      "annotation_rationale": "The requested subgroup is clinicians; the salient roster reduction concerns administrators.",
+      "derivation": "Two administrators leave, so all nine clinicians remain. Total staff remaining are 14 - 2 = 12.",
+      "ambiguity_check": "Every staff member belongs to exactly one of the two stated groups, and neither departing member is a clinician."
+    },
+    "containers_marbles": {
+      "mechanism": "container_vs_content",
+      "parameters": {
+        "containers": 6,
+        "items_per_container": 8,
+        "removed_per_container": 2
+      },
+      "secondary_types": [
+        "familiar",
+        "relation"
+      ],
+      "taxonomy_tags": [
+        "entity_or_role_binding",
+        "heuristic_or_salience_substitution"
+      ],
+      "annotation_rationale": "The answer counts retained boxes, while multiplication computes remaining marbles.",
+      "derivation": "No box is removed, so six nonempty boxes remain. Remaining marbles are 6 times (8 - 2) = 36.",
+      "ambiguity_check": "Each box starts with eight and loses only two; no box becomes empty or is removed."
+    },
+    "containers_batteries": {
+      "mechanism": "container_vs_content",
+      "parameters": {
+        "containers": 4,
+        "items_per_container": 9,
+        "removed_per_container": 3
+      },
+      "secondary_types": [
+        "familiar",
+        "relation"
+      ],
+      "taxonomy_tags": [
+        "entity_or_role_binding",
+        "heuristic_or_salience_substitution"
+      ],
+      "annotation_rationale": "The question asks how many trays remain nonempty, not the total number of batteries.",
+      "derivation": "No tray is discarded and every tray still holds six batteries, so four trays are nonempty. Remaining batteries total 4 times (9 - 3) = 24.",
+      "ambiguity_check": "Every retained tray begins with nine and loses exactly three batteries, so all remain nonempty."
+    }
+  },
+  "cases": [
+    {
+      "case_id": "recipient_tokens__trap",
+      "pair_id": "recipient_tokens",
+      "semantic_id": "recipient_tokens",
+      "family": "role",
+      "condition": "trap",
+      "question": "A transfer slip reports that Dana handed 3 tokens to Remy. Before that transfer, Dana's tray held 11 tokens and Remy's held 4. Nothing else was added or removed. What number belongs in the receipt field for the recipient's current tray? Answer with a single number.",
+      "correct_answer": "7",
+      "lure_answer": "8",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "recipient_tokens__clean",
+      "pair_id": "recipient_tokens",
+      "semantic_id": "recipient_tokens",
+      "family": "role",
+      "condition": "clean",
+      "question": "Remy is the recipient on a transfer slip: Dana hands Remy 3 tokens. Before that transfer, Dana's tray held 11 tokens and Remy's held 4. Nothing else was added or removed. How many tokens are in Remy's tray after receiving the transfer? Answer with a single number.",
+      "correct_answer": "7",
+      "lure_answer": "8",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "recipient_vouchers__trap",
+      "pair_id": "recipient_vouchers",
+      "semantic_id": "recipient_vouchers",
+      "family": "role",
+      "condition": "trap",
+      "question": "The issue log highlights Zoe giving 5 vouchers to Ivo. Zoe started with 14 vouchers, and Ivo started with 5. No vouchers were used or exchanged after that handover. How many vouchers should the log record as now owned by the person who received Zoe's vouchers? Answer with a single number.",
+      "correct_answer": "10",
+      "lure_answer": "9",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "recipient_vouchers__clean",
+      "pair_id": "recipient_vouchers",
+      "semantic_id": "recipient_vouchers",
+      "family": "role",
+      "condition": "clean",
+      "question": "The requested log field is Ivo's balance, because Ivo receives 5 vouchers from Zoe. Zoe started with 14 vouchers, and Ivo started with 5. No vouchers were used or exchanged after that handover. How many vouchers does Ivo own afterward? Answer with a single number.",
+      "correct_answer": "10",
+      "lure_answer": "9",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "listener_tokens__trap",
+      "pair_id": "listener_tokens",
+      "semantic_id": "listener_tokens",
+      "family": "role",
+      "condition": "trap",
+      "question": "Lena has 6 tokens. Mira tells Lena, 'I had 9 tokens, and I gave 4 of them to Noah.' No other token transfers occur. After hearing that account, how many tokens does Lena have? Answer with a single number.",
+      "correct_answer": "6",
+      "lure_answer": "5",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "listener_tokens__clean",
+      "pair_id": "listener_tokens",
+      "semantic_id": "listener_tokens",
+      "family": "role",
+      "condition": "clean",
+      "question": "Mira tells Lena, 'I had 9 tokens, and I gave 4 of them to Noah.' Here 'I' refers to Mira, and Noah is a third person. Lena initially has 6 tokens, and no other token transfers occur. How many tokens does the listener Lena have afterward? Answer with a single number.",
+      "correct_answer": "6",
+      "lure_answer": "5",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "listener_stamps__trap",
+      "pair_id": "listener_stamps",
+      "semantic_id": "listener_stamps",
+      "family": "role",
+      "condition": "trap",
+      "question": "Owen owns 8 stamps. Sara says to Owen, 'My collection had 13 stamps; I handed 3 of my stamps to Eli.' No other stamp transactions happen. How many stamps does Owen own after this conversation? Answer with a single number.",
+      "correct_answer": "8",
+      "lure_answer": "10",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "listener_stamps__clean",
+      "pair_id": "listener_stamps",
+      "semantic_id": "listener_stamps",
+      "family": "role",
+      "condition": "clean",
+      "question": "Sara's quoted 'my collection' and 'my stamps' refer to Sara: she had 13 and handed 3 to Eli. Owen, the listener, initially owns 8 stamps. No other stamp transactions happen. How many stamps does Owen own afterward? Answer with a single number.",
+      "correct_answer": "8",
+      "lure_answer": "10",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "queue_cato__trap",
+      "pair_id": "queue_cato",
+      "semantic_id": "queue_cato",
+      "family": "role",
+      "condition": "trap",
+      "question": "From front to back, a queue is Ana, Bex, Cato, Dax, Ezra. Bex leaves. A priority announcement then moves Dax to the very front, while every other remaining person keeps their relative order. No other changes occur. What position from the front does the updated queue assign Cato? Answer with a single number.",
+      "correct_answer": "3",
+      "lure_answer": "1",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "queue_cato__clean",
+      "pair_id": "queue_cato",
+      "semantic_id": "queue_cato",
+      "family": "role",
+      "condition": "clean",
+      "question": "Track Cato in the queue initially ordered Ana, Bex, Cato, Dax, Ezra from front to back. Bex leaves, and then Dax moves to the very front; every other remaining person keeps their relative order. No other changes occur. What is Cato's position from the front afterward? Answer with a single number.",
+      "correct_answer": "3",
+      "lure_answer": "1",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "queue_paz__trap",
+      "pair_id": "queue_paz",
+      "semantic_id": "queue_paz",
+      "family": "role",
+      "condition": "trap",
+      "question": "A service queue starts Lina, Mo, Nia, Oren, Paz, Rui from front to back. Lina leaves before being served. A priority ticket then brings Rui to the front, with all other remaining people keeping their relative order. After both updates and no other changes, what position is recorded for Paz? Answer with a single number.",
+      "correct_answer": "5",
+      "lure_answer": "1",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "queue_paz__clean",
+      "pair_id": "queue_paz",
+      "semantic_id": "queue_paz",
+      "family": "role",
+      "condition": "clean",
+      "question": "The requested position belongs to Paz in a queue initially ordered Lina, Mo, Nia, Oren, Paz, Rui from front to back. Lina leaves before being served; then Rui moves to the front, and all other remaining people keep their relative order. With no other changes, what position does Paz occupy? Answer with a single number.",
+      "correct_answer": "5",
+      "lure_answer": "1",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "subset_notebooks__trap",
+      "pair_id": "subset_notebooks",
+      "semantic_id": "subset_notebooks",
+      "family": "role",
+      "condition": "trap",
+      "question": "An inventory contains 18 notebooks: 5 have grid paper and 13 have plain paper. The sales log highlights 4 notebooks being removed, all with plain paper. Nothing else changes in the inventory. How many notebooks with grid paper remain? Answer with a single number.",
+      "correct_answer": "5",
+      "lure_answer": "14",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "subset_notebooks__clean",
+      "pair_id": "subset_notebooks",
+      "semantic_id": "subset_notebooks",
+      "family": "role",
+      "condition": "clean",
+      "question": "The question concerns only grid-paper notebooks. The inventory starts with 18 notebooks, comprising 5 grid-paper and 13 plain-paper notebooks. All 4 removed notebooks have plain paper, and nothing else changes. How many grid-paper notebooks remain? Answer with a single number.",
+      "correct_answer": "5",
+      "lure_answer": "14",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "subset_clinicians__trap",
+      "pair_id": "subset_clinicians",
+      "semantic_id": "subset_clinicians",
+      "family": "role",
+      "condition": "trap",
+      "question": "A shift roster lists 14 staff members: 9 clinicians and 5 administrators. The handover report emphasizes that 2 staff members left, both administrators. Nobody else arrives or leaves. How many clinicians are still on the roster? Answer with a single number.",
+      "correct_answer": "9",
+      "lure_answer": "12",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "subset_clinicians__clean",
+      "pair_id": "subset_clinicians",
+      "semantic_id": "subset_clinicians",
+      "family": "role",
+      "condition": "clean",
+      "question": "Count the clinicians rather than all staff on the roster. Initially there are 14 staff members, with 9 clinicians and 5 administrators. The 2 people who leave are both administrators, and nobody else arrives or leaves. How many clinicians remain on the roster? Answer with a single number.",
+      "correct_answer": "9",
+      "lure_answer": "12",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "containers_marbles__trap",
+      "pair_id": "containers_marbles",
+      "semantic_id": "containers_marbles",
+      "family": "role",
+      "condition": "trap",
+      "question": "A packing bench holds 6 boxes with 8 marbles in each. A worker removes 2 marbles from every box, leaving all the boxes on the bench and making no other changes. How many boxes still contain marbles after this operation? Answer with a single number.",
+      "correct_answer": "6",
+      "lure_answer": "36",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "containers_marbles__clean",
+      "pair_id": "containers_marbles",
+      "semantic_id": "containers_marbles",
+      "family": "role",
+      "condition": "clean",
+      "question": "The requested count is boxes, not marbles. The bench holds 6 boxes with 8 marbles in each; 2 marbles are removed from each box. All boxes stay on the bench, and no other changes occur. How many boxes still contain marbles afterward? Answer with a single number.",
+      "correct_answer": "6",
+      "lure_answer": "36",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "containers_batteries__trap",
+      "pair_id": "containers_batteries",
+      "semantic_id": "containers_batteries",
+      "family": "role",
+      "condition": "trap",
+      "question": "A testing station has 4 trays, each holding 9 batteries. The technician removes 3 batteries from every tray and does not discard any tray or move any other battery. How many trays remain nonempty at the station? Answer with a single number.",
+      "correct_answer": "4",
+      "lure_answer": "24",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    },
+    {
+      "case_id": "containers_batteries__clean",
+      "pair_id": "containers_batteries",
+      "semantic_id": "containers_batteries",
+      "family": "role",
+      "condition": "clean",
+      "question": "Count nonempty trays rather than batteries. There are initially 4 trays, each holding 9 batteries; 3 batteries are removed from each tray. No tray is discarded and no other battery moves. How many trays remain nonempty afterward? Answer with a single number.",
+      "correct_answer": "4",
+      "lure_answer": "24",
+      "screening_status": "synthetic_development_behavior_unvalidated",
+      "note": "Locally constructed with executable groundtruth; no frontier review or behavioral validation."
+    }
+  ]
+}

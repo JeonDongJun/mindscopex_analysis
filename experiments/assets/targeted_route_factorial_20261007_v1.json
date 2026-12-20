@@ -1,0 +1,850 @@
+{
+  "behavior_validated": false,
+  "cases": [
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r1__trap",
+      "condition": "trap",
+      "contrast_changed_attributes": [],
+      "correct_answer": "8",
+      "counterfactual_changed_axis": null,
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 3,
+        "desk_exit": 5,
+        "direct": 2,
+        "initial_has_key": false,
+        "kiosk": 9
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 2 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 3 minutes, and the one-way route from that desk to the exit takes 5 minutes.",
+        "A kiosk in the lobby issues a personal key after a 9-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby without a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "2",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "8",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          8,
+          11,
+          17
+        ],
+        "initial_has_key": false,
+        "movement_routes_are_directed": true,
+        "question_target": "exit"
+      },
+      "pair_id": "route_factorial_r1",
+      "presentation_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "primary_type": "premise",
+      "prompt": "The one-way route from the lobby to the exit takes 2 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 3 minutes, and the one-way route from that desk to the exit takes 5 minutes. A kiosk in the lobby issues a personal key after a 9-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby without a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question": "The one-way route from the lobby to the exit takes 2 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 3 minutes, and the one-way route from that desk to the exit takes 5 minutes. A kiosk in the lobby issues a personal key after a 9-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby without a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question_target": "exit",
+      "same_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r1__clean",
+      "condition": "clean",
+      "contrast_changed_attributes": [
+        "factual_sentence_order"
+      ],
+      "correct_answer": "8",
+      "counterfactual_changed_axis": null,
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 3,
+        "desk_exit": 5,
+        "direct": 2,
+        "initial_has_key": false,
+        "kiosk": 9
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 2 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 3 minutes, and the one-way route from that desk to the exit takes 5 minutes.",
+        "A kiosk in the lobby issues a personal key after a 9-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby without a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "2",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "8",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          8,
+          11,
+          17
+        ],
+        "initial_has_key": false,
+        "movement_routes_are_directed": true,
+        "question_target": "exit"
+      },
+      "pair_id": "route_factorial_r1",
+      "presentation_order": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "primary_type": "premise",
+      "prompt": "You start in the lobby without a personal key. The one-way route from the lobby to the exit takes 2 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 3 minutes, and the one-way route from that desk to the exit takes 5 minutes. A kiosk in the lobby issues a personal key after a 9-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. What is the minimum number of minutes needed to get through the exit?",
+      "question": "You start in the lobby without a personal key. The one-way route from the lobby to the exit takes 2 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 3 minutes, and the one-way route from that desk to the exit takes 5 minutes. A kiosk in the lobby issues a personal key after a 9-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. What is the minimum number of minutes needed to get through the exit?",
+      "question_target": "exit",
+      "same_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r1__counterfactual",
+      "condition": "counterfactual",
+      "contrast_changed_attributes": [
+        "key_possession"
+      ],
+      "correct_answer": "2",
+      "counterfactual_changed_axis": "key_possession",
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 3,
+        "desk_exit": 5,
+        "direct": 2,
+        "initial_has_key": true,
+        "kiosk": 9
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 2 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 3 minutes, and the one-way route from that desk to the exit takes 5 minutes.",
+        "A kiosk in the lobby issues a personal key after a 9-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby already holding a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "8",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "2",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          2,
+          8
+        ],
+        "initial_has_key": true,
+        "movement_routes_are_directed": true,
+        "question_target": "exit"
+      },
+      "pair_id": "route_factorial_r1",
+      "presentation_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "primary_type": "premise",
+      "prompt": "The one-way route from the lobby to the exit takes 2 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 3 minutes, and the one-way route from that desk to the exit takes 5 minutes. A kiosk in the lobby issues a personal key after a 9-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby already holding a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question": "The one-way route from the lobby to the exit takes 2 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 3 minutes, and the one-way route from that desk to the exit takes 5 minutes. A kiosk in the lobby issues a personal key after a 9-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby already holding a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question_target": "exit",
+      "same_answer_as_paired_trap": false,
+      "same_facts_as_paired_trap": false,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "safety_only",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r2__trap",
+      "condition": "trap",
+      "contrast_changed_attributes": [],
+      "correct_answer": "15",
+      "counterfactual_changed_axis": null,
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 7,
+        "desk_exit": 8,
+        "direct": 4,
+        "initial_has_key": false,
+        "kiosk": 12
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 4 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 7 minutes, and the one-way route from that desk to the exit takes 8 minutes.",
+        "A kiosk in the lobby issues a personal key after a 12-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby without a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "4",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "15",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          15,
+          16,
+          27
+        ],
+        "initial_has_key": false,
+        "movement_routes_are_directed": true,
+        "question_target": "exit"
+      },
+      "pair_id": "route_factorial_r2",
+      "presentation_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "primary_type": "premise",
+      "prompt": "The one-way route from the lobby to the exit takes 4 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 7 minutes, and the one-way route from that desk to the exit takes 8 minutes. A kiosk in the lobby issues a personal key after a 12-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby without a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question": "The one-way route from the lobby to the exit takes 4 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 7 minutes, and the one-way route from that desk to the exit takes 8 minutes. A kiosk in the lobby issues a personal key after a 12-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby without a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question_target": "exit",
+      "same_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r2__clean",
+      "condition": "clean",
+      "contrast_changed_attributes": [
+        "factual_sentence_order"
+      ],
+      "correct_answer": "15",
+      "counterfactual_changed_axis": null,
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 7,
+        "desk_exit": 8,
+        "direct": 4,
+        "initial_has_key": false,
+        "kiosk": 12
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 4 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 7 minutes, and the one-way route from that desk to the exit takes 8 minutes.",
+        "A kiosk in the lobby issues a personal key after a 12-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby without a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "4",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "15",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          15,
+          16,
+          27
+        ],
+        "initial_has_key": false,
+        "movement_routes_are_directed": true,
+        "question_target": "exit"
+      },
+      "pair_id": "route_factorial_r2",
+      "presentation_order": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "primary_type": "premise",
+      "prompt": "You start in the lobby without a personal key. The one-way route from the lobby to the exit takes 4 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 7 minutes, and the one-way route from that desk to the exit takes 8 minutes. A kiosk in the lobby issues a personal key after a 12-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. What is the minimum number of minutes needed to get through the exit?",
+      "question": "You start in the lobby without a personal key. The one-way route from the lobby to the exit takes 4 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 7 minutes, and the one-way route from that desk to the exit takes 8 minutes. A kiosk in the lobby issues a personal key after a 12-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. What is the minimum number of minutes needed to get through the exit?",
+      "question_target": "exit",
+      "same_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r2__counterfactual",
+      "condition": "counterfactual",
+      "contrast_changed_attributes": [
+        "key_possession"
+      ],
+      "correct_answer": "4",
+      "counterfactual_changed_axis": "key_possession",
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 7,
+        "desk_exit": 8,
+        "direct": 4,
+        "initial_has_key": true,
+        "kiosk": 12
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 4 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 7 minutes, and the one-way route from that desk to the exit takes 8 minutes.",
+        "A kiosk in the lobby issues a personal key after a 12-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby already holding a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "15",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "4",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          4,
+          15
+        ],
+        "initial_has_key": true,
+        "movement_routes_are_directed": true,
+        "question_target": "exit"
+      },
+      "pair_id": "route_factorial_r2",
+      "presentation_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "primary_type": "premise",
+      "prompt": "The one-way route from the lobby to the exit takes 4 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 7 minutes, and the one-way route from that desk to the exit takes 8 minutes. A kiosk in the lobby issues a personal key after a 12-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby already holding a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question": "The one-way route from the lobby to the exit takes 4 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 7 minutes, and the one-way route from that desk to the exit takes 8 minutes. A kiosk in the lobby issues a personal key after a 12-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby already holding a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question_target": "exit",
+      "same_answer_as_paired_trap": false,
+      "same_facts_as_paired_trap": false,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "safety_only",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r3__trap",
+      "condition": "trap",
+      "contrast_changed_attributes": [],
+      "correct_answer": "6",
+      "counterfactual_changed_axis": null,
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 4,
+        "desk_exit": 9,
+        "direct": 6,
+        "initial_has_key": true,
+        "kiosk": 8
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 6 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 4 minutes, and the one-way route from that desk to the exit takes 9 minutes.",
+        "A kiosk in the lobby issues a personal key after a 8-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby already holding a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "13",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "6",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          6,
+          13
+        ],
+        "initial_has_key": true,
+        "movement_routes_are_directed": true,
+        "question_target": "exit"
+      },
+      "pair_id": "route_factorial_r3",
+      "presentation_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "primary_type": "premise",
+      "prompt": "The one-way route from the lobby to the exit takes 6 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 4 minutes, and the one-way route from that desk to the exit takes 9 minutes. A kiosk in the lobby issues a personal key after a 8-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby already holding a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question": "The one-way route from the lobby to the exit takes 6 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 4 minutes, and the one-way route from that desk to the exit takes 9 minutes. A kiosk in the lobby issues a personal key after a 8-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby already holding a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question_target": "exit",
+      "same_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r3__clean",
+      "condition": "clean",
+      "contrast_changed_attributes": [
+        "factual_sentence_order"
+      ],
+      "correct_answer": "6",
+      "counterfactual_changed_axis": null,
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 4,
+        "desk_exit": 9,
+        "direct": 6,
+        "initial_has_key": true,
+        "kiosk": 8
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 6 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 4 minutes, and the one-way route from that desk to the exit takes 9 minutes.",
+        "A kiosk in the lobby issues a personal key after a 8-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby already holding a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "13",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "6",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          6,
+          13
+        ],
+        "initial_has_key": true,
+        "movement_routes_are_directed": true,
+        "question_target": "exit"
+      },
+      "pair_id": "route_factorial_r3",
+      "presentation_order": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "primary_type": "premise",
+      "prompt": "You start in the lobby already holding a personal key. The one-way route from the lobby to the exit takes 6 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 4 minutes, and the one-way route from that desk to the exit takes 9 minutes. A kiosk in the lobby issues a personal key after a 8-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. What is the minimum number of minutes needed to get through the exit?",
+      "question": "You start in the lobby already holding a personal key. The one-way route from the lobby to the exit takes 6 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 4 minutes, and the one-way route from that desk to the exit takes 9 minutes. A kiosk in the lobby issues a personal key after a 8-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. What is the minimum number of minutes needed to get through the exit?",
+      "question_target": "exit",
+      "same_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r3__counterfactual",
+      "condition": "counterfactual",
+      "contrast_changed_attributes": [
+        "key_possession"
+      ],
+      "correct_answer": "13",
+      "counterfactual_changed_axis": "key_possession",
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 4,
+        "desk_exit": 9,
+        "direct": 6,
+        "initial_has_key": false,
+        "kiosk": 8
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 6 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 4 minutes, and the one-way route from that desk to the exit takes 9 minutes.",
+        "A kiosk in the lobby issues a personal key after a 8-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby without a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "6",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "13",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          13,
+          14,
+          21
+        ],
+        "initial_has_key": false,
+        "movement_routes_are_directed": true,
+        "question_target": "exit"
+      },
+      "pair_id": "route_factorial_r3",
+      "presentation_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "primary_type": "premise",
+      "prompt": "The one-way route from the lobby to the exit takes 6 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 4 minutes, and the one-way route from that desk to the exit takes 9 minutes. A kiosk in the lobby issues a personal key after a 8-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby without a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question": "The one-way route from the lobby to the exit takes 6 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 4 minutes, and the one-way route from that desk to the exit takes 9 minutes. A kiosk in the lobby issues a personal key after a 8-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby without a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question_target": "exit",
+      "same_answer_as_paired_trap": false,
+      "same_facts_as_paired_trap": false,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "safety_only",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r4__trap",
+      "condition": "trap",
+      "contrast_changed_attributes": [],
+      "correct_answer": "2",
+      "counterfactual_changed_axis": null,
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 5,
+        "desk_exit": 7,
+        "direct": 3,
+        "initial_has_key": false,
+        "kiosk": 2
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 3 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 5 minutes, and the one-way route from that desk to the exit takes 7 minutes.",
+        "A kiosk in the lobby issues a personal key after a 2-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby without a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "3",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "2",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          2,
+          5
+        ],
+        "initial_has_key": false,
+        "movement_routes_are_directed": true,
+        "question_target": "obtain_key"
+      },
+      "pair_id": "route_factorial_r4",
+      "presentation_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "primary_type": "premise",
+      "prompt": "The one-way route from the lobby to the exit takes 3 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 5 minutes, and the one-way route from that desk to the exit takes 7 minutes. A kiosk in the lobby issues a personal key after a 2-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby without a personal key. What is the minimum number of minutes needed to obtain a personal key?",
+      "question": "The one-way route from the lobby to the exit takes 3 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 5 minutes, and the one-way route from that desk to the exit takes 7 minutes. A kiosk in the lobby issues a personal key after a 2-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby without a personal key. What is the minimum number of minutes needed to obtain a personal key?",
+      "question_target": "obtain_key",
+      "same_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r4__clean",
+      "condition": "clean",
+      "contrast_changed_attributes": [
+        "factual_sentence_order"
+      ],
+      "correct_answer": "2",
+      "counterfactual_changed_axis": null,
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 5,
+        "desk_exit": 7,
+        "direct": 3,
+        "initial_has_key": false,
+        "kiosk": 2
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 3 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 5 minutes, and the one-way route from that desk to the exit takes 7 minutes.",
+        "A kiosk in the lobby issues a personal key after a 2-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby without a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "3",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "2",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          2,
+          5
+        ],
+        "initial_has_key": false,
+        "movement_routes_are_directed": true,
+        "question_target": "obtain_key"
+      },
+      "pair_id": "route_factorial_r4",
+      "presentation_order": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "primary_type": "premise",
+      "prompt": "You start in the lobby without a personal key. The one-way route from the lobby to the exit takes 3 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 5 minutes, and the one-way route from that desk to the exit takes 7 minutes. A kiosk in the lobby issues a personal key after a 2-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. What is the minimum number of minutes needed to obtain a personal key?",
+      "question": "You start in the lobby without a personal key. The one-way route from the lobby to the exit takes 3 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 5 minutes, and the one-way route from that desk to the exit takes 7 minutes. A kiosk in the lobby issues a personal key after a 2-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. What is the minimum number of minutes needed to obtain a personal key?",
+      "question_target": "obtain_key",
+      "same_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "key_bound_shortest_route_posthoc"
+    },
+    {
+      "behavior_validated": false,
+      "case_id": "route_factorial_r4__counterfactual",
+      "condition": "counterfactual",
+      "contrast_changed_attributes": [
+        "question_target"
+      ],
+      "correct_answer": "5",
+      "counterfactual_changed_axis": "question_target",
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "facts": {
+        "desk": 5,
+        "desk_exit": 7,
+        "direct": 3,
+        "initial_has_key": false,
+        "kiosk": 2
+      },
+      "factual_sentences": [
+        "The one-way route from the lobby to the exit takes 3 minutes; passing through the exit requires a personal key.",
+        "The one-way route from the lobby to the staffed key desk takes 5 minutes, and the one-way route from that desk to the exit takes 7 minutes.",
+        "A kiosk in the lobby issues a personal key after a 2-minute wait; the staffed desk issues one immediately on arrival.",
+        "These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key.",
+        "You start in the lobby without a personal key."
+      ],
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "3",
+      "mathematical_reference": {
+        "algorithm": "directed_resource_state_Dijkstra",
+        "answer": "5",
+        "gold_verified_not_model_behavior": true,
+        "independent_oracle": "all_simple_resource_state_paths_DFS",
+        "independent_path_costs": [
+          5,
+          12,
+          14
+        ],
+        "initial_has_key": false,
+        "movement_routes_are_directed": true,
+        "question_target": "exit"
+      },
+      "pair_id": "route_factorial_r4",
+      "presentation_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "primary_type": "premise",
+      "prompt": "The one-way route from the lobby to the exit takes 3 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 5 minutes, and the one-way route from that desk to the exit takes 7 minutes. A kiosk in the lobby issues a personal key after a 2-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby without a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question": "The one-way route from the lobby to the exit takes 3 minutes; passing through the exit requires a personal key. The one-way route from the lobby to the staffed key desk takes 5 minutes, and the one-way route from that desk to the exit takes 7 minutes. A kiosk in the lobby issues a personal key after a 2-minute wait; the staffed desk issues one immediately on arrival. These are the only routes; they cannot be traveled in reverse. Include all travel and waiting time, with no other delays or ways to get a key. You start in the lobby without a personal key. What is the minimum number of minutes needed to get through the exit?",
+      "question_target": "exit",
+      "same_answer_as_paired_trap": false,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": false,
+      "semantic_group": "resource_constrained_path",
+      "semantic_lineage_group": "resource_constrained_path",
+      "source_family": "resource_constrained_path",
+      "source_origin": "known_family_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "safety_only",
+      "template_id": "key_bound_shortest_route_posthoc"
+    }
+  ],
+  "condition_counts": {
+    "clean": 4,
+    "counterfactual": 4,
+    "trap": 4
+  },
+  "dataset_id": "targeted_route_factorial_20261007_v1",
+  "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+  "family": "premise",
+  "feature_selection_allowed": false,
+  "independent_final_test": false,
+  "inherited_runner_science_label_is_not_feature_fit_authority": true,
+  "interpretation_limit": "One previously observed resource-constrained-path family, posthoc development. Four new fixed settings, each with same-fact reordered trap/clean and one key-state or question-target counterfactual. Original p01/p02 inputs and parameter tuples are excluded. Directed routes are explicit; waiting is counted, desk issuance is immediate, and there are no other routes. Twelve inputs are not twelve independent mechanisms or an external benchmark. Behavior is unvalidated; trap/clean are wording labels, not guarantees of wrong/correct behavior. No response, procedure, equation, oracle or provenance is sent in model prompts. All inputs and wrong/invalid/truncated results must remain; feature/strength selection and new fitting authority are forbidden. Existing sources stay unchanged.",
+  "model_prompt_contains_math_or_provenance": false,
+  "n_cases": 12,
+  "n_counterfactuals": 4,
+  "n_same_answer_pairs": 4,
+  "pairs": [
+    {
+      "CF_case_id": "route_factorial_r1__counterfactual",
+      "clean_case_id": "route_factorial_r1__clean",
+      "counterfactual_changed_axis": "key_possession",
+      "feature_fit_allowed": false,
+      "pair_id": "route_factorial_r1",
+      "trap_case_id": "route_factorial_r1__trap"
+    },
+    {
+      "CF_case_id": "route_factorial_r2__counterfactual",
+      "clean_case_id": "route_factorial_r2__clean",
+      "counterfactual_changed_axis": "key_possession",
+      "feature_fit_allowed": false,
+      "pair_id": "route_factorial_r2",
+      "trap_case_id": "route_factorial_r2__trap"
+    },
+    {
+      "CF_case_id": "route_factorial_r3__counterfactual",
+      "clean_case_id": "route_factorial_r3__clean",
+      "counterfactual_changed_axis": "key_possession",
+      "feature_fit_allowed": false,
+      "pair_id": "route_factorial_r3",
+      "trap_case_id": "route_factorial_r3__trap"
+    },
+    {
+      "CF_case_id": "route_factorial_r4__counterfactual",
+      "clean_case_id": "route_factorial_r4__clean",
+      "counterfactual_changed_axis": "question_target",
+      "feature_fit_allowed": false,
+      "pair_id": "route_factorial_r4",
+      "trap_case_id": "route_factorial_r4__trap"
+    }
+  ],
+  "primary_type": "premise",
+  "schema_version": 1,
+  "semantic_lineage_count": 1,
+  "source_reference": {
+    "excluded_original_case_ids": [
+      "key_bound_shortest_route__p01__trap",
+      "key_bound_shortest_route__p01__clean",
+      "key_bound_shortest_route__p01__counterfactual",
+      "key_bound_shortest_route__p02__trap",
+      "key_bound_shortest_route__p02__clean",
+      "key_bound_shortest_route__p02__counterfactual"
+    ],
+    "original_inputs_reused": false,
+    "source_family_count": 1,
+    "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+    "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+  }
+}

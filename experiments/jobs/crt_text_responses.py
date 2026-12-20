@@ -32,6 +32,7 @@ from experiments.runners.config import (  # noqa: E402
     load_toml,
     run_name,
     table,
+    validate_provenance_assets,
 )
 from mindscopex_analysis import (
     CRT_FINAL_ANSWER_SYSTEM_PROMPT,
@@ -47,6 +48,7 @@ from mindscopex_analysis import (
     summarize_crt_accuracy,
     summarize_crt_accuracy_by_family,
 )  # noqa: E402
+from mindscopex_analysis.generation import qwen_recommended_sampling_kwargs  # noqa: E402
 
 
 # preset -> committed dataset id (data/<id>.json) and per-family cap. See docs/datasets.md.
@@ -102,6 +104,36 @@ RUN_PRESETS = {
     },
     "canonical_trap_microsearch_confirmation_v1": {
         "dataset": "canonical_trap_microsearch_confirmation_v1",
+        "limit_per_family": None,
+    },
+    # Development-selected synthetic trap/clean candidates. Use explicit
+    # [dataset].case_ids for model-specific behavioral confirmation.
+    "frontier_qwen_matched_candidates_v1": {
+        "dataset": "frontier_qwen_matched_candidates_v1",
+        "limit_per_family": None,
+    },
+    "frontier_qwen_matched_candidates_round2_v1": {
+        "dataset": "frontier_qwen_matched_candidates_round2_v1",
+        "limit_per_family": None,
+    },
+    "trap_clean_rescue_dev_v1": {
+        "dataset": "trap_clean_rescue_dev_v1",
+        "limit_per_family": None,
+    },
+    "trap_clean_rescue_ab_dev_v1": {
+        "dataset": "trap_clean_rescue_ab_dev_v1",
+        "limit_per_family": None,
+    },
+    "hagendorff_same_answer_clean_dev_v1": {
+        "dataset": "hagendorff_same_answer_clean_dev_v1",
+        "limit_per_family": None,
+    },
+    "trap_clean_structural_expansion_dev_v1": {
+        "dataset": "trap_clean_structural_expansion_dev_v1",
+        "limit_per_family": None,
+    },
+    "trap_clean_structural_expansion_dev_v2": {
+        "dataset": "trap_clean_structural_expansion_dev_v2",
         "limit_per_family": None,
     },
     # Back-compat aliases for the pre-rename preset names.
@@ -178,6 +210,30 @@ def _resolve_model_ids(raw: Any) -> list[str]:
     return raw
 
 
+def _generation_policy(generation_cfg, protocol, seeds):
+    """Resolve actual free-answer decoding without coercing string booleans."""
+    do_sample = generation_cfg.get("do_sample", protocol["do_sample"])
+    num_beams = generation_cfg.get("num_beams", 1)
+    if type(do_sample) is not bool:
+        raise ValueError("generation.do_sample must be an explicit boolean")
+    if type(num_beams) is not int or num_beams != 1:
+        raise ValueError("Only generation.num_beams = 1 is supported")
+    if not do_sample and len(seeds) != 1:
+        raise ValueError("Greedy decoding requires exactly one seed; repeats add no evidence")
+    if "temperature" in generation_cfg and (
+        type(generation_cfg["temperature"]) not in {int, float}
+        or generation_cfg["temperature"] != (1.0 if do_sample else 0.0)
+    ):
+        raise ValueError("temperature is a declaration only: sampling=1.0, greedy=0.0")
+    return {
+        "do_sample": do_sample,
+        "num_beams": num_beams,
+        "decoding": "sampling" if do_sample else "greedy",
+        "temperature": 1.0 if do_sample else None,
+        "sampling_parameters": "qwen_recommended_mode_defaults" if do_sample else None,
+    }
+
+
 def _filter_cases_by_ids(cases: list[Any], raw_case_ids: Any) -> list[Any]:
     """Select cases in explicit config order after the broader dataset filters."""
 
@@ -223,9 +279,56 @@ def _load_cases(config: dict[str, Any]) -> tuple[list[Any], str, str, str]:
         limit_per_family=limit_per_family,
     )
     cases = _filter_cases_by_ids(cases, dataset_cfg.get("case_ids"))
+    selection = _case_selection(config)
+    if selection is not None:
+        cases = _filter_cases_by_ids(cases, selection.get("case_ids"))
+        if not cases:
+            raise ValueError("A case-selection retry requires at least one selected case")
     source = lure_dataset_info(dataset_name).source
     dataset_reference = source.get("doi") or source.get("project_url") or dataset_name
     return cases, preset_name, dataset_name, dataset_reference
+
+
+def _case_selection(config):
+    dataset_path = table(config, "dataset").get("case_selection_path")
+    probe_path = table(config, "probe").get("case_selection_path")
+    if dataset_path and probe_path and dataset_path != probe_path:
+        raise ValueError("Conflicting dataset/probe case_selection_path values")
+    raw_path = dataset_path or probe_path
+    if not raw_path:
+        return None
+    path = Path(raw_path)
+    if not path.is_absolute():
+        path = ROOT / path
+    selection = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(selection, dict) or not isinstance(selection.get("case_ids"), list):
+        raise ValueError("case_selection_path requires a case_ids list")
+    return selection
+
+
+def _validate_retry_selection(selection, cases, model_ids, thinking_modes, seeds):
+    """An ON-only greedy retry must match the source's exact case/mode/seed keys."""
+    if selection is None:
+        return
+    source_model = selection.get("source_model_id")
+    if source_model is not None and model_ids != [source_model]:
+        raise ValueError("Retry source model differs from configured model")
+    if "attempt_keys" not in selection:
+        return
+    raw_keys = selection["attempt_keys"]
+    if not isinstance(raw_keys, list) or not raw_keys:
+        raise ValueError("Retry attempt_keys must be a nonempty list")
+    keys = []
+    for row in raw_keys:
+        if (not isinstance(row, dict) or not isinstance(row.get("case_id"), str)
+                or type(row.get("enable_thinking")) is not bool
+                or type(row.get("seed")) is not int):
+            raise ValueError("Retry keys require string case, boolean mode, integer seed")
+        keys.append((row["case_id"], row["enable_thinking"], row["seed"]))
+    wanted = {(case.case_id, mode, seed) for case in cases
+              for mode in thinking_modes for seed in seeds}
+    if len(keys) != len(set(keys)) or set(keys) != wanted:
+        raise ValueError("Retry config must match exact allowlisted case/mode/seed keys")
 
 
 def _save_figures(
@@ -272,11 +375,21 @@ def _save_figures(
     return written
 
 
+def _save_response_checkpoint(responses: list[Any], output_json: Path) -> None:
+    """Publish only complete JSON; interruption must not erase earlier answers."""
+    temporary = output_json.with_name(output_json.name + ".checkpoint.tmp")
+    save_qwen_text_responses(responses, temporary)
+    temporary.replace(output_json)
+
+
 def run(config_path: Path, output_root: Path) -> Path:
     config = load_toml(config_path)
+    provenance_validation = validate_provenance_assets(config, ROOT)
     name = run_name(config)
     run_dir = output_root / name
     run_dir.mkdir(parents=True, exist_ok=True)
+    if provenance_validation:
+        _write_json(run_dir / "provenance_validation.json", provenance_validation)
 
     dataset_cases, preset_name, dataset_name, dataset_reference = _load_cases(config)
     model_cfg = table(config, "model")
@@ -288,6 +401,9 @@ def run(config_path: Path, output_root: Path) -> Path:
 
     model_ids = _resolve_model_ids(model_cfg.get("ids"))
     seeds = int_list(generation_cfg.get("seeds"), default=(42,))
+    if not seeds or len(set(seeds)) != len(seeds) or any(type(seed) is not int for seed in seeds):
+        raise ValueError("Unique nonempty generation seeds required")
+    policy = _generation_policy(generation_cfg, protocol, seeds)
     thinking_modes = bool_or_none_list(
         generation_cfg.get("thinking_modes"),
         default=(False, True),
@@ -299,14 +415,27 @@ def run(config_path: Path, output_root: Path) -> Path:
     if output_mode not in {"free", "binary_choice"}:
         raise ValueError(f"Unknown [generation].output_mode={output_mode!r}")
     constrained = output_mode == "binary_choice"
-    max_retries = int(generation_cfg.get("max_retries", protocol["max_retries"]))
-    do_sample = bool(generation_cfg.get("do_sample", protocol["do_sample"]))
+    do_sample = policy["do_sample"]
+    if constrained and not do_sample:
+        raise ValueError("Greedy decoding is supported only for free, unconstrained output")
+    max_retries = int(generation_cfg.get(
+        "max_retries", protocol["max_retries"] if do_sample else 0
+    ))
+    if not do_sample and max_retries != 0:
+        raise ValueError("Greedy decoding requires max_retries = 0")
     retry_protocol_issues = bool(
         generation_cfg.get("retry_protocol_issues", protocol["retry_protocol_issues"])
     )
     retry_both = bool(generation_cfg.get("retry_both", protocol["retry_both"]))
     system_prompt = str(generation_cfg.get("system_prompt", protocol["system_prompt"]))
+    evaluation_role = table(config, "probe").get("evaluation_role")
+    if evaluation_role is not None and (
+        not isinstance(evaluation_role, str) or not evaluation_role.strip()
+    ):
+        raise ValueError("Explicit evaluation_role must be a nonempty string")
     device_map = model_cfg.get("device_map", "auto")
+    selection = _case_selection(config)
+    _validate_retry_selection(selection, dataset_cases, model_ids, thinking_modes, seeds)
 
     output_json = run_dir / "responses.json"
     report_md = run_dir / "summary.md"
@@ -326,13 +455,29 @@ def run(config_path: Path, output_root: Path) -> Path:
         "dataset_preset": preset_name,
         "dataset_reference": dataset_reference,
         "n_cases": len(dataset_cases),
+        "selected_case_ids": [case.case_id for case in dataset_cases],
+        "case_selection_path": (table(config, "dataset").get("case_selection_path")
+                                or table(config, "probe").get("case_selection_path")),
+        "retry_source_run_name": selection.get("source_run_name") if selection else None,
         "model_ids": model_ids,
         "seeds": seeds,
         "thinking_modes": thinking_modes,
         "generation_protocol": protocol_name,
+        "effective_generation_policy": policy if not constrained else {
+            "decoding": "constrained_choice",
+            "free_answer_policy_applies": False,
+            "reasoning_decoding": "qwen_recommended_sampling_defaults",
+            "final_choice_decoding": "prefix_constrained",
+        },
+        "sampling_parameters_by_mode": {
+            str(mode): qwen_recommended_sampling_kwargs(mode) if do_sample else {}
+            for mode in thinking_modes
+        } if not constrained else {},
         "output_mode": output_mode,
         "max_new_tokens": max_new_tokens,
         "max_retries": max_retries,
+        "response_checkpoint_interval": 1,
+        "response_checkpoint_format": "atomic_replace_completed_responses",
         "dtype": dtype,
         "python": sys.version,
         "platform": platform.platform(),
@@ -341,10 +486,15 @@ def run(config_path: Path, output_root: Path) -> Path:
         "git_commit": _git_value(["rev-parse", "HEAD"]),
         "git_status": _git_value(["status", "--short"]),
     }
+    if evaluation_role is not None:
+        manifest.update(
+            evaluation_role=evaluation_role,
+            diagnostic_metadata=table(config, "diagnostic"),
+            system_prompt=system_prompt,
+        )
     _write_json(manifest_path, manifest)
 
     responses: list[Any] = []
-    save_every = 10
     start = time.time()
 
     def _on_progress(done: int, total: int, response: Any) -> None:
@@ -355,8 +505,7 @@ def run(config_path: Path, output_root: Path) -> Path:
             f"-> {response.answer_label}/{response.evaluation_label}",
             flush=True,
         )
-        if done % save_every == 0:
-            save_qwen_text_responses(responses, output_json)
+        _save_response_checkpoint(responses, output_json)
 
     for model_id in model_ids:
         model, tokenizer = load_qwen_text_generation_model(
@@ -380,6 +529,7 @@ def run(config_path: Path, output_root: Path) -> Path:
                     # 2,048 tokens here.
                     max_new_tokens=max_new_tokens,
                     do_sample=do_sample,
+                    generation_kwargs={"num_beams": policy["num_beams"]},
                     seed=seed,
                     max_retries=max_retries,
                     retry_protocol_issues=retry_protocol_issues,
@@ -387,7 +537,7 @@ def run(config_path: Path, output_root: Path) -> Path:
                     constrained=constrained,
                     progress_callback=_on_progress,
                 )
-                save_qwen_text_responses(responses, output_json)
+                _save_response_checkpoint(responses, output_json)
                 save_crt_markdown_report(
                     responses,
                     report_md,

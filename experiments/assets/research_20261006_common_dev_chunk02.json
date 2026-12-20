@@ -1,0 +1,32 @@
+{
+  "asset_id": "research_20261006_common_dev_chunk02",
+  "cohort_path": "experiments/assets/research_20261006_common_dev_cohort.json",
+  "case_ids": [
+    "research_20261006_relation_source_twins::class_rank__trap",
+    "research_20261006_relation_source_twins::class_rank__clean",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_leader_withdrawal_update__trap",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_leader_withdrawal_update__clean",
+    "canonical_traps_v1::pills_delay__backgrounded",
+    "canonical_traps_v1::pills_delay__focused",
+    "role_target_extension_dev_20261004::queue_cato__trap",
+    "role_target_extension_dev_20261004::queue_cato__clean",
+    "canonical_traps_v1::wolf_capacity2__backgrounded",
+    "canonical_traps_v1::wolf_capacity2__focused",
+    "canonical_traps_v1::fathers_neighbour__backgrounded",
+    "canonical_traps_v1::fathers_neighbour__focused"
+  ],
+  "pair_ids": [
+    "research_20261006_relation_source_twins::class_rank",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_leader_withdrawal_update",
+    "canonical_traps_v1::pills_delay",
+    "role_target_extension_dev_20261004::queue_cato",
+    "canonical_traps_v1::wolf_capacity2",
+    "canonical_traps_v1::fathers_neighbour"
+  ],
+  "evaluation_role": "development",
+  "selection_strategy": "Prespecified complete-pair shard for job runtime, balanced four-type coverage; no observed new outcomes used.",
+  "behavior_results_used_for_selection": false,
+  "n_pairs": 6,
+  "n_cases": 12,
+  "n_semantic_groups": 6
+}

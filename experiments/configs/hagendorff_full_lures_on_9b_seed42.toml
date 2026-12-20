@@ -1,0 +1,54 @@
+# Conditional rescue: the 22 actual lure outputs in the complete 150-item
+# Hagendorff thinking-OFF seed-42 run. The denominator is explicitly all 22
+# lures found in that unselected baseline, not a hand-picked showcase.
+[run]
+name = "hagendorff_full_lures_on_9b_seed42"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+case_ids = [
+  "hagendorff_crt_difference_005",
+  "hagendorff_crt_difference_009",
+  "hagendorff_crt_difference_012",
+  "hagendorff_crt_difference_013",
+  "hagendorff_crt_difference_014",
+  "hagendorff_crt_difference_018",
+  "hagendorff_crt_difference_020",
+  "hagendorff_crt_difference_021",
+  "hagendorff_crt_difference_030",
+  "hagendorff_crt_difference_036",
+  "hagendorff_crt_difference_037",
+  "hagendorff_crt_difference_038",
+  "hagendorff_crt_difference_039",
+  "hagendorff_crt_difference_040",
+  "hagendorff_crt_difference_043",
+  "hagendorff_crt_difference_050",
+  "hagendorff_crt_rate_004",
+  "hagendorff_crt_rate_033",
+  "hagendorff_crt_rate_047",
+  "hagendorff_crt_rate_048",
+  "hagendorff_crt_growth_034",
+  "hagendorff_crt_growth_035",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [true]
+output_mode = "free"
+max_new_tokens = 8192
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

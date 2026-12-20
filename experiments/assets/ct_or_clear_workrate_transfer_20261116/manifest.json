@@ -1,0 +1,46 @@
+{
+  "model_or_network_calls": 0,
+  "source_files": [
+    {
+      "path": "experiments/assets/ct_or_clear_v03_20261115/dataset.json",
+      "sha256": "07e241427bd467cae8f2c0047643cfc51cf427e1e57757ca9de07ab0fbf05f93"
+    },
+    {
+      "path": "scripts/build_ct_or_clear_adaptive_candidates_20261115.py",
+      "sha256": "65ae7de6779cef7d250adfabfd3ef42b7ed569be56fd825f73da81dcf9f8161d"
+    },
+    {
+      "path": "scripts/prepare_ct_or_clear_v041_9b_20261115.py",
+      "sha256": "b4d47b019bb8d93a6206b425983f33c6bb87c07bd9affcfdba840a55b337a886"
+    },
+    {
+      "path": "scripts/build_ct_or_clear_workrate_transfer_20261116.py",
+      "sha256": "9eaf8c88eb6f829366596e857a383600aa2b7a6be23903edfada88e4433bb82e"
+    }
+  ],
+  "generated_files": [
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_transfer_20261116/dataset.json",
+      "bytes": 1779694,
+      "sha256": "02050b100ef8c5f4471fb326ea67c13d4919ea728ac118919f4bba16d73bf457"
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_transfer_20261116/qa_report.json",
+      "bytes": 43573,
+      "sha256": "c74c8af1a3cbeac9923c115848f8309a0691c7a0b2ccb319ae9d435632d068e5"
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_transfer_20261116/review_samples.md",
+      "bytes": 19380,
+      "sha256": "eef3bc8548731929e420d063700225b24078607974d4a2abf73fd16d4f94fccf"
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_transfer_20261116/semantic_review.json",
+      "bytes": 1711583,
+      "sha256": "ad70a19fdcaa02d6362cba42538703060cfdb37a7178e52b73f7e55658ca1a96"
+    }
+  ],
+  "QA": "PASS_offline_source_and_exact_oracle",
+  "response_dependent_selection": false,
+  "root_must_freeze_context_split_before_model_query": true
+}

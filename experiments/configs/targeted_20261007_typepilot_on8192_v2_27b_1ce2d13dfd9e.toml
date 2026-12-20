@@ -1,0 +1,47 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "targeted_20261007_typepilot_on8192_v2_27b_1ce2d13dfd9e"
+job = "targeted_reasoning_budget_followup_v2"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seed = 42
+enable_thinking = true
+max_new_tokens = 8192
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+use_cache = true
+max_retries = 0
+
+[probe]
+cohort_path = "experiments/assets/targeted_20261007_typepilot_on8192_v2_27b_1ce2d13dfd9e.json"
+source_budget = 4096
+followup_budget = 8192
+
+[provenance]
+cohort_path = "experiments/assets/targeted_20261007_typepilot_on8192_v2_27b_1ce2d13dfd9e.json"
+cohort_sha256 = "8c6fd840cacb8ba44224fb4f4ad4e902ec26eee4a95e86ffc6c5ad7cc20d56fa"
+model_revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+model_config_sha256 = "f8d190c5b89c1521220f935d2567a587d6e291ed69066a45a106560b05a2174c"
+job_source_path = "experiments/jobs/targeted_reasoning_budget_followup_v2.py"
+builder_source_path = "scripts/prepare_targeted_reasoning_budget_followup_v2_20261007.py"
+common_helper_source_path = "experiments/jobs/targeted_multimodel_behavior_v2.py"
+job_source_sha256 = "cc0cea41c424aced189ee1d32a2cfa8f2e8073a9e557b2d47999ef82ec6b0669"
+builder_source_sha256 = "373e277e03901205ec6c1ea4c37b492e88ab9154d118c9a3d1f697031ab0c480"
+common_helper_source_sha256 = "d241af1538a1ee69db075b2ad19d6fa8556a3093beaa068e2c1d57178ca3704c"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

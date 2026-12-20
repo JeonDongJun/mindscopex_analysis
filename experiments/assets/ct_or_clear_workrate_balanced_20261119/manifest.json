@@ -1,0 +1,85 @@
+{
+  "model_or_network_calls": 0,
+  "response_dependent_selection": false,
+  "all_old_source_hashes_unchanged": true,
+  "source_files": [
+    {
+      "path": "experiments/assets/ct_or_clear_v03_20261115/dataset.json",
+      "sha256": "07e241427bd467cae8f2c0047643cfc51cf427e1e57757ca9de07ab0fbf05f93"
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_v042_20261115/dataset.json",
+      "sha256": "8b22e9abf062678cdb77ce14caf61d92b8a8123f75449e53073757e773bed2ff"
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_transfer_20261116/dataset.json",
+      "sha256": "02050b100ef8c5f4471fb326ea67c13d4919ea728ac118919f4bba16d73bf457"
+    },
+    {
+      "path": "scripts/build_ct_or_clear_adaptive_candidates_20261115.py",
+      "sha256": "65ae7de6779cef7d250adfabfd3ef42b7ed569be56fd825f73da81dcf9f8161d"
+    },
+    {
+      "path": "scripts/prepare_ct_or_clear_v041_9b_20261115.py",
+      "sha256": "b4d47b019bb8d93a6206b425983f33c6bb87c07bd9affcfdba840a55b337a886"
+    },
+    {
+      "path": "scripts/build_ct_or_clear_workrate_balanced_20261119.py",
+      "sha256": "2aff8983d453fc2929df05214ba4077fe8abffe4289bb4e148a21a92af2978eb"
+    }
+  ],
+  "generated_files": [
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_balanced_20261119/calibration_dataset.json",
+      "sha256": "eae110e7d0372b1cb5e58cdec6663ae628df380bdebed6e4adab097fa639960c",
+      "bytes": 2728442
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_balanced_20261119/dataset.json",
+      "sha256": "8348422aee37fd72e308253cf517036c240e8844c2731919eab528c74d048ba9",
+      "bytes": 10945929
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_balanced_20261119/discovery_dataset.json",
+      "sha256": "90a54409d315412713b7240bdea1f6446644d6adf5fc3b8fd974653d8cf6428d",
+      "bytes": 5476227
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_balanced_20261119/locked_final_dataset.json",
+      "sha256": "355b89ef1e7922a4706766e810e68e94ccb2fc6a7aa15e15e9c7e0c5c7145cfc",
+      "bytes": 2734870
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_balanced_20261119/pre_freeze_grammar_correction.json",
+      "sha256": "b3b90d84ded0627227e2540479c60813104b32e572d9a12cabd6a74644980f29",
+      "bytes": 535
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_balanced_20261119/pre_response_split.json",
+      "sha256": "1324d1961dd3b43da33ab6472035e5134d2e7a0a115aac280e39a0b13257c99c",
+      "bytes": 5345
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_balanced_20261119/qa_report.json",
+      "sha256": "ad73e14a262e89733a13bf3ca837c255b80f96373c266e00e7411d893c858f3f",
+      "bytes": 775336
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_balanced_20261119/review_samples.md",
+      "sha256": "d7b33feb203843bebde072f56aaabc2fddc078c490818b8e28e5c3f2787a9f19",
+      "bytes": 17911
+    },
+    {
+      "path": "experiments/assets/ct_or_clear_workrate_balanced_20261119/semantic_review.json",
+      "sha256": "c6741f0f4a1db0389ec329b11ef0ee0dc868a03170b98bc0cee5e9cd111571d7",
+      "bytes": 11919473
+    },
+    {
+      "path": "docs/ct_or_clear_workrate_balanced_20261119.md",
+      "sha256": "092e1c2bd7b6ca50cf479e99779d8c12eb805052ceeec9169e09e33e55aad684",
+      "bytes": 4554
+    }
+  ],
+  "QA": "PASS_offline_actual_question_math_and_fact_proofs",
+  "TSP_measured": false
+}

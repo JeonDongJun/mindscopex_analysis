@@ -1,0 +1,127 @@
+{
+  "GPU_calls": 0,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_type_bank_layer_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "bank_scope": "family_exploratory_candidate",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_targeted_type_bank_layer_causal_L47_00d019ac86a4.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261006_greedy_27b_structural_numeric_screen_c01",
+        "research_20261006_greedy_27b_structural_numeric_screen_c02",
+        "research_20261006_greedy_27b_structural_numeric_screen_c03"
+      ],
+      "evaluation_role": "own_layer_DISC_bank_paired_CF_native_BF16_causal_development",
+      "expected_condition_slots": 28,
+      "expected_unique_inputs": 4,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_targeted_type_bank_layer_causal_L47_00d019ac86a4",
+      "layer_zero_based": 47,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "source_bundle_id": "L47_4d35ccc12665_ee4fd56f9528",
+      "stage": "discovery_causal",
+      "study_question": "Synthetic development causal test, not final independent validation. K8/K24 are recurrence-ranked DISC banks, not guaranteed minimal features or intuition. >=2 source lineages means a type-common candidate only, not shared semantic proof. One lineage remains family exploratory. A designated foil and OTHER stay separate. Every edit uses this recipient's OWN canonical signed TopK50, suppressing positive retained coefficients only; SAE reconstruction error and bias are not replaced. Fixed alpha1.25 scales the realized BF16 unit delta. RD3 match realized K24 norm, not semantics or active count, and are not independent cases. No head precision cross, sampled retries, heldout/CF reranking or post-outcome strength selection. Pinned shard bytes do not cryptographically attest which native files were consumed. Historical missing HF metadata/head logits are not fabricated. Invalid, truncated, unavailable and no-op outcomes remain visible. Whole-family heldout is internal development, not a published external benchmark. Each layer is tested separately using its own feature namespace. The transport02 pair and its two answer-changing CFs were selected after development behavior was seen. Four inputs are one known semantic family, not four independent mechanisms. This small check does not establish broad normal/heldout preservation, optimum layer, or maximum layer influence. Identical already-proposed L55 physical protocols are not repeated.",
+      "timeout_seconds": 2400
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_type_bank_layer_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "bank_scope": "family_exploratory_candidate",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_targeted_type_bank_layer_causal_L63_de74dd54be56.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261006_greedy_27b_structural_numeric_screen_c01",
+        "research_20261006_greedy_27b_structural_numeric_screen_c02",
+        "research_20261006_greedy_27b_structural_numeric_screen_c03"
+      ],
+      "evaluation_role": "own_layer_DISC_bank_paired_CF_native_BF16_causal_development",
+      "expected_condition_slots": 28,
+      "expected_unique_inputs": 4,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_targeted_type_bank_layer_causal_L63_de74dd54be56",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "source_bundle_id": "L63_4d35ccc12665_ee4fd56f9528",
+      "stage": "discovery_causal",
+      "study_question": "Synthetic development causal test, not final independent validation. K8/K24 are recurrence-ranked DISC banks, not guaranteed minimal features or intuition. >=2 source lineages means a type-common candidate only, not shared semantic proof. One lineage remains family exploratory. A designated foil and OTHER stay separate. Every edit uses this recipient's OWN canonical signed TopK50, suppressing positive retained coefficients only; SAE reconstruction error and bias are not replaced. Fixed alpha1.25 scales the realized BF16 unit delta. RD3 match realized K24 norm, not semantics or active count, and are not independent cases. No head precision cross, sampled retries, heldout/CF reranking or post-outcome strength selection. Pinned shard bytes do not cryptographically attest which native files were consumed. Historical missing HF metadata/head logits are not fabricated. Invalid, truncated, unavailable and no-op outcomes remain visible. Whole-family heldout is internal development, not a published external benchmark. Each layer is tested separately using its own feature namespace. The transport02 pair and its two answer-changing CFs were selected after development behavior was seen. Four inputs are one known semantic family, not four independent mechanisms. This small check does not establish broad normal/heldout preservation, optimum layer, or maximum layer influence. Identical already-proposed L55 physical protocols are not repeated.",
+      "timeout_seconds": 2400
+    }
+  ],
+  "layers": [
+    {
+      "layer_zero_based": 47,
+      "proposals": 1,
+      "status": "proposals_only"
+    },
+    {
+      "layer_zero_based": 63,
+      "proposals": 1,
+      "status": "proposals_only"
+    }
+  ],
+  "proposals": 2,
+  "queue_writes": 0,
+  "scanner_provenance": {
+    "manifest": {
+      "causal_effect_tested": false,
+      "files": {
+        "feature_bank.json": {
+          "sha256": "935dcb4b3920b8f05507b64964ab24d9e0919e132645a35da0c27c7cfb16b5eb",
+          "size_bytes": 828446
+        },
+        "feature_bank_tensors.pt": {
+          "sha256": "ed5bbadac1459cf194dbdbbbb5b565a2c6d859aecc49abcb9533bb189ea1286a",
+          "size_bytes": 1602998
+        },
+        "scan.json": {
+          "sha256": "d43c856e571c5b31a2afb13e3b5c98ccf4bf4f4eff9d715e7be23a1aa26dd05b",
+          "size_bytes": 1032766
+        }
+      },
+      "layers_zero_based": [
+        47,
+        55,
+        63
+      ],
+      "schema_version": 1,
+      "status": "candidate_bundles_only"
+    },
+    "manifest_sha256": "6d71b54b0d7558644a434f20f6a5ab6df0343b235b9409f32509145e8f2b6f2e",
+    "scanner_directory": "results/analysis/targeted_20261007/structural27b_L47L55L63_full_0057"
+  },
+  "status": "causal_proposals_only",
+  "version": 1
+}

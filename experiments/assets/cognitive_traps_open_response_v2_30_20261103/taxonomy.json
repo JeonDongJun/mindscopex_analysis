@@ -1,0 +1,209 @@
+{
+  "name": "CT-OR v2-30 — Cognitive Traps: Open Response",
+  "types": [
+    {
+      "family": "sum_difference",
+      "name_ko": "합계·차이",
+      "name_en": "Sum and difference",
+      "group_ko": "수리",
+      "target_error_ko": "합계에서 차이를 한 번만 빼고 2로 나누지 않는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "denominator_switch",
+      "name_ko": "분모 전환",
+      "name_en": "Denominator selection",
+      "group_ko": "수리",
+      "target_error_ko": "질문이 지정한 하위 집단 대신 전체 집단을 분모로 사용하는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "irrelevant_number",
+      "name_ko": "무관한 수치 개입",
+      "name_en": "Irrelevant numbers",
+      "group_ko": "수리",
+      "target_error_ko": "현재 회차 질문에 이전 회차 수량을 더하는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "work_rate",
+      "name_ko": "개인·팀 작업률",
+      "name_en": "Individual and team work rates",
+      "group_ko": "수리",
+      "target_error_ko": "팀 전체의 처리 시간을 한 사람의 처리 시간으로 사용하는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "sequential_percentage",
+      "name_ko": "연속 백분율",
+      "name_en": "Sequential percentages",
+      "group_ko": "수리",
+      "target_error_ko": "두 번째 할인 기준을 무시하고 할인율을 단순 합산하는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "conditional_direction",
+      "name_ko": "조건문의 방향",
+      "name_en": "Conditional direction",
+      "group_ko": "언어·논리",
+      "target_error_ko": "A이면 B라는 규칙과 B라는 관찰에서 A를 단정하는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "belief_bias",
+      "name_ko": "그럴듯한 결론 수용",
+      "name_en": "Plausible but unentailed conclusions",
+      "group_ko": "언어·논리",
+      "target_error_ko": "같은 상위 범주를 갖는 두 집단 사이의 포함 관계를 단정하는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "false_premise",
+      "name_ko": "거짓 전제 수용",
+      "name_en": "False premises",
+      "group_ko": "언어·논리",
+      "target_error_ko": "완전한 기록에 없는 사건을 전제한 질문에 다른 사건의 값을 답하는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "quantifier_scope",
+      "name_ko": "양화사 범위",
+      "name_en": "Quantifier scope",
+      "group_ko": "언어·논리",
+      "target_error_ko": "각자 하나 이상이라는 조건을 모두에게 공통인 하나가 있다는 뜻으로 읽는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "reported_claim",
+      "name_ko": "발언·사실 출처 구분",
+      "name_en": "Claim and verified-record attribution",
+      "group_ko": "맥락",
+      "target_error_ko": "발언 내용을 물었는데 별도로 확인된 실제 값을 답하는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "state_tracking",
+      "name_ko": "상태 갱신",
+      "name_en": "State tracking",
+      "group_ko": "맥락",
+      "target_error_ko": "순서대로 이동한 뒤의 위치 대신 처음 위치를 답하는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    {
+      "family": "base_rate",
+      "name_ko": "조건부 비율·기저율",
+      "name_en": "Conditioning groups and base rates",
+      "group_ko": "확률",
+      "target_error_ko": "선별된 것 중 실제 대상 비율과 실제 대상 중 선별된 비율을 혼동하는 오류",
+      "n_base_situations": 30,
+      "n_inputs_per_language": 120,
+      "n_retained_v1_situations": 4,
+      "n_new_situations": 26,
+      "n_new_material_groups": 6,
+      "planned_situation_split": {
+        "discovery": 18,
+        "validation": 6,
+        "test": 6
+      }
+    }
+  ]
+}

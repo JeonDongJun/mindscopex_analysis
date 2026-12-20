@@ -1,0 +1,20 @@
+{
+  "protocol_id": "CT-OR-frontier-trap-only-v1",
+  "plan_path": "experiments/assets/cognitive_traps_frontier_trap_only_dev_20261107/plan.json",
+  "plan_sha256": "7f7034466f83160b647e7a602f50de10b677d1467add26ee1660fd603174d3c6",
+  "active_exact_model_ids": [
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6-luna",
+    "deepseek/deepseek-v4-pro-0813"
+  ],
+  "mode": "reasoning_OFF_only",
+  "primary_metric": "paired_TSP",
+  "screening": "trap_only_after_model_specific_baseline",
+  "dataset_screening_status": "completed_3rounds_and_fresh_confirmation",
+  "OFF_preflight_status": "PASS_2probes_each",
+  "results_summary_path": "results/cognitive_traps_frontier_trap_search_20261107/combined_summary.json",
+  "results_summary_sha256": "b2427dc3365b03b21119f30c8914df67980cf90966af525777f12bb1c53963bc",
+  "actual_run_plan_path": "results/cognitive_traps_frontier_trap_search_20261107/run_plan.json",
+  "actual_run_plan_sha256": "22e6921b5acc18a04ba34367c8440f33d2336880e8ad85093d203f804016b735",
+  "DeepSeek_provider": "Discovery:DeepInfra FP8; independentconfirmation:Nebius FP8; official route excluded by account data policy"
+}

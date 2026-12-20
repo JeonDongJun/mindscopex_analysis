@@ -1,0 +1,32 @@
+# New greedy experiment. Earlier sampled runs are preserved.
+[run]
+name = "research_20261006_greedy_hagendorff_9b_c04_4096"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+case_ids = ["hagendorff_crt_rate_026", "hagendorff_crt_rate_027", "hagendorff_crt_rate_028", "hagendorff_crt_rate_029", "hagendorff_crt_rate_030", "hagendorff_crt_rate_031", "hagendorff_crt_rate_032", "hagendorff_crt_rate_033", "hagendorff_crt_rate_034", "hagendorff_crt_rate_035", "hagendorff_crt_rate_036", "hagendorff_crt_rate_037", "hagendorff_crt_rate_038", "hagendorff_crt_rate_039", "hagendorff_crt_rate_040", "hagendorff_crt_rate_041", "hagendorff_crt_rate_042", "hagendorff_crt_rate_043", "hagendorff_crt_rate_044", "hagendorff_crt_rate_045", "hagendorff_crt_rate_046", "hagendorff_crt_rate_047", "hagendorff_crt_rate_048", "hagendorff_crt_rate_049", "hagendorff_crt_rate_050"]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [false, true]
+output_mode = "free"
+max_new_tokens = 4096
+max_retries = 0
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

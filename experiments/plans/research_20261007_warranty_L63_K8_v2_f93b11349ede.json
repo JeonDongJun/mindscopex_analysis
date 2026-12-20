@@ -1,0 +1,77 @@
+{
+  "GPU_calls": 0,
+  "feature_selection_allowed": false,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_warranty_fixed_bank_causal_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_warranty_L63_K8_v2_4d62e08c30d2.toml",
+      "decoding": "greedy",
+      "evaluation_role": "fixed_source_L63_K8_known_warranty_family_posthoc_factorial",
+      "expected_condition_slots": 48,
+      "expected_unique_inputs": 8,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_warranty_L63_K8_v2_4d62e08c30d2",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "source_family_count": 1,
+      "study_question": "Fixed existing source warranty L63 K8 at alpha1.25, no new feature/strength selection. Twelve posthoc inputs are one already-known semantic family, not twelve independent mechanisms or heldout validation. All four reordered pairs and four changed-target counterfactuals, including baseline-correct inputs, remain in the denominator. D7 exclusion covered/not-covered both have gold7, so that CF cannot distinguish target obedience. Other gold14/10/4/0 controls can expose a general answer-digit bias. L63 is the final block/readout site, not evidence of an earlier intuition circuit. Own positive retained signed TopK50 coefficients only; SAE bias/error/negative coefficients preserved. Last-prefill-token only, no decode/cache-history edit. Identity is an actual call; RD3 match each recipient's actual K8 BF16 physical norm. Aliases, unavailable, invalid, truncated and harmed baseline-correct answers are reported. Recipient FULL must precede proposal; runtime reads sealed code/assets only, while native completion reaudits source FULL. No source rows/gates rewritten.",
+      "timeout_seconds": 3600
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_warranty_fixed_bank_causal_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_warranty_L63_K8_v2_bc345d2c32bf.toml",
+      "decoding": "greedy",
+      "evaluation_role": "fixed_source_L63_K8_known_warranty_family_posthoc_factorial",
+      "expected_condition_slots": 24,
+      "expected_unique_inputs": 4,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_warranty_L63_K8_v2_bc345d2c32bf",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "source_family_count": 1,
+      "study_question": "Fixed existing source warranty L63 K8 at alpha1.25, no new feature/strength selection. Twelve posthoc inputs are one already-known semantic family, not twelve independent mechanisms or heldout validation. All four reordered pairs and four changed-target counterfactuals, including baseline-correct inputs, remain in the denominator. D7 exclusion covered/not-covered both have gold7, so that CF cannot distinguish target obedience. Other gold14/10/4/0 controls can expose a general answer-digit bias. L63 is the final block/readout site, not evidence of an earlier intuition circuit. Own positive retained signed TopK50 coefficients only; SAE bias/error/negative coefficients preserved. Last-prefill-token only, no decode/cache-history edit. Identity is an actual call; RD3 match each recipient's actual K8 BF16 physical norm. Aliases, unavailable, invalid, truncated and harmed baseline-correct answers are reported. Recipient FULL must precede proposal; runtime reads sealed code/assets only, while native completion reaudits source FULL. No source rows/gates rewritten.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "logical_conditions": 72,
+  "logical_conditions_if_ready": 72,
+  "proposals": 2,
+  "queue_writes": 0,
+  "source_family_count": 1,
+  "status": "fixed_L63_K8_warranty12_proposals",
+  "version": 1
+}

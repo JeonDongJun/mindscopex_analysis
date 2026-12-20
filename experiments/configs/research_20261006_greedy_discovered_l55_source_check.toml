@@ -1,0 +1,86 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_discovered_l55_source_check"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+encode_batch_size = 32
+fractions = [0.25, 0.5, 1.0]
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+feature_bank_path = "experiments/assets/overnight_generated/research_20261006_greedy_new_types_l55_discovery_feature_bank.json"
+operation = "suppress"
+
+[generation]
+seeds = [42]
+do_sample = false
+num_beams = 1
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_discovered_source_l55_cohort.json"
+case_selection_path = "experiments/assets/greedy_20261006_discovered_source_l55_cases.json"
+include_numeric_controls = true
+include_transfer_probes = false
+evaluate_discovery = true
+discovery_requires_behavior = false
+token_site = "last"
+evaluation_role = "exploratory_development_source_causal_check"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+
+[provenance]
+source_job_id = "research_20261006_greedy_new_types_l55_discovery"
+source_run_directory = "results/runs/20261006-094624_research_20261006_greedy_new_types_l55_discovery"
+source_run_name = "research_20261006_greedy_new_types_l55_discovery"
+source_job_fingerprint = "ff50c0da4fb3e2935bafeee97fe6aa4eb3dd2c6acbe66d0d748362f0d269d844"
+source_config_sha256 = "266d7cfdd4dae29c36a18e29d52d817d634317f4c3ac179fdb4db88f156fccc0"
+source_collection_receipt_sha256 = "40de0303f283e64fd9f1be2f11ed629876070feee24982dfe8281f7b33587470"
+source_archive_sha256 = "8ffa0dd66caba8c2e1dc8d4059df7b2d4de60bc4174f83b6b625a0edff74f3d0"
+source_selected_features_sha256 = "1a2ce499bc44b173856f0a423472751d226858a5997b0bf886d34051bd03bb06"
+source_summary_sha256 = "6a65b4c2d0783f6b4fc40da5e7ed1e84a3dc519025cf2a05db0724c66c27bdd6"
+source_runtime_sha256 = "f78e2dfc224149fa00b7ea3809cc3fab4b4af3df34ecdce6a122a4a84aff2c4c"
+source_cohort_sha256 = "303a1bbb275448d83779fb68faf8e6ae8f13c9fda5b030446a9f57c9b0a86f46"
+source_analysis_sha256 = "e81c4c0583db495eb8c522d3ac0fffb005317ea8af46f579407cef69320790b5"
+source_discovery_system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+source_min_group_support = 1
+source_top_n_per_type = 6
+source_feature_sets_nonempty = 2
+source_decoding = "greedy"
+source_generation_seed = 42
+feature_bank_path = "experiments/assets/overnight_generated/research_20261006_greedy_new_types_l55_discovery_feature_bank.json"
+feature_bank_sha256 = "458799e3ee77ef27a43057fa5c505057d42fc5a4837a709b9eda3cf175ff2a31"
+source_behavior_inventory_sha256 = "a9163bb2e67e961594a0994d20e1754f903fc07c44c83e6f03b22e149b0d0750"
+same_source_system_prompt = true
+same_source_cases_and_seed = true
+discovery_cases_previously_intervened = false
+source_target_prompt_transfer = false
+original_eligible_pairs = 2
+original_eligible_semantic_groups = 2
+evaluation_role = "exploratory_development_source_causal_check"
+cohort_path = "experiments/assets/greedy_20261006_discovered_source_l55_cohort.json"
+cohort_sha256 = "303a1bbb275448d83779fb68faf8e6ae8f13c9fda5b030446a9f57c9b0a86f46"
+case_selection_path = "experiments/assets/greedy_20261006_discovered_source_l55_cases.json"
+case_selection_sha256 = "db07d7a333e5155a8ed996cb17099e4b5d5da6e5493de30367042304b6705bf7"
+feature_selection_allowed = false
+feature_reranking_allowed = false
+fresh_outcomes_read_for_selection = false
+independent_generalization = false
+coefficient_rule = "Remove only each recipient's own currently active positive SAE value."
+cross_type_application = "Both original premise and role banks on both source pairs."
+interpretation_limit = "Two known DEVELOPMENT source pairs, each supplying one semantic group for its bank. This fills the source-causal check omitted by evaluate_discovery=false; it is not transfer, an independent test, or confirmation of four-type features. Normal arithmetic and both clean counterparts are preservation controls."
+

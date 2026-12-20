@@ -1,0 +1,42 @@
+[run]
+name = "research_20261010_jfollow_r02_clean_screen_27b"
+job = "jlens_followup_20261010"
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+[probe]
+phase = "clean_screen"
+round_index = 2
+dataset_path = "experiments/assets/jlens_followup_20261010/development_r02.json"
+dataset_sha256 = "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3"
+controls_path = "experiments/assets/jlens_followup_20261010/positive_controls_v1.json"
+controls_sha256 = "b82c9a465b69f2d6c2b5ce35110225520b171de5409eca208a50fa65c8178327"
+model_manifest_path = "experiments/assets/targeted_qwen35_model_manifest_20261007.json"
+model_manifest_sha256 = "03b22aa4c5d1cc1c6c41d7cab9c215d911568566456a45c416189dce06e013f0"
+off_max_new_tokens = 64
+on_max_new_tokens = 1024
+on_retry_max_new_tokens = 2048
+max_solvability_pairs = 6
+max_causal_pairs = 6
+max_features = 4
+max_sae_sites = 2
+max_validation_cases = 24
+alphas = [0.5, 1.0]
+direction_alpha = 0.5
+[provenance]
+cohort_path = "experiments/assets/jlens_followup_20261010/development_r02.json"
+cohort_sha256 = "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3"
+model_manifest_path = "experiments/assets/targeted_qwen35_model_manifest_20261007.json"
+model_manifest_sha256 = "03b22aa4c5d1cc1c6c41d7cab9c215d911568566456a45c416189dce06e013f0"
+job_source_sha256 = "f9ff6b1cf8c829a2a69411bf27931edaeb211490bba0d35dc045b2a0d26f70ef"
+jlens_helper_sha256 = "e19c07842dc52825b6b672c5812bbc994822dd43b206954eb670315639f6cda1"
+development_job_source_sha256 = "6a4e4f48c93efbfa3aecff063456c3843acb0b8bd2b5d38ead57efee7906c224"
+generation_adapter_sha256 = "d39a859ab4a47cdb119743c87a179f390a27a63fa597a0037722360badcd2361"
+[colab]
+gpu = "G4"
+[remote]
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

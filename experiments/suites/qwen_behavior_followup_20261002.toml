@@ -1,0 +1,9 @@
+[suite]
+name = "qwen_behavior_followup_20261002"
+configs = [
+  "../configs/frontier_qwen_matched_candidates_choice_margin_2b_auto.toml",
+  "../configs/frontier_matched_freegen_2b_seed42.toml",
+  "../configs/frontier_matched_freegen_9b_seed42.toml",
+  "../configs/frontier_matched_freegen_27b_seed42.toml",
+  "../configs/frontier_matched_freegen_35b_a3b_seed42.toml",
+]

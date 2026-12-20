@@ -1,0 +1,48 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_l55_precision_bridge"
+job = "sae_precision_bridge"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "bfloat16"
+device_map = "auto"
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+seeds = [42]
+do_sample = false
+num_beams = 1
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_precision_bridge_cases.json"
+evaluation_role = "development_output_head_precision_bridge"
+feature_selection_allowed = false
+
+[precision_bridge]
+anchor_path = "experiments/assets/greedy_20261006_precision_bridge_anchors.pt"
+anchor_sha256 = "ac7f21abef863a84c07feb4d47a0922f5171c6bf7cc6c0d042f284a3938de03e"
+phases = ["bf16_initial", "fp32_head", "bf16_restored"]
+head_only = true
+same_saved_physical_replacement = true
+SAE_reencoding = false
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_precision_bridge_cases.json"
+cohort_sha256 = "8c328f2cbb855e8be642cd6359f5e2f08e8af6abf9e62319114c65a29f00e46d"
+evaluation_role = "development_output_head_precision_bridge"
+source_run_directory = "results/runs/20261006-093428_research_20261006_greedy_l55_matched_main_anchor"
+source_archive_sha256 = "d83c773d7c9984a6831a22ce827d742b9df01a5251105a900bb85bfd2d533550"
+feature_selection_allowed = false
+independent_generalization = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

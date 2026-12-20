@@ -1,0 +1,104 @@
+# Prespecified DEV layer discovery; not an optimal or universal-type claim.
+[run]
+name = "research_20261006_greedy_candidate_width_l47"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 47
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+operation = "suppress"
+feature_bank_path = "experiments/assets/greedy_20261006_width_l47_bank.json"
+fractions = [0.5, 1.0]
+encode_batch_size = 32
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+
+[generation]
+seeds = [42]
+do_sample = false
+num_beams = 1
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/research_20261006_common_dev_cohort.json"
+include_numeric_controls = true
+include_transfer_probes = false
+evaluate_discovery = true
+discovery_requires_behavior = false
+token_site = "last"
+evaluation_role = "exploratory_development_candidate_width"
+
+[candidate_width]
+prespecified_prefixes = [12, 24, 48]
+all_positive_prespecified = true
+all_positive_not_prefix_fallback = true
+duplicate_banks_skipped = true
+source_top6_repeated = false
+source_cases = 66
+trap_cases = 30
+clean_cases = 30
+arithmetic_cases = 6
+counterfactual_cases = 0
+prefix_effect_confounded_with_edit_norm = true
+
+[provenance]
+source_job_id = "research_20261006_greedy_new_types_l47_discovery"
+source_run_directory = "results/runs/20261006-094852_research_20261006_greedy_new_types_l47_discovery"
+source_run_name = "research_20261006_greedy_new_types_l47_discovery"
+source_job_fingerprint = "9b568c7e93d92cddaa9b6092549ae7643a7d912fea67c904836b9e37c5af58c1"
+source_config_sha256 = "c53ea5e3dba8543bbdf0d6c06238d639bb1e90161207c47b914942a67c229e51"
+source_collection_receipt_sha256 = "199750f590793962b43d8f11d1d1b44751b98886b62fa14f2c103b836df809db"
+source_archive_sha256 = "7a955ef790584702ce2b0c9d44b3adbeda90da76e431fe29d84664d55c25ad00"
+source_selected_features_sha256 = "cb7d997926af9dfc46cc0b2af51763ba65e93aae1883c6f7d71ef9832137b52d"
+source_summary_sha256 = "b3f3d8f277e2f8431ca59ff59da21390d17b59d1886457ed2992039fb654ef5f"
+source_runtime_sha256 = "b5798767dea577624b9b21db7309a4e3b24bc32fd468e9766e50ae4ad3dd1c45"
+source_cohort_sha256 = "303a1bbb275448d83779fb68faf8e6ae8f13c9fda5b030446a9f57c9b0a86f46"
+source_analysis_sha256 = "db882ac5d43c3a7416eed0c98fea5e0708bb7c6a2b58d9d8ee7db82cd12212a0"
+source_discovery_system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+source_min_group_support = 1
+source_top_n_per_type = 6
+source_feature_sets_nonempty = 2
+source_decoding = "greedy"
+source_generation_seed = 42
+feature_bank_path = "experiments/assets/greedy_20261006_width_l47_bank.json"
+feature_bank_sha256 = "4e9413375d6b64ffe51d9e3e8bdb95a2bd1394f51098adb49c53bf8d6fd38335"
+source_sparse_activations_sha256 = "66bb430263a16cd6403b678da5fb6160a2bfa71e9c2868d906d37408da75d99b"
+source_decoder_columns_sha256 = "d8d9cd3de2ad06ea212c276fffea0ba1e41d218988f5b6c234980078a391d787"
+source_system_protocol = "legacy"
+whole_positive_rank_reconstructed = true
+source_top6_order_and_scores_verified = true
+source_behavior_gate_recomputed = true
+decoder_norm_score_relative_tolerance = 5e-06
+cohort_path = "experiments/assets/research_20261006_common_dev_cohort.json"
+cohort_sha256 = "303a1bbb275448d83779fb68faf8e6ae8f13c9fda5b030446a9f57c9b0a86f46"
+source_full_rank_path = "experiments/assets/greedy_20261006_width_l47_full_rank.json"
+source_full_rank_sha256 = "5d6252673f2d7f3e6ca479e7498f98ce4e84d93c6d7191cb6910f4693fcfb076"
+evaluation_role = "exploratory_development_candidate_width"
+feature_selection_allowed = false
+source_prefix_expansion_allowed = true
+feature_reranking_allowed = false
+all_positive_prespecified = true
+all_positive_not_prefix_fallback = true
+fresh_outcomes_read_for_selection = false
+independent_final_test = false
+independent_generalization = false
+type_universal_claim = false
+source_cases_reused_as_development = true
+has_counterfactual_cases = false
+source_target_system_prompt_identical = true
+interpretation_limit = "Outcome-informed DEV width diagnostic on the same source66 cases, not fresh or independent four-type confirmation. Original positive-contrast rank and behavioral gate are retained; prefix sizes and the separate all-positive rule are prespecified and never padded with nonpositive features. All-positive is not a substitute for an unavailable prefix48; identical banks and existing top6 are not rerun. Broader sets change edit norm as well as composition, so a gain alone does not show synergy or necessity. Matched random comparisons may be unavailable and must remain explicitly unavailable. Source cohort contains trap, clean and arithmetic controls but no separately constructed counterfactuals."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

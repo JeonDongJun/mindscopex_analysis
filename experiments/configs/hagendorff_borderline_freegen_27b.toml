@@ -1,0 +1,43 @@
+# Free-generation confirmation for the 12 Hagendorff items nearest to a lure
+# preference under the protocol-aligned first-branch screen.
+[run]
+name = "hagendorff_borderline_freegen_27b"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+case_ids = [
+  "hagendorff_crt_difference_008",
+  "hagendorff_crt_rate_018",
+  "hagendorff_crt_rate_040",
+  "hagendorff_crt_rate_019",
+  "hagendorff_crt_rate_048",
+  "hagendorff_crt_rate_037",
+  "hagendorff_crt_rate_042",
+  "hagendorff_crt_rate_014",
+  "hagendorff_crt_rate_025",
+  "hagendorff_crt_rate_026",
+  "hagendorff_crt_rate_032",
+  "hagendorff_crt_rate_033",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false]
+output_mode = "free"
+do_sample = false
+max_new_tokens = 128
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

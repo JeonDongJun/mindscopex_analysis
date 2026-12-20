@@ -1,0 +1,161 @@
+{
+  "deadline": "2026-10-07T16:21:23.284391+00:00",
+  "session_prefix": "fcr1007",
+  "sessions": [
+    "fcr1007-a",
+    "fcr1007-b",
+    "fcr1007-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 300,
+  "queue_extension_grace_seconds": 0,
+  "checkpoint_interval_seconds": 300,
+  "session_retry_seconds": 600,
+  "collection_retry_delay_seconds": 120,
+  "remote_health_probes": true,
+  "evaluation_role": "exploratory_development",
+  "decoding": "greedy",
+  "batch_scope": "Route fixed-bank timing and new OFF-only precedence candidate banks",
+  "jobs": [
+    {
+      "id": "research_20261007_focused_route_phases_0a398a54c687_all12_v1",
+      "config": "experiments/configs/research_20261007_focused_route_phases_0a398a54c687_all12_v1.toml",
+      "study_question": "All12 known route-family recipients, no wrong-only selection. Same frozen L55/K24 alpha1.25 and native OFF64 once per arm. Compare decode-only with prefill-and-decode; the latter can change the first generated token. Timing choices are conditioned on previous first-digit errors, hence exploratory, not an independent final test. Original decode-only authority and results remain unchanged. No feature or strength retuning, gold-dependent trigger or copied cross-layer IDs. RD3 matches each control trajectory's own hypothetical K24 physical norm. Preserve all wrong, truncated, invalid, inactive, clean and CF outcomes and every actual generation.",
+      "timeout_seconds": 3600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "prospective_same_route_family_fixed_bank_first_token_capable_timing_diagnostic",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_focused_route_phases_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 1200
+        }
+      ],
+      "expected_unique_inputs": 12,
+      "expected_condition_slots": 120,
+      "layer_zero_based": 55
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_opus_precedence_off_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 1200
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_focus_precedence_L47_62010ba4ae91.toml",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_Opus_precedence_OFF_only_DISC_own_layer_prefill_causal",
+      "expected_condition_slots": 21,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_focus_precedence_L47_62010ba4ae91",
+      "layer_zero_based": 47,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "reasoning_success_required": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "One posthoc Opus precedence family, three literal trap/clean/CF inputs. Original OFF trap5/gold10, clean10 and CF5 are the discovery boundary. Reasoning ON4096 and ON8192 are truncated, not evidence of solvability. Fit only the original OFF trap/clean prefill states, never CF or ON states. Each of L47/L55/L63 uses its own official SAE namespace and positive signed TopK50 trap-minus-clean contrasts; K8/K24, fixed alpha1.25, identity and RD3 matched to actual recipient K24 edit norm. RD3 control K24 only; K8 is exploratory, without a K8-matched superiority claim. Last native prefill token only: first output token may change, subsequent decode is unmodified. Preserve SAE bias/reconstruction error and nonpositive coefficients. Physical no-op/duplicate banks may alias only exactly identical BF16 states, with explicit denominators. Wrong, invalid, truncated and unavailable results stay visible. No retries, head precision crossing, outcome-driven layer/strength tuning, intuition-feature claim, independent heldout validation or historical named-weight fabrication. Trap/clean differ in multiple textual cues, not one isolated semantic axis.",
+      "timeout_seconds": 2400
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_opus_precedence_off_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 1200
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_focus_precedence_L55_62010ba4ae91.toml",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_Opus_precedence_OFF_only_DISC_own_layer_prefill_causal",
+      "expected_condition_slots": 21,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_focus_precedence_L55_62010ba4ae91",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "reasoning_success_required": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "One posthoc Opus precedence family, three literal trap/clean/CF inputs. Original OFF trap5/gold10, clean10 and CF5 are the discovery boundary. Reasoning ON4096 and ON8192 are truncated, not evidence of solvability. Fit only the original OFF trap/clean prefill states, never CF or ON states. Each of L47/L55/L63 uses its own official SAE namespace and positive signed TopK50 trap-minus-clean contrasts; K8/K24, fixed alpha1.25, identity and RD3 matched to actual recipient K24 edit norm. RD3 control K24 only; K8 is exploratory, without a K8-matched superiority claim. Last native prefill token only: first output token may change, subsequent decode is unmodified. Preserve SAE bias/reconstruction error and nonpositive coefficients. Physical no-op/duplicate banks may alias only exactly identical BF16 states, with explicit denominators. Wrong, invalid, truncated and unavailable results stay visible. No retries, head precision crossing, outcome-driven layer/strength tuning, intuition-feature claim, independent heldout validation or historical named-weight fabrication. Trap/clean differ in multiple textual cues, not one isolated semantic axis.",
+      "timeout_seconds": 2400
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_opus_precedence_off_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 1200
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_focus_precedence_L63_62010ba4ae91.toml",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_Opus_precedence_OFF_only_DISC_own_layer_prefill_causal",
+      "expected_condition_slots": 21,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_focus_precedence_L63_62010ba4ae91",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "reasoning_success_required": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "One posthoc Opus precedence family, three literal trap/clean/CF inputs. Original OFF trap5/gold10, clean10 and CF5 are the discovery boundary. Reasoning ON4096 and ON8192 are truncated, not evidence of solvability. Fit only the original OFF trap/clean prefill states, never CF or ON states. Each of L47/L55/L63 uses its own official SAE namespace and positive signed TopK50 trap-minus-clean contrasts; K8/K24, fixed alpha1.25, identity and RD3 matched to actual recipient K24 edit norm. RD3 control K24 only; K8 is exploratory, without a K8-matched superiority claim. Last native prefill token only: first output token may change, subsequent decode is unmodified. Preserve SAE bias/reconstruction error and nonpositive coefficients. Physical no-op/duplicate banks may alias only exactly identical BF16 states, with explicit denominators. Wrong, invalid, truncated and unavailable results stay visible. No retries, head precision crossing, outcome-driven layer/strength tuning, intuition-feature claim, independent heldout validation or historical named-weight fabrication. Trap/clean differ in multiple textual cues, not one isolated semantic axis.",
+      "timeout_seconds": 2400
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_focused_route_phases_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 1200
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_focused_route_phases_0a398a54c687_all12_v2.toml",
+      "decoding": "greedy",
+      "evaluation_role": "prospective_same_route_family_fixed_bank_first_token_capable_timing_diagnostic",
+      "expected_condition_slots": 120,
+      "expected_unique_inputs": 12,
+      "id": "research_20261007_focused_route_phases_0a398a54c687_all12_v2",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "study_question": "All12 known route-family recipients, no wrong-only selection. Same frozen L55/K24 alpha1.25 and native OFF64 once per arm. Compare decode-only with prefill-and-decode; the latter can change the first generated token. Timing choices are conditioned on previous first-digit errors, hence exploratory, not an independent final test. Original decode-only authority and results remain unchanged. No feature or strength retuning, gold-dependent trigger or copied cross-layer IDs. RD3 matches each control trajectory's own hypothetical K24 physical norm. Preserve all wrong, truncated, invalid, inactive, clean and CF outcomes and every actual generation.",
+      "supersedes_failed_job": "research_20261007_focused_route_phases_0a398a54c687_all12_v1",
+      "timeout_seconds": 3600
+    }
+  ]
+}

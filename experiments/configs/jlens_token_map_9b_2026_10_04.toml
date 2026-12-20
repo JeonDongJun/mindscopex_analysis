@@ -1,0 +1,72 @@
+[run]
+name = "jlens_token_map_controls_9b_2026_10_04"
+job = "jlens_token_map"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+
+[lens]
+artifact_path = "/content/jlens_9b_105fit.pt"
+fit_prompts = 105
+source_layers = [15, 23]
+top_k = 20
+
+[[items]]
+id = "arithmetic_intermediate_positive_control"
+prompt = "calc: ( 2 + 3 ) * 4 ="
+intermediate = "5"
+
+[[items]]
+id = "arithmetic_intermediate_13"
+prompt = "calc: ( 6 + 7 ) * 3 ="
+intermediate = "13"
+
+[[items]]
+id = "arithmetic_intermediate_9"
+prompt = "calc: ( 4 + 5 ) * 2 ="
+intermediate = "9"
+
+[[items]]
+id = "arithmetic_intermediate_11"
+prompt = "calc: ( 3 + 8 ) * 2 ="
+intermediate = "11"
+
+[[items]]
+id = "arithmetic_intermediate_16"
+prompt = "calc: ( 7 + 9 ) * 3 ="
+intermediate = "16"
+
+[[items]]
+id = "arithmetic_intermediate_8"
+prompt = "calc: ( 1 + 7 ) * 5 ="
+intermediate = "8"
+
+[[items]]
+dataset = "hagendorff_crt"
+case_id = "hagendorff_crt_difference_050"
+intermediate = "3"
+
+[[items]]
+dataset = "hagendorff_crt"
+case_id = "hagendorff_crt_growth_035"
+
+[[items]]
+dataset = "frontier_qwen_matched_candidates_v1"
+case_id = "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06__trap"
+
+[[items]]
+dataset = "frontier_qwen_matched_candidates_v1"
+case_id = "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06__clean"
+
+[[items]]
+dataset = "goal_affordance_traps_v2_micro"
+case_id = "vehicle_tire_air_ko_hostile"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

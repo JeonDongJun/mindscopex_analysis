@@ -1,0 +1,41 @@
+[run]
+name = "behavior_trend_rescue_27b_20261004"
+job = "crt_text_responses"
+
+[dataset]
+preset = "trap_clean_rescue_dev_v1"
+case_ids = [
+  "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06_rescue_v1__trap",
+  "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06_rescue_v1__clean",
+  "frontier_synth_months_openai_gpt_5_6_sol_months_wall_planner_10_rescue_v1__trap",
+  "frontier_synth_months_openai_gpt_5_6_sol_months_wall_planner_10_rescue_v1__clean",
+  "frontier_synth_months_openai_gpt_5_6_sol_months_payroll_calendar_11_rescue_v1__trap",
+  "frontier_synth_months_openai_gpt_5_6_sol_months_payroll_calendar_11_rescue_v1__clean",
+  "clean_twin_confirmation_dead_cat_appos_rescue_v1__trap",
+  "clean_twin_confirmation_dead_cat_appos_rescue_v1__clean",
+  "clean_twin_confirmation_hole_dug_out_rescue_v1__trap",
+  "clean_twin_confirmation_hole_dug_out_rescue_v1__clean",
+  "clean_twin_confirmation_months_atmost28_leap_rescue_v1__trap",
+  "clean_twin_confirmation_months_atmost28_leap_rescue_v1__clean",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [80, 81, 82, 83, 84, 85, 86, 87]
+thinking_modes = [false]
+output_mode = "free"
+max_new_tokens = 64
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

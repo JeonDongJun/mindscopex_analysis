@@ -1,0 +1,935 @@
+{
+  "started_at_utc": "2026-10-17T03:57:26.898876+00:00",
+  "deadline": "2026-10-17T09:00:00+00:00",
+  "session_prefix": "jfollow1017",
+  "sessions": [
+    "jfollow1017-a",
+    "jfollow1017-b",
+    "jfollow1017-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 180,
+  "checkpoint_interval_seconds": 120,
+  "queue_extension_grace_seconds": 30,
+  "session_retry_seconds": 300,
+  "collection_retry_delay_seconds": 60,
+  "remote_health_probes": true,
+  "round_assets": {
+    "2": "experiments/assets/jlens_followup_20261010/development_r02.json",
+    "3": "experiments/assets/jlens_followup_20261010/transfer_20261017/development_r03.json"
+  },
+  "controls_path": "experiments/assets/jlens_followup_20261010/positive_controls_v1.json",
+  "max_rounds": 4,
+  "frozen_worker_sha256": "f9ff6b1cf8c829a2a69411bf27931edaeb211490bba0d35dc045b2a0d26f70ef",
+  "jobs": [
+    {
+      "id": "research_20261017_jfollow_r02_direction_transfer_9b",
+      "config": "experiments/configs/research_20261017_jfollow_r02_direction_transfer_9b.toml",
+      "phase": "direction_transfer",
+      "round_index": 2,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "depends_on": [],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 2400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_transfer_20261017.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261017_jfollow_r03_clean_screen_27b",
+      "config": "experiments/configs/research_20261017_jfollow_r03_clean_screen_27b.toml",
+      "phase": "clean_screen",
+      "round_index": 3,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "961eb05b8fe6047943804d394fac549c710e23bb7ac595f58d4845af8021bb8c",
+      "depends_on": [],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 2700,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_transfer_20261017.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261017_jfollow_r03_clean_screen_2b",
+      "config": "experiments/configs/research_20261017_jfollow_r03_clean_screen_2b.toml",
+      "phase": "clean_screen",
+      "round_index": 3,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "961eb05b8fe6047943804d394fac549c710e23bb7ac595f58d4845af8021bb8c",
+      "depends_on": [],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 2700,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_transfer_20261017.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261017_jfollow_r03_clean_screen_9b",
+      "config": "experiments/configs/research_20261017_jfollow_r03_clean_screen_9b.toml",
+      "phase": "clean_screen",
+      "round_index": 3,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "961eb05b8fe6047943804d394fac549c710e23bb7ac595f58d4845af8021bb8c",
+      "depends_on": [],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 2700,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_transfer_20261017.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261017_jfollow_r03_clean_screen_35ba3b",
+      "config": "experiments/configs/research_20261017_jfollow_r03_clean_screen_35ba3b.toml",
+      "phase": "clean_screen",
+      "round_index": 3,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "961eb05b8fe6047943804d394fac549c710e23bb7ac595f58d4845af8021bb8c",
+      "depends_on": [],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 2700,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_transfer_20261017.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "OFF": "unchanged_native_BF16_greedy64_no_independent_replay_counting",
+    "ON": "DISC_only1024_then2048_only_if_truncated_up_to24balanced_pairs",
+    "prior_r02": "FULL_parent_OFF_reuse_not_fresh_independent_observations",
+    "new_r03": "172_identical_inputs_and_SHA_for_all_four_models",
+    "layers": "prespecified_native_half_three_quarters_last_not_VALID_selected",
+    "direction_alpha": 0.5,
+    "random_direction_seeds": [
+      19101,
+      19102,
+      19103
+    ],
+    "candidate_fit": "two_same_type_DISC_semantic_rules_completed_ON_correct",
+    "error_strata": "designated_lure_and_OTHER_separate_mixed_fit_is_general_error_exploration",
+    "VALID": "unseen_fit_rules_but_development_ancestry_not_untouched_external_TEST",
+    "policy_selection_on_VALID": false,
+    "report": "each_candidate_layer_net_repairs_harms_ordinary_harm_matched_random",
+    "scientific_boundaries": "NOT_JLens_guided_NOT_universal_intuition_feature_NOT_full_circuit",
+    "FINAL_TEST": "never_accessed_or_enqueued",
+    "finite_work": "r02_qualified_transfer_then_r03_fourmodel_screen_and_eligible_transfer_SAE_only",
+    "final_report_at": "2026-10-17T09:00:00+00:00",
+    "no_chat_push_tool_available": true
+  },
+  "r02_preflight_all_four_models": {
+    "Qwen/Qwen3.5-27B": {
+      "schema_version": 1,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "by_type": {
+        "numeric_control": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [],
+          "VALID_families": [],
+          "VALID_core_count": 0,
+          "ordinary_case_ids": [],
+          "ordinary_count": 0,
+          "ordinary_families": [],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        },
+        "premise": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::explicit_referent",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::explicit_referent",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::explicit_referent"
+          ],
+          "VALID_families": [
+            "goal_object_transport",
+            "prerequisite_chain"
+          ],
+          "VALID_core_count": 24,
+          "ordinary_case_ids": [],
+          "ordinary_count": 0,
+          "ordinary_families": [],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        },
+        "relation": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::original",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::original",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::original",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::original",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::explicit_referent"
+          ],
+          "VALID_families": [
+            "successive_percentage_base",
+            "weighted_individual_average"
+          ],
+          "VALID_core_count": 16,
+          "ordinary_case_ids": [
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control01::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control02::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control03::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control04::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control05::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control06::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control07::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control08::ordinary"
+          ],
+          "ordinary_count": 8,
+          "ordinary_families": [
+            "neutral_relation_addition"
+          ],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        },
+        "role": {
+          "fit_pair_count": 2,
+          "train_families": [
+            "overtaken_runner_target"
+          ],
+          "train_family_count": 1,
+          "fit_pair_ids": [
+            "jlens_followup_development_20261010_r02::overtaken_runner_target::s01",
+            "jlens_followup_development_20261010_r02::overtaken_runner_target::s02"
+          ],
+          "designated_lure_pair_count": 2,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [
+            "overtaken_runner_target"
+          ],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::original",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::original",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::original",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::original",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::explicit_referent"
+          ],
+          "VALID_families": [
+            "reported_claim_scope",
+            "swapped_object_location"
+          ],
+          "VALID_core_count": 16,
+          "ordinary_case_ids": [
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control01::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control02::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control03::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control04::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control05::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control06::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control07::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control08::ordinary"
+          ],
+          "ordinary_count": 8,
+          "ordinary_families": [
+            "neutral_role_current_inventory"
+          ],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        }
+      },
+      "ready_types": [],
+      "external_FULL_native_audit_still_required": true,
+      "distinct_mechanisms_are_authored_metadata_not_independently_proven": true,
+      "JLens_guided_steering": false,
+      "causal_feature_proven": false,
+      "VALID_outputs_used_for_selection": false
+    },
+    "Qwen/Qwen3.5-2B": {
+      "schema_version": 1,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "by_type": {
+        "numeric_control": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [],
+          "VALID_families": [],
+          "VALID_core_count": 0,
+          "ordinary_case_ids": [],
+          "ordinary_count": 0,
+          "ordinary_families": [],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        },
+        "premise": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::explicit_referent",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::explicit_referent",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::explicit_referent"
+          ],
+          "VALID_families": [
+            "goal_object_transport",
+            "prerequisite_chain"
+          ],
+          "VALID_core_count": 24,
+          "ordinary_case_ids": [],
+          "ordinary_count": 0,
+          "ordinary_families": [],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        },
+        "relation": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::original",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::original",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::original",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::original",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::explicit_referent"
+          ],
+          "VALID_families": [
+            "successive_percentage_base",
+            "weighted_individual_average"
+          ],
+          "VALID_core_count": 16,
+          "ordinary_case_ids": [
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control01::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control02::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control03::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control04::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control05::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control06::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control07::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control08::ordinary"
+          ],
+          "ordinary_count": 8,
+          "ordinary_families": [
+            "neutral_relation_addition"
+          ],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        },
+        "role": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::original",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::original",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::original",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::original",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::explicit_referent"
+          ],
+          "VALID_families": [
+            "reported_claim_scope",
+            "swapped_object_location"
+          ],
+          "VALID_core_count": 16,
+          "ordinary_case_ids": [
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control01::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control02::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control03::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control04::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control05::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control06::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control07::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control08::ordinary"
+          ],
+          "ordinary_count": 8,
+          "ordinary_families": [
+            "neutral_role_current_inventory"
+          ],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        }
+      },
+      "ready_types": [],
+      "external_FULL_native_audit_still_required": true,
+      "distinct_mechanisms_are_authored_metadata_not_independently_proven": true,
+      "JLens_guided_steering": false,
+      "causal_feature_proven": false,
+      "VALID_outputs_used_for_selection": false
+    },
+    "Qwen/Qwen3.5-9B": {
+      "schema_version": 1,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "by_type": {
+        "numeric_control": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [],
+          "VALID_families": [],
+          "VALID_core_count": 0,
+          "ordinary_case_ids": [],
+          "ordinary_count": 0,
+          "ordinary_families": [],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        },
+        "premise": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::explicit_referent",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::explicit_referent",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::explicit_referent"
+          ],
+          "VALID_families": [
+            "goal_object_transport",
+            "prerequisite_chain"
+          ],
+          "VALID_core_count": 24,
+          "ordinary_case_ids": [],
+          "ordinary_count": 0,
+          "ordinary_families": [],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        },
+        "relation": {
+          "fit_pair_count": 1,
+          "train_families": [
+            "parallel_production_rate"
+          ],
+          "train_family_count": 1,
+          "fit_pair_ids": [
+            "jlens_followup_development_20261010_r02::parallel_production_rate::s01"
+          ],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 1,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::original",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::original",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::original",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::original",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::explicit_referent"
+          ],
+          "VALID_families": [
+            "successive_percentage_base",
+            "weighted_individual_average"
+          ],
+          "VALID_core_count": 16,
+          "ordinary_case_ids": [
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control01::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control02::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control03::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control04::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control05::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control06::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control07::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control08::ordinary"
+          ],
+          "ordinary_count": 8,
+          "ordinary_families": [
+            "neutral_relation_addition"
+          ],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "mixed_error_repair_exploratory"
+        },
+        "role": {
+          "fit_pair_count": 2,
+          "train_families": [
+            "overtaken_runner_target",
+            "remaining_debt_target"
+          ],
+          "train_family_count": 2,
+          "fit_pair_ids": [
+            "jlens_followup_development_20261010_r02::overtaken_runner_target::s01",
+            "jlens_followup_development_20261010_r02::remaining_debt_target::s01"
+          ],
+          "designated_lure_pair_count": 1,
+          "OTHER_pair_count": 1,
+          "designated_lure_train_families": [
+            "remaining_debt_target"
+          ],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::original",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::original",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::original",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::original",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::explicit_referent"
+          ],
+          "VALID_families": [
+            "reported_claim_scope",
+            "swapped_object_location"
+          ],
+          "VALID_core_count": 16,
+          "ordinary_case_ids": [
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control01::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control02::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control03::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control04::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control05::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control06::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control07::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control08::ordinary"
+          ],
+          "ordinary_count": 8,
+          "ordinary_families": [
+            "neutral_role_current_inventory"
+          ],
+          "direction_ready": true,
+          "candidate_phases": [
+            "direction_transfer"
+          ],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "mixed_error_repair_exploratory"
+        }
+      },
+      "ready_types": [
+        "role"
+      ],
+      "external_FULL_native_audit_still_required": true,
+      "distinct_mechanisms_are_authored_metadata_not_independently_proven": true,
+      "JLens_guided_steering": false,
+      "causal_feature_proven": false,
+      "VALID_outputs_used_for_selection": false
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+      "schema_version": 1,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "by_type": {
+        "numeric_control": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [],
+          "VALID_families": [],
+          "VALID_core_count": 0,
+          "ordinary_case_ids": [],
+          "ordinary_count": 0,
+          "ordinary_families": [],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        },
+        "premise": {
+          "fit_pair_count": 1,
+          "train_families": [
+            "overlap_exclusion_priority"
+          ],
+          "train_family_count": 1,
+          "fit_pair_ids": [
+            "jlens_overlap_followup_20261010_r02::overlap_exclusion_priority::s01"
+          ],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 1,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s01::explicit_referent",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s02::explicit_referent",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::original",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::near_question",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::separated_facts",
+            "jlens_followup_development_20261010_r02::prerequisite_chain::s03::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s01::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s02::explicit_referent",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::original",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::near_question",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::separated_facts",
+            "jlens_followup_development_20261010_r02::goal_object_transport::s03::explicit_referent"
+          ],
+          "VALID_families": [
+            "goal_object_transport",
+            "prerequisite_chain"
+          ],
+          "VALID_core_count": 24,
+          "ordinary_case_ids": [],
+          "ordinary_count": 0,
+          "ordinary_families": [],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "mixed_error_repair_exploratory"
+        },
+        "relation": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::original",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::original",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::original",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::original",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::explicit_referent"
+          ],
+          "VALID_families": [
+            "successive_percentage_base",
+            "weighted_individual_average"
+          ],
+          "VALID_core_count": 16,
+          "ordinary_case_ids": [
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control01::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control02::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control03::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control04::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control05::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control06::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control07::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control08::ordinary"
+          ],
+          "ordinary_count": 8,
+          "ordinary_families": [
+            "neutral_relation_addition"
+          ],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        },
+        "role": {
+          "fit_pair_count": 0,
+          "train_families": [],
+          "train_family_count": 0,
+          "fit_pair_ids": [],
+          "designated_lure_pair_count": 0,
+          "OTHER_pair_count": 0,
+          "designated_lure_train_families": [],
+          "designated_lure_two_family_fit": false,
+          "VALID_case_ids": [
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::original",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::original",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::original",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::near_question",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::separated_facts",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::explicit_referent",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::original",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::near_question",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::separated_facts",
+            "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::explicit_referent"
+          ],
+          "VALID_families": [
+            "reported_claim_scope",
+            "swapped_object_location"
+          ],
+          "VALID_core_count": 16,
+          "ordinary_case_ids": [
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control01::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control02::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control03::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control04::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control05::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control06::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control07::ordinary",
+            "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control08::ordinary"
+          ],
+          "ordinary_count": 8,
+          "ordinary_families": [
+            "neutral_role_current_inventory"
+          ],
+          "direction_ready": false,
+          "candidate_phases": [],
+          "feature_scan_requires_nonempty_frozen_candidate_bank": true,
+          "interpretation": "designated_lure_fit_not_causal_feature_proof"
+        }
+      },
+      "ready_types": [],
+      "external_FULL_native_audit_still_required": true,
+      "distinct_mechanisms_are_authored_metadata_not_independently_proven": true,
+      "JLens_guided_steering": false,
+      "causal_feature_proven": false,
+      "VALID_outputs_used_for_selection": false
+    }
+  }
+}

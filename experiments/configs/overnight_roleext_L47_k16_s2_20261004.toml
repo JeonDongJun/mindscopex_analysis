@@ -1,0 +1,39 @@
+[run]
+name = "overnight_roleext_L47_k16_s2_20261004"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 47
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+top_n_per_type = 16
+min_group_support = 2
+fractions = [0.25, 0.5, 1.0]
+random_seeds = [9701, 9702]
+
+[generation]
+seeds = [240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+max_new_tokens = 64
+
+[probe]
+split_seed = 20261004
+min_trap_lure = 1
+min_clean_correct = 1
+discovery_requires_behavior = true
+evaluate_discovery = true
+include_role_extension = true
+token_site = "last"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

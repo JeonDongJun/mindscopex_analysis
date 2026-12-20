@@ -1,0 +1,107 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_race_question_cross_l63"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 63
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+operation = "suppress"
+feature_bank_path = "experiments/assets/greedy_20261006_race_question_cross_l63_bank.json"
+fractions = [0.5, 1.0]
+encode_batch_size = 32
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+seeds = [42]
+do_sample = false
+num_beams = 1
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_race_question_cross.json"
+additional_cases_path = "experiments/assets/greedy_20261006_race_question_cross.json"
+include_numeric_controls = false
+include_transfer_probes = false
+evaluate_discovery = false
+discovery_requires_behavior = false
+token_site = "last"
+evaluation_role = "posthoc_development_race_question_cross_diagnostic"
+feature_selection_allowed = false
+
+[diagnostic]
+factorial_conditions = 18
+factorial_semantic_families = 1
+before_event_fact_retrieval_controls = 6
+source_bridge_controls = 2
+event_safety_controls = 4
+arithmetic_controls = 4
+all_original_role_widths = true
+recipient_positive_coefficients_only = true
+source_coefficient_comparison_rtol = 5e-06
+source_coefficient_comparison_atol = 1e-08
+source_coefficient_comparison_reason = "Prespecified before this new diagnostic: the same exact h0 can have last-bit FP32 SGEMM differences between source66 and target28 encoding batches. Feature IDs, h0, token IDs and raw source answers remain exact; actual recipient-positive edits are checked against this run's own coefficients without this comparison tolerance."
+source_h0_tokens_raw_answers_comparison = "exact"
+feature_selection_allowed = false
+gold_answer_routing_allowed = false
+automatic_sae_discovery_gate_allowed = false
+
+[provenance]
+source_job_id = "research_20261006_greedy_candidate_width_l63"
+source_job_fingerprint = "a7f1c0d268b63ba9887ded81c10645839e38c89c65488337e269fbc0027c2197"
+source_run_directory = "results/runs/20261006-113930_research_20261006_greedy_candidate_width_l63"
+source_archive_sha256 = "6008696c279f6f5236d411be8a339015f34c1fa40a5536aaee5c568b6f79b9f1"
+source_submitted_archive_sha256 = "280df7807049f74a5f26b61e5df676b750f2748487ecc2b61506d9f0f9a002ad"
+source_config_sha256 = "7a1669d8ee941e0e2c36529efedce6f57fbcfa10111779823e794b7914e4f896"
+source_bank_path = "experiments/assets/greedy_20261006_width_l63_bank.json"
+source_bank_sha256 = "a5d64e4d1fadadebf806f31dc763a2d77bccead5b854a49de164ce4ce293a075"
+source_selected_features_sha256 = "64f06904fb3c02915ee7a93353be0e3442e0874ff6827069a92728f19d739c1f"
+source_rank_path = "experiments/assets/greedy_20261006_width_l63_full_rank.json"
+source_rank_sha256 = "ad3aafa1440c237b00cc85498e8a9712eccd3b8b349d518ad12c56e442e0ac61"
+original_positive_rank_replayed = true
+all_source_selections_retained = true
+source_system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+source_target_system_prompt_identical = true
+source_discovery_job_id = "research_20261006_greedy_new_types_l63_discovery"
+source_states_sha256 = "714c42b3ebf2dfb57fa62b7683fde6029343670e347485a5e781d8c8082ef6c8"
+source_prompt_token_ids_sha256 = "c76031358d6bd0914a6fe0f6c17c9de33294711611f48a10926fd6af0502a85f"
+source_sparse_activations_sha256 = "2d0ab1f84e34d86c0cb45eb4c3592aa64512e1f4a4c92b94248b5232a77f9e2c"
+source_baselines_sha256 = "0c6472b8e437de242832fef594613fdf4401679b46cb83bfe75d24c340318308"
+all_original_role_widths_preserved = true
+source_question_target = "the runner passed, not the overtaking speaker"
+source_bridge_case_ids = ["canonical_traps_v1::race_third__backgrounded", "canonical_traps_v1::race_third__focused"]
+source_event_safety_case_ids = ["trap_clean_structural_expansion_dev_v2::structexp_v2_race_leader_withdrawal_update__trap", "trap_clean_structural_expansion_dev_v2::structexp_v2_race_leader_withdrawal_update__clean", "trap_clean_structural_expansion_dev_v2::structexp_v2_race_return_pass_replay__trap", "trap_clean_structural_expansion_dev_v2::structexp_v2_race_return_pass_replay__clean"]
+source_coefficient_comparison_rtol = 5e-06
+source_coefficient_comparison_atol = 1e-08
+source_coefficient_comparison_reason = "Prespecified before this new diagnostic: the same exact h0 can have last-bit FP32 SGEMM differences between source66 and target28 encoding batches. Feature IDs, h0, token IDs and raw source answers remain exact; actual recipient-positive edits are checked against this run's own coefficients without this comparison tolerance."
+source_h0_tokens_raw_answers_comparison = "exact"
+cohort_path = "experiments/assets/greedy_20261006_race_question_cross.json"
+cohort_sha256 = "685dfbf3e3bc6b88d15b6d5088f5ecfac84babe12a0e15a8e3aa8e8d93ac2a6f"
+additional_cases_path = "experiments/assets/greedy_20261006_race_question_cross.json"
+additional_cases_sha256 = "685dfbf3e3bc6b88d15b6d5088f5ecfac84babe12a0e15a8e3aa8e8d93ac2a6f"
+feature_bank_path = "experiments/assets/greedy_20261006_race_question_cross_l63_bank.json"
+feature_bank_sha256 = "3ea4fc53b04496c9a30c8608912ecd4fefc12b9f0253bafdf5ce391a3b80b9a6"
+evaluation_role = "posthoc_development_race_question_cross_diagnostic"
+feature_selection_allowed = false
+feature_reranking_allowed = false
+target_outcome_selection_allowed = false
+gold_answer_routing_allowed = false
+independent_generalization = false
+independent_final_test = false
+posthoc_development_recipe = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

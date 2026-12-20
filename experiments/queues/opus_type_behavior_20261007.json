@@ -1,0 +1,325 @@
+{
+  "deadline": "2026-10-07T04:08:42.092475+00:00",
+  "session_prefix": "opus1007",
+  "sessions": [
+    "opus1007-a",
+    "opus1007-b",
+    "opus1007-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 300,
+  "queue_extension_grace_seconds": 0,
+  "checkpoint_interval_seconds": 300,
+  "session_retry_seconds": 600,
+  "collection_retry_delay_seconds": 120,
+  "remote_health_probes": true,
+  "evaluation_role": "development",
+  "decoding": "greedy",
+  "batch_scope": "Opus reviewed candidates; common inputs; no SAE or steering",
+  "jobs": [
+    {
+      "id": "targeted_20261007_opus_type_v1_2b_c01",
+      "config": "experiments/configs/targeted_20261007_opus_type_v1_2b_c01.toml",
+      "study_question": "Synthetic development behavior, not a published benchmark or causal feature proof. Same input bytes across model sizes, not same weights. Each input/mode is generated once; invalid and truncated outputs remain in the denominator. No SAE, steering, quantization, FP32-head intervention, hidden retries or textual thinking fallback. First-head logits concern the first generated token, not whole-answer probability. Pinned snapshot files are byte verified; exact native consumed-file identity and transitive package/tokenizer runtime code are not cryptographically attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "expected_generations": 64,
+      "expected_unique_cases": 32,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "a86dbbe675aeaed408f93de748f57de0399cb5185c895c40279a8c6b42022d67",
+      "feature_selection_allowed": false,
+      "independent_final_test": false
+    },
+    {
+      "id": "targeted_20261007_opus_type_v1_9b_c01",
+      "config": "experiments/configs/targeted_20261007_opus_type_v1_9b_c01.toml",
+      "study_question": "Synthetic development behavior, not a published benchmark or causal feature proof. Same input bytes across model sizes, not same weights. Each input/mode is generated once; invalid and truncated outputs remain in the denominator. No SAE, steering, quantization, FP32-head intervention, hidden retries or textual thinking fallback. First-head logits concern the first generated token, not whole-answer probability. Pinned snapshot files are byte verified; exact native consumed-file identity and transitive package/tokenizer runtime code are not cryptographically attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "expected_generations": 64,
+      "expected_unique_cases": 32,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "a86dbbe675aeaed408f93de748f57de0399cb5185c895c40279a8c6b42022d67",
+      "feature_selection_allowed": false,
+      "independent_final_test": false
+    },
+    {
+      "id": "targeted_20261007_opus_type_v1_27b_c01",
+      "config": "experiments/configs/targeted_20261007_opus_type_v1_27b_c01.toml",
+      "study_question": "Synthetic development behavior, not a published benchmark or causal feature proof. Same input bytes across model sizes, not same weights. Each input/mode is generated once; invalid and truncated outputs remain in the denominator. No SAE, steering, quantization, FP32-head intervention, hidden retries or textual thinking fallback. First-head logits concern the first generated token, not whole-answer probability. Pinned snapshot files are byte verified; exact native consumed-file identity and transitive package/tokenizer runtime code are not cryptographically attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "expected_generations": 64,
+      "expected_unique_cases": 32,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "a86dbbe675aeaed408f93de748f57de0399cb5185c895c40279a8c6b42022d67",
+      "feature_selection_allowed": false,
+      "independent_final_test": false
+    },
+    {
+      "id": "targeted_20261007_opus_type_v1_35ba3b_c01",
+      "config": "experiments/configs/targeted_20261007_opus_type_v1_35ba3b_c01.toml",
+      "study_question": "Synthetic development behavior, not a published benchmark or causal feature proof. Same input bytes across model sizes, not same weights. Each input/mode is generated once; invalid and truncated outputs remain in the denominator. No SAE, steering, quantization, FP32-head intervention, hidden retries or textual thinking fallback. First-head logits concern the first generated token, not whole-answer probability. Pinned snapshot files are byte verified; exact native consumed-file identity and transitive package/tokenizer runtime code are not cryptographically attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "expected_generations": 64,
+      "expected_unique_cases": 32,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "a86dbbe675aeaed408f93de748f57de0399cb5185c895c40279a8c6b42022d67",
+      "feature_selection_allowed": false,
+      "independent_final_test": false
+    },
+    {
+      "id": "targeted_20261007_opus_type_v1_2b_c02",
+      "config": "experiments/configs/targeted_20261007_opus_type_v1_2b_c02.toml",
+      "study_question": "Synthetic development behavior, not a published benchmark or causal feature proof. Same input bytes across model sizes, not same weights. Each input/mode is generated once; invalid and truncated outputs remain in the denominator. No SAE, steering, quantization, FP32-head intervention, hidden retries or textual thinking fallback. First-head logits concern the first generated token, not whole-answer probability. Pinned snapshot files are byte verified; exact native consumed-file identity and transitive package/tokenizer runtime code are not cryptographically attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "expected_generations": 26,
+      "expected_unique_cases": 13,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "a86dbbe675aeaed408f93de748f57de0399cb5185c895c40279a8c6b42022d67",
+      "feature_selection_allowed": false,
+      "independent_final_test": false
+    },
+    {
+      "id": "targeted_20261007_opus_type_v1_9b_c02",
+      "config": "experiments/configs/targeted_20261007_opus_type_v1_9b_c02.toml",
+      "study_question": "Synthetic development behavior, not a published benchmark or causal feature proof. Same input bytes across model sizes, not same weights. Each input/mode is generated once; invalid and truncated outputs remain in the denominator. No SAE, steering, quantization, FP32-head intervention, hidden retries or textual thinking fallback. First-head logits concern the first generated token, not whole-answer probability. Pinned snapshot files are byte verified; exact native consumed-file identity and transitive package/tokenizer runtime code are not cryptographically attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "expected_generations": 26,
+      "expected_unique_cases": 13,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "a86dbbe675aeaed408f93de748f57de0399cb5185c895c40279a8c6b42022d67",
+      "feature_selection_allowed": false,
+      "independent_final_test": false
+    },
+    {
+      "id": "targeted_20261007_opus_type_v1_27b_c02",
+      "config": "experiments/configs/targeted_20261007_opus_type_v1_27b_c02.toml",
+      "study_question": "Synthetic development behavior, not a published benchmark or causal feature proof. Same input bytes across model sizes, not same weights. Each input/mode is generated once; invalid and truncated outputs remain in the denominator. No SAE, steering, quantization, FP32-head intervention, hidden retries or textual thinking fallback. First-head logits concern the first generated token, not whole-answer probability. Pinned snapshot files are byte verified; exact native consumed-file identity and transitive package/tokenizer runtime code are not cryptographically attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "expected_generations": 26,
+      "expected_unique_cases": 13,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "a86dbbe675aeaed408f93de748f57de0399cb5185c895c40279a8c6b42022d67",
+      "feature_selection_allowed": false,
+      "independent_final_test": false
+    },
+    {
+      "id": "targeted_20261007_opus_type_v1_35ba3b_c02",
+      "config": "experiments/configs/targeted_20261007_opus_type_v1_35ba3b_c02.toml",
+      "study_question": "Synthetic development behavior, not a published benchmark or causal feature proof. Same input bytes across model sizes, not same weights. Each input/mode is generated once; invalid and truncated outputs remain in the denominator. No SAE, steering, quantization, FP32-head intervention, hidden retries or textual thinking fallback. First-head logits concern the first generated token, not whole-answer probability. Pinned snapshot files are byte verified; exact native consumed-file identity and transitive package/tokenizer runtime code are not cryptographically attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "expected_generations": 26,
+      "expected_unique_cases": 13,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "a86dbbe675aeaed408f93de748f57de0399cb5185c895c40279a8c6b42022d67",
+      "feature_selection_allowed": false,
+      "independent_final_test": false
+    }
+  ]
+}

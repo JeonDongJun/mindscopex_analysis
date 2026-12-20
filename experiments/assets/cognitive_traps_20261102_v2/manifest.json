@@ -1,0 +1,139 @@
+{
+  "dataset_id": "cognitive_traps_20261102_v2",
+  "schema_version": 2,
+  "language": "ko",
+  "screening_status": "unvalidated_candidate",
+  "n_cases": 192,
+  "n_scenario_worlds": 48,
+  "n_template_rule_groups": 12,
+  "reused_v1_rows_unchanged": 96,
+  "new_rows": 96,
+  "v1_regenerated_pack_sha256": {
+    "numeric.json": "565441e8f1b1a3d0f42980df0d3a7b8044bc3082a6c708a95913aed1ee14bde7",
+    "language.json": "187326895d9b3b6b8be82cc10a2989a48c2c11a2642e04e2f75baecf92daaf08",
+    "context.json": "73d303cb079ff5d2bc9f5e8d4b241e7a6e17867118f80641421f374f037850ed"
+  },
+  "pack_case_counts": {
+    "numeric": 80,
+    "language": 64,
+    "context": 32,
+    "probability": 16
+  },
+  "condition_counts": {
+    "trap": 48,
+    "clean": 48,
+    "counterfactual": 48,
+    "counterfactual_clean": 48
+  },
+  "correct_answer_counts": {
+    "A": 48,
+    "B": 48,
+    "C": 48,
+    "D": 48
+  },
+  "split_counts": {
+    "development": 192
+  },
+  "participant_forms": 16,
+  "rows_per_form": 12,
+  "participant_coverage": "Each of the 48 worlds x four conditions appears exactly once.",
+  "limitations": [
+    "All 192 rows are unvalidated development candidates, not observed trap successes.",
+    "The 48 worlds instantiate twelve named template rule groups, not 48 mechanisms.",
+    "V2 includes all 96 v1 rows unchanged; combining v1 and v2 double-counts those rows.",
+    "Family names describe hypotheses; belief-bias shares implication logic with conditional-direction and is not an established human bias effect.",
+    "Clean changes only fact separators into a list; accuracy improvement is not assured.",
+    "Sixteen short forms counterbalance candidate assignments; this does not establish human validity or provide independent participant replications.",
+    "Give each participant one form; private_key.csv and examples.csv are researcher-only."
+  ],
+  "files": {
+    "context.json": {
+      "sha256": "55bbe0481d006d8e57ac5bda6bfac4fb650d6609e437f049eab8d067b9369579",
+      "bytes": 72898
+    },
+    "examples.csv": {
+      "sha256": "f57f9d4c528620383086544ac6b70140983e068e36b1248dc67e242601a4f23a",
+      "bytes": 133443
+    },
+    "language.json": {
+      "sha256": "67bca1252cd96ef169e92e4ab09df297c22eebbc46b5f2a4346fcc7c7461e253",
+      "bytes": 162216
+    },
+    "numeric.json": {
+      "sha256": "18722d1561d929acc1502b8cbf970fbea88a5e9bd9cb2c6e895e2b4df061f4ae",
+      "bytes": 170345
+    },
+    "participants/form_1.csv": {
+      "sha256": "8406bede3106ab79191143e4d4604a56418ba5eb262d22250b685ce0c5ada7d9",
+      "bytes": 4911
+    },
+    "participants/form_10.csv": {
+      "sha256": "9af2f5fb9cb94d40f8aedca8cb9f2faee9002aabbcfdf0708784117e4440b78c",
+      "bytes": 4889
+    },
+    "participants/form_11.csv": {
+      "sha256": "5bc2f54a3c786efe00c5fd9499469578ccdf11139b893484c34334f92a0819bc",
+      "bytes": 4888
+    },
+    "participants/form_12.csv": {
+      "sha256": "ce154c7f784483eeadffa094f9acf018e504b6c608d0a3a4df454ad099a10b8c",
+      "bytes": 4914
+    },
+    "participants/form_13.csv": {
+      "sha256": "cf4c352c8e59ca33569233d710bf0720b7c032c6326ba046cffe572caae13eaa",
+      "bytes": 4944
+    },
+    "participants/form_14.csv": {
+      "sha256": "5d1c5f0f20eb8ed997a593f19c0c28fb4756277dba1c5ee7f2544c67cbadd46d",
+      "bytes": 4906
+    },
+    "participants/form_15.csv": {
+      "sha256": "ae630f4210349b7bfe3c4b4afeb886fc5c1b9d790137e6778cd0b396c5e43c98",
+      "bytes": 4905
+    },
+    "participants/form_16.csv": {
+      "sha256": "eb9f636b5b277b8a3c196bac947521b5d7ed1e6ada727654560e5827bfdb8ff0",
+      "bytes": 4931
+    },
+    "participants/form_2.csv": {
+      "sha256": "3b94c4eca6febb8420fd8124bbd92b5e698dd83c225ce91717a6dc8b09d2546e",
+      "bytes": 4870
+    },
+    "participants/form_3.csv": {
+      "sha256": "4042a1baed83a095349b5f6ecb6b399bb8b0a290302cf3a2519c26932cc474f8",
+      "bytes": 4869
+    },
+    "participants/form_4.csv": {
+      "sha256": "e0bdd2c812a77495b00d9f8ce7f14845dc83603f190982c85955c2e944e50ea3",
+      "bytes": 4898
+    },
+    "participants/form_5.csv": {
+      "sha256": "3ea15f8fb86f6fac0f40f23fbce24b12aa85fc59fa5fa8d4f259c465bc35135d",
+      "bytes": 4892
+    },
+    "participants/form_6.csv": {
+      "sha256": "1289ff342d6dcaede0127044714249cdfd84943749a9039da2a2651075728f44",
+      "bytes": 4854
+    },
+    "participants/form_7.csv": {
+      "sha256": "857e37398ffd76f8d3ced4bd02520048d0cf41191f73a470795f8e18cd458883",
+      "bytes": 4853
+    },
+    "participants/form_8.csv": {
+      "sha256": "213c346cfafb2342d2365df20d641c5d0ed1b5f6666f35c0fe569b50041fa8e5",
+      "bytes": 4879
+    },
+    "participants/form_9.csv": {
+      "sha256": "dc16aa90aa83807aca68d546b9b364955f4d6d0982c251c0aa44bc1d7812aeb8",
+      "bytes": 4927
+    },
+    "private_key.csv": {
+      "sha256": "fd140a14e11953b6079bc9cb5e6f2899cb9c68cb2c33e7a1e73e6416b50f6431",
+      "bytes": 23156
+    },
+    "probability.json": {
+      "sha256": "a25fc01cd7920d5d526122d302cde819ea2f51b6fde8ddfbc0e7f435abf15a16",
+      "bytes": 43606
+    }
+  }
+}

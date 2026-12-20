@@ -1,0 +1,768 @@
+{
+  "started_at_utc": "2026-10-10T03:54:48.353457+00:00",
+  "deadline": "2026-10-10T13:00:00+00:00",
+  "session_prefix": "jfollow1010",
+  "sessions": [
+    "jfollow1010-a",
+    "jfollow1010-b",
+    "jfollow1010-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 150,
+  "checkpoint_interval_seconds": 120,
+  "queue_extension_grace_seconds": 43200,
+  "session_retry_seconds": 180,
+  "collection_retry_delay_seconds": 30,
+  "remote_health_probes": true,
+  "round_assets": {
+    "0": "experiments/assets/jlens_followup_20261010/development_r00_with_anchors.json",
+    "1": "experiments/assets/jlens_followup_20261010/development_overlap_r01.json",
+    "2": "experiments/assets/jlens_followup_20261010/development_r02.json"
+  },
+  "controls_path": "experiments/assets/jlens_followup_20261010/positive_controls_v1.json",
+  "round_builder_module": "scripts.prepare_jlens_transfer_followup_20261010",
+  "curriculum_amendments": [
+    {
+      "effective_from_round_index": 2,
+      "reason": "First_9B_DISC_relation_signal_needs_same_type_unseen_rule_validation",
+      "round0_and_round1_unchanged": true,
+      "all_existing_job_definitions_unchanged": true,
+      "new_cases": "relation24_and_role24_VALID_per_round_core16_plus_ordinary8_each",
+      "new_VALID_fixed_before_current_round_outputs": true,
+      "FINAL_TEST_opened": false,
+      "all4_models_same_generated_cohort": true
+    }
+  ],
+  "max_rounds": 12,
+  "frozen_worker_sha256": "f9ff6b1cf8c829a2a69411bf27931edaeb211490bba0d35dc045b2a0d26f70ef",
+  "protocol": {
+    "OFF": "native_BF16_greedy_do_sample_false64_no_independent_replay_counting",
+    "ON": "DISC_only1024_then2048_only_if_truncated_at_most6pairs_per_model_per_round",
+    "all_models_same_inputs": true,
+    "same_number_variants_are_not_new_mechanisms": true,
+    "causal_screen": "native_physical_clean_donor_with_identity_at_layers_and_semantic_positions",
+    "candidate_rule": "DISC_only_shared_candidates_need2_mechanism_families",
+    "VALID": "fixed_per_round_before_current_round_outputs_no_selection_or_tuning",
+    "JLens": "classic_published_only2B27B_readout_not_causal_proof",
+    "FINAL_TEST": "not_present_followup_is_development_and_validation_only",
+    "adaptive_branch": "fresh_audited_parent_ONLY_never_unverified_partial_results",
+    "final_report_at": "2026-10-10T22:00:00+09:00",
+    "no_chat_push_tool_available": true
+  },
+  "jobs": [
+    {
+      "id": "research_20261010_jfollow_r00_clean_screen_27b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_clean_screen_27b.toml",
+      "phase": "clean_screen",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r00_clean_screen_2b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_clean_screen_2b.toml",
+      "phase": "clean_screen",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r00_clean_screen_9b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_clean_screen_9b.toml",
+      "phase": "clean_screen",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r00_clean_screen_35ba3b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_clean_screen_35ba3b.toml",
+      "phase": "clean_screen",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r00_causal_screen_2b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_causal_screen_2b.toml",
+      "phase": "causal_screen",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [
+        "research_20261010_jfollow_r00_clean_screen_2b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r00_lens_calibration_2b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_lens_calibration_2b.toml",
+      "phase": "lens_calibration",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [
+        "research_20261010_jfollow_r00_clean_screen_2b"
+      ],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r00_causal_screen_9b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_causal_screen_9b.toml",
+      "phase": "causal_screen",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [
+        "research_20261010_jfollow_r00_clean_screen_9b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r00_causal_screen_27b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_causal_screen_27b.toml",
+      "phase": "causal_screen",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [
+        "research_20261010_jfollow_r00_clean_screen_27b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r00_lens_calibration_27b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_lens_calibration_27b.toml",
+      "phase": "lens_calibration",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [
+        "research_20261010_jfollow_r00_clean_screen_27b"
+      ],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r00_causal_screen_35ba3b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_causal_screen_35ba3b.toml",
+      "phase": "causal_screen",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [
+        "research_20261010_jfollow_r00_clean_screen_35ba3b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r01_clean_screen_27b",
+      "config": "experiments/configs/research_20261010_jfollow_r01_clean_screen_27b.toml",
+      "phase": "clean_screen",
+      "round_index": 1,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "4a76565d04b2292ed9f82403ed4e79e250bdfe39745f706efe57d27532850e60",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r01_clean_screen_2b",
+      "config": "experiments/configs/research_20261010_jfollow_r01_clean_screen_2b.toml",
+      "phase": "clean_screen",
+      "round_index": 1,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "4a76565d04b2292ed9f82403ed4e79e250bdfe39745f706efe57d27532850e60",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r01_clean_screen_9b",
+      "config": "experiments/configs/research_20261010_jfollow_r01_clean_screen_9b.toml",
+      "phase": "clean_screen",
+      "round_index": 1,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "4a76565d04b2292ed9f82403ed4e79e250bdfe39745f706efe57d27532850e60",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r01_clean_screen_35ba3b",
+      "config": "experiments/configs/research_20261010_jfollow_r01_clean_screen_35ba3b.toml",
+      "phase": "clean_screen",
+      "round_index": 1,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "4a76565d04b2292ed9f82403ed4e79e250bdfe39745f706efe57d27532850e60",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r00_feature_scan_9b",
+      "config": "experiments/configs/research_20261010_jfollow_r00_feature_scan_9b.toml",
+      "phase": "feature_scan",
+      "round_index": 0,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "ce9f68fb33257d9aa1647f6dbe869668b16dfa45086d9ba75ce9b358624ba83e",
+      "depends_on": [
+        "research_20261010_jfollow_r00_causal_screen_9b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r01_causal_screen_27b",
+      "config": "experiments/configs/research_20261010_jfollow_r01_causal_screen_27b.toml",
+      "phase": "causal_screen",
+      "round_index": 1,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "4a76565d04b2292ed9f82403ed4e79e250bdfe39745f706efe57d27532850e60",
+      "depends_on": [
+        "research_20261010_jfollow_r01_clean_screen_27b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r01_causal_screen_2b",
+      "config": "experiments/configs/research_20261010_jfollow_r01_causal_screen_2b.toml",
+      "phase": "causal_screen",
+      "round_index": 1,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "4a76565d04b2292ed9f82403ed4e79e250bdfe39745f706efe57d27532850e60",
+      "depends_on": [
+        "research_20261010_jfollow_r01_clean_screen_2b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r01_causal_screen_9b",
+      "config": "experiments/configs/research_20261010_jfollow_r01_causal_screen_9b.toml",
+      "phase": "causal_screen",
+      "round_index": 1,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "4a76565d04b2292ed9f82403ed4e79e250bdfe39745f706efe57d27532850e60",
+      "depends_on": [
+        "research_20261010_jfollow_r01_clean_screen_9b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r01_causal_screen_35ba3b",
+      "config": "experiments/configs/research_20261010_jfollow_r01_causal_screen_35ba3b.toml",
+      "phase": "causal_screen",
+      "round_index": 1,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "4a76565d04b2292ed9f82403ed4e79e250bdfe39745f706efe57d27532850e60",
+      "depends_on": [
+        "research_20261010_jfollow_r01_clean_screen_35ba3b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r01_feature_scan_9b",
+      "config": "experiments/configs/research_20261010_jfollow_r01_feature_scan_9b.toml",
+      "phase": "feature_scan",
+      "round_index": 1,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "4a76565d04b2292ed9f82403ed4e79e250bdfe39745f706efe57d27532850e60",
+      "depends_on": [
+        "research_20261010_jfollow_r01_causal_screen_9b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r02_clean_screen_27b",
+      "config": "experiments/configs/research_20261010_jfollow_r02_clean_screen_27b.toml",
+      "phase": "clean_screen",
+      "round_index": 2,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r02_clean_screen_2b",
+      "config": "experiments/configs/research_20261010_jfollow_r02_clean_screen_2b.toml",
+      "phase": "clean_screen",
+      "round_index": 2,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r02_clean_screen_9b",
+      "config": "experiments/configs/research_20261010_jfollow_r02_clean_screen_9b.toml",
+      "phase": "clean_screen",
+      "round_index": 2,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r02_clean_screen_35ba3b",
+      "config": "experiments/configs/research_20261010_jfollow_r02_clean_screen_35ba3b.toml",
+      "phase": "clean_screen",
+      "round_index": 2,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r02_causal_screen_27b",
+      "config": "experiments/configs/research_20261010_jfollow_r02_causal_screen_27b.toml",
+      "phase": "causal_screen",
+      "round_index": 2,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "depends_on": [
+        "research_20261010_jfollow_r02_clean_screen_27b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r02_causal_screen_9b",
+      "config": "experiments/configs/research_20261010_jfollow_r02_causal_screen_9b.toml",
+      "phase": "causal_screen",
+      "round_index": 2,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "depends_on": [
+        "research_20261010_jfollow_r02_clean_screen_9b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jfollow_r02_causal_screen_35ba3b",
+      "config": "experiments/configs/research_20261010_jfollow_r02_causal_screen_35ba3b.toml",
+      "phase": "causal_screen",
+      "round_index": 2,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "84ec2946ed1167f8bab70a401cec03e4e87ab022eceae9afaa2234940bd32dd3",
+      "depends_on": [
+        "research_20261010_jfollow_r02_clean_screen_35ba3b"
+      ],
+      "timeout_seconds": 4800,
+      "min_remaining_seconds": 900,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_followup_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    }
+  ],
+  "manual_early_wave_history": [
+    {
+      "at_utc": "2026-10-10T04:29:12.354200+00:00",
+      "round_index": 1,
+      "reason": "fill_free_owned_slot_with_fresh_same_cohort_while_r00_causal_finishes_before_idle_only_controller_refresh",
+      "all4_same_bytes": true,
+      "GPU_repeated": false
+    }
+  ]
+}

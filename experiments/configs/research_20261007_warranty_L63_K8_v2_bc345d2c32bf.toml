@@ -1,0 +1,62 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_warranty_L63_K8_v2_bc345d2c32bf"
+job = "targeted_warranty_fixed_bank_causal_v2"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_warranty_L63_K8_v2_bc345d2c32bf.json"
+anchor_path = "experiments/assets/research_20261007_warranty_L63_K8_v2_bc345d2c32bf.pt"
+layer_zero_based = 63
+n_cases = 4
+capture_residual_layers = []
+
+[causal]
+alpha = 1.25
+encoder_algorithm = "targeted_27b_L63_ownrow_fp64_accum_fp32_preact_stable_topk50_v1"
+stage = "fixed_sealed_bank_transfer"
+max_unique_inputs = 8
+maximum_condition_slots = 24
+feature_selection_allowed = false
+strength_selection_allowed = false
+bank_authority_kind = "FULL_all_generic_DISC_bank_chunks"
+metadata_family_protocol = "source_template_family_exact_scored_row_family_primary_type"
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_warranty_L63_K8_v2_bc345d2c32bf.json"
+cohort_sha256 = "7737653a6833dcd9cb41e2a9121fcd6289656e8afde1e8cbec557a118a98c7d8"
+anchor_path = "experiments/assets/research_20261007_warranty_L63_K8_v2_bc345d2c32bf.pt"
+anchor_sha256 = "4060e7952ec5a7dd562262a87752ce91599f2fd2085f8683cb60a0b5a350788c"
+job_source_path = "experiments/jobs/targeted_warranty_fixed_bank_causal_v2.py"
+builder_source_path = "scripts/prepare_targeted_warranty_fixed_bank_causal_v2_20261007.py"
+scanner_source_path = "src/mindscopex_analysis/targeted_type_feature_scanner.py"
+job_source_sha256 = "ef60ada56334fec7fdfd5dff862affb8e8f5cecdde4adf4dd596ec911a159e72"
+builder_source_sha256 = "558d32fe2e0258ed935d20add065595fd518aaafd90bd082948daa4d4f33d0cf"
+scanner_source_sha256 = "844d530e443c6a7886a1e298438ce4df2e58e02f44c86dfe1f7c79389ea534d9"
+feature_selection_allowed = false
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

@@ -1,0 +1,22 @@
+{
+  "dataset_name": "CT-OR Clear",
+  "version": "0.3.0-dev",
+  "status": "unqueried_candidate_expansion_after_programmatic_and_AI_review",
+  "dataset_path": "experiments/assets/ct_or_clear_v03_20261115/dataset.json",
+  "dataset_sha256": "07e241427bd467cae8f2c0047643cfc51cf427e1e57757ca9de07ab0fbf05f93",
+  "new_worlds": 720,
+  "new_families": 12,
+  "new_worlds_per_family": 60,
+  "new_context_template_groups": 72,
+  "new_grammar_groups": 42,
+  "new_discovery_worlds": 480,
+  "new_template_context_holdout_worlds": 240,
+  "new_model_API_calls": 0,
+  "no_new_TSP_claim": true,
+  "prior_bank_path": "experiments/assets/ct_or_clear_v02_20261114/dataset.json",
+  "prior_bank_sha256": "c3333f27e3627cc2da6acfff0e31e3208d00c139c2951cdae39a8cd75b2f07b5",
+  "prior_144_worlds_referenced_not_included": true,
+  "prior_96_queried_and_48_locked_worlds_unchanged": true,
+  "not_an_IID_sample_claim": true,
+  "not_a_merged_864_world_release": true
+}

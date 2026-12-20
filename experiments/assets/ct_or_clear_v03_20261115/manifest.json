@@ -1,0 +1,17 @@
+{
+  "dataset_sha256": "07e241427bd467cae8f2c0047643cfc51cf427e1e57757ca9de07ab0fbf05f93",
+  "generator_sha256": "6682c23caa29692c197deb0cc309bf90c630c6593fa1c57f6a6d199a04ea6ea1",
+  "character_spans_sha256": "7c97f39118be65781e2f7e97ba38748fcd34c998f10c214af0f22a805edb97ff",
+  "coverage_sha256": "0adc31c234fa2f9c6ae7c3a9fbf03ca2a802e6822a37c7cfe3cdbfc202f6aec5",
+  "source_bank_sha256": "c3333f27e3627cc2da6acfff0e31e3208d00c139c2951cdae39a8cd75b2f07b5",
+  "counts": {
+    "new_worlds": 720,
+    "families": 12,
+    "worlds_per_family": 60,
+    "new_template_groups": 72,
+    "new_discovery_worlds": 480,
+    "new_template_holdout_worlds": 240,
+    "condition_forms": 5760
+  },
+  "new_API_exposure": 0
+}

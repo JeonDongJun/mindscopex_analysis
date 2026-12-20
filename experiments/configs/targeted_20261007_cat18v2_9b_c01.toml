@@ -1,0 +1,53 @@
+# Frozen common-dataset, one native generation per input/mode.
+[run]
+name = "targeted_20261007_cat18v2_9b_c01"
+job = "targeted_multimodel_behavior_v2"
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [false, true]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+non_thinking_max_new_tokens = 64
+thinking_max_new_tokens = 4096
+max_retries = 0
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/targeted_cat_behavior_20261007_v2.json"
+chunk = 1
+global_case_count = 18
+chunk_case_count = 18
+runtime_suffix = " Give one number only.\nAnswer:"
+capture_residual_layers = []
+
+[provenance]
+cohort_path = "experiments/assets/targeted_cat_behavior_20261007_v2.json"
+cohort_sha256 = "8864d22a67d82ba3f527f2f8d0f5ba21f488a4e9c1b4fee3bf5c5add93e4930f"
+model_manifest_path = "experiments/assets/targeted_qwen35_model_manifest_20261007.json"
+model_manifest_sha256 = "03b22aa4c5d1cc1c6c41d7cab9c215d911568566456a45c416189dce06e013f0"
+model_revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+model_config_sha256 = "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+job_source_path = "experiments/jobs/targeted_multimodel_behavior_v2.py"
+job_source_sha256 = "d241af1538a1ee69db075b2ad19d6fa8556a3093beaa068e2c1d57178ca3704c"
+builder_source_path = "scripts/append_targeted_multimodel_behavior_v2_20261007.py"
+builder_source_sha256 = "3b64a10edbb2027331b4225acbe4333664c38c3c94a6650f080a5c736d437734"
+feature_selection_allowed = false
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

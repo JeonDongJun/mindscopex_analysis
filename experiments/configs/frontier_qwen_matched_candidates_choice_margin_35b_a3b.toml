@@ -1,0 +1,22 @@
+[run]
+name = "frontier_qwen_matched_candidates_choice_margin_35b_a3b"
+job = "crt_choice_margins"
+
+[dataset]
+id = "frontier_qwen_matched_candidates_v1"
+
+[model]
+ids = ["Qwen/Qwen3.5-35B-A3B"]
+dtype = "auto"
+device_map = "auto"
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,53 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_fresh_l47_transfer"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 47
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+feature_bank_path = "experiments/assets/research_20261006_l47_group_bank.json"
+fractions = [0.25, 0.5, 1.0]
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+additional_cases_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+include_numeric_controls = true
+include_transfer_probes = false
+evaluate_discovery = false
+discovery_requires_behavior = false
+token_site = "last"
+evaluation_role = "fresh_synthetic_transfer"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+cohort_sha256 = "a63ac11531b493b06091b7ddde678990d96a639499405f0e8cd5839c6378a62c"
+freeze_status = "frozen_after_independent_label_review_before_model_execution"
+feature_selection_allowed = false
+evaluation_role = "fresh_synthetic_transfer"
+same_system_prompt_all_conditions = true
+feature_bank_path = "experiments/assets/research_20261006_l47_group_bank.json"
+feature_bank_sha256 = "5b1b8ded08c2609b18374da5508d8614cd8a6a77072163ade6e3687c05949bd7"
+

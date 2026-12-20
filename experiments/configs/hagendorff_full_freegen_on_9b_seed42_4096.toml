@@ -1,0 +1,29 @@
+# Unselected reasoning-ON follow-up to the all-150 OFF baseline. Measures the
+# unconditional accuracy and cost rather than only rescuing selected OFF lures.
+[run]
+name = "hagendorff_full_freegen_on_9b_seed42_4096"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [true]
+output_mode = "free"
+max_new_tokens = 4096
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

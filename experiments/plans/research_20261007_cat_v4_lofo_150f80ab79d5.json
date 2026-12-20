@@ -1,0 +1,43 @@
+{
+  "actual_current_generations": 121,
+  "all24_prespecified": true,
+  "archived_reference_slots": 4,
+  "current_exact_alias_slots": 2,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_cat_v4_leave_one_out_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_cat_v4_lofo_150f80ab79d5.toml",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_same_DISC_cat_v4_bank_composition_necessity_development",
+      "expected_actual_current_generations": 121,
+      "expected_condition_slots": 127,
+      "expected_unique_inputs": 4,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_cat_v4_lofo_150f80ab79d5",
+      "independent_causal_inputs": 1,
+      "independent_final_validation": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "study_question": "One previously seen cat DISC input, all 24 original IDs left out one at a time. Not feature discovery, independent validation, a minimal set, global necessity, intuition semantics or greedy adaptive pruning. Alpha1.25 scales each bank's own realized BF16 unit delta using the literal frozen v4 FP64 arithmetic recipe. Canonical coefficients are archived recipient-own signed-positive retained TopK50, usable only after current h0, prompt IDs, output and whole named weights exactly match that source. SAE error and bias are not replaced. The fourteen-row v4 encoder geometry and past full pinned-SAE audit are retained, not refit or converted to a new encoder protocol. RD3 and full-bank norm controls match realized physical norm, not semantics or active count. Unavailable controls remain explicit. Only exact physical-post aliases reuse outputs; similar norms do not justify reuse. Four original baselines, one actual identity, full24 and without35159 are current bridge calls, not independent scientific repetitions. Historical source head inputs/logits were not archived and are not fabricated; current baseline/identity and bridge head values are freshly captured. Archived outputs retain their own date/provenance and missing-head limitation. Native BF16 only, no FP32 head cross, no new normal-condition efficacy claim and no original source rows modified.",
+      "timeout_seconds": 5400
+    }
+  ],
+  "logical_slots": 127,
+  "model_generation_calls": 0,
+  "queue_writes": 0,
+  "same_DISC_only": true,
+  "unavailable_slots": 0,
+  "version": 1
+}

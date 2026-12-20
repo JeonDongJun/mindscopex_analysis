@@ -1,0 +1,76 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_l55_true_output_sensitivity_cache_protocol_repair"
+job = "sae_output_sensitivity"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "bfloat16"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+feature_bank_path = "experiments/assets/greedy_20261006_output_sensitivity_bank.json"
+operation = "suppress"
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+max_new_tokens = 64
+do_sample = false
+num_beams = 1
+seeds = [42]
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_output_sensitivity_cases.json"
+token_site = "last_prefill"
+evaluation_role = "development_true_output_local_sensitivity"
+
+[sensitivity]
+fd_steps = [0.01, 0.03]
+fd_feature_ids = [80014, 74064, 638]
+random_seeds = [19101, 19102, 19103]
+stop_token = "<|im_end|>"
+fit_new_features = false
+official_trained_jlens = false
+
+[provenance]
+source_job_id = "research_20261006_greedy_l55_matched_main_anchor"
+source_run_directory = "results/runs/20261006-093428_research_20261006_greedy_l55_matched_main_anchor"
+source_config_sha256 = "b92da91ff500fd0ddc5d644a2e9829154d0095ba2a82c98c446a45c71e404850"
+source_archive_sha256 = "d83c773d7c9984a6831a22ce827d742b9df01a5251105a900bb85bfd2d533550"
+source_bank_sha256 = "a1e6cb48dee267e5ecc7f844364c7d81cbb0cf4f6d9eb551709098b440ac01b9"
+cohort_path = "experiments/assets/greedy_20261006_output_sensitivity_cases.json"
+cohort_sha256 = "f26ae9ea06b28f6d42eb13d1b3030e23623d2386ca3c4dfca3df69c88b8ddc2e"
+feature_bank_path = "experiments/assets/greedy_20261006_output_sensitivity_bank.json"
+feature_bank_sha256 = "5f207014ac563f8517b95f384c7610dfba38691764a30e85feec9dea2da27de0"
+feature_selection_allowed = false
+official_trained_jlens = false
+cache_protocol_repair_parent_run_directory = "results/runs/20261006-123258_research_20261006_greedy_l55_true_output_sensitivity_path_diagnostic"
+cache_protocol_repair_parent_archive_sha256 = "f36aef312c3d05bb8324f8414ac1e6d5a5c5689a0655fad44bbaa34aebf2cd8c"
+cache_protocol_repair_parent_config_sha256 = "91293858bcdb901457f1832acd89124ddc00f93adc807a5c63639f49e0357055"
+cache_protocol_repair_parent_input_archive_sha256 = "921524547366ba8016f7e8dc3b9c94e509561a1d63305b7f96c757ca260e3b75"
+cache_protocol_repair_parent_file_sha256_json = "{\"answer_scores.json\":\"416a39926555627c7c8c1cc143a7be51e3c01c0d005763402d37c0921a719956\",\"artifact_manifest.json\":\"9924f1b4b3d6b8355ce32d7c90104652cdd22c6ebc7b23192a7793f24c593aa7\",\"attributions.json\":\"3d0ab34d5a4960737a31c788154500d404054927e5a6da3b241293ebdb5a6a8e\",\"baselines.json\":\"507f60d77d259e0e6197dde7980066f7be27ec610355d22f21f80069764bdde3\",\"config_snapshot.json\":\"99737727ffad055198e519dedec9c89eb31b96bedd220fa402aa0efdb7135d18\",\"feature_bank_source.json\":\"641daa5f479d76dd756cd710146495fce87b09bc6318f188831fbd0e5abd400a\",\"finite_differences.json\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"gradient_status.json\":\"1ebde1201c09dc80cc3101d06eda5c55720911a2757f55177649c423d94fdbb8\",\"identity_audit.json\":\"6bf3da4773d2369c44ea0d4c065d5137932cee74373fd4440d88fd6919f10ffb\",\"original_cohort.json\":\"50919c022e85e6a699ecae28c3df5258974fd82b84e5900623a7fe3004b6fb92\",\"path_audit.json\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"progress.json\":\"4a6d33aee6aa1881a539b74e91146ed9e65e7fa7eb8bc7aae7f5ff53d665094d\",\"prompt_token_ids.json\":\"b36bec4fad1a199f555cb8d5abc7df0faee7f051da80ed838b53e256488fecd9\",\"provenance_validation.json\":\"fd4874b4214a5a884df8e61125d81b499069a9a3398c3f216e7bc7770b586d54\",\"residual_gradients.json\":\"1117dd8ff8a23912285ea465113122615ccd1a4a069014f21a4c2ffefb1343b7\",\"responses.json\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"runtime.json\":\"b71895c45532e6dd1da53767a9977ede8deda8396250ff4a6f640b6dd5c86e48\",\"selected_features.json\":\"0c7f6076a3b74ff3ef8dcc5877c76f19d5b9b57ee74b770951df52f0cce04c3b\",\"sparse_activations.json\":\"206806ad9b8ce0d31d1b4490f9a4abc86ce60a08fb45afff70dc4ff4c886300c\",\"summary.json\":\"108ad6e920f0c17a93d5704dde08784b753a02592421e0bb9b138a13029730bf\"}"
+cache_protocol_repair_parent_job = "research_20261006_greedy_l55_true_output_sensitivity_path_diagnostic"
+cache_protocol_repair_only = true
+cache_protocol_transformers_version = "5.18.0"
+cache_protocol_modeling_source_sha256 = "d0c8561d91e31e50d9a57b74196c5a7ad023e42ebe9f84004d0a535310879939"
+cache_protocol_exception_sha256 = "0227dc0dd897d33514340acd5b6f9bbc38068d0c8b70352868b94ac391f715f5"
+cache_protocol_trace_tail_filename = "modeling_qwen3_5.py"
+cache_protocol_trace_tail_function = "apply_rotary_pos_emb"
+cache_protocol_trace_tail_lineno = 706
+cache_protocol_source_links = ["https://raw.githubusercontent.com/huggingface/transformers/v5.18.0/src/transformers/models/qwen3_5/modeling_qwen3_5.py", "https://raw.githubusercontent.com/huggingface/transformers/v5.18.0/src/transformers/generation/utils.py"]
+cache_protocol_teacher_forcing_uses_generation_helpers = true
+cache_protocol_original_prefix_unchanged = true
+scientific_replication_claim = false
+numerical_tolerances_unchanged = true
+automatic_budget_retry = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

@@ -1,0 +1,37 @@
+[run]
+name = "overnight_frozen_confirm_L23_20261004"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 23
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+feature_bank_path = "experiments/assets/overnight_generated/overnight_type_L23_k16_s2_r0_20261004_feature_bank.json"
+fractions = [0.25, 0.5, 1.0]
+random_seeds = [9801, 9802, 9803]
+
+[generation]
+seeds = [300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+max_new_tokens = 64
+
+[probe]
+split_seed = 20261004
+min_trap_lure = 1
+min_clean_correct = 1
+evaluate_discovery = true
+include_role_extension = false
+token_site = "last"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

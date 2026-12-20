@@ -1,0 +1,17 @@
+from pathlib import Path
+import copy,hashlib,json,shutil,zipfile
+R=Path(__file__).resolve().parents[1];O=R/'results/ct_or_clear_v03_qwen_sae_20261115';W=R/'_workspace/ct_or_clear_v03_qwen_sae_20261115'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def dump(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2),encoding='utf-8')
+def main():
+    out=O/'strict';out.mkdir(exist_ok=True);bundle=W/'strict_bundle';bundle.mkdir(exist_ok=True);assert not(out/'baseline_plan.json').exists()
+    old=json.loads((O/'baseline_plan.json').read_text());plan=copy.deepcopy(old)
+    plan.update(study='CT-OR Clear v0.3.0-dev native Qwen OFF uniform strict-answer main stage',parent_pilot_plan_sha256=sha(O/'baseline_plan.json'),system='Answer using the supplied records and rules. Return only FINAL: followed by the requested number, name, or comma-separated labels. Do not include an explanation.',pilot_reason='PilotproducedlongvisibleexplanationsdespiteOFF/concisesystem. Rootauthorizeduniformstrictformatforall480worlds,bothmodels,bothroles; no itemselection. Pilot32completedrows+allstatespreservedseparately, nevermaincounts.',pilot_snapshot_sha256='d0c3c925f01aadf43fe4c57361add8ca19deab781f8883e13a6e533f45950199',budget_extension='EVERY primary64truncatedC/Trerunfromsamepromptwith1024inaseparatesupplement; noanswermarkedcorrect/lurefromtruncation; primary64eligibilityseparate.',frontier_comparison='Frontierusesconcisesystemand1024cap; nativeusesstrictsystem/64capplusuniform1024truncextension. Reportformat/budgetdifference; notpuremodelranking.')
+    shutil.copy2(W/'bundle/dataset.json',bundle/'dataset.json');shutil.copy2(R/'experiments/jobs/ct_or_clear_v03_qwen_native_20261115.py',bundle/'worker.py');plan['worker_sha256']=sha(bundle/'worker.py');dump(out/'baseline_plan.json',plan);shutil.copy2(out/'baseline_plan.json',bundle/'baseline_plan.json')
+    amendment={'date':'2026-11-15','reason':'Uniformoutputformatrepairafter32pilotresponses; noanswerbaseditemselection. Preserveall480worlds/bothmodels/roles.','parent_design_sha256':sha(O/'causal_design.json'),'amendment1_sha256':sha(O/'causal_design_amendment1.json'),'strict_baseline_plan_sha256':sha(out/'baseline_plan.json'),'eligible_data':'Strictmainstageprimary64ONLY; allpilotrows/explanatorygenerationdisqualifiedfromcausallearning andmaindenominators.','unchanged':'Per-type>=3train+>=2valTSP,>=2traincontexts; all-layerrawscreen; officialSAEcontrast+preservation;240holdoutunexposeduntiljointfreeze.','1024_rule':'Everystrictbaselinetruncatedcaseextension,routineneutral; separatelyreportedandnotprimaryselection.','newroot':'/content/ctor_clear_v03_qwen_sae_strict_20261115','oldroot_immutable':'/content/ctor_clear_v03_qwen_sae_20261115'}
+    dump(O/'causal_design_amendment2_strict.json',amendment);shutil.copy2(O/'causal_design.json',bundle/'causal_design.json');shutil.copy2(O/'causal_design_amendment1.json',bundle/'causal_design_amendment1.json');shutil.copy2(O/'causal_design_amendment2_strict.json',bundle/'causal_design_amendment2_strict.json')
+    p=W/'strict_bundle.zip'
+    with zipfile.ZipFile(p,'w',zipfile.ZIP_DEFLATED)as z:
+        for f in bundle.iterdir():z.write(f,f.name)
+    receipt={'bundle_sha256':sha(p),'strict_plan_sha256':sha(out/'baseline_plan.json'),'amendment_sha256':sha(O/'causal_design_amendment2_strict.json'),'bytes':p.stat().st_size,'holdout_uploaded':0};dump(out/'preparation.json',receipt);print(json.dumps(receipt))
+if __name__=='__main__':main()

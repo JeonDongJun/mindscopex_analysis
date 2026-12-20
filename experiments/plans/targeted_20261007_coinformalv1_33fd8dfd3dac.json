@@ -1,0 +1,190 @@
+{
+  "SAE_feature_fit_authorized": false,
+  "builder_source_sha256": "86edbb8ad7e983b4f5ee7194aa7ba633f8633e9e0633ac5fd57066970e2dac92",
+  "dataset_path": "experiments/assets/targeted_coin_formal_constraints_20261007_v1.json",
+  "dataset_sha256": "33fd8dfd3dac76261edb203975fe386c7d097a53851dd088f2db2b16f279ac0b",
+  "evaluation_role": "posthoc_formal_representation_diagnostic_not_final_validation",
+  "interpretation_limit": "A single fixed formal wording at two amounts, after natural-language coin clarification failed without reasoning. Original facts, unlimited inventory, 5-cent ban, exact payment, target and gold are mathematically unchanged. Variable names, equations and optimization notation change the representation; this is not a sentence-order-only clean control. No solution, optimum or coin combination is given. One wording is frozen before its responses, with no adaptive retries. One semantic lineage at two parameter values is not two independent mechanisms. This is exploratory diagnostic development, not an independent final test. Original trap, clean, clarified clean, counterfactual, OFF/ON rows and eligibility gates remain unchanged. Results are not pooled into the original 96-item benchmark. Formal success indicates format sensitivity, not proof of a specific omitted-premise feature; formal failure does not prove steering impossible. No SAE feature fitting or repaired-clean source authority is authorized by this proposal.",
+  "jobs": [
+    {
+      "SAE_feature_fit_authorized": false,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_coinformalv1_2b_c01.toml",
+      "dataset_sha256": "33fd8dfd3dac76261edb203975fe386c7d097a53851dd088f2db2b16f279ac0b",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_formal_representation_diagnostic_not_final_validation",
+      "expected_generations": 4,
+      "expected_same_answer_pairs_in_this_run": 0,
+      "expected_unique_cases": 2,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_coinformalv1_2b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "original_inputs_replayed": false,
+      "poolable_with_original96": false,
+      "representation_change_confounded": true,
+      "source_cohort_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051",
+      "study_question": "A single fixed formal wording at two amounts, after natural-language coin clarification failed without reasoning. Original facts, unlimited inventory, 5-cent ban, exact payment, target and gold are mathematically unchanged. Variable names, equations and optimization notation change the representation; this is not a sentence-order-only clean control. No solution, optimum or coin combination is given. One wording is frozen before its responses, with no adaptive retries. One semantic lineage at two parameter values is not two independent mechanisms. This is exploratory diagnostic development, not an independent final test. Original trap, clean, clarified clean, counterfactual, OFF/ON rows and eligibility gates remain unchanged. Results are not pooled into the original 96-item benchmark. Formal success indicates format sensitivity, not proof of a specific omitted-premise feature; formal failure does not prove steering impossible. No SAE feature fitting or repaired-clean source authority is authorized by this proposal.",
+      "timeout_seconds": 10800
+    },
+    {
+      "SAE_feature_fit_authorized": false,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_coinformalv1_9b_c01.toml",
+      "dataset_sha256": "33fd8dfd3dac76261edb203975fe386c7d097a53851dd088f2db2b16f279ac0b",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_formal_representation_diagnostic_not_final_validation",
+      "expected_generations": 4,
+      "expected_same_answer_pairs_in_this_run": 0,
+      "expected_unique_cases": 2,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_coinformalv1_9b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "original_inputs_replayed": false,
+      "poolable_with_original96": false,
+      "representation_change_confounded": true,
+      "source_cohort_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051",
+      "study_question": "A single fixed formal wording at two amounts, after natural-language coin clarification failed without reasoning. Original facts, unlimited inventory, 5-cent ban, exact payment, target and gold are mathematically unchanged. Variable names, equations and optimization notation change the representation; this is not a sentence-order-only clean control. No solution, optimum or coin combination is given. One wording is frozen before its responses, with no adaptive retries. One semantic lineage at two parameter values is not two independent mechanisms. This is exploratory diagnostic development, not an independent final test. Original trap, clean, clarified clean, counterfactual, OFF/ON rows and eligibility gates remain unchanged. Results are not pooled into the original 96-item benchmark. Formal success indicates format sensitivity, not proof of a specific omitted-premise feature; formal failure does not prove steering impossible. No SAE feature fitting or repaired-clean source authority is authorized by this proposal.",
+      "timeout_seconds": 10800
+    },
+    {
+      "SAE_feature_fit_authorized": false,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_coinformalv1_27b_c01.toml",
+      "dataset_sha256": "33fd8dfd3dac76261edb203975fe386c7d097a53851dd088f2db2b16f279ac0b",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_formal_representation_diagnostic_not_final_validation",
+      "expected_generations": 4,
+      "expected_same_answer_pairs_in_this_run": 0,
+      "expected_unique_cases": 2,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_coinformalv1_27b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "original_inputs_replayed": false,
+      "poolable_with_original96": false,
+      "representation_change_confounded": true,
+      "source_cohort_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051",
+      "study_question": "A single fixed formal wording at two amounts, after natural-language coin clarification failed without reasoning. Original facts, unlimited inventory, 5-cent ban, exact payment, target and gold are mathematically unchanged. Variable names, equations and optimization notation change the representation; this is not a sentence-order-only clean control. No solution, optimum or coin combination is given. One wording is frozen before its responses, with no adaptive retries. One semantic lineage at two parameter values is not two independent mechanisms. This is exploratory diagnostic development, not an independent final test. Original trap, clean, clarified clean, counterfactual, OFF/ON rows and eligibility gates remain unchanged. Results are not pooled into the original 96-item benchmark. Formal success indicates format sensitivity, not proof of a specific omitted-premise feature; formal failure does not prove steering impossible. No SAE feature fitting or repaired-clean source authority is authorized by this proposal.",
+      "timeout_seconds": 10800
+    },
+    {
+      "SAE_feature_fit_authorized": false,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_coinformalv1_35ba3b_c01.toml",
+      "dataset_sha256": "33fd8dfd3dac76261edb203975fe386c7d097a53851dd088f2db2b16f279ac0b",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_formal_representation_diagnostic_not_final_validation",
+      "expected_generations": 4,
+      "expected_same_answer_pairs_in_this_run": 0,
+      "expected_unique_cases": 2,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_coinformalv1_35ba3b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "original_inputs_replayed": false,
+      "poolable_with_original96": false,
+      "representation_change_confounded": true,
+      "source_cohort_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051",
+      "study_question": "A single fixed formal wording at two amounts, after natural-language coin clarification failed without reasoning. Original facts, unlimited inventory, 5-cent ban, exact payment, target and gold are mathematically unchanged. Variable names, equations and optimization notation change the representation; this is not a sentence-order-only clean control. No solution, optimum or coin combination is given. One wording is frozen before its responses, with no adaptive retries. One semantic lineage at two parameter values is not two independent mechanisms. This is exploratory diagnostic development, not an independent final test. Original trap, clean, clarified clean, counterfactual, OFF/ON rows and eligibility gates remain unchanged. Results are not pooled into the original 96-item benchmark. Formal success indicates format sensitivity, not proof of a specific omitted-premise feature; formal failure does not prove steering impossible. No SAE feature fitting or repaired-clean source authority is authorized by this proposal.",
+      "timeout_seconds": 10800
+    }
+  ],
+  "model_generation_calls": 0,
+  "planned_actual_generations": 16,
+  "queue_writes": 0,
+  "version": 1
+}

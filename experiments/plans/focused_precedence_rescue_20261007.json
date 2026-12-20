@@ -1,0 +1,143 @@
+{
+  "CF_used_for_fit": false,
+  "GPU_calls": 0,
+  "applied": false,
+  "layers": [
+    47,
+    55,
+    63
+  ],
+  "new_jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_opus_precedence_off_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 1200
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_focus_precedence_L47_62010ba4ae91.toml",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_Opus_precedence_OFF_only_DISC_own_layer_prefill_causal",
+      "expected_condition_slots": 21,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_focus_precedence_L47_62010ba4ae91",
+      "layer_zero_based": 47,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "reasoning_success_required": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "One posthoc Opus precedence family, three literal trap/clean/CF inputs. Original OFF trap5/gold10, clean10 and CF5 are the discovery boundary. Reasoning ON4096 and ON8192 are truncated, not evidence of solvability. Fit only the original OFF trap/clean prefill states, never CF or ON states. Each of L47/L55/L63 uses its own official SAE namespace and positive signed TopK50 trap-minus-clean contrasts; K8/K24, fixed alpha1.25, identity and RD3 matched to actual recipient K24 edit norm. RD3 control K24 only; K8 is exploratory, without a K8-matched superiority claim. Last native prefill token only: first output token may change, subsequent decode is unmodified. Preserve SAE bias/reconstruction error and nonpositive coefficients. Physical no-op/duplicate banks may alias only exactly identical BF16 states, with explicit denominators. Wrong, invalid, truncated and unavailable results stay visible. No retries, head precision crossing, outcome-driven layer/strength tuning, intuition-feature claim, independent heldout validation or historical named-weight fabrication. Trap/clean differ in multiple textual cues, not one isolated semantic axis.",
+      "timeout_seconds": 2400
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_opus_precedence_off_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 1200
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_focus_precedence_L55_62010ba4ae91.toml",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_Opus_precedence_OFF_only_DISC_own_layer_prefill_causal",
+      "expected_condition_slots": 21,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_focus_precedence_L55_62010ba4ae91",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "reasoning_success_required": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "One posthoc Opus precedence family, three literal trap/clean/CF inputs. Original OFF trap5/gold10, clean10 and CF5 are the discovery boundary. Reasoning ON4096 and ON8192 are truncated, not evidence of solvability. Fit only the original OFF trap/clean prefill states, never CF or ON states. Each of L47/L55/L63 uses its own official SAE namespace and positive signed TopK50 trap-minus-clean contrasts; K8/K24, fixed alpha1.25, identity and RD3 matched to actual recipient K24 edit norm. RD3 control K24 only; K8 is exploratory, without a K8-matched superiority claim. Last native prefill token only: first output token may change, subsequent decode is unmodified. Preserve SAE bias/reconstruction error and nonpositive coefficients. Physical no-op/duplicate banks may alias only exactly identical BF16 states, with explicit denominators. Wrong, invalid, truncated and unavailable results stay visible. No retries, head precision crossing, outcome-driven layer/strength tuning, intuition-feature claim, independent heldout validation or historical named-weight fabrication. Trap/clean differ in multiple textual cues, not one isolated semantic axis.",
+      "timeout_seconds": 2400
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_opus_precedence_off_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 1200
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_focus_precedence_L63_62010ba4ae91.toml",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_Opus_precedence_OFF_only_DISC_own_layer_prefill_causal",
+      "expected_condition_slots": 21,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_focus_precedence_L63_62010ba4ae91",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "reasoning_success_required": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "One posthoc Opus precedence family, three literal trap/clean/CF inputs. Original OFF trap5/gold10, clean10 and CF5 are the discovery boundary. Reasoning ON4096 and ON8192 are truncated, not evidence of solvability. Fit only the original OFF trap/clean prefill states, never CF or ON states. Each of L47/L55/L63 uses its own official SAE namespace and positive signed TopK50 trap-minus-clean contrasts; K8/K24, fixed alpha1.25, identity and RD3 matched to actual recipient K24 edit norm. RD3 control K24 only; K8 is exploratory, without a K8-matched superiority claim. Last native prefill token only: first output token may change, subsequent decode is unmodified. Preserve SAE bias/reconstruction error and nonpositive coefficients. Physical no-op/duplicate banks may alias only exactly identical BF16 states, with explicit denominators. Wrong, invalid, truncated and unavailable results stay visible. No retries, head precision crossing, outcome-driven layer/strength tuning, intuition-feature claim, independent heldout validation or historical named-weight fabrication. Trap/clean differ in multiple textual cues, not one isolated semantic axis.",
+      "timeout_seconds": 2400
+    }
+  ],
+  "planned_conditions": 63,
+  "proposals": 3,
+  "proposed_files": {
+    "experiments/assets/research_20261007_focus_precedence_L47_62010ba4ae91.json": {
+      "bytes": 81777,
+      "sha256": "e5a9d56a985eff24aa60cd0f94bb2a419e491456cf7801f95214b17b696eea8e"
+    },
+    "experiments/assets/research_20261007_focus_precedence_L47_62010ba4ae91.pt": {
+      "bytes": 639167,
+      "sha256": "3b373e6eb75190cfcf70b6075f3fd8c747dedd9d7cfb39ce112ebe2626c8d254"
+    },
+    "experiments/assets/research_20261007_focus_precedence_L55_62010ba4ae91.json": {
+      "bytes": 80295,
+      "sha256": "f17064486c851296cad04c2886994f6786a8afa94d3913ec40675d63d83f2d39"
+    },
+    "experiments/assets/research_20261007_focus_precedence_L55_62010ba4ae91.pt": {
+      "bytes": 639167,
+      "sha256": "1f4b447b8483f7f339cc7db8ccae9166fc782e7903a02a7d9ff4c18d8ec6bb22"
+    },
+    "experiments/assets/research_20261007_focus_precedence_L63_62010ba4ae91.json": {
+      "bytes": 82163,
+      "sha256": "eb27fcf7120c7f09d8714315762eb3395d2756499d122d7dabce455bde879246"
+    },
+    "experiments/assets/research_20261007_focus_precedence_L63_62010ba4ae91.pt": {
+      "bytes": 639167,
+      "sha256": "859882bf439030321e6c725fe25c0397987433f82c5d0a25141b98ee7102dc6d"
+    },
+    "experiments/configs/research_20261007_focus_precedence_L47_62010ba4ae91.toml": {
+      "bytes": 2384,
+      "sha256": "82b1467eaeb2a9d4af4e14453e0dd12f2834aa30657c4a42b6bbc7979779e9db"
+    },
+    "experiments/configs/research_20261007_focus_precedence_L55_62010ba4ae91.toml": {
+      "bytes": 2384,
+      "sha256": "21b2f34c075f73f175732f70d8e38c844d0c5bd285f360c4909e030accd28f5b"
+    },
+    "experiments/configs/research_20261007_focus_precedence_L63_62010ba4ae91.toml": {
+      "bytes": 2384,
+      "sha256": "cb3dde98a88023e3abce1e6ea1dbeca0bb67547237951499d77483cd076bdd79"
+    }
+  },
+  "queue_writes": 0,
+  "reasoning_success_required": false,
+  "status": "sealed_OFF_only_Opus_precedence_proposal",
+  "waiting_layers": []
+}

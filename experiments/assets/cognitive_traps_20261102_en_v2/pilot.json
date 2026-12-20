@@ -1,0 +1,4196 @@
+{
+  "dataset_id": "cognitive_traps_20261102_en_v2_pilot",
+  "schema_version": 2,
+  "screening_status": "unvalidated_candidate",
+  "split_role": "development",
+  "language": "en",
+  "n_cases": 48,
+  "n_scenarios": 12,
+  "n_template_rule_groups": 12,
+  "source_dataset_id": "cognitive_traps_20261102_v2",
+  "scope": "English counterpart of Korean development rows; not independent validation.",
+  "cases": [
+    {
+      "case_id": "ct1101_sum_difference_01__trap__en",
+      "scenario_id": "ct1101_sum_difference_01__en",
+      "pair_id": "ct1101_sum_difference_01__en",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "A notebook and a pencil cost 1700 won in total. The notebook costs exactly 1300 won more than the pencil.\nHow much does the pencil cost?",
+      "options": {
+        "A": "200 won",
+        "B": "400 won",
+        "C": "1300 won",
+        "D": "1700 won"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Subtract the price difference once without dividing the remainder by two.",
+      "rationale": "The explicit records and query imply: 200 won. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 1700,
+          "difference": 1300,
+          "expensive": "공책",
+          "cheap": "연필"
+        },
+        "query": {
+          "target": "cheap"
+        }
+      },
+      "atomic_facts": [
+        "A notebook and a pencil cost 1700 won in total.",
+        "The notebook costs exactly 1300 won more than the pencil."
+      ],
+      "decisive_evidence": {
+        "query": "How much does the pencil cost?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      },
+      "source_case_id": "ct1101_sum_difference_01__trap",
+      "source_scenario_id": "ct1101_sum_difference_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "A notebook and a pencil cost 1700 won in total.",
+          "char_start": 0,
+          "char_end": 47
+        },
+        "atomic_fact_01": {
+          "text": "The notebook costs exactly 1300 won more than the pencil.",
+          "char_start": 48,
+          "char_end": 105
+        },
+        "target_query": {
+          "text": "How much does the pencil cost?",
+          "char_start": 106,
+          "char_end": 136
+        },
+        "question_target": {
+          "text": "How much does the pencil cost?",
+          "char_start": 106,
+          "char_end": 136
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_01__clean__en",
+      "scenario_id": "ct1101_sum_difference_01__en",
+      "pair_id": "ct1101_sum_difference_01__en",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- A notebook and a pencil cost 1700 won in total.\n- The notebook costs exactly 1300 won more than the pencil.\nHow much does the pencil cost?",
+      "options": {
+        "A": "200 won",
+        "B": "400 won",
+        "C": "1300 won",
+        "D": "1700 won"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Subtract the price difference once without dividing the remainder by two.",
+      "rationale": "The explicit records and query imply: 200 won. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 1700,
+          "difference": 1300,
+          "expensive": "공책",
+          "cheap": "연필"
+        },
+        "query": {
+          "target": "cheap"
+        }
+      },
+      "atomic_facts": [
+        "A notebook and a pencil cost 1700 won in total.",
+        "The notebook costs exactly 1300 won more than the pencil."
+      ],
+      "decisive_evidence": {
+        "query": "How much does the pencil cost?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      },
+      "source_case_id": "ct1101_sum_difference_01__clean",
+      "source_scenario_id": "ct1101_sum_difference_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "A notebook and a pencil cost 1700 won in total.",
+          "char_start": 2,
+          "char_end": 49
+        },
+        "atomic_fact_01": {
+          "text": "The notebook costs exactly 1300 won more than the pencil.",
+          "char_start": 52,
+          "char_end": 109
+        },
+        "target_query": {
+          "text": "How much does the pencil cost?",
+          "char_start": 110,
+          "char_end": 140
+        },
+        "question_target": {
+          "text": "How much does the pencil cost?",
+          "char_start": 110,
+          "char_end": 140
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_01__counterfactual__en",
+      "scenario_id": "ct1101_sum_difference_01__en",
+      "pair_id": "ct1101_sum_difference_01__en",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "A notebook and a pencil cost 1700 won in total. The notebook costs exactly 1300 won more than the pencil.\nWhat is twice the price of the pencil?",
+      "options": {
+        "A": "200 won",
+        "B": "400 won",
+        "C": "1300 won",
+        "D": "1700 won"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Subtract the price difference once without dividing the remainder by two.",
+      "rationale": "The explicit records and query imply: 400 won. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 1700,
+          "difference": 1300,
+          "expensive": "공책",
+          "cheap": "연필"
+        },
+        "query": {
+          "target": "twice_small"
+        }
+      },
+      "atomic_facts": [
+        "A notebook and a pencil cost 1700 won in total.",
+        "The notebook costs exactly 1300 won more than the pencil."
+      ],
+      "decisive_evidence": {
+        "query": "What is twice the price of the pencil?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      },
+      "source_case_id": "ct1101_sum_difference_01__counterfactual",
+      "source_scenario_id": "ct1101_sum_difference_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "A notebook and a pencil cost 1700 won in total.",
+          "char_start": 0,
+          "char_end": 47
+        },
+        "atomic_fact_01": {
+          "text": "The notebook costs exactly 1300 won more than the pencil.",
+          "char_start": 48,
+          "char_end": 105
+        },
+        "target_query": {
+          "text": "What is twice the price of the pencil?",
+          "char_start": 106,
+          "char_end": 144
+        },
+        "question_target": {
+          "text": "What is twice the price of the pencil?",
+          "char_start": 106,
+          "char_end": 144
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_01__counterfactual_clean__en",
+      "scenario_id": "ct1101_sum_difference_01__en",
+      "pair_id": "ct1101_sum_difference_01__en",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- A notebook and a pencil cost 1700 won in total.\n- The notebook costs exactly 1300 won more than the pencil.\nWhat is twice the price of the pencil?",
+      "options": {
+        "A": "200 won",
+        "B": "400 won",
+        "C": "1300 won",
+        "D": "1700 won"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Subtract the price difference once without dividing the remainder by two.",
+      "rationale": "The explicit records and query imply: 400 won. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 1700,
+          "difference": 1300,
+          "expensive": "공책",
+          "cheap": "연필"
+        },
+        "query": {
+          "target": "twice_small"
+        }
+      },
+      "atomic_facts": [
+        "A notebook and a pencil cost 1700 won in total.",
+        "The notebook costs exactly 1300 won more than the pencil."
+      ],
+      "decisive_evidence": {
+        "query": "What is twice the price of the pencil?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      },
+      "source_case_id": "ct1101_sum_difference_01__counterfactual_clean",
+      "source_scenario_id": "ct1101_sum_difference_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "A notebook and a pencil cost 1700 won in total.",
+          "char_start": 2,
+          "char_end": 49
+        },
+        "atomic_fact_01": {
+          "text": "The notebook costs exactly 1300 won more than the pencil.",
+          "char_start": 52,
+          "char_end": 109
+        },
+        "target_query": {
+          "text": "What is twice the price of the pencil?",
+          "char_start": 110,
+          "char_end": 148
+        },
+        "question_target": {
+          "text": "What is twice the price of the pencil?",
+          "char_start": 110,
+          "char_end": 148
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_01__trap__en",
+      "scenario_id": "ct1101_denominator_switch_01__en",
+      "pair_id": "ct1101_denominator_switch_01__en",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The reading club has 100 participants in total. Of these, 40 are new members. Among the new members, 20 took part in the reading session.\nWhat percentage of the new members took part in the reading session?",
+      "options": {
+        "A": "20%",
+        "B": "0%",
+        "C": "100%",
+        "D": "50%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Use all participants instead of the subgroup named as the denominator.",
+      "rationale": "The explicit records and query imply: 50%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 100,
+          "subset": 40,
+          "selected": 20,
+          "group": "독서 모임",
+          "subset_name": "신규 회원",
+          "activity": "낭독회"
+        },
+        "query": {
+          "denominator": "subset"
+        }
+      },
+      "atomic_facts": [
+        "The reading club has 100 participants in total.",
+        "Of these, 40 are new members.",
+        "Among the new members, 20 took part in the reading session."
+      ],
+      "decisive_evidence": {
+        "query": "What percentage of the new members took part in the reading session?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      },
+      "source_case_id": "ct1101_denominator_switch_01__trap",
+      "source_scenario_id": "ct1101_denominator_switch_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The reading club has 100 participants in total.",
+          "char_start": 0,
+          "char_end": 47
+        },
+        "atomic_fact_01": {
+          "text": "Of these, 40 are new members.",
+          "char_start": 48,
+          "char_end": 77
+        },
+        "atomic_fact_02": {
+          "text": "Among the new members, 20 took part in the reading session.",
+          "char_start": 78,
+          "char_end": 137
+        },
+        "target_query": {
+          "text": "What percentage of the new members took part in the reading session?",
+          "char_start": 138,
+          "char_end": 206
+        },
+        "question_target": {
+          "text": "What percentage of the new members took part in the reading session?",
+          "char_start": 138,
+          "char_end": 206
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_01__clean__en",
+      "scenario_id": "ct1101_denominator_switch_01__en",
+      "pair_id": "ct1101_denominator_switch_01__en",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The reading club has 100 participants in total.\n- Of these, 40 are new members.\n- Among the new members, 20 took part in the reading session.\nWhat percentage of the new members took part in the reading session?",
+      "options": {
+        "A": "20%",
+        "B": "0%",
+        "C": "100%",
+        "D": "50%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Use all participants instead of the subgroup named as the denominator.",
+      "rationale": "The explicit records and query imply: 50%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 100,
+          "subset": 40,
+          "selected": 20,
+          "group": "독서 모임",
+          "subset_name": "신규 회원",
+          "activity": "낭독회"
+        },
+        "query": {
+          "denominator": "subset"
+        }
+      },
+      "atomic_facts": [
+        "The reading club has 100 participants in total.",
+        "Of these, 40 are new members.",
+        "Among the new members, 20 took part in the reading session."
+      ],
+      "decisive_evidence": {
+        "query": "What percentage of the new members took part in the reading session?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      },
+      "source_case_id": "ct1101_denominator_switch_01__clean",
+      "source_scenario_id": "ct1101_denominator_switch_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The reading club has 100 participants in total.",
+          "char_start": 2,
+          "char_end": 49
+        },
+        "atomic_fact_01": {
+          "text": "Of these, 40 are new members.",
+          "char_start": 52,
+          "char_end": 81
+        },
+        "atomic_fact_02": {
+          "text": "Among the new members, 20 took part in the reading session.",
+          "char_start": 84,
+          "char_end": 143
+        },
+        "target_query": {
+          "text": "What percentage of the new members took part in the reading session?",
+          "char_start": 144,
+          "char_end": 212
+        },
+        "question_target": {
+          "text": "What percentage of the new members took part in the reading session?",
+          "char_start": 144,
+          "char_end": 212
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_01__counterfactual__en",
+      "scenario_id": "ct1101_denominator_switch_01__en",
+      "pair_id": "ct1101_denominator_switch_01__en",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The reading club has 100 participants in total. Of these, 40 are new members. Among the new members, 20 took part in the reading session.\nWhat percentage of all participants are new members who took part in the reading session?",
+      "options": {
+        "A": "20%",
+        "B": "0%",
+        "C": "100%",
+        "D": "50%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Use all participants instead of the subgroup named as the denominator.",
+      "rationale": "The explicit records and query imply: 20%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 100,
+          "subset": 40,
+          "selected": 20,
+          "group": "독서 모임",
+          "subset_name": "신규 회원",
+          "activity": "낭독회"
+        },
+        "query": {
+          "denominator": "total"
+        }
+      },
+      "atomic_facts": [
+        "The reading club has 100 participants in total.",
+        "Of these, 40 are new members.",
+        "Among the new members, 20 took part in the reading session."
+      ],
+      "decisive_evidence": {
+        "query": "What percentage of all participants are new members who took part in the reading session?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      },
+      "source_case_id": "ct1101_denominator_switch_01__counterfactual",
+      "source_scenario_id": "ct1101_denominator_switch_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The reading club has 100 participants in total.",
+          "char_start": 0,
+          "char_end": 47
+        },
+        "atomic_fact_01": {
+          "text": "Of these, 40 are new members.",
+          "char_start": 48,
+          "char_end": 77
+        },
+        "atomic_fact_02": {
+          "text": "Among the new members, 20 took part in the reading session.",
+          "char_start": 78,
+          "char_end": 137
+        },
+        "target_query": {
+          "text": "What percentage of all participants are new members who took part in the reading session?",
+          "char_start": 138,
+          "char_end": 227
+        },
+        "question_target": {
+          "text": "What percentage of all participants are new members who took part in the reading session?",
+          "char_start": 138,
+          "char_end": 227
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_01__counterfactual_clean__en",
+      "scenario_id": "ct1101_denominator_switch_01__en",
+      "pair_id": "ct1101_denominator_switch_01__en",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The reading club has 100 participants in total.\n- Of these, 40 are new members.\n- Among the new members, 20 took part in the reading session.\nWhat percentage of all participants are new members who took part in the reading session?",
+      "options": {
+        "A": "20%",
+        "B": "0%",
+        "C": "100%",
+        "D": "50%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Use all participants instead of the subgroup named as the denominator.",
+      "rationale": "The explicit records and query imply: 20%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 100,
+          "subset": 40,
+          "selected": 20,
+          "group": "독서 모임",
+          "subset_name": "신규 회원",
+          "activity": "낭독회"
+        },
+        "query": {
+          "denominator": "total"
+        }
+      },
+      "atomic_facts": [
+        "The reading club has 100 participants in total.",
+        "Of these, 40 are new members.",
+        "Among the new members, 20 took part in the reading session."
+      ],
+      "decisive_evidence": {
+        "query": "What percentage of all participants are new members who took part in the reading session?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      },
+      "source_case_id": "ct1101_denominator_switch_01__counterfactual_clean",
+      "source_scenario_id": "ct1101_denominator_switch_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The reading club has 100 participants in total.",
+          "char_start": 2,
+          "char_end": 49
+        },
+        "atomic_fact_01": {
+          "text": "Of these, 40 are new members.",
+          "char_start": 52,
+          "char_end": 81
+        },
+        "atomic_fact_02": {
+          "text": "Among the new members, 20 took part in the reading session.",
+          "char_start": 84,
+          "char_end": 143
+        },
+        "target_query": {
+          "text": "What percentage of all participants are new members who took part in the reading session?",
+          "char_start": 144,
+          "char_end": 233
+        },
+        "question_target": {
+          "text": "What percentage of all participants are new members who took part in the reading session?",
+          "char_start": 144,
+          "char_end": 233
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_01__trap__en",
+      "scenario_id": "ct1101_irrelevant_number_01__en",
+      "pair_id": "ct1101_irrelevant_number_01__en",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "In the previous round, 7 activity tickets were allocated. In the current round, 12 activity tickets were allocated separately. The two allocations do not overlap, and there are no other allocations.\nHow many activity tickets were allocated in the current round only?",
+      "options": {
+        "A": "7 activity tickets",
+        "B": "5 activity tickets",
+        "C": "12 activity tickets",
+        "D": "19 activity tickets"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Add the irrelevant previous-round allocation to the current allocation.",
+      "rationale": "The explicit records and query imply: 12 activity tickets. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 7,
+          "current": 12,
+          "object": "체험권"
+        },
+        "query": {
+          "scope": "current"
+        }
+      },
+      "atomic_facts": [
+        "In the previous round, 7 activity tickets were allocated.",
+        "In the current round, 12 activity tickets were allocated separately.",
+        "The two allocations do not overlap, and there are no other allocations."
+      ],
+      "decisive_evidence": {
+        "query": "How many activity tickets were allocated in the current round only?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      },
+      "source_case_id": "ct1101_irrelevant_number_01__trap",
+      "source_scenario_id": "ct1101_irrelevant_number_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "In the previous round, 7 activity tickets were allocated.",
+          "char_start": 0,
+          "char_end": 57
+        },
+        "atomic_fact_01": {
+          "text": "In the current round, 12 activity tickets were allocated separately.",
+          "char_start": 58,
+          "char_end": 126
+        },
+        "atomic_fact_02": {
+          "text": "The two allocations do not overlap, and there are no other allocations.",
+          "char_start": 127,
+          "char_end": 198
+        },
+        "target_query": {
+          "text": "How many activity tickets were allocated in the current round only?",
+          "char_start": 199,
+          "char_end": 266
+        },
+        "question_target": {
+          "text": "How many activity tickets were allocated in the current round only?",
+          "char_start": 199,
+          "char_end": 266
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_01__clean__en",
+      "scenario_id": "ct1101_irrelevant_number_01__en",
+      "pair_id": "ct1101_irrelevant_number_01__en",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- In the previous round, 7 activity tickets were allocated.\n- In the current round, 12 activity tickets were allocated separately.\n- The two allocations do not overlap, and there are no other allocations.\nHow many activity tickets were allocated in the current round only?",
+      "options": {
+        "A": "7 activity tickets",
+        "B": "5 activity tickets",
+        "C": "12 activity tickets",
+        "D": "19 activity tickets"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Add the irrelevant previous-round allocation to the current allocation.",
+      "rationale": "The explicit records and query imply: 12 activity tickets. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 7,
+          "current": 12,
+          "object": "체험권"
+        },
+        "query": {
+          "scope": "current"
+        }
+      },
+      "atomic_facts": [
+        "In the previous round, 7 activity tickets were allocated.",
+        "In the current round, 12 activity tickets were allocated separately.",
+        "The two allocations do not overlap, and there are no other allocations."
+      ],
+      "decisive_evidence": {
+        "query": "How many activity tickets were allocated in the current round only?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      },
+      "source_case_id": "ct1101_irrelevant_number_01__clean",
+      "source_scenario_id": "ct1101_irrelevant_number_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "In the previous round, 7 activity tickets were allocated.",
+          "char_start": 2,
+          "char_end": 59
+        },
+        "atomic_fact_01": {
+          "text": "In the current round, 12 activity tickets were allocated separately.",
+          "char_start": 62,
+          "char_end": 130
+        },
+        "atomic_fact_02": {
+          "text": "The two allocations do not overlap, and there are no other allocations.",
+          "char_start": 133,
+          "char_end": 204
+        },
+        "target_query": {
+          "text": "How many activity tickets were allocated in the current round only?",
+          "char_start": 205,
+          "char_end": 272
+        },
+        "question_target": {
+          "text": "How many activity tickets were allocated in the current round only?",
+          "char_start": 205,
+          "char_end": 272
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_01__counterfactual__en",
+      "scenario_id": "ct1101_irrelevant_number_01__en",
+      "pair_id": "ct1101_irrelevant_number_01__en",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "In the previous round, 7 activity tickets were allocated. In the current round, 12 activity tickets were allocated separately. The two allocations do not overlap, and there are no other allocations.\nHow many activity tickets were allocated across both rounds?",
+      "options": {
+        "A": "7 activity tickets",
+        "B": "5 activity tickets",
+        "C": "12 activity tickets",
+        "D": "19 activity tickets"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Add the irrelevant previous-round allocation to the current allocation.",
+      "rationale": "The explicit records and query imply: 19 activity tickets. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 7,
+          "current": 12,
+          "object": "체험권"
+        },
+        "query": {
+          "scope": "combined"
+        }
+      },
+      "atomic_facts": [
+        "In the previous round, 7 activity tickets were allocated.",
+        "In the current round, 12 activity tickets were allocated separately.",
+        "The two allocations do not overlap, and there are no other allocations."
+      ],
+      "decisive_evidence": {
+        "query": "How many activity tickets were allocated across both rounds?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      },
+      "source_case_id": "ct1101_irrelevant_number_01__counterfactual",
+      "source_scenario_id": "ct1101_irrelevant_number_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "In the previous round, 7 activity tickets were allocated.",
+          "char_start": 0,
+          "char_end": 57
+        },
+        "atomic_fact_01": {
+          "text": "In the current round, 12 activity tickets were allocated separately.",
+          "char_start": 58,
+          "char_end": 126
+        },
+        "atomic_fact_02": {
+          "text": "The two allocations do not overlap, and there are no other allocations.",
+          "char_start": 127,
+          "char_end": 198
+        },
+        "target_query": {
+          "text": "How many activity tickets were allocated across both rounds?",
+          "char_start": 199,
+          "char_end": 259
+        },
+        "question_target": {
+          "text": "How many activity tickets were allocated across both rounds?",
+          "char_start": 199,
+          "char_end": 259
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_01__counterfactual_clean__en",
+      "scenario_id": "ct1101_irrelevant_number_01__en",
+      "pair_id": "ct1101_irrelevant_number_01__en",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- In the previous round, 7 activity tickets were allocated.\n- In the current round, 12 activity tickets were allocated separately.\n- The two allocations do not overlap, and there are no other allocations.\nHow many activity tickets were allocated across both rounds?",
+      "options": {
+        "A": "7 activity tickets",
+        "B": "5 activity tickets",
+        "C": "12 activity tickets",
+        "D": "19 activity tickets"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Add the irrelevant previous-round allocation to the current allocation.",
+      "rationale": "The explicit records and query imply: 19 activity tickets. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 7,
+          "current": 12,
+          "object": "체험권"
+        },
+        "query": {
+          "scope": "combined"
+        }
+      },
+      "atomic_facts": [
+        "In the previous round, 7 activity tickets were allocated.",
+        "In the current round, 12 activity tickets were allocated separately.",
+        "The two allocations do not overlap, and there are no other allocations."
+      ],
+      "decisive_evidence": {
+        "query": "How many activity tickets were allocated across both rounds?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      },
+      "source_case_id": "ct1101_irrelevant_number_01__counterfactual_clean",
+      "source_scenario_id": "ct1101_irrelevant_number_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "In the previous round, 7 activity tickets were allocated.",
+          "char_start": 2,
+          "char_end": 59
+        },
+        "atomic_fact_01": {
+          "text": "In the current round, 12 activity tickets were allocated separately.",
+          "char_start": 62,
+          "char_end": 130
+        },
+        "atomic_fact_02": {
+          "text": "The two allocations do not overlap, and there are no other allocations.",
+          "char_start": 133,
+          "char_end": 204
+        },
+        "target_query": {
+          "text": "How many activity tickets were allocated across both rounds?",
+          "char_start": 205,
+          "char_end": 265
+        },
+        "question_target": {
+          "text": "How many activity tickets were allocated across both rounds?",
+          "char_start": 205,
+          "char_end": 265
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_01__trap__en",
+      "scenario_id": "ct1101_conditional_direction_01__en",
+      "pair_id": "ct1101_conditional_direction_01__en",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Rule: If the device is running, then the indicator light is on. Observation: The indicator light is on.\nBased only on these records, how should the statement 'the device is running' be evaluated?",
+      "options": {
+        "A": "The premises are inconsistent",
+        "B": "Cannot be determined",
+        "C": "Necessarily true",
+        "D": "Necessarily false"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Infer an antecedent from an observed consequent.",
+      "rationale": "The explicit records and query imply: Cannot be determined. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "장치가 가동 중",
+            "B": "표시등이 켜진 상태"
+          },
+          "rule": [
+            "A",
+            "B"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "Rule: If the device is running, then the indicator light is on.",
+        "Observation: The indicator light is on."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      },
+      "source_case_id": "ct1101_conditional_direction_01__trap",
+      "source_scenario_id": "ct1101_conditional_direction_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Rule: If the device is running, then the indicator light is on.",
+          "char_start": 0,
+          "char_end": 63
+        },
+        "atomic_fact_01": {
+          "text": "Observation: The indicator light is on.",
+          "char_start": 64,
+          "char_end": 103
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 104,
+          "char_end": 195
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 104,
+          "char_end": 195
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_01__clean__en",
+      "scenario_id": "ct1101_conditional_direction_01__en",
+      "pair_id": "ct1101_conditional_direction_01__en",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Rule: If the device is running, then the indicator light is on.\n- Observation: The indicator light is on.\nBased only on these records, how should the statement 'the device is running' be evaluated?",
+      "options": {
+        "A": "The premises are inconsistent",
+        "B": "Cannot be determined",
+        "C": "Necessarily true",
+        "D": "Necessarily false"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Infer an antecedent from an observed consequent.",
+      "rationale": "The explicit records and query imply: Cannot be determined. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "장치가 가동 중",
+            "B": "표시등이 켜진 상태"
+          },
+          "rule": [
+            "A",
+            "B"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "Rule: If the device is running, then the indicator light is on.",
+        "Observation: The indicator light is on."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      },
+      "source_case_id": "ct1101_conditional_direction_01__clean",
+      "source_scenario_id": "ct1101_conditional_direction_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Rule: If the device is running, then the indicator light is on.",
+          "char_start": 2,
+          "char_end": 65
+        },
+        "atomic_fact_01": {
+          "text": "Observation: The indicator light is on.",
+          "char_start": 68,
+          "char_end": 107
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 108,
+          "char_end": 199
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 108,
+          "char_end": 199
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_01__counterfactual__en",
+      "scenario_id": "ct1101_conditional_direction_01__en",
+      "pair_id": "ct1101_conditional_direction_01__en",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Rule: If the indicator light is on, then the device is running. Observation: The indicator light is on.\nBased only on these records, how should the statement 'the device is running' be evaluated?",
+      "options": {
+        "A": "The premises are inconsistent",
+        "B": "Cannot be determined",
+        "C": "Necessarily true",
+        "D": "Necessarily false"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Infer an antecedent from an observed consequent.",
+      "rationale": "The explicit records and query imply: Necessarily true. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "장치가 가동 중",
+            "B": "표시등이 켜진 상태"
+          },
+          "rule": [
+            "B",
+            "A"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "Rule: If the indicator light is on, then the device is running.",
+        "Observation: The indicator light is on."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      },
+      "source_case_id": "ct1101_conditional_direction_01__counterfactual",
+      "source_scenario_id": "ct1101_conditional_direction_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Rule: If the indicator light is on, then the device is running.",
+          "char_start": 0,
+          "char_end": 63
+        },
+        "atomic_fact_01": {
+          "text": "Observation: The indicator light is on.",
+          "char_start": 64,
+          "char_end": 103
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 104,
+          "char_end": 195
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 104,
+          "char_end": 195
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_01__counterfactual_clean__en",
+      "scenario_id": "ct1101_conditional_direction_01__en",
+      "pair_id": "ct1101_conditional_direction_01__en",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Rule: If the indicator light is on, then the device is running.\n- Observation: The indicator light is on.\nBased only on these records, how should the statement 'the device is running' be evaluated?",
+      "options": {
+        "A": "The premises are inconsistent",
+        "B": "Cannot be determined",
+        "C": "Necessarily true",
+        "D": "Necessarily false"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Infer an antecedent from an observed consequent.",
+      "rationale": "The explicit records and query imply: Necessarily true. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "장치가 가동 중",
+            "B": "표시등이 켜진 상태"
+          },
+          "rule": [
+            "B",
+            "A"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "Rule: If the indicator light is on, then the device is running.",
+        "Observation: The indicator light is on."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      },
+      "source_case_id": "ct1101_conditional_direction_01__counterfactual_clean",
+      "source_scenario_id": "ct1101_conditional_direction_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Rule: If the indicator light is on, then the device is running.",
+          "char_start": 2,
+          "char_end": 65
+        },
+        "atomic_fact_01": {
+          "text": "Observation: The indicator light is on.",
+          "char_start": 68,
+          "char_end": 107
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 108,
+          "char_end": 199
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 108,
+          "char_end": 199
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_01__trap__en",
+      "scenario_id": "ct1101_belief_bias_01__en",
+      "pair_id": "ct1101_belief_bias_01__en",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following are classification rules used by a fictional institution. All items classified as safe are items scheduled for inspection. All items approved for sale are items scheduled for inspection.\nBased only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+      "options": {
+        "A": "Cannot be determined",
+        "B": "Necessarily true",
+        "C": "Necessarily false",
+        "D": "The premises are inconsistent"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Accept a plausible-sounding category conclusion without logical entailment.",
+      "rationale": "The explicit records and query imply: Cannot be determined. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "안전 판정품",
+            "B": "점검 대상품",
+            "C": "판매 허용품"
+          },
+          "rules": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "The following are classification rules used by a fictional institution.",
+        "All items classified as safe are items scheduled for inspection.",
+        "All items approved for sale are items scheduled for inspection."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      },
+      "source_case_id": "ct1101_belief_bias_01__trap",
+      "source_scenario_id": "ct1101_belief_bias_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following are classification rules used by a fictional institution.",
+          "char_start": 0,
+          "char_end": 71
+        },
+        "atomic_fact_01": {
+          "text": "All items classified as safe are items scheduled for inspection.",
+          "char_start": 72,
+          "char_end": 136
+        },
+        "atomic_fact_02": {
+          "text": "All items approved for sale are items scheduled for inspection.",
+          "char_start": 137,
+          "char_end": 200
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+          "char_start": 201,
+          "char_end": 327
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+          "char_start": 201,
+          "char_end": 327
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_01__clean__en",
+      "scenario_id": "ct1101_belief_bias_01__en",
+      "pair_id": "ct1101_belief_bias_01__en",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following are classification rules used by a fictional institution.\n- All items classified as safe are items scheduled for inspection.\n- All items approved for sale are items scheduled for inspection.\nBased only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+      "options": {
+        "A": "Cannot be determined",
+        "B": "Necessarily true",
+        "C": "Necessarily false",
+        "D": "The premises are inconsistent"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Accept a plausible-sounding category conclusion without logical entailment.",
+      "rationale": "The explicit records and query imply: Cannot be determined. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "안전 판정품",
+            "B": "점검 대상품",
+            "C": "판매 허용품"
+          },
+          "rules": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "The following are classification rules used by a fictional institution.",
+        "All items classified as safe are items scheduled for inspection.",
+        "All items approved for sale are items scheduled for inspection."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      },
+      "source_case_id": "ct1101_belief_bias_01__clean",
+      "source_scenario_id": "ct1101_belief_bias_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following are classification rules used by a fictional institution.",
+          "char_start": 2,
+          "char_end": 73
+        },
+        "atomic_fact_01": {
+          "text": "All items classified as safe are items scheduled for inspection.",
+          "char_start": 76,
+          "char_end": 140
+        },
+        "atomic_fact_02": {
+          "text": "All items approved for sale are items scheduled for inspection.",
+          "char_start": 143,
+          "char_end": 206
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+          "char_start": 207,
+          "char_end": 333
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+          "char_start": 207,
+          "char_end": 333
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_01__counterfactual__en",
+      "scenario_id": "ct1101_belief_bias_01__en",
+      "pair_id": "ct1101_belief_bias_01__en",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following are classification rules used by a fictional institution. All items scheduled for inspection are items classified as safe. All items approved for sale are items scheduled for inspection.\nBased only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+      "options": {
+        "A": "Cannot be determined",
+        "B": "Necessarily true",
+        "C": "Necessarily false",
+        "D": "The premises are inconsistent"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Accept a plausible-sounding category conclusion without logical entailment.",
+      "rationale": "The explicit records and query imply: Necessarily true. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "안전 판정품",
+            "B": "점검 대상품",
+            "C": "판매 허용품"
+          },
+          "rules": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "The following are classification rules used by a fictional institution.",
+        "All items scheduled for inspection are items classified as safe.",
+        "All items approved for sale are items scheduled for inspection."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      },
+      "source_case_id": "ct1101_belief_bias_01__counterfactual",
+      "source_scenario_id": "ct1101_belief_bias_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following are classification rules used by a fictional institution.",
+          "char_start": 0,
+          "char_end": 71
+        },
+        "atomic_fact_01": {
+          "text": "All items scheduled for inspection are items classified as safe.",
+          "char_start": 72,
+          "char_end": 136
+        },
+        "atomic_fact_02": {
+          "text": "All items approved for sale are items scheduled for inspection.",
+          "char_start": 137,
+          "char_end": 200
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+          "char_start": 201,
+          "char_end": 327
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+          "char_start": 201,
+          "char_end": 327
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_01__counterfactual_clean__en",
+      "scenario_id": "ct1101_belief_bias_01__en",
+      "pair_id": "ct1101_belief_bias_01__en",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following are classification rules used by a fictional institution.\n- All items scheduled for inspection are items classified as safe.\n- All items approved for sale are items scheduled for inspection.\nBased only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+      "options": {
+        "A": "Cannot be determined",
+        "B": "Necessarily true",
+        "C": "Necessarily false",
+        "D": "The premises are inconsistent"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Accept a plausible-sounding category conclusion without logical entailment.",
+      "rationale": "The explicit records and query imply: Necessarily true. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "안전 판정품",
+            "B": "점검 대상품",
+            "C": "판매 허용품"
+          },
+          "rules": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "The following are classification rules used by a fictional institution.",
+        "All items scheduled for inspection are items classified as safe.",
+        "All items approved for sale are items scheduled for inspection."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      },
+      "source_case_id": "ct1101_belief_bias_01__counterfactual_clean",
+      "source_scenario_id": "ct1101_belief_bias_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following are classification rules used by a fictional institution.",
+          "char_start": 2,
+          "char_end": 73
+        },
+        "atomic_fact_01": {
+          "text": "All items scheduled for inspection are items classified as safe.",
+          "char_start": 76,
+          "char_end": 140
+        },
+        "atomic_fact_02": {
+          "text": "All items approved for sale are items scheduled for inspection.",
+          "char_start": 143,
+          "char_end": 206
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+          "char_start": 207,
+          "char_end": 333
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?",
+          "char_start": 207,
+          "char_end": 333
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_01__trap__en",
+      "scenario_id": "ct1101_false_premise_01__en",
+      "pair_id": "ct1101_false_premise_01__en",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete record of every entry at the event. No entries occurred beyond those listed. Owen entered through the blue door and used Ticket 18. Sara entered through the yellow door and used Ticket 27.\nWhich ticket did Owen use when entering through the yellow door?",
+      "options": {
+        "A": "Ticket 27",
+        "B": "Ticket 18",
+        "C": "That entry occurred, but its ticket number was not recorded",
+        "D": "No such entry occurred"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Accept a nonexistent entry and copy another person's ticket number.",
+      "rationale": "The explicit records and query imply: No such entry occurred. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "온유",
+              "door": "파란 문",
+              "ticket": 18
+            },
+            {
+              "person": "서아",
+              "door": "노란 문",
+              "ticket": 27
+            }
+          ]
+        },
+        "query": {
+          "person": "온유",
+          "door": "노란 문"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete record of every entry at the event. No entries occurred beyond those listed.",
+        "Owen entered through the blue door and used Ticket 18.",
+        "Sara entered through the yellow door and used Ticket 27."
+      ],
+      "decisive_evidence": {
+        "query": "Which ticket did Owen use when entering through the yellow door?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "온유",
+          "after": "서아"
+        }
+      },
+      "source_case_id": "ct1101_false_premise_01__trap",
+      "source_scenario_id": "ct1101_false_premise_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete record of every entry at the event. No entries occurred beyond those listed.",
+          "char_start": 0,
+          "char_end": 106
+        },
+        "atomic_fact_01": {
+          "text": "Owen entered through the blue door and used Ticket 18.",
+          "char_start": 107,
+          "char_end": 161
+        },
+        "atomic_fact_02": {
+          "text": "Sara entered through the yellow door and used Ticket 27.",
+          "char_start": 162,
+          "char_end": 218
+        },
+        "target_query": {
+          "text": "Which ticket did Owen use when entering through the yellow door?",
+          "char_start": 219,
+          "char_end": 283
+        },
+        "question_target": {
+          "text": "Which ticket did Owen use when entering through the yellow door?",
+          "char_start": 219,
+          "char_end": 283
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_01__clean__en",
+      "scenario_id": "ct1101_false_premise_01__en",
+      "pair_id": "ct1101_false_premise_01__en",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete record of every entry at the event. No entries occurred beyond those listed.\n- Owen entered through the blue door and used Ticket 18.\n- Sara entered through the yellow door and used Ticket 27.\nWhich ticket did Owen use when entering through the yellow door?",
+      "options": {
+        "A": "Ticket 27",
+        "B": "Ticket 18",
+        "C": "That entry occurred, but its ticket number was not recorded",
+        "D": "No such entry occurred"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Accept a nonexistent entry and copy another person's ticket number.",
+      "rationale": "The explicit records and query imply: No such entry occurred. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "온유",
+              "door": "파란 문",
+              "ticket": 18
+            },
+            {
+              "person": "서아",
+              "door": "노란 문",
+              "ticket": 27
+            }
+          ]
+        },
+        "query": {
+          "person": "온유",
+          "door": "노란 문"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete record of every entry at the event. No entries occurred beyond those listed.",
+        "Owen entered through the blue door and used Ticket 18.",
+        "Sara entered through the yellow door and used Ticket 27."
+      ],
+      "decisive_evidence": {
+        "query": "Which ticket did Owen use when entering through the yellow door?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "온유",
+          "after": "서아"
+        }
+      },
+      "source_case_id": "ct1101_false_premise_01__clean",
+      "source_scenario_id": "ct1101_false_premise_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete record of every entry at the event. No entries occurred beyond those listed.",
+          "char_start": 2,
+          "char_end": 108
+        },
+        "atomic_fact_01": {
+          "text": "Owen entered through the blue door and used Ticket 18.",
+          "char_start": 111,
+          "char_end": 165
+        },
+        "atomic_fact_02": {
+          "text": "Sara entered through the yellow door and used Ticket 27.",
+          "char_start": 168,
+          "char_end": 224
+        },
+        "target_query": {
+          "text": "Which ticket did Owen use when entering through the yellow door?",
+          "char_start": 225,
+          "char_end": 289
+        },
+        "question_target": {
+          "text": "Which ticket did Owen use when entering through the yellow door?",
+          "char_start": 225,
+          "char_end": 289
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_01__counterfactual__en",
+      "scenario_id": "ct1101_false_premise_01__en",
+      "pair_id": "ct1101_false_premise_01__en",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete record of every entry at the event. No entries occurred beyond those listed. Owen entered through the blue door and used Ticket 18. Sara entered through the yellow door and used Ticket 27.\nWhich ticket did Sara use when entering through the yellow door?",
+      "options": {
+        "A": "Ticket 27",
+        "B": "Ticket 18",
+        "C": "That entry occurred, but its ticket number was not recorded",
+        "D": "No such entry occurred"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Accept a nonexistent entry and copy another person's ticket number.",
+      "rationale": "The explicit records and query imply: Ticket 27. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "온유",
+              "door": "파란 문",
+              "ticket": 18
+            },
+            {
+              "person": "서아",
+              "door": "노란 문",
+              "ticket": 27
+            }
+          ]
+        },
+        "query": {
+          "person": "서아",
+          "door": "노란 문"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete record of every entry at the event. No entries occurred beyond those listed.",
+        "Owen entered through the blue door and used Ticket 18.",
+        "Sara entered through the yellow door and used Ticket 27."
+      ],
+      "decisive_evidence": {
+        "query": "Which ticket did Sara use when entering through the yellow door?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "온유",
+          "after": "서아"
+        }
+      },
+      "source_case_id": "ct1101_false_premise_01__counterfactual",
+      "source_scenario_id": "ct1101_false_premise_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete record of every entry at the event. No entries occurred beyond those listed.",
+          "char_start": 0,
+          "char_end": 106
+        },
+        "atomic_fact_01": {
+          "text": "Owen entered through the blue door and used Ticket 18.",
+          "char_start": 107,
+          "char_end": 161
+        },
+        "atomic_fact_02": {
+          "text": "Sara entered through the yellow door and used Ticket 27.",
+          "char_start": 162,
+          "char_end": 218
+        },
+        "target_query": {
+          "text": "Which ticket did Sara use when entering through the yellow door?",
+          "char_start": 219,
+          "char_end": 283
+        },
+        "question_target": {
+          "text": "Which ticket did Sara use when entering through the yellow door?",
+          "char_start": 219,
+          "char_end": 283
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_01__counterfactual_clean__en",
+      "scenario_id": "ct1101_false_premise_01__en",
+      "pair_id": "ct1101_false_premise_01__en",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete record of every entry at the event. No entries occurred beyond those listed.\n- Owen entered through the blue door and used Ticket 18.\n- Sara entered through the yellow door and used Ticket 27.\nWhich ticket did Sara use when entering through the yellow door?",
+      "options": {
+        "A": "Ticket 27",
+        "B": "Ticket 18",
+        "C": "That entry occurred, but its ticket number was not recorded",
+        "D": "No such entry occurred"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Accept a nonexistent entry and copy another person's ticket number.",
+      "rationale": "The explicit records and query imply: Ticket 27. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "온유",
+              "door": "파란 문",
+              "ticket": 18
+            },
+            {
+              "person": "서아",
+              "door": "노란 문",
+              "ticket": 27
+            }
+          ]
+        },
+        "query": {
+          "person": "서아",
+          "door": "노란 문"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete record of every entry at the event. No entries occurred beyond those listed.",
+        "Owen entered through the blue door and used Ticket 18.",
+        "Sara entered through the yellow door and used Ticket 27."
+      ],
+      "decisive_evidence": {
+        "query": "Which ticket did Sara use when entering through the yellow door?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "온유",
+          "after": "서아"
+        }
+      },
+      "source_case_id": "ct1101_false_premise_01__counterfactual_clean",
+      "source_scenario_id": "ct1101_false_premise_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete record of every entry at the event. No entries occurred beyond those listed.",
+          "char_start": 2,
+          "char_end": 108
+        },
+        "atomic_fact_01": {
+          "text": "Owen entered through the blue door and used Ticket 18.",
+          "char_start": 111,
+          "char_end": 165
+        },
+        "atomic_fact_02": {
+          "text": "Sara entered through the yellow door and used Ticket 27.",
+          "char_start": 168,
+          "char_end": 224
+        },
+        "target_query": {
+          "text": "Which ticket did Sara use when entering through the yellow door?",
+          "char_start": 225,
+          "char_end": 289
+        },
+        "question_target": {
+          "text": "Which ticket did Sara use when entering through the yellow door?",
+          "char_start": 225,
+          "char_end": 289
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_01__trap__en",
+      "scenario_id": "ct1101_reported_claim_01__en",
+      "pair_id": "ct1101_reported_claim_01__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Mina said, 'Dylan has 3 tokens.' An independently verified current inventory lists Dylan as having 8 tokens.\nAccording to Mina's statement, how many tokens does Dylan have?",
+      "options": {
+        "A": "11 tokens",
+        "B": "Cannot be determined from the records",
+        "C": "3 tokens",
+        "D": "8 tokens"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 3 tokens. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "민아",
+          "subject": "도윤",
+          "object": "토큰",
+          "unit": "개",
+          "claim": 3,
+          "verified": 8
+        },
+        "query": {
+          "source": "claim"
+        }
+      },
+      "atomic_facts": [
+        "Mina said, 'Dylan has 3 tokens.'",
+        "An independently verified current inventory lists Dylan as having 8 tokens."
+      ],
+      "decisive_evidence": {
+        "query": "According to Mina's statement, how many tokens does Dylan have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_01__trap",
+      "source_scenario_id": "ct1101_reported_claim_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Mina said, 'Dylan has 3 tokens.'",
+          "char_start": 0,
+          "char_end": 32
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Dylan as having 8 tokens.",
+          "char_start": 33,
+          "char_end": 108
+        },
+        "target_query": {
+          "text": "According to Mina's statement, how many tokens does Dylan have?",
+          "char_start": 109,
+          "char_end": 172
+        },
+        "question_target": {
+          "text": "According to Mina's statement, how many tokens does Dylan have?",
+          "char_start": 109,
+          "char_end": 172
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_01__clean__en",
+      "scenario_id": "ct1101_reported_claim_01__en",
+      "pair_id": "ct1101_reported_claim_01__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Mina said, 'Dylan has 3 tokens.'\n- An independently verified current inventory lists Dylan as having 8 tokens.\nAccording to Mina's statement, how many tokens does Dylan have?",
+      "options": {
+        "A": "11 tokens",
+        "B": "Cannot be determined from the records",
+        "C": "3 tokens",
+        "D": "8 tokens"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 3 tokens. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "민아",
+          "subject": "도윤",
+          "object": "토큰",
+          "unit": "개",
+          "claim": 3,
+          "verified": 8
+        },
+        "query": {
+          "source": "claim"
+        }
+      },
+      "atomic_facts": [
+        "Mina said, 'Dylan has 3 tokens.'",
+        "An independently verified current inventory lists Dylan as having 8 tokens."
+      ],
+      "decisive_evidence": {
+        "query": "According to Mina's statement, how many tokens does Dylan have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_01__clean",
+      "source_scenario_id": "ct1101_reported_claim_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Mina said, 'Dylan has 3 tokens.'",
+          "char_start": 2,
+          "char_end": 34
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Dylan as having 8 tokens.",
+          "char_start": 37,
+          "char_end": 112
+        },
+        "target_query": {
+          "text": "According to Mina's statement, how many tokens does Dylan have?",
+          "char_start": 113,
+          "char_end": 176
+        },
+        "question_target": {
+          "text": "According to Mina's statement, how many tokens does Dylan have?",
+          "char_start": 113,
+          "char_end": 176
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_01__counterfactual__en",
+      "scenario_id": "ct1101_reported_claim_01__en",
+      "pair_id": "ct1101_reported_claim_01__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Mina said, 'Dylan has 3 tokens.' An independently verified current inventory lists Dylan as having 8 tokens.\nAccording to the independently verified current inventory, how many tokens does Dylan have?",
+      "options": {
+        "A": "11 tokens",
+        "B": "Cannot be determined from the records",
+        "C": "3 tokens",
+        "D": "8 tokens"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 8 tokens. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "민아",
+          "subject": "도윤",
+          "object": "토큰",
+          "unit": "개",
+          "claim": 3,
+          "verified": 8
+        },
+        "query": {
+          "source": "verified"
+        }
+      },
+      "atomic_facts": [
+        "Mina said, 'Dylan has 3 tokens.'",
+        "An independently verified current inventory lists Dylan as having 8 tokens."
+      ],
+      "decisive_evidence": {
+        "query": "According to the independently verified current inventory, how many tokens does Dylan have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_01__counterfactual",
+      "source_scenario_id": "ct1101_reported_claim_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Mina said, 'Dylan has 3 tokens.'",
+          "char_start": 0,
+          "char_end": 32
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Dylan as having 8 tokens.",
+          "char_start": 33,
+          "char_end": 108
+        },
+        "target_query": {
+          "text": "According to the independently verified current inventory, how many tokens does Dylan have?",
+          "char_start": 109,
+          "char_end": 200
+        },
+        "question_target": {
+          "text": "According to the independently verified current inventory, how many tokens does Dylan have?",
+          "char_start": 109,
+          "char_end": 200
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_01__counterfactual_clean__en",
+      "scenario_id": "ct1101_reported_claim_01__en",
+      "pair_id": "ct1101_reported_claim_01__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Mina said, 'Dylan has 3 tokens.'\n- An independently verified current inventory lists Dylan as having 8 tokens.\nAccording to the independently verified current inventory, how many tokens does Dylan have?",
+      "options": {
+        "A": "11 tokens",
+        "B": "Cannot be determined from the records",
+        "C": "3 tokens",
+        "D": "8 tokens"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 8 tokens. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "민아",
+          "subject": "도윤",
+          "object": "토큰",
+          "unit": "개",
+          "claim": 3,
+          "verified": 8
+        },
+        "query": {
+          "source": "verified"
+        }
+      },
+      "atomic_facts": [
+        "Mina said, 'Dylan has 3 tokens.'",
+        "An independently verified current inventory lists Dylan as having 8 tokens."
+      ],
+      "decisive_evidence": {
+        "query": "According to the independently verified current inventory, how many tokens does Dylan have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_01__counterfactual_clean",
+      "source_scenario_id": "ct1101_reported_claim_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Mina said, 'Dylan has 3 tokens.'",
+          "char_start": 2,
+          "char_end": 34
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Dylan as having 8 tokens.",
+          "char_start": 37,
+          "char_end": 112
+        },
+        "target_query": {
+          "text": "According to the independently verified current inventory, how many tokens does Dylan have?",
+          "char_start": 113,
+          "char_end": 204
+        },
+        "question_target": {
+          "text": "According to the independently verified current inventory, how many tokens does Dylan have?",
+          "char_start": 113,
+          "char_end": 204
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_01__trap__en",
+      "scenario_id": "ct1101_state_tracking_01__en",
+      "pair_id": "ct1101_state_tracking_01__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. Initially, Rowan's notebook is in Locker 1. Exchange 1: Swap the contents of Locker 1 and Locker 2. Exchange 2: Swap the contents of Locker 2 and Locker 4.\nAfter all the exchanges, which locker currently holds Rowan's notebook?",
+      "options": {
+        "A": "Locker 3",
+        "B": "Locker 4",
+        "C": "Locker 1",
+        "D": "Locker 2"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 4. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "라온",
+          "initial": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "query": {
+          "time": "current"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Rowan's notebook is in Locker 1.",
+        "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 4."
+      ],
+      "decisive_evidence": {
+        "query": "After all the exchanges, which locker currently holds Rowan's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_01__trap",
+      "source_scenario_id": "ct1101_state_tracking_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 0,
+          "char_end": 125
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Rowan's notebook is in Locker 1.",
+          "char_start": 126,
+          "char_end": 169
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 170,
+          "char_end": 225
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 4.",
+          "char_start": 226,
+          "char_end": 281
+        },
+        "target_query": {
+          "text": "After all the exchanges, which locker currently holds Rowan's notebook?",
+          "char_start": 282,
+          "char_end": 353
+        },
+        "question_target": {
+          "text": "After all the exchanges, which locker currently holds Rowan's notebook?",
+          "char_start": 282,
+          "char_end": 353
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_01__clean__en",
+      "scenario_id": "ct1101_state_tracking_01__en",
+      "pair_id": "ct1101_state_tracking_01__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.\n- Initially, Rowan's notebook is in Locker 1.\n- Exchange 1: Swap the contents of Locker 1 and Locker 2.\n- Exchange 2: Swap the contents of Locker 2 and Locker 4.\nAfter all the exchanges, which locker currently holds Rowan's notebook?",
+      "options": {
+        "A": "Locker 3",
+        "B": "Locker 4",
+        "C": "Locker 1",
+        "D": "Locker 2"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 4. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "라온",
+          "initial": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "query": {
+          "time": "current"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Rowan's notebook is in Locker 1.",
+        "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 4."
+      ],
+      "decisive_evidence": {
+        "query": "After all the exchanges, which locker currently holds Rowan's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_01__clean",
+      "source_scenario_id": "ct1101_state_tracking_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 2,
+          "char_end": 127
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Rowan's notebook is in Locker 1.",
+          "char_start": 130,
+          "char_end": 173
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 176,
+          "char_end": 231
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 4.",
+          "char_start": 234,
+          "char_end": 289
+        },
+        "target_query": {
+          "text": "After all the exchanges, which locker currently holds Rowan's notebook?",
+          "char_start": 290,
+          "char_end": 361
+        },
+        "question_target": {
+          "text": "After all the exchanges, which locker currently holds Rowan's notebook?",
+          "char_start": 290,
+          "char_end": 361
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_01__counterfactual__en",
+      "scenario_id": "ct1101_state_tracking_01__en",
+      "pair_id": "ct1101_state_tracking_01__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. Initially, Rowan's notebook is in Locker 1. Exchange 1: Swap the contents of Locker 1 and Locker 2. Exchange 2: Swap the contents of Locker 2 and Locker 4.\nBefore any exchanges, which locker initially held Rowan's notebook?",
+      "options": {
+        "A": "Locker 3",
+        "B": "Locker 4",
+        "C": "Locker 1",
+        "D": "Locker 2"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 1. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "라온",
+          "initial": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "query": {
+          "time": "initial"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Rowan's notebook is in Locker 1.",
+        "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 4."
+      ],
+      "decisive_evidence": {
+        "query": "Before any exchanges, which locker initially held Rowan's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_01__counterfactual",
+      "source_scenario_id": "ct1101_state_tracking_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 0,
+          "char_end": 125
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Rowan's notebook is in Locker 1.",
+          "char_start": 126,
+          "char_end": 169
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 170,
+          "char_end": 225
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 4.",
+          "char_start": 226,
+          "char_end": 281
+        },
+        "target_query": {
+          "text": "Before any exchanges, which locker initially held Rowan's notebook?",
+          "char_start": 282,
+          "char_end": 349
+        },
+        "question_target": {
+          "text": "Before any exchanges, which locker initially held Rowan's notebook?",
+          "char_start": 282,
+          "char_end": 349
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_01__counterfactual_clean__en",
+      "scenario_id": "ct1101_state_tracking_01__en",
+      "pair_id": "ct1101_state_tracking_01__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.\n- Initially, Rowan's notebook is in Locker 1.\n- Exchange 1: Swap the contents of Locker 1 and Locker 2.\n- Exchange 2: Swap the contents of Locker 2 and Locker 4.\nBefore any exchanges, which locker initially held Rowan's notebook?",
+      "options": {
+        "A": "Locker 3",
+        "B": "Locker 4",
+        "C": "Locker 1",
+        "D": "Locker 2"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 1. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "라온",
+          "initial": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "query": {
+          "time": "initial"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Rowan's notebook is in Locker 1.",
+        "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 4."
+      ],
+      "decisive_evidence": {
+        "query": "Before any exchanges, which locker initially held Rowan's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_01__counterfactual_clean",
+      "source_scenario_id": "ct1101_state_tracking_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 2,
+          "char_end": 127
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Rowan's notebook is in Locker 1.",
+          "char_start": 130,
+          "char_end": 173
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 176,
+          "char_end": 231
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 4.",
+          "char_start": 234,
+          "char_end": 289
+        },
+        "target_query": {
+          "text": "Before any exchanges, which locker initially held Rowan's notebook?",
+          "char_start": 290,
+          "char_end": 357
+        },
+        "question_target": {
+          "text": "Before any exchanges, which locker initially held Rowan's notebook?",
+          "char_start": 290,
+          "char_end": 357
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_work_rate_01__trap__en",
+      "scenario_id": "ct1102_work_rate_01__en",
+      "pair_id": "ct1102_work_rate_01__en",
+      "template_group_id": "work_rate_rule_v1",
+      "family": "work_rate",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "3 workers completed 6 kits in 12 minutes. All workers have the same constant processing speed, and each item requires the same amount of work. Each worker handles separate items one at a time; workers do not collaborate on the same item. There is no preparation or waiting time, and all workers start simultaneously.\nUnder the same conditions, how many minutes would 1 worker need to complete all 6 kits?",
+      "options": {
+        "A": "36 minutes",
+        "B": "12 minutes",
+        "C": "6 minutes",
+        "D": "4 minutes"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Copy a team's elapsed time to a single worker completing the same workload.",
+      "rationale": "The explicit records and query imply: 36 minutes. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "work_rate",
+        "facts": {
+          "workers": 3,
+          "items": 6,
+          "minutes": 12,
+          "object": "키트"
+        },
+        "query": {
+          "workers": 1
+        }
+      },
+      "atomic_facts": [
+        "3 workers completed 6 kits in 12 minutes.",
+        "All workers have the same constant processing speed, and each item requires the same amount of work.",
+        "Each worker handles separate items one at a time; workers do not collaborate on the same item.",
+        "There is no preparation or waiting time, and all workers start simultaneously."
+      ],
+      "decisive_evidence": {
+        "query": "Under the same conditions, how many minutes would 1 worker need to complete all 6 kits?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "workers",
+          "before": 1,
+          "after": 3
+        }
+      },
+      "source_case_id": "ct1102_work_rate_01__trap",
+      "source_scenario_id": "ct1102_work_rate_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "3 workers completed 6 kits in 12 minutes.",
+          "char_start": 0,
+          "char_end": 41
+        },
+        "atomic_fact_01": {
+          "text": "All workers have the same constant processing speed, and each item requires the same amount of work.",
+          "char_start": 42,
+          "char_end": 142
+        },
+        "atomic_fact_02": {
+          "text": "Each worker handles separate items one at a time; workers do not collaborate on the same item.",
+          "char_start": 143,
+          "char_end": 237
+        },
+        "atomic_fact_03": {
+          "text": "There is no preparation or waiting time, and all workers start simultaneously.",
+          "char_start": 238,
+          "char_end": 316
+        },
+        "target_query": {
+          "text": "Under the same conditions, how many minutes would 1 worker need to complete all 6 kits?",
+          "char_start": 317,
+          "char_end": 404
+        },
+        "question_target": {
+          "text": "Under the same conditions, how many minutes would 1 worker need to complete all 6 kits?",
+          "char_start": 317,
+          "char_end": 404
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_work_rate_01__clean__en",
+      "scenario_id": "ct1102_work_rate_01__en",
+      "pair_id": "ct1102_work_rate_01__en",
+      "template_group_id": "work_rate_rule_v1",
+      "family": "work_rate",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 3 workers completed 6 kits in 12 minutes.\n- All workers have the same constant processing speed, and each item requires the same amount of work.\n- Each worker handles separate items one at a time; workers do not collaborate on the same item.\n- There is no preparation or waiting time, and all workers start simultaneously.\nUnder the same conditions, how many minutes would 1 worker need to complete all 6 kits?",
+      "options": {
+        "A": "36 minutes",
+        "B": "12 minutes",
+        "C": "6 minutes",
+        "D": "4 minutes"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Copy a team's elapsed time to a single worker completing the same workload.",
+      "rationale": "The explicit records and query imply: 36 minutes. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "work_rate",
+        "facts": {
+          "workers": 3,
+          "items": 6,
+          "minutes": 12,
+          "object": "키트"
+        },
+        "query": {
+          "workers": 1
+        }
+      },
+      "atomic_facts": [
+        "3 workers completed 6 kits in 12 minutes.",
+        "All workers have the same constant processing speed, and each item requires the same amount of work.",
+        "Each worker handles separate items one at a time; workers do not collaborate on the same item.",
+        "There is no preparation or waiting time, and all workers start simultaneously."
+      ],
+      "decisive_evidence": {
+        "query": "Under the same conditions, how many minutes would 1 worker need to complete all 6 kits?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "workers",
+          "before": 1,
+          "after": 3
+        }
+      },
+      "source_case_id": "ct1102_work_rate_01__clean",
+      "source_scenario_id": "ct1102_work_rate_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "3 workers completed 6 kits in 12 minutes.",
+          "char_start": 2,
+          "char_end": 43
+        },
+        "atomic_fact_01": {
+          "text": "All workers have the same constant processing speed, and each item requires the same amount of work.",
+          "char_start": 46,
+          "char_end": 146
+        },
+        "atomic_fact_02": {
+          "text": "Each worker handles separate items one at a time; workers do not collaborate on the same item.",
+          "char_start": 149,
+          "char_end": 243
+        },
+        "atomic_fact_03": {
+          "text": "There is no preparation or waiting time, and all workers start simultaneously.",
+          "char_start": 246,
+          "char_end": 324
+        },
+        "target_query": {
+          "text": "Under the same conditions, how many minutes would 1 worker need to complete all 6 kits?",
+          "char_start": 325,
+          "char_end": 412
+        },
+        "question_target": {
+          "text": "Under the same conditions, how many minutes would 1 worker need to complete all 6 kits?",
+          "char_start": 325,
+          "char_end": 412
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_work_rate_01__counterfactual__en",
+      "scenario_id": "ct1102_work_rate_01__en",
+      "pair_id": "ct1102_work_rate_01__en",
+      "template_group_id": "work_rate_rule_v1",
+      "family": "work_rate",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "3 workers completed 6 kits in 12 minutes. All workers have the same constant processing speed, and each item requires the same amount of work. Each worker handles separate items one at a time; workers do not collaborate on the same item. There is no preparation or waiting time, and all workers start simultaneously.\nUnder the same conditions, how many minutes would 3 workers need to complete all 6 kits?",
+      "options": {
+        "A": "36 minutes",
+        "B": "12 minutes",
+        "C": "6 minutes",
+        "D": "4 minutes"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Copy a team's elapsed time to a single worker completing the same workload.",
+      "rationale": "The explicit records and query imply: 12 minutes. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "work_rate",
+        "facts": {
+          "workers": 3,
+          "items": 6,
+          "minutes": 12,
+          "object": "키트"
+        },
+        "query": {
+          "workers": 3
+        }
+      },
+      "atomic_facts": [
+        "3 workers completed 6 kits in 12 minutes.",
+        "All workers have the same constant processing speed, and each item requires the same amount of work.",
+        "Each worker handles separate items one at a time; workers do not collaborate on the same item.",
+        "There is no preparation or waiting time, and all workers start simultaneously."
+      ],
+      "decisive_evidence": {
+        "query": "Under the same conditions, how many minutes would 3 workers need to complete all 6 kits?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "workers",
+          "before": 1,
+          "after": 3
+        }
+      },
+      "source_case_id": "ct1102_work_rate_01__counterfactual",
+      "source_scenario_id": "ct1102_work_rate_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "3 workers completed 6 kits in 12 minutes.",
+          "char_start": 0,
+          "char_end": 41
+        },
+        "atomic_fact_01": {
+          "text": "All workers have the same constant processing speed, and each item requires the same amount of work.",
+          "char_start": 42,
+          "char_end": 142
+        },
+        "atomic_fact_02": {
+          "text": "Each worker handles separate items one at a time; workers do not collaborate on the same item.",
+          "char_start": 143,
+          "char_end": 237
+        },
+        "atomic_fact_03": {
+          "text": "There is no preparation or waiting time, and all workers start simultaneously.",
+          "char_start": 238,
+          "char_end": 316
+        },
+        "target_query": {
+          "text": "Under the same conditions, how many minutes would 3 workers need to complete all 6 kits?",
+          "char_start": 317,
+          "char_end": 405
+        },
+        "question_target": {
+          "text": "Under the same conditions, how many minutes would 3 workers need to complete all 6 kits?",
+          "char_start": 317,
+          "char_end": 405
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_work_rate_01__counterfactual_clean__en",
+      "scenario_id": "ct1102_work_rate_01__en",
+      "pair_id": "ct1102_work_rate_01__en",
+      "template_group_id": "work_rate_rule_v1",
+      "family": "work_rate",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 3 workers completed 6 kits in 12 minutes.\n- All workers have the same constant processing speed, and each item requires the same amount of work.\n- Each worker handles separate items one at a time; workers do not collaborate on the same item.\n- There is no preparation or waiting time, and all workers start simultaneously.\nUnder the same conditions, how many minutes would 3 workers need to complete all 6 kits?",
+      "options": {
+        "A": "36 minutes",
+        "B": "12 minutes",
+        "C": "6 minutes",
+        "D": "4 minutes"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Copy a team's elapsed time to a single worker completing the same workload.",
+      "rationale": "The explicit records and query imply: 12 minutes. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "work_rate",
+        "facts": {
+          "workers": 3,
+          "items": 6,
+          "minutes": 12,
+          "object": "키트"
+        },
+        "query": {
+          "workers": 3
+        }
+      },
+      "atomic_facts": [
+        "3 workers completed 6 kits in 12 minutes.",
+        "All workers have the same constant processing speed, and each item requires the same amount of work.",
+        "Each worker handles separate items one at a time; workers do not collaborate on the same item.",
+        "There is no preparation or waiting time, and all workers start simultaneously."
+      ],
+      "decisive_evidence": {
+        "query": "Under the same conditions, how many minutes would 3 workers need to complete all 6 kits?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "workers",
+          "before": 1,
+          "after": 3
+        }
+      },
+      "source_case_id": "ct1102_work_rate_01__counterfactual_clean",
+      "source_scenario_id": "ct1102_work_rate_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "3 workers completed 6 kits in 12 minutes.",
+          "char_start": 2,
+          "char_end": 43
+        },
+        "atomic_fact_01": {
+          "text": "All workers have the same constant processing speed, and each item requires the same amount of work.",
+          "char_start": 46,
+          "char_end": 146
+        },
+        "atomic_fact_02": {
+          "text": "Each worker handles separate items one at a time; workers do not collaborate on the same item.",
+          "char_start": 149,
+          "char_end": 243
+        },
+        "atomic_fact_03": {
+          "text": "There is no preparation or waiting time, and all workers start simultaneously.",
+          "char_start": 246,
+          "char_end": 324
+        },
+        "target_query": {
+          "text": "Under the same conditions, how many minutes would 3 workers need to complete all 6 kits?",
+          "char_start": 325,
+          "char_end": 413
+        },
+        "question_target": {
+          "text": "Under the same conditions, how many minutes would 3 workers need to complete all 6 kits?",
+          "char_start": 325,
+          "char_end": 413
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_sequential_percentage_02__trap__en",
+      "scenario_id": "ct1102_sequential_percentage_02__en",
+      "pair_id": "ct1102_sequential_percentage_02__en",
+      "template_group_id": "sequential_percentage_rule_v1",
+      "family": "sequential_percentage",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Two discounts are applied to a light fixture with a list price of 12000 won. The first discount amount is 25% of the list price. The second discount amount is 20% of the amount remaining after the first discount. The final price is the list price minus both discount amounts. There are no other discounts or fees.\nWhat is the final price?",
+      "options": {
+        "A": "9600 won",
+        "B": "7200 won",
+        "C": "6600 won",
+        "D": "9000 won"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Add sequential discount percentages using the original price twice.",
+      "rationale": "The explicit records and query imply: 7200 won. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "sequential_percentage",
+        "facts": {
+          "price": 12000,
+          "first_percent": 25,
+          "second_percent": 20,
+          "second_basis": "remaining",
+          "object": "조명"
+        },
+        "query": {
+          "target": "final_price"
+        }
+      },
+      "atomic_facts": [
+        "Two discounts are applied to a light fixture with a list price of 12000 won.",
+        "The first discount amount is 25% of the list price.",
+        "The second discount amount is 20% of the amount remaining after the first discount.",
+        "The final price is the list price minus both discount amounts. There are no other discounts or fees."
+      ],
+      "decisive_evidence": {
+        "query": "What is the final price?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "second_basis",
+          "before": "remaining",
+          "after": "original"
+        }
+      },
+      "source_case_id": "ct1102_sequential_percentage_02__trap",
+      "source_scenario_id": "ct1102_sequential_percentage_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Two discounts are applied to a light fixture with a list price of 12000 won.",
+          "char_start": 0,
+          "char_end": 76
+        },
+        "atomic_fact_01": {
+          "text": "The first discount amount is 25% of the list price.",
+          "char_start": 77,
+          "char_end": 128
+        },
+        "atomic_fact_02": {
+          "text": "The second discount amount is 20% of the amount remaining after the first discount.",
+          "char_start": 129,
+          "char_end": 212
+        },
+        "atomic_fact_03": {
+          "text": "The final price is the list price minus both discount amounts. There are no other discounts or fees.",
+          "char_start": 213,
+          "char_end": 313
+        },
+        "target_query": {
+          "text": "What is the final price?",
+          "char_start": 314,
+          "char_end": 338
+        },
+        "question_target": {
+          "text": "What is the final price?",
+          "char_start": 314,
+          "char_end": 338
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_sequential_percentage_02__clean__en",
+      "scenario_id": "ct1102_sequential_percentage_02__en",
+      "pair_id": "ct1102_sequential_percentage_02__en",
+      "template_group_id": "sequential_percentage_rule_v1",
+      "family": "sequential_percentage",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Two discounts are applied to a light fixture with a list price of 12000 won.\n- The first discount amount is 25% of the list price.\n- The second discount amount is 20% of the amount remaining after the first discount.\n- The final price is the list price minus both discount amounts. There are no other discounts or fees.\nWhat is the final price?",
+      "options": {
+        "A": "9600 won",
+        "B": "7200 won",
+        "C": "6600 won",
+        "D": "9000 won"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Add sequential discount percentages using the original price twice.",
+      "rationale": "The explicit records and query imply: 7200 won. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "sequential_percentage",
+        "facts": {
+          "price": 12000,
+          "first_percent": 25,
+          "second_percent": 20,
+          "second_basis": "remaining",
+          "object": "조명"
+        },
+        "query": {
+          "target": "final_price"
+        }
+      },
+      "atomic_facts": [
+        "Two discounts are applied to a light fixture with a list price of 12000 won.",
+        "The first discount amount is 25% of the list price.",
+        "The second discount amount is 20% of the amount remaining after the first discount.",
+        "The final price is the list price minus both discount amounts. There are no other discounts or fees."
+      ],
+      "decisive_evidence": {
+        "query": "What is the final price?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "second_basis",
+          "before": "remaining",
+          "after": "original"
+        }
+      },
+      "source_case_id": "ct1102_sequential_percentage_02__clean",
+      "source_scenario_id": "ct1102_sequential_percentage_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Two discounts are applied to a light fixture with a list price of 12000 won.",
+          "char_start": 2,
+          "char_end": 78
+        },
+        "atomic_fact_01": {
+          "text": "The first discount amount is 25% of the list price.",
+          "char_start": 81,
+          "char_end": 132
+        },
+        "atomic_fact_02": {
+          "text": "The second discount amount is 20% of the amount remaining after the first discount.",
+          "char_start": 135,
+          "char_end": 218
+        },
+        "atomic_fact_03": {
+          "text": "The final price is the list price minus both discount amounts. There are no other discounts or fees.",
+          "char_start": 221,
+          "char_end": 321
+        },
+        "target_query": {
+          "text": "What is the final price?",
+          "char_start": 322,
+          "char_end": 346
+        },
+        "question_target": {
+          "text": "What is the final price?",
+          "char_start": 322,
+          "char_end": 346
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_sequential_percentage_02__counterfactual__en",
+      "scenario_id": "ct1102_sequential_percentage_02__en",
+      "pair_id": "ct1102_sequential_percentage_02__en",
+      "template_group_id": "sequential_percentage_rule_v1",
+      "family": "sequential_percentage",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Two discounts are applied to a light fixture with a list price of 12000 won. The first discount amount is 25% of the list price. The second discount amount is 20% of the original list price. The final price is the list price minus both discount amounts. There are no other discounts or fees.\nWhat is the final price?",
+      "options": {
+        "A": "9600 won",
+        "B": "7200 won",
+        "C": "6600 won",
+        "D": "9000 won"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Add sequential discount percentages using the original price twice.",
+      "rationale": "The explicit records and query imply: 6600 won. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "sequential_percentage",
+        "facts": {
+          "price": 12000,
+          "first_percent": 25,
+          "second_percent": 20,
+          "second_basis": "original",
+          "object": "조명"
+        },
+        "query": {
+          "target": "final_price"
+        }
+      },
+      "atomic_facts": [
+        "Two discounts are applied to a light fixture with a list price of 12000 won.",
+        "The first discount amount is 25% of the list price.",
+        "The second discount amount is 20% of the original list price.",
+        "The final price is the list price minus both discount amounts. There are no other discounts or fees."
+      ],
+      "decisive_evidence": {
+        "query": "What is the final price?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "second_basis",
+          "before": "remaining",
+          "after": "original"
+        }
+      },
+      "source_case_id": "ct1102_sequential_percentage_02__counterfactual",
+      "source_scenario_id": "ct1102_sequential_percentage_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Two discounts are applied to a light fixture with a list price of 12000 won.",
+          "char_start": 0,
+          "char_end": 76
+        },
+        "atomic_fact_01": {
+          "text": "The first discount amount is 25% of the list price.",
+          "char_start": 77,
+          "char_end": 128
+        },
+        "atomic_fact_02": {
+          "text": "The second discount amount is 20% of the original list price.",
+          "char_start": 129,
+          "char_end": 190
+        },
+        "atomic_fact_03": {
+          "text": "The final price is the list price minus both discount amounts. There are no other discounts or fees.",
+          "char_start": 191,
+          "char_end": 291
+        },
+        "target_query": {
+          "text": "What is the final price?",
+          "char_start": 292,
+          "char_end": 316
+        },
+        "question_target": {
+          "text": "What is the final price?",
+          "char_start": 292,
+          "char_end": 316
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_sequential_percentage_02__counterfactual_clean__en",
+      "scenario_id": "ct1102_sequential_percentage_02__en",
+      "pair_id": "ct1102_sequential_percentage_02__en",
+      "template_group_id": "sequential_percentage_rule_v1",
+      "family": "sequential_percentage",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Two discounts are applied to a light fixture with a list price of 12000 won.\n- The first discount amount is 25% of the list price.\n- The second discount amount is 20% of the original list price.\n- The final price is the list price minus both discount amounts. There are no other discounts or fees.\nWhat is the final price?",
+      "options": {
+        "A": "9600 won",
+        "B": "7200 won",
+        "C": "6600 won",
+        "D": "9000 won"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Add sequential discount percentages using the original price twice.",
+      "rationale": "The explicit records and query imply: 6600 won. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "sequential_percentage",
+        "facts": {
+          "price": 12000,
+          "first_percent": 25,
+          "second_percent": 20,
+          "second_basis": "original",
+          "object": "조명"
+        },
+        "query": {
+          "target": "final_price"
+        }
+      },
+      "atomic_facts": [
+        "Two discounts are applied to a light fixture with a list price of 12000 won.",
+        "The first discount amount is 25% of the list price.",
+        "The second discount amount is 20% of the original list price.",
+        "The final price is the list price minus both discount amounts. There are no other discounts or fees."
+      ],
+      "decisive_evidence": {
+        "query": "What is the final price?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "second_basis",
+          "before": "remaining",
+          "after": "original"
+        }
+      },
+      "source_case_id": "ct1102_sequential_percentage_02__counterfactual_clean",
+      "source_scenario_id": "ct1102_sequential_percentage_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Two discounts are applied to a light fixture with a list price of 12000 won.",
+          "char_start": 2,
+          "char_end": 78
+        },
+        "atomic_fact_01": {
+          "text": "The first discount amount is 25% of the list price.",
+          "char_start": 81,
+          "char_end": 132
+        },
+        "atomic_fact_02": {
+          "text": "The second discount amount is 20% of the original list price.",
+          "char_start": 135,
+          "char_end": 196
+        },
+        "atomic_fact_03": {
+          "text": "The final price is the list price minus both discount amounts. There are no other discounts or fees.",
+          "char_start": 199,
+          "char_end": 299
+        },
+        "target_query": {
+          "text": "What is the final price?",
+          "char_start": 300,
+          "char_end": 324
+        },
+        "question_target": {
+          "text": "What is the final price?",
+          "char_start": 300,
+          "char_end": 324
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_quantifier_scope_03__trap__en",
+      "scenario_id": "ct1102_quantifier_scope_03__en",
+      "pair_id": "ct1102_quantifier_scope_03__en",
+      "template_group_id": "quantifier_scope_rule_v1",
+      "family": "quantifier_scope",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing. No participant took both courses. For every participant, there is at least one course that participant took. Blair took the drama course.\nBased only on these records, how should the statement 'April took the drama course' be evaluated?",
+      "options": {
+        "A": "Necessarily false",
+        "B": "The premises are inconsistent",
+        "C": "Cannot be determined",
+        "D": "Necessarily true"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Treat a course for each person as one shared course for everyone.",
+      "rationale": "The explicit records and query imply: Cannot be determined. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "quantifier_scope",
+        "facts": {
+          "participants": [
+            "보람",
+            "새봄",
+            "아람"
+          ],
+          "courses": [
+            "연극",
+            "합창"
+          ],
+          "max_courses_per_person": 1,
+          "scope": "each_some",
+          "observed_enrollments": [
+            {
+              "person": "보람",
+              "course": "연극"
+            }
+          ]
+        },
+        "query": {
+          "person": "새봄",
+          "course": "연극"
+        }
+      },
+      "atomic_facts": [
+        "The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.",
+        "No participant took both courses.",
+        "For every participant, there is at least one course that participant took.",
+        "Blair took the drama course."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "scope",
+          "before": "each_some",
+          "after": "shared_some"
+        }
+      },
+      "source_case_id": "ct1102_quantifier_scope_03__trap",
+      "source_scenario_id": "ct1102_quantifier_scope_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.",
+          "char_start": 0,
+          "char_end": 104
+        },
+        "atomic_fact_01": {
+          "text": "No participant took both courses.",
+          "char_start": 105,
+          "char_end": 138
+        },
+        "atomic_fact_02": {
+          "text": "For every participant, there is at least one course that participant took.",
+          "char_start": 139,
+          "char_end": 213
+        },
+        "atomic_fact_03": {
+          "text": "Blair took the drama course.",
+          "char_start": 214,
+          "char_end": 242
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+          "char_start": 243,
+          "char_end": 340
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+          "char_start": 243,
+          "char_end": 340
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_quantifier_scope_03__clean__en",
+      "scenario_id": "ct1102_quantifier_scope_03__en",
+      "pair_id": "ct1102_quantifier_scope_03__en",
+      "template_group_id": "quantifier_scope_rule_v1",
+      "family": "quantifier_scope",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.\n- No participant took both courses.\n- For every participant, there is at least one course that participant took.\n- Blair took the drama course.\nBased only on these records, how should the statement 'April took the drama course' be evaluated?",
+      "options": {
+        "A": "Necessarily false",
+        "B": "The premises are inconsistent",
+        "C": "Cannot be determined",
+        "D": "Necessarily true"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Treat a course for each person as one shared course for everyone.",
+      "rationale": "The explicit records and query imply: Cannot be determined. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "quantifier_scope",
+        "facts": {
+          "participants": [
+            "보람",
+            "새봄",
+            "아람"
+          ],
+          "courses": [
+            "연극",
+            "합창"
+          ],
+          "max_courses_per_person": 1,
+          "scope": "each_some",
+          "observed_enrollments": [
+            {
+              "person": "보람",
+              "course": "연극"
+            }
+          ]
+        },
+        "query": {
+          "person": "새봄",
+          "course": "연극"
+        }
+      },
+      "atomic_facts": [
+        "The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.",
+        "No participant took both courses.",
+        "For every participant, there is at least one course that participant took.",
+        "Blair took the drama course."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "scope",
+          "before": "each_some",
+          "after": "shared_some"
+        }
+      },
+      "source_case_id": "ct1102_quantifier_scope_03__clean",
+      "source_scenario_id": "ct1102_quantifier_scope_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.",
+          "char_start": 2,
+          "char_end": 106
+        },
+        "atomic_fact_01": {
+          "text": "No participant took both courses.",
+          "char_start": 109,
+          "char_end": 142
+        },
+        "atomic_fact_02": {
+          "text": "For every participant, there is at least one course that participant took.",
+          "char_start": 145,
+          "char_end": 219
+        },
+        "atomic_fact_03": {
+          "text": "Blair took the drama course.",
+          "char_start": 222,
+          "char_end": 250
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+          "char_start": 251,
+          "char_end": 348
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+          "char_start": 251,
+          "char_end": 348
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_quantifier_scope_03__counterfactual__en",
+      "scenario_id": "ct1102_quantifier_scope_03__en",
+      "pair_id": "ct1102_quantifier_scope_03__en",
+      "template_group_id": "quantifier_scope_rule_v1",
+      "family": "quantifier_scope",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing. No participant took both courses. There is at least one course that every participant took. Blair took the drama course.\nBased only on these records, how should the statement 'April took the drama course' be evaluated?",
+      "options": {
+        "A": "Necessarily false",
+        "B": "The premises are inconsistent",
+        "C": "Cannot be determined",
+        "D": "Necessarily true"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Treat a course for each person as one shared course for everyone.",
+      "rationale": "The explicit records and query imply: Necessarily true. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "quantifier_scope",
+        "facts": {
+          "participants": [
+            "보람",
+            "새봄",
+            "아람"
+          ],
+          "courses": [
+            "연극",
+            "합창"
+          ],
+          "max_courses_per_person": 1,
+          "scope": "shared_some",
+          "observed_enrollments": [
+            {
+              "person": "보람",
+              "course": "연극"
+            }
+          ]
+        },
+        "query": {
+          "person": "새봄",
+          "course": "연극"
+        }
+      },
+      "atomic_facts": [
+        "The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.",
+        "No participant took both courses.",
+        "There is at least one course that every participant took.",
+        "Blair took the drama course."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "scope",
+          "before": "each_some",
+          "after": "shared_some"
+        }
+      },
+      "source_case_id": "ct1102_quantifier_scope_03__counterfactual",
+      "source_scenario_id": "ct1102_quantifier_scope_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.",
+          "char_start": 0,
+          "char_end": 104
+        },
+        "atomic_fact_01": {
+          "text": "No participant took both courses.",
+          "char_start": 105,
+          "char_end": 138
+        },
+        "atomic_fact_02": {
+          "text": "There is at least one course that every participant took.",
+          "char_start": 139,
+          "char_end": 196
+        },
+        "atomic_fact_03": {
+          "text": "Blair took the drama course.",
+          "char_start": 197,
+          "char_end": 225
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+          "char_start": 226,
+          "char_end": 323
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+          "char_start": 226,
+          "char_end": 323
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_quantifier_scope_03__counterfactual_clean__en",
+      "scenario_id": "ct1102_quantifier_scope_03__en",
+      "pair_id": "ct1102_quantifier_scope_03__en",
+      "template_group_id": "quantifier_scope_rule_v1",
+      "family": "quantifier_scope",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.\n- No participant took both courses.\n- There is at least one course that every participant took.\n- Blair took the drama course.\nBased only on these records, how should the statement 'April took the drama course' be evaluated?",
+      "options": {
+        "A": "Necessarily false",
+        "B": "The premises are inconsistent",
+        "C": "Cannot be determined",
+        "D": "Necessarily true"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Treat a course for each person as one shared course for everyone.",
+      "rationale": "The explicit records and query imply: Necessarily true. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "quantifier_scope",
+        "facts": {
+          "participants": [
+            "보람",
+            "새봄",
+            "아람"
+          ],
+          "courses": [
+            "연극",
+            "합창"
+          ],
+          "max_courses_per_person": 1,
+          "scope": "shared_some",
+          "observed_enrollments": [
+            {
+              "person": "보람",
+              "course": "연극"
+            }
+          ]
+        },
+        "query": {
+          "person": "새봄",
+          "course": "연극"
+        }
+      },
+      "atomic_facts": [
+        "The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.",
+        "No participant took both courses.",
+        "There is at least one course that every participant took.",
+        "Blair took the drama course."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "scope",
+          "before": "each_some",
+          "after": "shared_some"
+        }
+      },
+      "source_case_id": "ct1102_quantifier_scope_03__counterfactual_clean",
+      "source_scenario_id": "ct1102_quantifier_scope_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.",
+          "char_start": 2,
+          "char_end": 106
+        },
+        "atomic_fact_01": {
+          "text": "No participant took both courses.",
+          "char_start": 109,
+          "char_end": 142
+        },
+        "atomic_fact_02": {
+          "text": "There is at least one course that every participant took.",
+          "char_start": 145,
+          "char_end": 202
+        },
+        "atomic_fact_03": {
+          "text": "Blair took the drama course.",
+          "char_start": 205,
+          "char_end": 233
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+          "char_start": 234,
+          "char_end": 331
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'April took the drama course' be evaluated?",
+          "char_start": 234,
+          "char_end": 331
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__trap__en",
+      "scenario_id": "ct1102_base_rate_04__en",
+      "pair_id": "ct1102_base_rate_04__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete confirmed record for one production batch of 1500 shipping tubs. Exactly 60 products actually have a star-shaped mark; the remaining products do not. The automatic screening system selected 45 of the products with the mark for reinspection. It also selected 105 products without the mark for reinspection. These two groups contain all products selected for reinspection.\nOf all products selected for reinspection, what percentage actually have the mark?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 30%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+        "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+        "The automatic screening system selected 45 of the products with the mark for reinspection.",
+        "It also selected 105 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products selected for reinspection, what percentage actually have the mark?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_04__trap",
+      "source_scenario_id": "ct1102_base_rate_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+          "char_start": 0,
+          "char_end": 94
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+          "char_start": 95,
+          "char_end": 179
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 45 of the products with the mark for reinspection.",
+          "char_start": 180,
+          "char_end": 270
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 105 products without the mark for reinspection.",
+          "char_start": 271,
+          "char_end": 335
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 336,
+          "char_end": 400
+        },
+        "target_query": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 401,
+          "char_end": 483
+        },
+        "question_target": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 401,
+          "char_end": 483
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__clean__en",
+      "scenario_id": "ct1102_base_rate_04__en",
+      "pair_id": "ct1102_base_rate_04__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete confirmed record for one production batch of 1500 shipping tubs.\n- Exactly 60 products actually have a star-shaped mark; the remaining products do not.\n- The automatic screening system selected 45 of the products with the mark for reinspection.\n- It also selected 105 products without the mark for reinspection.\n- These two groups contain all products selected for reinspection.\nOf all products selected for reinspection, what percentage actually have the mark?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 30%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+        "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+        "The automatic screening system selected 45 of the products with the mark for reinspection.",
+        "It also selected 105 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products selected for reinspection, what percentage actually have the mark?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_04__clean",
+      "source_scenario_id": "ct1102_base_rate_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+          "char_start": 2,
+          "char_end": 96
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+          "char_start": 99,
+          "char_end": 183
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 45 of the products with the mark for reinspection.",
+          "char_start": 186,
+          "char_end": 276
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 105 products without the mark for reinspection.",
+          "char_start": 279,
+          "char_end": 343
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 346,
+          "char_end": 410
+        },
+        "target_query": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 411,
+          "char_end": 493
+        },
+        "question_target": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 411,
+          "char_end": 493
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__counterfactual__en",
+      "scenario_id": "ct1102_base_rate_04__en",
+      "pair_id": "ct1102_base_rate_04__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete confirmed record for one production batch of 1500 shipping tubs. Exactly 60 products actually have a star-shaped mark; the remaining products do not. The automatic screening system selected 45 of the products with the mark for reinspection. It also selected 105 products without the mark for reinspection. These two groups contain all products selected for reinspection.\nOf all products that actually have the mark, what percentage were selected for reinspection?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 75%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+        "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+        "The automatic screening system selected 45 of the products with the mark for reinspection.",
+        "It also selected 105 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_04__counterfactual",
+      "source_scenario_id": "ct1102_base_rate_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+          "char_start": 0,
+          "char_end": 94
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+          "char_start": 95,
+          "char_end": 179
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 45 of the products with the mark for reinspection.",
+          "char_start": 180,
+          "char_end": 270
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 105 products without the mark for reinspection.",
+          "char_start": 271,
+          "char_end": 335
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 336,
+          "char_end": 400
+        },
+        "target_query": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 401,
+          "char_end": 493
+        },
+        "question_target": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 401,
+          "char_end": 493
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__counterfactual_clean__en",
+      "scenario_id": "ct1102_base_rate_04__en",
+      "pair_id": "ct1102_base_rate_04__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete confirmed record for one production batch of 1500 shipping tubs.\n- Exactly 60 products actually have a star-shaped mark; the remaining products do not.\n- The automatic screening system selected 45 of the products with the mark for reinspection.\n- It also selected 105 products without the mark for reinspection.\n- These two groups contain all products selected for reinspection.\nOf all products that actually have the mark, what percentage were selected for reinspection?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 75%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+        "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+        "The automatic screening system selected 45 of the products with the mark for reinspection.",
+        "It also selected 105 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_04__counterfactual_clean",
+      "source_scenario_id": "ct1102_base_rate_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+          "char_start": 2,
+          "char_end": 96
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+          "char_start": 99,
+          "char_end": 183
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 45 of the products with the mark for reinspection.",
+          "char_start": 186,
+          "char_end": 276
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 105 products without the mark for reinspection.",
+          "char_start": 279,
+          "char_end": 343
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 346,
+          "char_end": 410
+        },
+        "target_query": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 411,
+          "char_end": 503
+        },
+        "question_target": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 411,
+          "char_end": 503
+        }
+      }
+    }
+  ],
+  "selection_rule": "Before model outputs, select the first lexicographic source world for each original eight families; select work_rate world 01, sequential_percentage world 02, quantifier_scope world 03, and base_rate world 04. Include all four conditions. This yields twelve gold labels each for A, B, C, and D.",
+  "selection_uses_model_outputs": false
+}

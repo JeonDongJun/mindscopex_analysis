@@ -1,0 +1,38 @@
+{
+  "GPU_calls": 0,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_conditional_sae_sensitivity_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_route_conditional_f6222f804ac7.toml",
+      "decoding": "greedy",
+      "evaluation_role": "DISC_route_original_OFF_cached_second_digit_local_sensitivity_not_wholeanswer",
+      "expected_finite_probe_slots": 96,
+      "expected_unique_inputs": 1,
+      "id": "research_20261007_route_conditional_f6222f804ac7",
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "One previously seen DISC resource-constrained-route trap, original OFF13 versus gold10. Common first digit token16 is teacherforced; conditional token18 minus token15 raw logits equal their conditional log-probability margin, NOT whole13/10 answer probability. Native BF16 cache/kwargs/kernel remain unchanged; no full-prefix single-forward fallback. Frozen budget-composite K24 decoder directions and .03/.1 finite steps are fixed beforehand. Autograd cache/inplace failure is unavailable, not a fabricated gradient. Explicit directional finite differences are NOT Jacobian/J-Lens; BF16 noops and same-post aliases remain visible. No heldout/CF/outcome-based ranking, strength search, circuit, intuition feature or generalization claim. Historical all-named snapshot missing remains missing; new initial/final/restoration proof is this run's continuity only. Real free-generation steering is still untested here.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "queue_writes": 0,
+  "status": "pure_proposal_only",
+  "version": 1
+}

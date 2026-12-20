@@ -1,0 +1,315 @@
+"""Reload only an exactly identified local controller at a verified idle boundary.
+
+Never allocate, execute, interrupt, or stop a Colab kernel. The existing watchdog
+is not signalled: it notices the killed controller and loads the new source on
+its ordinary bounded restart. Run only after fixing and freezing the controller.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import signal
+import sys
+import time
+from dataclasses import dataclass
+from datetime import timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+
+from experiments.runners.artifact_transport import probe_existing_kernel  # noqa: E402
+from experiments.runners.overnight_research import (  # noqa: E402
+    TERMINAL,
+    StateLock,
+    atomic_json,
+    parse_deadline,
+    utc_now,
+)
+
+CLI_PYTHON = "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python"
+SESSIONS = ("jiter1018-a", "jiter1018-b", "jiter1018-c")
+FINAL_STATUSES = {
+    "controller_killed_for_watchdog_reload",
+    "stopped_by_user_no_signals",
+    "lease_expired_no_signals",
+    "controller_source_mismatch_no_signals",
+    "controller_no_longer_running_no_signals",
+}
+
+
+@dataclass(frozen=True)
+class Paths:
+    root: Path = ROOT
+    native: Path = Path("/home/jdj98/mindscopex_supervision/feature_iteration_campaign_20261018")
+    output: Path = ROOT / "results/analysis/feature_iteration_campaign"
+
+    @property
+    def controller(self):
+        return self.root / "scripts/run_feature_iteration_campaign.py"
+
+    @property
+    def queue(self):
+        return self.root / "experiments/queues/feature_iteration_campaign_20261018.json"
+
+    @property
+    def lease(self):
+        return self.output / "lease.json"
+
+    @property
+    def stop(self):
+        return self.native / "stop_requested.json"
+
+    @property
+    def receipt(self):
+        return self.output / "controller_upgrade.json"
+
+
+class ProcessAPI:
+    """Small process interface that tests replace entirely; no shell is used."""
+
+    def argv(self, pid):
+        raw = Path(f"/proc/{pid}/cmdline").read_bytes()
+        return [part.decode() for part in raw.split(b"\0") if part]
+
+    def identity(self, pid):
+        # PPID and start ticks distinguish reused PIDs even with identical argv.
+        raw = Path(f"/proc/{pid}/stat").read_text().rsplit(") ", 1)[1].split()
+        return {"ppid": int(raw[1]), "start_ticks": int(raw[19])}
+
+    def children(self, pid):
+        return [int(item) for item in Path(f"/proc/{pid}/task/{pid}/children").read_text().split()]
+
+    def send(self, pid, action):
+        os.kill(pid, action)
+
+
+def read(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def source_sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def idle_snapshot(state):
+    jobs = state.get("jobs")
+    return (
+        state.get("supervisor_status") == "running"
+        and isinstance(jobs, dict)
+        and bool(jobs)
+        and all(isinstance(row, dict) and row.get("status") in TERMINAL for row in jobs.values())
+        and not state.get("active_sessions")
+        and not state.get("protected_sessions")
+        and not state.get("cpu_analysis_active_job_ids")
+        and not state.get("cpu_analysis_waiting_job_ids")
+        and set(state.get("owned_sessions", [])) == set(SESSIONS)
+    )
+
+
+def boundary(paths, deadline):
+    """The native dispatch state is authoritative; its public mirror must agree."""
+    native = read(paths.native / "state.json")
+    public = read(paths.output / "state.json")
+    plan = read(paths.queue)
+    jobs = {job["id"] for job in plan["jobs"]}
+    return (
+        idle_snapshot(native)
+        and idle_snapshot(public)
+        and set(native["jobs"]) == set(public["jobs"]) == jobs
+        and plan.get("sessions") == list(SESSIONS)
+        and plan.get("adopt_sessions", []) == []
+        and parse_deadline(plan["deadline"]) == deadline
+    )
+
+
+def same_process(api, pid, argv, identity):
+    try:
+        return api.argv(pid) == argv and api.identity(pid) == identity
+    except (OSError, ValueError, UnicodeError):
+        return False
+
+
+def stop_reason(paths, deadline, now):
+    if paths.stop.exists():
+        return "stopped_by_user_no_signals"
+    if now() >= deadline:
+        return "lease_expired_no_signals"
+    return None
+
+
+def upgrade_once(expected_sha256, *, paths=None, processes=None, probe=None, now=utc_now):
+    """One fail-closed observation/upgrade; every signal target is injectable."""
+    if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
+        raise ValueError("Frozen_controller_SHA256_argument_required")
+    paths = paths or Paths()
+    api = processes or ProcessAPI()
+    probe = probe or probe_existing_kernel
+    paused, killed = False, False
+    controller = None
+    controller_argv = [CLI_PYTHON, str(paths.controller), "--launch"]
+    controller_identity = None
+    try:
+        deadline = parse_deadline(read(paths.lease)["deadline"])
+        reason = stop_reason(paths, deadline, now)
+        if reason:
+            return {"status": reason}
+        if source_sha(paths.controller) != expected_sha256:
+            return {"status": "controller_source_mismatch_no_signals"}
+        if not boundary(paths, deadline):
+            return {"status": "waiting_for_all_jobs_terminal_and_collection_idle"}
+        record = read(paths.native / "launch_pid.json")
+        if (
+            record.get("sessions") != list(SESSIONS)
+            or parse_deadline(record["deadline"]) != deadline
+        ):
+            return {"status": "deferred_process_record_scope_mismatch"}
+        watchdog = record["pids"]["controller_watchdog"]
+        if type(watchdog) is not int or watchdog < 1:
+            return {"status": "deferred_invalid_watchdog_PID"}
+        watchdog_argv = [CLI_PYTHON, str(paths.controller), "--watch"]
+        if api.argv(watchdog) != watchdog_argv:
+            return {"status": "deferred_exact_watchdog_identity_not_verified"}
+        watchdog_identity = api.identity(watchdog)
+        controllers = []
+        for pid in api.children(watchdog):
+            if api.argv(pid) == controller_argv and api.identity(pid)["ppid"] == watchdog:
+                controllers.append(pid)
+        if len(controllers) != 1:
+            return {"status": "deferred_exactly_one_controller_child_required"}
+        controller = controllers[0]
+        controller_identity = api.identity(controller)
+        reason = stop_reason(paths, deadline, now)
+        if reason:
+            return {"status": reason}
+        if not same_process(api, controller, controller_argv, controller_identity):
+            return {"status": "deferred_controller_identity_changed"}
+        api.send(controller, signal.SIGSTOP)
+        paused = True
+        if not boundary(paths, deadline):
+            return {"status": "deferred_dispatch_state_changed_after_pause"}
+        health = {name: probe(name, timeout=10).get("health_code") for name in SESSIONS}
+        if any(code not in {"remote_idle", "local_session_missing"} for code in health.values()):
+            return {"status": "deferred_remote_not_verified_idle", "health_codes": health}
+        reason = stop_reason(paths, deadline, now)
+        if reason:
+            return {"status": reason}
+        if source_sha(paths.controller) != expected_sha256:
+            return {"status": "controller_source_mismatch_no_signals"}
+        if parse_deadline(read(paths.lease)["deadline"]) != deadline:
+            return {"status": "deferred_persisted_lease_changed"}
+        if (
+            not same_process(api, watchdog, watchdog_argv, watchdog_identity)
+            or not same_process(api, controller, controller_argv, controller_identity)
+            or controller not in api.children(watchdog)
+        ):
+            return {"status": "deferred_process_identity_changed_before_commit"}
+        if not boundary(paths, deadline):
+            return {"status": "deferred_state_changed_before_commit"}
+        # Save only verified credential child identities. Never inspect or print
+        # their credentials, connection cache, URLs, or runtime response bodies.
+        helper_argv = [
+            CLI_PYTHON,
+            str(paths.root / "scripts/refresh_colab_proxy_tokens.py"),
+            "--sessions",
+            *SESSIONS,
+            "--apply",
+            "--watch-until",
+            (deadline + timedelta(minutes=5)).isoformat(),
+            "--interval-seconds",
+            "120",
+        ]
+        helpers = []
+        for pid in api.children(controller):
+            identity = api.identity(pid)
+            if api.argv(pid) == helper_argv and identity["ppid"] == controller:
+                helpers.append((pid, identity))
+        reason = stop_reason(paths, deadline, now)
+        if reason:
+            return {"status": reason}
+        if source_sha(paths.controller) != expected_sha256 or not same_process(
+            api, controller, controller_argv, controller_identity
+        ):
+            return {"status": "deferred_controller_changed_at_commit"}
+        api.send(controller, signal.SIGKILL)
+        killed = True
+        stopped_helpers = []
+        for pid, identity in helpers:
+            # A killed parent's child can be reparented; compare start ticks
+            # and exact argv, not its now-possibly-changed parent identifier.
+            try:
+                current = api.identity(pid)
+                if (
+                    api.argv(pid) == helper_argv
+                    and current["start_ticks"] == identity["start_ticks"]
+                ):
+                    api.send(pid, signal.SIGTERM)
+                    stopped_helpers.append(pid)
+            except (OSError, ValueError, UnicodeError):
+                continue
+        return {
+            "status": "controller_killed_for_watchdog_reload",
+            "at_utc": now().isoformat(),
+            "controller_pid": controller,
+            "watchdog_pid_preserved": watchdog,
+            "controller_source_sha256": expected_sha256,
+            "health_codes": health,
+            "credential_helper_PIDs_terminated": stopped_helpers,
+            "remote_kernels_stopped": False,
+            "GPU_reexecuted": False,
+            "watchdog_signalled": False,
+            "deadline_reporter_signalled": False,
+            "report_watch_signalled": False,
+            "new_controller_running_verified": False,
+            "next_action": "existing_watchdog_should_restart_within_its_bounded_retry_delay",
+        }
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError) as exc:
+        return {"status": "deferred_unverified_state_no_commit", "error_class": type(exc).__name__}
+    finally:
+        if (
+            paused
+            and not killed
+            and same_process(api, controller, controller_argv, controller_identity)
+        ):
+            api.send(controller, signal.SIGCONT)
+
+
+def wait_for_idle(
+    expected_sha256,
+    *,
+    paths=None,
+    processes=None,
+    probe=None,
+    now=utc_now,
+    sleep=time.sleep,
+    write=atomic_json,
+):
+    paths = paths or Paths()
+    while True:
+        result = upgrade_once(
+            expected_sha256, paths=paths, processes=processes, probe=probe, now=now
+        )
+        write(paths.receipt, {**result, "checked_at_utc": now().isoformat()})
+        if result["status"] in FINAL_STATUSES:
+            return result
+        sleep(1)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expected-sha256", required=True)
+    args = parser.parse_args()
+    if not sys.platform.startswith("linux"):
+        raise ValueError("Native_WSL_process_identity_and_signals_required")
+    paths = Paths()
+    with StateLock(paths.native / "controller_upgrade.lock"):
+        result = wait_for_idle(args.expected_sha256, paths=paths)
+    print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()

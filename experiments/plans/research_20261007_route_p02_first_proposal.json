@@ -1,0 +1,43 @@
+{
+  "GPU_calls": 0,
+  "applied": false,
+  "new_jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "-X",
+            "pycache_prefix=/home/jdj98/mindscopex_supervision/targeted_validation_20261007/cpu_pycache",
+            "scripts/prepare_targeted_route_p02_first_decode_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_route_p02_first_0a398a54c687_h01.toml",
+      "decoding": "greedy",
+      "depends_on": [],
+      "evaluation_role": "development",
+      "expected_condition_slots": 18,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_route_p02_first_0a398a54c687_h01",
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "study_question": "Original already-known p02 trap/clean gold11 and CF gold5, all three unchanged inputs. Fixed p01 own L55 K24 alpha1.25; native forward ordinal1 only, never token-value or correct-prefix triggered. This tests second-digit0 bias and known-family safety, not new generalization or a new feature fit. Baseline-correct p02 offers damage testing, not a rescue opportunity. CF5 may expose EOS/completion harm. Every eighteen native conditions include baseline/actual identity/K24/RD3; RD3 each match its own hypothetical current selected-positive K24 BF16 norm. Prefill/first output token/first-decode input remain exact; SAE bias/error/negative coefficients stay. Whole named weights/native BF16 head/restoration/source FULL must match. Original metadata recovery and workflow failures remain explicit.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "planned_actual_conditions": 18,
+  "proposals": 1,
+  "queue_writes": 0,
+  "status": "original_p02_first_decode18_ready"
+}

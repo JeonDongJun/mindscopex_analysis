@@ -1,0 +1,40 @@
+{
+  "GPU_calls": 0,
+  "actual_current_generations": 18,
+  "archived_references": 0,
+  "exact_current_aliases": 0,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_cat_pair_sufficiency_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_cat_pair_a1e75312a1be.toml",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_known_cat_DISC_pair_sufficiency_not_global_minimum",
+      "expected_actual_current_generations": 18,
+      "expected_condition_slots": 18,
+      "expected_unique_inputs": 1,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_cat_pair_a1e75312a1be",
+      "independent_causal_inputs": 1,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 600,
+      "study_question": "Posthoc after actual LOFO on one already known cat DISC input: whether the fixed pair80014/35159 or either individual suffices in this context. Not a global minimum, semantic intuition label or independent validation. Original v4 fourteen-row FP64 signed-positive coefficients and decoder directions, native BF16, fixed alpha1.25. Older FP32 single-feature experiments are NOT exact-condition negative evidence and are not reused. Each bank has its own same-realized-norm full24 and prespecified RD3 controls. Current actual LOFOv2 whole named weights, own h0, native prompt/output IDs and baseline/full bridge head evidence are exact. Older original v4 missing-head scope is preserved. At most18 current actual calls; only same physical post from an earlier actual current call can alias, with exact observed head/token/output proof. No archive aliases, strength selection or new clean/generalization claim.",
+      "timeout_seconds": 2400
+    }
+  ],
+  "logical_slots": 18,
+  "queue_writes": 0,
+  "unavailable": 0,
+  "version": 1
+}

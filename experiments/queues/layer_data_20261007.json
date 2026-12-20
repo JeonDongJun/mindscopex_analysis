@@ -1,0 +1,177 @@
+{
+  "started_at_utc": "2026-10-07T13:59:49.334633+00:00",
+  "deadline": "2026-10-07T19:59:49.334633+00:00",
+  "session_prefix": "ldx1007",
+  "sessions": [
+    "ldx1007-a",
+    "ldx1007-b",
+    "ldx1007-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 300,
+  "checkpoint_interval_seconds": 300,
+  "queue_extension_grace_seconds": 0,
+  "session_retry_seconds": 600,
+  "collection_retry_delay_seconds": 120,
+  "remote_health_probes": true,
+  "evaluation_role": "posthoc_development_layer_data_screen",
+  "decoding": "greedy",
+  "planned_models": [
+    "Qwen/Qwen3.5-2B",
+    "Qwen/Qwen3.5-9B",
+    "Qwen/Qwen3.5-27B",
+    "Qwen/Qwen3.5-35B-A3B"
+  ],
+  "prespecified_layers_zero_based": [
+    0,
+    7,
+    15,
+    23,
+    31,
+    39,
+    47,
+    55,
+    63
+  ],
+  "batch_scope": "same100_OFF_once_four_models_27B_only_native_layer_grid",
+  "jobs": [
+    {
+      "id": "research_20261007_layer_data_27b_00f6f7a7240d",
+      "config": "experiments/configs/research_20261007_layer_data_27b_00f6f7a7240d.toml",
+      "study_question": "Common question bytes for four pinned Qwen3.5 sizes. Native BF16 OFF64 greedy42 once; no reasoning-solvability claim, sampled retries, SAE, J-Lens fit or optimal-layer claim. 27B captures all64 last-prompt states once and intervenes at nine fixed sites, not all64. Known probes were selected posthoc; fresh same-family parameter variants are not independent semantic families. All fixed grid members run regardless of baseline outcome. Trap receives exact clean BF16 last-token state; clean receives trap state as a reverse sensitivity test, not a claimed corrective policy. CF receives the paired clean-minus-trap delta on its own state; numeric controls receive that same delta per selected unit. Only one layer/last prompt token is edited; earlier tokens and attention/recurrent history are not transferred. RD3 match the realized recipient physical edit norm, not semantics. L63 is a direct-readout control. An upstream rescue does not identify a trap feature. Inactive, wrong, invalid, unavailable, truncated and preserved-correct outcomes stay visible. Equal BF16 states may alias only actual same-case same-layer calls. Initial/final named weights prove continuity of this run, not historical consumed-file identity.",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "posthoc_known_probes_and_formula_synthetic_paired_state_layer_grid",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_layer_data_causal_screen_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_key": "27B",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 2890,
+      "expected_max_actual_generations": 2890,
+      "SAE_loaded": false,
+      "reasoning_enabled": false,
+      "layers_zero_based": [
+        0,
+        7,
+        15,
+        23,
+        31,
+        39,
+        47,
+        55,
+        63
+      ]
+    },
+    {
+      "id": "research_20261007_layer_data_2b_6f76b8894309",
+      "config": "experiments/configs/research_20261007_layer_data_2b_6f76b8894309.toml",
+      "study_question": "Common question bytes for four pinned Qwen3.5 sizes. Native BF16 OFF64 greedy42 once; no reasoning-solvability claim, sampled retries, SAE, J-Lens fit or optimal-layer claim. 27B captures all64 last-prompt states once and intervenes at nine fixed sites, not all64. Known probes were selected posthoc; fresh same-family parameter variants are not independent semantic families. All fixed grid members run regardless of baseline outcome. Trap receives exact clean BF16 last-token state; clean receives trap state as a reverse sensitivity test, not a claimed corrective policy. CF receives the paired clean-minus-trap delta on its own state; numeric controls receive that same delta per selected unit. Only one layer/last prompt token is edited; earlier tokens and attention/recurrent history are not transferred. RD3 match the realized recipient physical edit norm, not semantics. L63 is a direct-readout control. An upstream rescue does not identify a trap feature. Inactive, wrong, invalid, unavailable, truncated and preserved-correct outcomes stay visible. Equal BF16 states may alias only actual same-case same-layer calls. Initial/final named weights prove continuity of this run, not historical consumed-file identity.",
+      "timeout_seconds": 3600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "evaluation_role": "posthoc_known_probes_and_formula_synthetic_paired_state_layer_grid",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_layer_data_causal_screen_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_key": "2B",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 100,
+      "expected_max_actual_generations": 100,
+      "SAE_loaded": false,
+      "reasoning_enabled": false,
+      "layers_zero_based": []
+    },
+    {
+      "id": "research_20261007_layer_data_9b_2496862a104b",
+      "config": "experiments/configs/research_20261007_layer_data_9b_2496862a104b.toml",
+      "study_question": "Common question bytes for four pinned Qwen3.5 sizes. Native BF16 OFF64 greedy42 once; no reasoning-solvability claim, sampled retries, SAE, J-Lens fit or optimal-layer claim. 27B captures all64 last-prompt states once and intervenes at nine fixed sites, not all64. Known probes were selected posthoc; fresh same-family parameter variants are not independent semantic families. All fixed grid members run regardless of baseline outcome. Trap receives exact clean BF16 last-token state; clean receives trap state as a reverse sensitivity test, not a claimed corrective policy. CF receives the paired clean-minus-trap delta on its own state; numeric controls receive that same delta per selected unit. Only one layer/last prompt token is edited; earlier tokens and attention/recurrent history are not transferred. RD3 match the realized recipient physical edit norm, not semantics. L63 is a direct-readout control. An upstream rescue does not identify a trap feature. Inactive, wrong, invalid, unavailable, truncated and preserved-correct outcomes stay visible. Equal BF16 states may alias only actual same-case same-layer calls. Initial/final named weights prove continuity of this run, not historical consumed-file identity.",
+      "timeout_seconds": 3600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "evaluation_role": "posthoc_known_probes_and_formula_synthetic_paired_state_layer_grid",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_layer_data_causal_screen_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_key": "9B",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 100,
+      "expected_max_actual_generations": 100,
+      "SAE_loaded": false,
+      "reasoning_enabled": false,
+      "layers_zero_based": []
+    },
+    {
+      "id": "research_20261007_layer_data_35ba3b_393f315c0e09",
+      "config": "experiments/configs/research_20261007_layer_data_35ba3b_393f315c0e09.toml",
+      "study_question": "Common question bytes for four pinned Qwen3.5 sizes. Native BF16 OFF64 greedy42 once; no reasoning-solvability claim, sampled retries, SAE, J-Lens fit or optimal-layer claim. 27B captures all64 last-prompt states once and intervenes at nine fixed sites, not all64. Known probes were selected posthoc; fresh same-family parameter variants are not independent semantic families. All fixed grid members run regardless of baseline outcome. Trap receives exact clean BF16 last-token state; clean receives trap state as a reverse sensitivity test, not a claimed corrective policy. CF receives the paired clean-minus-trap delta on its own state; numeric controls receive that same delta per selected unit. Only one layer/last prompt token is edited; earlier tokens and attention/recurrent history are not transferred. RD3 match the realized recipient physical edit norm, not semantics. L63 is a direct-readout control. An upstream rescue does not identify a trap feature. Inactive, wrong, invalid, unavailable, truncated and preserved-correct outcomes stay visible. Equal BF16 states may alias only actual same-case same-layer calls. Initial/final named weights prove continuity of this run, not historical consumed-file identity.",
+      "timeout_seconds": 3600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "evaluation_role": "posthoc_known_probes_and_formula_synthetic_paired_state_layer_grid",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_layer_data_causal_screen_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_key": "35B-A3B",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 100,
+      "expected_max_actual_generations": 100,
+      "SAE_loaded": false,
+      "reasoning_enabled": false,
+      "layers_zero_based": []
+    }
+  ]
+}

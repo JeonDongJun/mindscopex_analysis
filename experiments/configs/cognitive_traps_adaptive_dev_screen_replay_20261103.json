@@ -1,0 +1,14 @@
+{
+  "model_id": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "dataset_path": "experiments/assets/cognitive_traps_adaptive_screen_20261103/all.json",
+  "output_dir": "results/cognitive_traps_adaptive_screen_replay_20261103",
+  "modes": [false],
+  "max_new_tokens_off": 64,
+  "max_new_tokens_on": 2048,
+  "seed": 42,
+  "device": "cuda:0",
+  "model_dtype": "float16",
+  "attn_implementation": "sdpa",
+  "sae_entries": []
+}

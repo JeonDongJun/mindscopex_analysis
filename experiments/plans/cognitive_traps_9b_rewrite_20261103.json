@@ -1,0 +1,51 @@
+{
+  "experiment_id": "cognitive_traps_9b_rewrite_20261103",
+  "status_at_freeze": "before_fresh_control_generation",
+  "worker_sha256": "988d25f1ef2e05d575497e7c6d1eb49cce4926ee029c9c1f03d37ae5e91d0ffc",
+  "parent_sha256": "21a1f6d17b95440e5f868e7d828f08a2de021c9c44ab272d3ad9e2d98604121c",
+  "prior_model_receipt_sha256": "3b2f596e53e65c452740d0c63459963a195b4027c3c9eb3d5ce09b513108ad33",
+  "scoring_sources_sha256": {
+    "scripts/cognitive_traps_9b_rewrite_score_20261103.py": "78fec357fb3871724700c2bd79860fbcaac36b90bbca95be6e77ad5a0bec649c",
+    "scripts/score_cognitive_traps_open_response_20261103.py": "5cf0327aea7baabe47d3934cec273c86b7de60bfb416c24b2e13298895b2abdd",
+    "scripts/adjudicate_cognitive_traps_open_response_eval_20261103.py": "077bce4f3d7e62fa3cad8e6a8853aee52bee5e180ab76f62aa2edc0368388e84"
+  },
+  "engine_sha256": "88b5777a67111d6fee91e29ddb6c6e5c11f4a251fa3b00ed9b49fd433b3838da",
+  "controller_sha256": "f13849df56425a59dc5044e38d0246c4b9a9cfff5100d480336f6d680d1f1617",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "mode": "native_off",
+  "generation": "same L4/BF16/SDPA/greedy/batch1/seed42/64tokens as prior9B; score logging added",
+  "n_prior_discovery_clean_correct": 175,
+  "max_total_responses": 2275,
+  "stages": [
+    "round0",
+    "round1",
+    "round2",
+    "round3",
+    "verification"
+  ],
+  "search_children_per_world_per_round": [
+    3,
+    3,
+    2
+  ],
+  "parent_selection": "Actual lure first, other incorrect, unresolved, then correct. Generated mean logprob only breaks ties; confidence is not a semantic probability.",
+  "final_selection": "Best ever across all8 actually measured attempts per active discovery world.",
+  "final_roles": [
+    "source_control",
+    "matched_control",
+    "candidate",
+    "wrapper_replication"
+  ],
+  "confirmed_signature": "Both clean controls correct and both candidate/neutral-wrapper responses equal the designated lure.",
+  "data_policy": "No held-out source is mutated or queried; original datasets/results remain immutable.",
+  "scope": "Adaptive development with model-output selection. No independent generalization/human/SAE claim.",
+  "reference_urls": [
+    "https://proceedings.mlr.press/v235/chen24i.html",
+    "https://proceedings.mlr.press/v202/shi23a.html",
+    "https://aclanthology.org/P19-1334/",
+    "https://aclanthology.org/D17-1215/",
+    "https://aclanthology.org/2025.naacl-long.164/"
+  ],
+  "garden_path_note": "Background only; permanently ambiguous or truth-changing garden-path sentences are excluded."
+}

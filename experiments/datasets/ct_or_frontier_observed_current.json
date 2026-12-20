@@ -1,0 +1,17 @@
+{
+  "dataset_id": "CT-OR-Frontier-Observed-v1.1",
+  "version": "1.1.0",
+  "dataset_path": "experiments/assets/cognitive_traps_frontier_observed_v1_1_20261108/complete_release/en/core.json",
+  "dataset_sha256": "e33be77d66a2566a9bf22dc7267e3fb3e273c0e3875b8e8ee4660a3df61bab0f",
+  "manifest_sha256": "e32fc1ec538453b194eb831e88f8b6b31480b875d144da95dcbfca2e5d31961d",
+  "n_worlds": 138,
+  "n_inputs": 275,
+  "parent_pool_worlds": 175,
+  "original_pool_pointer": "experiments/datasets/ct_or_current.json",
+  "inclusion": "at_least_one_valid_designated_lure; three explicit control-evidence tiers",
+  "previous_version_pointer_snapshot": "results/cognitive_traps_remaining_search_20261108/previous_dataset_pointer.json",
+  "n_paired_control_confirmed_worlds": 137,
+  "n_control_unconfirmed_worlds": 1,
+  "paired_evaluation_view_path": "experiments/assets/cognitive_traps_frontier_observed_v1_1_20261108/release/en/core.json",
+  "paired_evaluation_view_sha256": "7ea6ef6b7b151914c486a744ce06c01b85374340b0234bb57e8ba4a7376618b0"
+}

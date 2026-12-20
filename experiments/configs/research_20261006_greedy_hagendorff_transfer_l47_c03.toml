@@ -1,0 +1,81 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_hagendorff_transfer_l47_c03"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 47
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+operation = "suppress"
+feature_bank_path = "experiments/assets/greedy_20261006_hag_transfer_l47_bank.json"
+fractions = [1.0]
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_hag_transfer_shard03.json"
+additional_cases_path = "experiments/assets/greedy_20261006_hag_transfer_shard03.json"
+include_numeric_controls = false
+include_transfer_probes = false
+evaluate_discovery = false
+discovery_requires_behavior = false
+token_site = "last"
+evaluation_role = "external_published_source_transfer"
+
+[provenance]
+source_job_id = "research_20261006_greedy_new_types_l47_discovery"
+source_run_directory = "results/runs/20261006-094852_research_20261006_greedy_new_types_l47_discovery"
+source_run_name = "research_20261006_greedy_new_types_l47_discovery"
+source_job_fingerprint = "9b568c7e93d92cddaa9b6092549ae7643a7d912fea67c904836b9e37c5af58c1"
+source_config_sha256 = "c53ea5e3dba8543bbdf0d6c06238d639bb1e90161207c47b914942a67c229e51"
+source_collection_receipt_sha256 = "199750f590793962b43d8f11d1d1b44751b98886b62fa14f2c103b836df809db"
+source_archive_sha256 = "7a955ef790584702ce2b0c9d44b3adbeda90da76e431fe29d84664d55c25ad00"
+source_selected_features_sha256 = "cb7d997926af9dfc46cc0b2af51763ba65e93aae1883c6f7d71ef9832137b52d"
+source_summary_sha256 = "b3f3d8f277e2f8431ca59ff59da21390d17b59d1886457ed2992039fb654ef5f"
+source_runtime_sha256 = "b5798767dea577624b9b21db7309a4e3b24bc32fd468e9766e50ae4ad3dd1c45"
+source_cohort_sha256 = "303a1bbb275448d83779fb68faf8e6ae8f13c9fda5b030446a9f57c9b0a86f46"
+source_analysis_sha256 = "db882ac5d43c3a7416eed0c98fea5e0708bb7c6a2b58d9d8ee7db82cd12212a0"
+source_discovery_system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+source_min_group_support = 1
+source_top_n_per_type = 6
+source_feature_sets_nonempty = 2
+source_decoding = "greedy"
+source_generation_seed = 42
+feature_bank_path = "experiments/assets/greedy_20261006_hag_transfer_l47_bank.json"
+feature_bank_sha256 = "54c12b3207d76d975d61975e390a0e24b1ae8a7dd9a5b6b33ca9f2a6e6b7f889"
+cohort_path = "experiments/assets/greedy_20261006_hag_transfer_shard03.json"
+cohort_sha256 = "96876c83568fdf3f991626cb4225905df4090e770f31d845ce303b88ea628b35"
+additional_cases_path = "experiments/assets/greedy_20261006_hag_transfer_shard03.json"
+additional_cases_sha256 = "96876c83568fdf3f991626cb4225905df4090e770f31d845ce303b88ea628b35"
+original_dataset_path = "src/mindscopex_analysis/data/hagendorff_crt.json"
+original_dataset_sha256 = "3a9fd594ef7e8efccd3211553b1110dcb0ae0d2fed09111b25b96e2842b938c5"
+evaluation_role = "external_published_source_transfer"
+feature_selection_allowed = false
+feature_reranking_allowed = false
+independent_generalization = false
+source_feature_selection = "premise"
+fixed_fraction = 1.0
+same_system_prompt_all_target_conditions = true
+source_target_system_prompt_identical = false
+interpretation_limit = "Published original CRT150, three template families, with known development overlap and possible training exposure: not an independent final test or 150 independent mechanisms. All original questions retained; the split named control is runner bookkeeping, not a clean counterpart. Frozen non-CRT feature banks cross-applied at prespecified alpha=1; no target-outcome selection, fitting, reranking, or source-amplitude insertion. L47 is the new greedy premise6 discovery bank, not the older race-effect bank. Native numerical label scale preserved without any unit conversion."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

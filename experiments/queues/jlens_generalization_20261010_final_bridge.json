@@ -1,0 +1,187 @@
+{
+  "started_at_utc": "2026-10-10T03:10:58.338371+00:00",
+  "deadline": "2026-10-10T04:40:58.338371+00:00",
+  "session_prefix": "jgenfinal1010",
+  "sessions": [
+    "jgenfinal1010-a",
+    "jgenfinal1010-b",
+    "jgenfinal1010-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 150,
+  "checkpoint_interval_seconds": 120,
+  "queue_extension_grace_seconds": 0,
+  "session_retry_seconds": 300,
+  "collection_retry_delay_seconds": 30,
+  "remote_health_probes": true,
+  "dataset_sha256": "2e2361c627b73751e7ed04ec32fa5958b8e74f1cf7067ada1ca5e149ca111dff",
+  "final_dataset_sha256": "96247388d7963055fc355252889b282bb5182f22a926b4a6cbebd60b41f3dd30",
+  "global_freeze_barrier": {
+    "passed": true,
+    "frozen_at_utc": "2026-10-10T03:10:58.130382+00:00",
+    "policies_sha256": {
+      "Qwen/Qwen3.5-27B": "a7397fa68091efd3aad430d74ae754fd775ea33169af9214b183543a07c0da2d",
+      "Qwen/Qwen3.5-2B": "a6f7e5c930f912232b593f2a1384412182f6a7c5fd31f1573f7b9063f8311c85",
+      "Qwen/Qwen3.5-9B": "1bbece4be64dfdc9bcc69d75602c01356a183b200fba5b0c898d50d246ab80e5",
+      "Qwen/Qwen3.5-35B-A3B": "3808eab8836a1183167a49e22c0893105b9c3693b71a3cbfe4fd9b3512df9d73"
+    },
+    "global_freeze_sha256": "65d7cbac0fbd66b8cd99a44412b42e8f66f0c0273e657f509ad98836d3861e5f"
+  },
+  "development_artifact_recovery": {
+    "research_20261010_jgen_v2_27b": {
+      "scheduler_status_preserved": "succeeded",
+      "scientific_FULL_verified": true,
+      "native_proof_verified": true,
+      "archive_sha256": "479a04d015da1401a600378088370c40a66c0d33b348a7e4d82f94d707ded13d",
+      "note": "Scientific FULL recovered; scheduler transport status is not rewritten.",
+      "GPU_recomputation": false
+    },
+    "research_20261010_jgen_v2_2b": {
+      "scheduler_status_preserved": "failed",
+      "scientific_FULL_verified": true,
+      "native_proof_verified": true,
+      "archive_sha256": "43b533912150d0ff5e5a58c316364886a22a6fdbe5cebc940027159e95257091",
+      "note": "Scientific FULL recovered; scheduler transport status is not rewritten.",
+      "GPU_recomputation": false
+    },
+    "research_20261010_jgen_v2_9b": {
+      "scheduler_status_preserved": "failed",
+      "scientific_FULL_verified": true,
+      "native_proof_verified": true,
+      "archive_sha256": "b8d0eb4e511dbf5c0b02821885bcad9f3b03ad5a3fbed02066f3d101ae8fcf2f",
+      "note": "Scientific FULL recovered; scheduler transport status is not rewritten.",
+      "GPU_recomputation": false
+    },
+    "research_20261010_jgen_v2_35ba3b": {
+      "scheduler_status_preserved": "succeeded",
+      "scientific_FULL_verified": true,
+      "native_proof_verified": true,
+      "archive_sha256": "a0209c0238e2df6e5fb90638f1dce8c8eda6460b532e77cb875b945b8fd49117",
+      "note": "Scientific FULL recovered; scheduler transport status is not rewritten.",
+      "GPU_recomputation": false
+    }
+  },
+  "source_state_path": "results/analysis/jlens_generalization_20261010_v2/state.json",
+  "source_state_sha256_at_freeze": "98f9b916b7c5bef1352edf646f782f2418c69f8090997d10e95e679561904e1c",
+  "source_development_jobs": [
+    "research_20261010_jgen_v2_27b",
+    "research_20261010_jgen_v2_2b",
+    "research_20261010_jgen_v2_9b",
+    "research_20261010_jgen_v2_35ba3b"
+  ],
+  "preregistration": {
+    "OFF": "native_BF16_greedy42_OFF64_one_actual_generation_no_sampling_repeats",
+    "ON": "DISC_solvability1024_only_truncated_rerun2048",
+    "fit": "DISC_only_at_least2_semantic_families_equal_family_weight",
+    "VALID": "17_inputs_net_repairs>=1_no_baseline_correct_nontrap_harm",
+    "candidate_limit": "3_causal_screen_layers_direction_and2_prespecified_SAE_sites",
+    "alpha_grid": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "ties": "largest_VALID_netgain_then_smallest_alpha_then_layer_then_candidateID",
+    "no_safe_candidate": "freeze_identity_not_choose_unsafe_best",
+    "FINAL_TEST": "34_inputs_unopened_until_all4_policies_frozen_and_transport_audited",
+    "final_exploratory_signal": "family_macro_accuracy_gain>=0.05_no_correct_nontrap_harm",
+    "final_random_controls": "5_seeds_own_BF16_norm_within2pct_or_unavailable",
+    "multiple_comparisons": "development_search_only_one_frozen_policy_per_model",
+    "JLens_scope": "2B27B_published_classic_nominalrevision_unverified_9B35B_unavailable",
+    "generalization_claim": "2_new_families_exploratory_not_universal_feature_proof",
+    "gradient_stage": "not_in_first_execution_cannot_claim_full_circuit"
+  },
+  "jobs": [
+    {
+      "id": "research_20261010_jgen_bridge_final_27b",
+      "phase": "FINAL_TEST",
+      "config": "experiments/configs/research_20261010_jgen_bridge_final_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_generalization_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jgen_bridge_final_2b",
+      "phase": "FINAL_TEST",
+      "config": "experiments/configs/research_20261010_jgen_bridge_final_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_generalization_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jgen_bridge_final_9b",
+      "phase": "FINAL_TEST",
+      "config": "experiments/configs/research_20261010_jgen_bridge_final_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_generalization_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jgen_bridge_final_35ba3b",
+      "phase": "FINAL_TEST",
+      "config": "experiments/configs/research_20261010_jgen_bridge_final_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "depends_on": [],
+      "timeout_seconds": 2400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_generalization_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    }
+  ]
+}

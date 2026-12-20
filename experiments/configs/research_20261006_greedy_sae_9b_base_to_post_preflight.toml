@@ -1,0 +1,87 @@
+# Pinned Base-to-post reconstruction preflight; no feature discovery.
+[run]
+name = "research_20261006_greedy_sae_9b_base_to_post_preflight"
+job = "sae_domain_transfer_preflight"
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+block_path_template = "model.language_model.layers.{layer}"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-9B-Base-W64K-L0_50"
+revision = "7bb2370d360e566b2d8acb8b3d15a0b2b88f52a8"
+training_model_id = "Qwen/Qwen3.5-9B-Base"
+layers = [15, 23, 27, 31]
+d_model = 4096
+d_sae = 65536
+top_k = 50
+dtype = "float32"
+device = "cpu"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+max_new_tokens = 64
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+enable_thinking = false
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/research_20261006_common_dev_cohort.json"
+case_selection_path = "experiments/assets/research_20261006_greedy_sae_9b_base_to_post_preflight_inventory.json"
+include_numeric_controls = true
+token_site = "last"
+evaluation_role = "development_base_to_post_sae_domain_transfer_preflight"
+
+[diagnostic]
+feature_selection_allowed = false
+causal_interpretation_allowed = false
+automatic_reuse_allowed = false
+independent_validation = false
+reconstruction_is_feature_ablation = false
+decoder_bias_included = true
+signed_topk_no_relu = true
+numerical_quality_threshold_predeclared = false
+scientific_trust_claim = false
+max_full_sae_layers_in_memory = 1
+interpretation_limit = "Base-trained SAE applied to a different, post-trained checkpoint: exploratory DEVELOPMENT domain-transfer preflight only. Complete whole-state reconstruction (including decoder bias) is a reconstruction-quality diagnostic, not a feature ablation or useful-steering result. Technical completion does not validate SAE semantics, causal mechanisms or universal features. No numerical quality acceptance threshold, candidate ranking or automatic discovery/reuse is authorized. The existing 27B feature IDs and banks are never used."
+
+[provenance]
+cohort_path = "experiments/assets/research_20261006_common_dev_cohort.json"
+cohort_sha256 = "303a1bbb275448d83779fb68faf8e6ae8f13c9fda5b030446a9f57c9b0a86f46"
+case_selection_path = "experiments/assets/research_20261006_greedy_sae_9b_base_to_post_preflight_inventory.json"
+case_selection_sha256 = "0cfe170dc46c09d5111e89489b129d25dcd7e083874344301bd4bc1981a039c7"
+model_id = "Qwen/Qwen3.5-9B"
+model_revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+model_config_sha256 = "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+sae_repo_id = "Qwen/SAE-Res-Qwen3.5-9B-Base-W64K-L0_50"
+sae_revision = "7bb2370d360e566b2d8acb8b3d15a0b2b88f52a8"
+sae_config_sha256 = "df3e69935ee4b9b0c496e27ff9f27571b1bbcb7657575d58c217f2915d786bf3"
+sae_training_model_id = "Qwen/Qwen3.5-9B-Base"
+evaluation_role = "development_base_to_post_sae_domain_transfer_preflight"
+sae_training_checkpoint_revision_known = false
+revision_metadata_checked_date = "2026-10-06"
+model_revision_source = "https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+sae_revision_source = "https://huggingface.co/Qwen/SAE-Res-Qwen3.5-9B-Base-W64K-L0_50/tree/7bb2370d360e566b2d8acb8b3d15a0b2b88f52a8"
+feature_selection_allowed = false
+causal_interpretation_allowed = false
+automatic_reuse_allowed = false
+independent_validation = false
+existing_27b_feature_ids_used = false
+interpretation_limit = "Base-trained SAE applied to a different, post-trained checkpoint: exploratory DEVELOPMENT domain-transfer preflight only. Complete whole-state reconstruction (including decoder bias) is a reconstruction-quality diagnostic, not a feature ablation or useful-steering result. Technical completion does not validate SAE semantics, causal mechanisms or universal features. No numerical quality acceptance threshold, candidate ranking or automatic discovery/reuse is authorized. The existing 27B feature IDs and banks are never used."
+sae_checkpoint_file_bytes = 2147764603
+sae_checkpoint_lfs_sha256_in_layer_order = ["cfcf588026d0a6f705c0698c0fff35cd60aab2ab8e30068a053a0d3f30870cf4", "e76df701b50e897b64d022be1223948b62baf7893ecdccc71e298303c4e8c2b4", "1704cc58e8457d01bcc8017dc0ada9e54705199e045905fa5604410cd1646fa1", "c0a76e3b4be583344525acbef6306784b26ecd085d73cc3349d86f7e0a3650a4"]
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

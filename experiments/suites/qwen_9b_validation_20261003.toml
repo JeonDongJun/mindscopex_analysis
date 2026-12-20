@@ -1,0 +1,9 @@
+[suite]
+name = "qwen_9b_validation_20261003"
+configs = [
+  "../configs/hagendorff_behavior_valid_freegen_off_9b_seed42.toml",
+  "../configs/frontier_fathers_trap_9b_replication.toml",
+  "../configs/frontier_race_trap_9b_replication.toml",
+  "../configs/frontier_clean_9b_replication.toml",
+  "../configs/frontier_matched_freegen_9b_dead_seed42.toml",
+]

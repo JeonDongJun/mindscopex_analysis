@@ -1,0 +1,61 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_l55_fixed_direction_transfer_premise"
+job = "fixed_direction_type_transfer"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "bfloat16"
+device_map = "auto"
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+seeds = [42]
+do_sample = false
+num_beams = 1
+max_new_tokens = 64
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_fixed_direction_transfer_source.json"
+evaluation_role = "posthoc_development_fixed_physical_direction_type_transfer"
+feature_selection_allowed = false
+
+[transfer]
+primary_type = "premise"
+raw_cohort_path = "experiments/assets/greedy_20261006_type_screen_development_v1.json"
+raw_cohort_sha256 = "fa52b2fb3ffb8b031992a02943c5f8f61b86e177582961458ab0a9395643ab61"
+anchor_path = "experiments/assets/greedy_20261006_fixed_direction_transfer_anchors.pt"
+anchor_sha256 = "ac7f21abef863a84c07feb4d47a0922f5171c6bf7cc6c0d042f284a3938de03e"
+amplitudes = [1.0, 1.1, 1.25, 1.5]
+random_seeds = [101, 202, 303]
+SAE_reencoding = false
+automatic_amplitude_selection = false
+job_source_sha256 = "b04d8c496f8eb70efd63d7139063b15d927294d245fdbdf277a118abc3769155"
+
+[transfer_norm_search]
+initial_scale = true
+grid_points = 128
+bisection_steps = 32
+norm_relative_tolerance = 0.01
+outcome_access = false
+direction_redraws = 0
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_fixed_direction_transfer_source.json"
+cohort_sha256 = "52ef6c45ee6f9c1f7bcaf816690dc36906ce481cd737f2dc1d2cdff16506116d"
+evaluation_role = "posthoc_development_fixed_physical_direction_type_transfer"
+source_archive_sha256 = "d561c39f22ab1dea8c749ad6ba0027fced0a1ef5a4d4ca32bcb53db684f86e06"
+source_run_directory = "results/runs/20261006-151459_research_20261006_greedy_l55_strength_precision_curve"
+feature_selection_allowed = false
+independent_generalization = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

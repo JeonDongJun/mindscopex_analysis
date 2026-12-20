@@ -1,0 +1,184 @@
+{
+  "GPU_calls": 0,
+  "case_count": 12,
+  "feature_selection_allowed": false,
+  "new_jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "7bb33d754882f262000b895c83163344b649b8e0a5005e2e34b656e9919d7ada",
+      "builder_source_sha256": "b9099e36d2d2e6704f5f563bcebc3ae5a10d12402ac88899251bf295b927f76c",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_routefactorial12_2b_c01.toml",
+      "dataset_sha256": "7bb33d754882f262000b895c83163344b649b8e0a5005e2e34b656e9919d7ada",
+      "decoding": "greedy",
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "expected_counterfactuals": 4,
+      "expected_generations": 24,
+      "expected_same_answer_pairs": 4,
+      "expected_unique_cases": 12,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_routefactorial12_2b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "source_family_count": 1,
+      "study_question": "One previously observed resource-constrained-path family, posthoc development. Four new fixed settings, each with same-fact reordered trap/clean and one key-state or question-target counterfactual. Original p01/p02 inputs and parameter tuples are excluded. Directed routes are explicit; waiting is counted, desk issuance is immediate, and there are no other routes. Twelve inputs are not twelve independent mechanisms or an external benchmark. Behavior is unvalidated; trap/clean are wording labels, not guarantees of wrong/correct behavior. No response, procedure, equation, oracle or provenance is sent in model prompts. All inputs and wrong/invalid/truncated results must remain; feature/strength selection and new fitting authority are forbidden. Existing sources stay unchanged.",
+      "timeout_seconds": 10800
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "7bb33d754882f262000b895c83163344b649b8e0a5005e2e34b656e9919d7ada",
+      "builder_source_sha256": "b9099e36d2d2e6704f5f563bcebc3ae5a10d12402ac88899251bf295b927f76c",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_routefactorial12_9b_c01.toml",
+      "dataset_sha256": "7bb33d754882f262000b895c83163344b649b8e0a5005e2e34b656e9919d7ada",
+      "decoding": "greedy",
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "expected_counterfactuals": 4,
+      "expected_generations": 24,
+      "expected_same_answer_pairs": 4,
+      "expected_unique_cases": 12,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_routefactorial12_9b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "source_family_count": 1,
+      "study_question": "One previously observed resource-constrained-path family, posthoc development. Four new fixed settings, each with same-fact reordered trap/clean and one key-state or question-target counterfactual. Original p01/p02 inputs and parameter tuples are excluded. Directed routes are explicit; waiting is counted, desk issuance is immediate, and there are no other routes. Twelve inputs are not twelve independent mechanisms or an external benchmark. Behavior is unvalidated; trap/clean are wording labels, not guarantees of wrong/correct behavior. No response, procedure, equation, oracle or provenance is sent in model prompts. All inputs and wrong/invalid/truncated results must remain; feature/strength selection and new fitting authority are forbidden. Existing sources stay unchanged.",
+      "timeout_seconds": 10800
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "7bb33d754882f262000b895c83163344b649b8e0a5005e2e34b656e9919d7ada",
+      "builder_source_sha256": "b9099e36d2d2e6704f5f563bcebc3ae5a10d12402ac88899251bf295b927f76c",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_routefactorial12_27b_c01.toml",
+      "dataset_sha256": "7bb33d754882f262000b895c83163344b649b8e0a5005e2e34b656e9919d7ada",
+      "decoding": "greedy",
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "expected_counterfactuals": 4,
+      "expected_generations": 24,
+      "expected_same_answer_pairs": 4,
+      "expected_unique_cases": 12,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_routefactorial12_27b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "source_family_count": 1,
+      "study_question": "One previously observed resource-constrained-path family, posthoc development. Four new fixed settings, each with same-fact reordered trap/clean and one key-state or question-target counterfactual. Original p01/p02 inputs and parameter tuples are excluded. Directed routes are explicit; waiting is counted, desk issuance is immediate, and there are no other routes. Twelve inputs are not twelve independent mechanisms or an external benchmark. Behavior is unvalidated; trap/clean are wording labels, not guarantees of wrong/correct behavior. No response, procedure, equation, oracle or provenance is sent in model prompts. All inputs and wrong/invalid/truncated results must remain; feature/strength selection and new fitting authority are forbidden. Existing sources stay unchanged.",
+      "timeout_seconds": 10800
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "7bb33d754882f262000b895c83163344b649b8e0a5005e2e34b656e9919d7ada",
+      "builder_source_sha256": "b9099e36d2d2e6704f5f563bcebc3ae5a10d12402ac88899251bf295b927f76c",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_routefactorial12_35ba3b_c01.toml",
+      "dataset_sha256": "7bb33d754882f262000b895c83163344b649b8e0a5005e2e34b656e9919d7ada",
+      "decoding": "greedy",
+      "evaluation_role": "known_family_posthoc_route_number_key_target_order_diagnostic",
+      "expected_counterfactuals": 4,
+      "expected_generations": 24,
+      "expected_same_answer_pairs": 4,
+      "expected_unique_cases": 12,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_routefactorial12_35ba3b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "source_family_count": 1,
+      "study_question": "One previously observed resource-constrained-path family, posthoc development. Four new fixed settings, each with same-fact reordered trap/clean and one key-state or question-target counterfactual. Original p01/p02 inputs and parameter tuples are excluded. Directed routes are explicit; waiting is counted, desk issuance is immediate, and there are no other routes. Twelve inputs are not twelve independent mechanisms or an external benchmark. Behavior is unvalidated; trap/clean are wording labels, not guarantees of wrong/correct behavior. No response, procedure, equation, oracle or provenance is sent in model prompts. All inputs and wrong/invalid/truncated results must remain; feature/strength selection and new fitting authority are forbidden. Existing sources stay unchanged.",
+      "timeout_seconds": 10800
+    }
+  ],
+  "planned_actual_generations": 96,
+  "queue_writes": 0,
+  "semantic_lineages": 1,
+  "source_scope": "known_family_posthoc_route_number_key_target_order_diagnostic",
+  "version": 1
+}

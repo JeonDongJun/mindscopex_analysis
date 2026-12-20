@@ -1,0 +1,1419 @@
+{
+  "started_at_utc": "2026-10-18T14:28:45.554268+00:00",
+  "deadline": "2026-10-19T14:28:45.554268+00:00",
+  "session_prefix": "jiter1018",
+  "sessions": [
+    "jiter1018-a",
+    "jiter1018-b",
+    "jiter1018-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 180,
+  "checkpoint_interval_seconds": 120,
+  "queue_extension_grace_seconds": 120,
+  "session_retry_seconds": 600,
+  "collection_retry_delay_seconds": 60,
+  "remote_health_probes": true,
+  "frozen_worker_sha256": "1ca6d08aed9b36edcf85b46cfdddda470f928d3345c9198ec62b64a37910e1da",
+  "frozen_builder_sha256": "fa8eea89f452fad85f45beaf05f629ac8831df1c1f4528c5faea1c2c430330da",
+  "max_cycles": 12,
+  "cycles": [
+    {
+      "index": 0,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c00/cohort.json",
+      "dataset_sha256": "db985b3c6893cfb094206b629f78dda9621cd4b93643ebb5e3759630eb828c26",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c00/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c00/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": true,
+      "method_variant": "middle_sites"
+    },
+    {
+      "index": 1,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c01/cohort.json",
+      "dataset_sha256": "398c05055ad3634310caa8ba0e6cd218951d449285a80bd56604a7f054b00b62",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c01/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c01/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_late_sites"
+    },
+    {
+      "index": 2,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c02/cohort.json",
+      "dataset_sha256": "359b4e05ad1db5aee490cd5bc25e39fff7ad8047b60b3b77b043132ec1f07851",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c02/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c02/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_last_sites"
+    },
+    {
+      "index": 3,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c03/cohort.json",
+      "dataset_sha256": "5fdb89125d9fe78a8a4826e12d522c110e03fd33a861eb8b15a7794fe5c9bc7d",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c03/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c03/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_sites"
+    },
+    {
+      "index": 4,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c04/cohort.json",
+      "dataset_sha256": "4c3f07525dc59f474c1518a0d6e50cfa496e5ba06aadf5ef0f782950034baa25",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c04/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c04/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_late_sites"
+    },
+    {
+      "index": 5,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c05/cohort.json",
+      "dataset_sha256": "15276fa0dd3fc06d23440bd5fffeaf893cc846dca8c08ca47758d27496544207",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c05/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c05/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_last_sites"
+    },
+    {
+      "index": 6,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c06/cohort.json",
+      "dataset_sha256": "a7b947dfe14cfbbe78d7738f048970b208a4227b80c7ca2063b9a5f8a6daec11",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c06/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c06/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_sites"
+    },
+    {
+      "index": 7,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c07/cohort.json",
+      "dataset_sha256": "7b37188519e6b352894aac92dc6947418b2f1a2c0b3728e7a345029c1ba91a25",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c07/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c07/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_late_sites"
+    },
+    {
+      "index": 8,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c08/cohort.json",
+      "dataset_sha256": "7aad14dcd899b17759cb68fcf98d5cf88ba019c31ed9ddc7c14b44e4d3f28817",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c08/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c08/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_last_sites"
+    },
+    {
+      "index": 9,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c09/cohort.json",
+      "dataset_sha256": "627d35696bf06199c65b8972428d5c5f4c12b02ed203edbc9414eb0261d813fb",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c09/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c09/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_sites"
+    },
+    {
+      "index": 10,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c10/cohort.json",
+      "dataset_sha256": "19ab7ef7b04ee0b178652f82af6f2b90172398b7a0198fdcd57597843289e5ba",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c10/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c10/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_late_sites"
+    },
+    {
+      "index": 11,
+      "kind": "discovery",
+      "policy_id": null,
+      "dataset_path": "experiments/assets/jlens_followup_20261010/iteration_campaign_20261018/c11/cohort.json",
+      "dataset_sha256": "c4b4f678bde9c42c2d1f992484b1dd653b9f38163c90d578217b12d63e925e3f",
+      "state_path": "results/analysis/feature_iteration_campaign/cycles/c11/state.json",
+      "report_path": "results/analysis/feature_iteration_campaign/cycles/c11/cycle_report.json",
+      "status": "complete",
+      "decision": "NEEDS_CAUSAL_METHOD_CHANGE",
+      "n_cases": 216,
+      "fixed_policies": [],
+      "rules_are_new_only_on_first_use": false,
+      "method_variant": "middle_last_sites"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "research_20261018_iter_c00_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c00_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 0,
+      "dataset_sha256": "db985b3c6893cfb094206b629f78dda9621cd4b93643ebb5e3759630eb828c26",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c00_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c00_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 0,
+      "dataset_sha256": "db985b3c6893cfb094206b629f78dda9621cd4b93643ebb5e3759630eb828c26",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c00_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c00_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 0,
+      "dataset_sha256": "db985b3c6893cfb094206b629f78dda9621cd4b93643ebb5e3759630eb828c26",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c00_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c00_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 0,
+      "dataset_sha256": "db985b3c6893cfb094206b629f78dda9621cd4b93643ebb5e3759630eb828c26",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c01_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c01_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 1,
+      "dataset_sha256": "398c05055ad3634310caa8ba0e6cd218951d449285a80bd56604a7f054b00b62",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c01_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c01_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 1,
+      "dataset_sha256": "398c05055ad3634310caa8ba0e6cd218951d449285a80bd56604a7f054b00b62",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c01_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c01_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 1,
+      "dataset_sha256": "398c05055ad3634310caa8ba0e6cd218951d449285a80bd56604a7f054b00b62",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c01_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c01_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 1,
+      "dataset_sha256": "398c05055ad3634310caa8ba0e6cd218951d449285a80bd56604a7f054b00b62",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c02_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c02_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 2,
+      "dataset_sha256": "359b4e05ad1db5aee490cd5bc25e39fff7ad8047b60b3b77b043132ec1f07851",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c02_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c02_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 2,
+      "dataset_sha256": "359b4e05ad1db5aee490cd5bc25e39fff7ad8047b60b3b77b043132ec1f07851",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c02_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c02_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 2,
+      "dataset_sha256": "359b4e05ad1db5aee490cd5bc25e39fff7ad8047b60b3b77b043132ec1f07851",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c02_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c02_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 2,
+      "dataset_sha256": "359b4e05ad1db5aee490cd5bc25e39fff7ad8047b60b3b77b043132ec1f07851",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c03_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c03_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 3,
+      "dataset_sha256": "5fdb89125d9fe78a8a4826e12d522c110e03fd33a861eb8b15a7794fe5c9bc7d",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c03_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c03_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 3,
+      "dataset_sha256": "5fdb89125d9fe78a8a4826e12d522c110e03fd33a861eb8b15a7794fe5c9bc7d",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c03_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c03_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 3,
+      "dataset_sha256": "5fdb89125d9fe78a8a4826e12d522c110e03fd33a861eb8b15a7794fe5c9bc7d",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c03_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c03_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 3,
+      "dataset_sha256": "5fdb89125d9fe78a8a4826e12d522c110e03fd33a861eb8b15a7794fe5c9bc7d",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c04_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c04_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 4,
+      "dataset_sha256": "4c3f07525dc59f474c1518a0d6e50cfa496e5ba06aadf5ef0f782950034baa25",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c04_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c04_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 4,
+      "dataset_sha256": "4c3f07525dc59f474c1518a0d6e50cfa496e5ba06aadf5ef0f782950034baa25",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c04_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c04_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 4,
+      "dataset_sha256": "4c3f07525dc59f474c1518a0d6e50cfa496e5ba06aadf5ef0f782950034baa25",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c04_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c04_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 4,
+      "dataset_sha256": "4c3f07525dc59f474c1518a0d6e50cfa496e5ba06aadf5ef0f782950034baa25",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c05_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c05_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 5,
+      "dataset_sha256": "15276fa0dd3fc06d23440bd5fffeaf893cc846dca8c08ca47758d27496544207",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c05_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c05_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 5,
+      "dataset_sha256": "15276fa0dd3fc06d23440bd5fffeaf893cc846dca8c08ca47758d27496544207",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c05_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c05_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 5,
+      "dataset_sha256": "15276fa0dd3fc06d23440bd5fffeaf893cc846dca8c08ca47758d27496544207",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c05_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c05_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 5,
+      "dataset_sha256": "15276fa0dd3fc06d23440bd5fffeaf893cc846dca8c08ca47758d27496544207",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c06_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c06_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 6,
+      "dataset_sha256": "a7b947dfe14cfbbe78d7738f048970b208a4227b80c7ca2063b9a5f8a6daec11",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c06_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c06_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 6,
+      "dataset_sha256": "a7b947dfe14cfbbe78d7738f048970b208a4227b80c7ca2063b9a5f8a6daec11",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c06_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c06_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 6,
+      "dataset_sha256": "a7b947dfe14cfbbe78d7738f048970b208a4227b80c7ca2063b9a5f8a6daec11",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c06_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c06_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 6,
+      "dataset_sha256": "a7b947dfe14cfbbe78d7738f048970b208a4227b80c7ca2063b9a5f8a6daec11",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c07_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c07_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 7,
+      "dataset_sha256": "7b37188519e6b352894aac92dc6947418b2f1a2c0b3728e7a345029c1ba91a25",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c07_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c07_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 7,
+      "dataset_sha256": "7b37188519e6b352894aac92dc6947418b2f1a2c0b3728e7a345029c1ba91a25",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c07_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c07_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 7,
+      "dataset_sha256": "7b37188519e6b352894aac92dc6947418b2f1a2c0b3728e7a345029c1ba91a25",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c07_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c07_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 7,
+      "dataset_sha256": "7b37188519e6b352894aac92dc6947418b2f1a2c0b3728e7a345029c1ba91a25",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c08_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c08_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 8,
+      "dataset_sha256": "7aad14dcd899b17759cb68fcf98d5cf88ba019c31ed9ddc7c14b44e4d3f28817",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c08_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c08_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 8,
+      "dataset_sha256": "7aad14dcd899b17759cb68fcf98d5cf88ba019c31ed9ddc7c14b44e4d3f28817",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c08_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c08_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 8,
+      "dataset_sha256": "7aad14dcd899b17759cb68fcf98d5cf88ba019c31ed9ddc7c14b44e4d3f28817",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c08_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c08_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 8,
+      "dataset_sha256": "7aad14dcd899b17759cb68fcf98d5cf88ba019c31ed9ddc7c14b44e4d3f28817",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c09_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c09_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 9,
+      "dataset_sha256": "627d35696bf06199c65b8972428d5c5f4c12b02ed203edbc9414eb0261d813fb",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c09_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c09_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 9,
+      "dataset_sha256": "627d35696bf06199c65b8972428d5c5f4c12b02ed203edbc9414eb0261d813fb",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c09_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c09_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 9,
+      "dataset_sha256": "627d35696bf06199c65b8972428d5c5f4c12b02ed203edbc9414eb0261d813fb",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c09_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c09_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 9,
+      "dataset_sha256": "627d35696bf06199c65b8972428d5c5f4c12b02ed203edbc9414eb0261d813fb",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c10_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c10_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 10,
+      "dataset_sha256": "19ab7ef7b04ee0b178652f82af6f2b90172398b7a0198fdcd57597843289e5ba",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c10_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c10_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 10,
+      "dataset_sha256": "19ab7ef7b04ee0b178652f82af6f2b90172398b7a0198fdcd57597843289e5ba",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c10_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c10_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 10,
+      "dataset_sha256": "19ab7ef7b04ee0b178652f82af6f2b90172398b7a0198fdcd57597843289e5ba",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c10_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c10_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 10,
+      "dataset_sha256": "19ab7ef7b04ee0b178652f82af6f2b90172398b7a0198fdcd57597843289e5ba",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c11_causal_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_iter_c11_causal_sae_discovery_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 11,
+      "dataset_sha256": "c4b4f678bde9c42c2d1f992484b1dd653b9f38163c90d578217b12d63e925e3f",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c11_causal_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_iter_c11_causal_sae_discovery_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 11,
+      "dataset_sha256": "c4b4f678bde9c42c2d1f992484b1dd653b9f38163c90d578217b12d63e925e3f",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c11_causal_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_iter_c11_causal_sae_discovery_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 11,
+      "dataset_sha256": "c4b4f678bde9c42c2d1f992484b1dd653b9f38163c90d578217b12d63e925e3f",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_iter_c11_causal_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_iter_c11_causal_sae_discovery_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "phase": "causal_sae_discovery",
+      "cycle_index": 11,
+      "dataset_sha256": "c4b4f678bde9c42c2d1f992484b1dd653b9f38163c90d578217b12d63e925e3f",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "min_remaining_seconds": 3600,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "collection_timeout_seconds": 600,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_feature_iteration_campaign.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "goal": "cross_rule_functional_SAE_feature_evidence_not_universal_feature_proof",
+    "lease": "24h_max12cycles_no_paid_model_API_max3_owned_Colab_sessions",
+    "DISC_CONFIRM_same_answer_format": "balanced_digits1to9_both_splits",
+    "DISC_causal_selection": "at_most6_features_actual_ablation_then_freeze1_no_clean_harm",
+    "candidate_regions": "last_prefill_only_identical_prefix_noise_not_feature_evidence",
+    "site_curriculum": "prespecified_middle_then_later_then_spread_public_SAE_pairs",
+    "confirmation": "same_frozen_policy_two_fresh_batches_no_refit_no_new_dose_selection",
+    "gates": "atleast3repairedworlds_2unseenfitrules_3goldvalues_net_better_RD_and_sham_no_ordinary_or_counterfactual_harm",
+    "repeated_rule_pool": "fresh_worlds_not_new_mechanism_each_cycle",
+    "failure_policy": "missing_or_inactive_not0accuracy_collect_without_GPU_reexecution",
+    "allocation_denied": "10min_cooldown_no_parallel_session_stealing",
+    "search_exhaustion": "explicit_status_never_relax_threshold_or_claim_discovery",
+    "no_chat_push_tool_available": true
+  }
+}

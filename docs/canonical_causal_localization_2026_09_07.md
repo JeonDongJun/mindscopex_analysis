@@ -160,3 +160,21 @@ wording transfer로 볼 수 있다.
 - confirmation wording: `results/runs/20260907-072504_canon_dead_cat_choice_layer_patch_confirmation_27b`
 - direction pilot: `results/runs/20260907-073621_canon_dead_cat_residual_direction_transfer_27b`
 - balanced token control: `results/runs/20260907-074046_canon_dead_cat_direction_token_controls_27b`
+
+## 2026-09-13 의미 토큰 후속 결과
+
+마지막 답 위치 대신 `died`·`morning`의 같은 토큰을 clean/trap 사이에 교환하고, 첫 `cat`,
+`probability`, 마지막 prompt 토큰을 대조군으로 함께 측정했다. calibration에서는 15층
+`died`가 양방향으로 움직였지만(−0.512 / +1.208 nat), 봉인된 confirmation에서는
+clean→trap이 반대 방향으로 +1.110 nat 움직여 재현에 실패했다. 43·47층 attention/MLP
+효과도 최대 약 0.02 nat로 작았고 어떤 의미 위치도 답을 flip하지 못했다.
+
+`probability`의 15층 whole residual만 두 문구에서 작은 양방향 효과를 재현했다
+(calibration 최소 양방향 +0.115, confirmation +0.133 nat). 그러나 전체 문제를 읽은 뒤의
+downstream 상태라 의미 신호와 일반 답 상태를 아직 구분하지 못한다. 첫 `cat`은 정확히 0,
+마지막 prompt 토큰은 큰 양방향 flip을 재현해 구현 정상성은 확인됐다.
+
+따라서 `died`/`morning` 단일 토큰이나 calibration 15층 결과를 근거로 SAE latent를 찾지
+않는다. 다음 iteration은 서로 다른 표현에서 결정적 관계가 모두 끝나는 semantic span
+boundary를 정렬하고, 답값이 다른 행동 양성 family를 확보한 뒤 진행한다. 상세 수치와 해석은
+`docs/semantic_token_patching_2026_09_13.md`에 기록했다.

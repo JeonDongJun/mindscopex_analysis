@@ -1,0 +1,126 @@
+{
+  "GPU_calls": 0,
+  "SAE_loads": 0,
+  "expected_total_slots": 36,
+  "expected_unique_inputs_per_job": 2,
+  "jobs": [
+    {
+      "SAE_loaded": false,
+      "alpha": 1.0,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_whole_clean_residual_patch_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_whole_clean_residual_patch_L47_113b46eff2c5.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261006_greedy_27b_structural_numeric_screen_c01",
+        "research_20261006_greedy_27b_structural_numeric_screen_c02",
+        "research_20261006_greedy_27b_structural_numeric_screen_c03"
+      ],
+      "evaluation_role": "DISC_transport02_last_prompt_token_whole_residual_alpha1_diagnostic",
+      "expected_condition_slots": 12,
+      "expected_unique_inputs": 2,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_whole_clean_residual_patch_L47_113b46eff2c5",
+      "layer_zero_based": 47,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 600,
+      "study_question": "One already-seen DISC transport02 trap/clean pair, not independent validation. Alpha1 only is prespecified; no dose search, SAE features, answer tokens, CF or heldout used to choose a direction. Trap receives the clean last-prompt-token residual and clean receives the trap residual at one own layer. Neither earlier tokens nor attention/recurrent cache history is transferred. Failure is NOT proof that SAE steering or latent trap features are impossible. Different recipient contexts mean edited head states need not equal the donor head. Three norm-matched random directions are controls, not three independent cases. Historical source case-head values were absent; a separately measured FULL native baseline bridge supplies head evidence without inventing old metadata. Layer comparisons are three sites on the same pair, not independent replications or a proof of the maximum-influence layer. Native BF16 OFF64, one actual greedy generation per available arm; unavailable controls remain unavailable. L63 is the final-block readout positive control: a rescue there can follow direct donor readout and does not identify an earlier feature or circuit.",
+      "timeout_seconds": 1800
+    },
+    {
+      "SAE_loaded": false,
+      "alpha": 1.0,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_whole_clean_residual_patch_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_whole_clean_residual_patch_L55_56e4fc395688.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261006_greedy_27b_structural_numeric_screen_c01",
+        "research_20261006_greedy_27b_structural_numeric_screen_c02",
+        "research_20261006_greedy_27b_structural_numeric_screen_c03"
+      ],
+      "evaluation_role": "DISC_transport02_last_prompt_token_whole_residual_alpha1_diagnostic",
+      "expected_condition_slots": 12,
+      "expected_unique_inputs": 2,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_whole_clean_residual_patch_L55_56e4fc395688",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 600,
+      "study_question": "One already-seen DISC transport02 trap/clean pair, not independent validation. Alpha1 only is prespecified; no dose search, SAE features, answer tokens, CF or heldout used to choose a direction. Trap receives the clean last-prompt-token residual and clean receives the trap residual at one own layer. Neither earlier tokens nor attention/recurrent cache history is transferred. Failure is NOT proof that SAE steering or latent trap features are impossible. Different recipient contexts mean edited head states need not equal the donor head. Three norm-matched random directions are controls, not three independent cases. Historical source case-head values were absent; a separately measured FULL native baseline bridge supplies head evidence without inventing old metadata. Layer comparisons are three sites on the same pair, not independent replications or a proof of the maximum-influence layer. Native BF16 OFF64, one actual greedy generation per available arm; unavailable controls remain unavailable. L63 is the final-block readout positive control: a rescue there can follow direct donor readout and does not identify an earlier feature or circuit.",
+      "timeout_seconds": 1800
+    },
+    {
+      "SAE_loaded": false,
+      "alpha": 1.0,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_whole_clean_residual_patch_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_whole_clean_residual_patch_L63_c493fa7f0f4c.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261006_greedy_27b_structural_numeric_screen_c01",
+        "research_20261006_greedy_27b_structural_numeric_screen_c02",
+        "research_20261006_greedy_27b_structural_numeric_screen_c03"
+      ],
+      "evaluation_role": "DISC_transport02_last_prompt_token_whole_residual_alpha1_diagnostic",
+      "expected_condition_slots": 12,
+      "expected_unique_inputs": 2,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_whole_clean_residual_patch_L63_c493fa7f0f4c",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 600,
+      "study_question": "One already-seen DISC transport02 trap/clean pair, not independent validation. Alpha1 only is prespecified; no dose search, SAE features, answer tokens, CF or heldout used to choose a direction. Trap receives the clean last-prompt-token residual and clean receives the trap residual at one own layer. Neither earlier tokens nor attention/recurrent cache history is transferred. Failure is NOT proof that SAE steering or latent trap features are impossible. Different recipient contexts mean edited head states need not equal the donor head. Three norm-matched random directions are controls, not three independent cases. Historical source case-head values were absent; a separately measured FULL native baseline bridge supplies head evidence without inventing old metadata. Layer comparisons are three sites on the same pair, not independent replications or a proof of the maximum-influence layer. Native BF16 OFF64, one actual greedy generation per available arm; unavailable controls remain unavailable. L63 is the final-block readout positive control: a rescue there can follow direct donor readout and does not identify an earlier feature or circuit.",
+      "timeout_seconds": 1800
+    }
+  ],
+  "proposals": 3,
+  "queue_writes": 0,
+  "status": "pure_proposals_only",
+  "version": 1
+}

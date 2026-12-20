@@ -1,0 +1,43 @@
+# First substantive J-lens pilot.  Fit and evaluation case IDs are disjoint
+# within each of the three externally sourced Hagendorff CRT families.
+[run]
+name = "hagendorff_j_lens_pilot_27b"
+job = "jacobian_lens_crt"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[dataset]
+id = "hagendorff_crt"
+families = ["crt_difference", "crt_rate", "crt_growth"]
+fit_per_family = 5
+eval_per_family = 10
+split_seed = 42
+
+[prompt]
+enable_thinking = false
+
+[lens]
+# Start in the middle/late workspace band.  Earlier layers can be added only
+# after this run establishes signal and memory headroom.
+source_layers = [31, 39, 47, 55]
+target_layer = 62
+positions = [-12, -6, -1, 0]
+fit_max_seq_len = 128
+fit_prompt_format = "plain_control"
+skip_first = 16
+dim_batch = 4
+checkpoint_every = 5
+top_k = 8
+keep_fit_checkpoint = false
+keep_lens_artifact = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,6 @@
+[suite]
+name = "behavior_trend_9b_20261004"
+configs = [
+  "../configs/behavior_trend_rescue_9b_20261004.toml",
+  "../configs/behavior_trend_v2_9b_20261004.toml",
+]

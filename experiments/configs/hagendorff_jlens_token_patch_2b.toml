@@ -1,0 +1,32 @@
+# Sealed causal upper-bound check on the next 30 Hagendorff cases not used by
+# either J-lens fitting (first 5/family) or readout evaluation (next 10/family).
+[run]
+name = "hagendorff_jlens_token_patch_2b"
+job = "jlens_token_patching"
+
+[model]
+ids = ["Qwen/Qwen3.5-2B"]
+dtype = "auto"
+device_map = "auto"
+
+[dataset]
+id = "hagendorff_crt"
+families = ["crt_difference", "crt_rate", "crt_growth"]
+skip_per_family = 15
+eval_per_family = 10
+split_seed = 42
+
+[prompt]
+enable_thinking = false
+
+[sites]
+layers = [5, 11, 17, 21]
+positions = [-12, -6, -1, 0]
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

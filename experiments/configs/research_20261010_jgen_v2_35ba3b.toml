@@ -1,0 +1,28 @@
+[run]
+name = "research_20261010_jgen_v2_35ba3b"
+job = "jlens_generalization_v2_20261010"
+[model]
+id = "Qwen/Qwen3.5-35B-A3B"
+revision = "59d61f3ce65a6d9863b86d2e96597125219dc754"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+[probe]
+phase = "development"
+dataset_path = "experiments/assets/jlens_generalization_20261010_development_v2.json"
+dataset_sha256 = "2e2361c627b73751e7ed04ec32fa5958b8e74f1cf7067ada1ca5e149ca111dff"
+controls_path = "experiments/assets/jlens_positive_controls_20261010_v1.json"
+controls_sha256 = "69f6124774cd81421460b4f86b22432ca0327f9c035858b3a07229d0945598b6"
+model_manifest_path = "experiments/assets/targeted_qwen35_model_manifest_20261007.json"
+[provenance]
+cohort_path = "experiments/assets/jlens_generalization_20261010_development_v2.json"
+cohort_sha256 = "2e2361c627b73751e7ed04ec32fa5958b8e74f1cf7067ada1ca5e149ca111dff"
+model_manifest_path = "experiments/assets/targeted_qwen35_model_manifest_20261007.json"
+model_manifest_sha256 = "03b22aa4c5d1cc1c6c41d7cab9c215d911568566456a45c416189dce06e013f0"
+job_source_sha256 = "d39a859ab4a47cdb119743c87a179f390a27a63fa597a0037722360badcd2361"
+jlens_helper_sha256 = "e19c07842dc52825b6b672c5812bbc994822dd43b206954eb670315639f6cda1"
+[colab]
+gpu = "G4"
+[remote]
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,64 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_l55_true_output_sensitivity_metadata_retry"
+job = "sae_output_sensitivity"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "bfloat16"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+feature_bank_path = "experiments/assets/greedy_20261006_output_sensitivity_bank.json"
+operation = "suppress"
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+max_new_tokens = 64
+do_sample = false
+num_beams = 1
+seeds = [42]
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_output_sensitivity_cases.json"
+token_site = "last_prefill"
+evaluation_role = "development_true_output_local_sensitivity"
+
+[sensitivity]
+fd_steps = [0.01, 0.03]
+fd_feature_ids = [80014, 74064, 638]
+random_seeds = [19101, 19102, 19103]
+stop_token = "<|im_end|>"
+fit_new_features = false
+official_trained_jlens = false
+
+[provenance]
+source_job_id = "research_20261006_greedy_l55_matched_main_anchor"
+source_run_directory = "results/runs/20261006-093428_research_20261006_greedy_l55_matched_main_anchor"
+source_config_sha256 = "b92da91ff500fd0ddc5d644a2e9829154d0095ba2a82c98c446a45c71e404850"
+source_archive_sha256 = "d83c773d7c9984a6831a22ce827d742b9df01a5251105a900bb85bfd2d533550"
+source_bank_sha256 = "a1e6cb48dee267e5ecc7f844364c7d81cbb0cf4f6d9eb551709098b440ac01b9"
+cohort_path = "experiments/assets/greedy_20261006_output_sensitivity_cases.json"
+cohort_sha256 = "f26ae9ea06b28f6d42eb13d1b3030e23623d2386ca3c4dfca3df69c88b8ddc2e"
+feature_bank_path = "experiments/assets/greedy_20261006_output_sensitivity_bank.json"
+feature_bank_sha256 = "5f207014ac563f8517b95f384c7610dfba38691764a30e85feec9dea2da27de0"
+feature_selection_allowed = false
+official_trained_jlens = false
+metadata_retry_parent_run_directory = "results/runs/20261006-115848_research_20261006_greedy_l55_true_output_sensitivity"
+metadata_retry_parent_archive_sha256 = "c60f89db5fcd55f297b7287a933d339bdef7ebe3c7c42aebafde26d2188105b9"
+metadata_retry_parent_config_sha256 = "07098e564822613bca56ae34e4c06f70201258bcfd4b5e32bd2e182b424eb29a"
+metadata_retry_parent_job = "research_20261006_greedy_l55_true_output_sensitivity"
+metadata_setup_repair_only = true
+numerical_tolerances_unchanged = true
+automatic_budget_retry = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

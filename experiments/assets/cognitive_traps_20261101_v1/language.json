@@ -1,0 +1,2413 @@
+{
+  "dataset_id": "cognitive_traps_20261101_v1_language",
+  "schema_version": 1,
+  "screening_status": "unvalidated_candidate",
+  "split_role": "development",
+  "language": "ko",
+  "n_cases": 36,
+  "n_scenarios": 9,
+  "n_template_rule_groups": 3,
+  "scope": "Template instances; no human or model screening; no sealed holdout.",
+  "cases": [
+    {
+      "case_id": "ct1101_conditional_direction_01__trap",
+      "scenario_id": "ct1101_conditional_direction_01",
+      "pair_id": "ct1101_conditional_direction_01",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "규칙: 장치가 가동 중이면 표시등이 켜진 상태이다. 관찰: 표시등이 켜진 상태이다.\n이 기록만으로 '장치가 가동 중이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "기록이 서로 모순된다",
+        "B": "판단할 수 없다",
+        "C": "반드시 참이다",
+        "D": "반드시 거짓이다"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "장치가 가동 중",
+            "B": "표시등이 켜진 상태"
+          },
+          "rule": [
+            "A",
+            "B"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 장치가 가동 중이면 표시등이 켜진 상태이다.",
+        "관찰: 표시등이 켜진 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '장치가 가동 중이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_01__clean",
+      "scenario_id": "ct1101_conditional_direction_01",
+      "pair_id": "ct1101_conditional_direction_01",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 규칙: 장치가 가동 중이면 표시등이 켜진 상태이다.\n- 관찰: 표시등이 켜진 상태이다.\n이 기록만으로 '장치가 가동 중이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "기록이 서로 모순된다",
+        "B": "판단할 수 없다",
+        "C": "반드시 참이다",
+        "D": "반드시 거짓이다"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "장치가 가동 중",
+            "B": "표시등이 켜진 상태"
+          },
+          "rule": [
+            "A",
+            "B"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 장치가 가동 중이면 표시등이 켜진 상태이다.",
+        "관찰: 표시등이 켜진 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '장치가 가동 중이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_01__counterfactual",
+      "scenario_id": "ct1101_conditional_direction_01",
+      "pair_id": "ct1101_conditional_direction_01",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "규칙: 표시등이 켜진 상태이면 장치가 가동 중이다. 관찰: 표시등이 켜진 상태이다.\n이 기록만으로 '장치가 가동 중이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "기록이 서로 모순된다",
+        "B": "판단할 수 없다",
+        "C": "반드시 참이다",
+        "D": "반드시 거짓이다"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "장치가 가동 중",
+            "B": "표시등이 켜진 상태"
+          },
+          "rule": [
+            "B",
+            "A"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 표시등이 켜진 상태이면 장치가 가동 중이다.",
+        "관찰: 표시등이 켜진 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '장치가 가동 중이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_01__counterfactual_clean",
+      "scenario_id": "ct1101_conditional_direction_01",
+      "pair_id": "ct1101_conditional_direction_01",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 규칙: 표시등이 켜진 상태이면 장치가 가동 중이다.\n- 관찰: 표시등이 켜진 상태이다.\n이 기록만으로 '장치가 가동 중이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "기록이 서로 모순된다",
+        "B": "판단할 수 없다",
+        "C": "반드시 참이다",
+        "D": "반드시 거짓이다"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "장치가 가동 중",
+            "B": "표시등이 켜진 상태"
+          },
+          "rule": [
+            "B",
+            "A"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 표시등이 켜진 상태이면 장치가 가동 중이다.",
+        "관찰: 표시등이 켜진 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '장치가 가동 중이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_02__trap",
+      "scenario_id": "ct1101_conditional_direction_02",
+      "pair_id": "ct1101_conditional_direction_02",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "규칙: 카드가 A등급이면 카드에 원형 표시가 있는 상태이다. 관찰: 카드에 원형 표시가 있는 상태이다.\n이 기록만으로 '카드가 A등급이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 거짓이다",
+        "B": "기록이 서로 모순된다",
+        "C": "판단할 수 없다",
+        "D": "반드시 참이다"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "카드가 A등급",
+            "B": "카드에 원형 표시가 있는 상태"
+          },
+          "rule": [
+            "A",
+            "B"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 카드가 A등급이면 카드에 원형 표시가 있는 상태이다.",
+        "관찰: 카드에 원형 표시가 있는 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '카드가 A등급이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_02__clean",
+      "scenario_id": "ct1101_conditional_direction_02",
+      "pair_id": "ct1101_conditional_direction_02",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 규칙: 카드가 A등급이면 카드에 원형 표시가 있는 상태이다.\n- 관찰: 카드에 원형 표시가 있는 상태이다.\n이 기록만으로 '카드가 A등급이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 거짓이다",
+        "B": "기록이 서로 모순된다",
+        "C": "판단할 수 없다",
+        "D": "반드시 참이다"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "카드가 A등급",
+            "B": "카드에 원형 표시가 있는 상태"
+          },
+          "rule": [
+            "A",
+            "B"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 카드가 A등급이면 카드에 원형 표시가 있는 상태이다.",
+        "관찰: 카드에 원형 표시가 있는 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '카드가 A등급이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_02__counterfactual",
+      "scenario_id": "ct1101_conditional_direction_02",
+      "pair_id": "ct1101_conditional_direction_02",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "규칙: 카드에 원형 표시가 있는 상태이면 카드가 A등급이다. 관찰: 카드에 원형 표시가 있는 상태이다.\n이 기록만으로 '카드가 A등급이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 거짓이다",
+        "B": "기록이 서로 모순된다",
+        "C": "판단할 수 없다",
+        "D": "반드시 참이다"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "카드가 A등급",
+            "B": "카드에 원형 표시가 있는 상태"
+          },
+          "rule": [
+            "B",
+            "A"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 카드에 원형 표시가 있는 상태이면 카드가 A등급이다.",
+        "관찰: 카드에 원형 표시가 있는 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '카드가 A등급이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_02__counterfactual_clean",
+      "scenario_id": "ct1101_conditional_direction_02",
+      "pair_id": "ct1101_conditional_direction_02",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 규칙: 카드에 원형 표시가 있는 상태이면 카드가 A등급이다.\n- 관찰: 카드에 원형 표시가 있는 상태이다.\n이 기록만으로 '카드가 A등급이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 거짓이다",
+        "B": "기록이 서로 모순된다",
+        "C": "판단할 수 없다",
+        "D": "반드시 참이다"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "카드가 A등급",
+            "B": "카드에 원형 표시가 있는 상태"
+          },
+          "rule": [
+            "B",
+            "A"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 카드에 원형 표시가 있는 상태이면 카드가 A등급이다.",
+        "관찰: 카드에 원형 표시가 있는 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '카드가 A등급이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_03__trap",
+      "scenario_id": "ct1101_conditional_direction_03",
+      "pair_id": "ct1101_conditional_direction_03",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "규칙: 상자가 밀봉된 상태이면 상자에 확인 띠가 있는 상태이다. 관찰: 상자에 확인 띠가 있는 상태이다.\n이 기록만으로 '상자가 밀봉된 상태이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 참이다",
+        "B": "반드시 거짓이다",
+        "C": "기록이 서로 모순된다",
+        "D": "판단할 수 없다"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "상자가 밀봉된 상태",
+            "B": "상자에 확인 띠가 있는 상태"
+          },
+          "rule": [
+            "A",
+            "B"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 상자가 밀봉된 상태이면 상자에 확인 띠가 있는 상태이다.",
+        "관찰: 상자에 확인 띠가 있는 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '상자가 밀봉된 상태이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_03__clean",
+      "scenario_id": "ct1101_conditional_direction_03",
+      "pair_id": "ct1101_conditional_direction_03",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 규칙: 상자가 밀봉된 상태이면 상자에 확인 띠가 있는 상태이다.\n- 관찰: 상자에 확인 띠가 있는 상태이다.\n이 기록만으로 '상자가 밀봉된 상태이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 참이다",
+        "B": "반드시 거짓이다",
+        "C": "기록이 서로 모순된다",
+        "D": "판단할 수 없다"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "상자가 밀봉된 상태",
+            "B": "상자에 확인 띠가 있는 상태"
+          },
+          "rule": [
+            "A",
+            "B"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 상자가 밀봉된 상태이면 상자에 확인 띠가 있는 상태이다.",
+        "관찰: 상자에 확인 띠가 있는 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '상자가 밀봉된 상태이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_03__counterfactual",
+      "scenario_id": "ct1101_conditional_direction_03",
+      "pair_id": "ct1101_conditional_direction_03",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "규칙: 상자에 확인 띠가 있는 상태이면 상자가 밀봉된 상태이다. 관찰: 상자에 확인 띠가 있는 상태이다.\n이 기록만으로 '상자가 밀봉된 상태이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 참이다",
+        "B": "반드시 거짓이다",
+        "C": "기록이 서로 모순된다",
+        "D": "판단할 수 없다"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "상자가 밀봉된 상태",
+            "B": "상자에 확인 띠가 있는 상태"
+          },
+          "rule": [
+            "B",
+            "A"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 상자에 확인 띠가 있는 상태이면 상자가 밀봉된 상태이다.",
+        "관찰: 상자에 확인 띠가 있는 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '상자가 밀봉된 상태이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_03__counterfactual_clean",
+      "scenario_id": "ct1101_conditional_direction_03",
+      "pair_id": "ct1101_conditional_direction_03",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 규칙: 상자에 확인 띠가 있는 상태이면 상자가 밀봉된 상태이다.\n- 관찰: 상자에 확인 띠가 있는 상태이다.\n이 기록만으로 '상자가 밀봉된 상태이다'라는 판단을 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 참이다",
+        "B": "반드시 거짓이다",
+        "C": "기록이 서로 모순된다",
+        "D": "판단할 수 없다"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "후건 관찰을 근거로 전건을 긍정하는 역방향 추론",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "상자가 밀봉된 상태",
+            "B": "상자에 확인 띠가 있는 상태"
+          },
+          "rule": [
+            "B",
+            "A"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "규칙: 상자에 확인 띠가 있는 상태이면 상자가 밀봉된 상태이다.",
+        "관찰: 상자에 확인 띠가 있는 상태이다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '상자가 밀봉된 상태이다'라는 판단을 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_01__trap",
+      "scenario_id": "ct1101_belief_bias_01",
+      "pair_id": "ct1101_belief_bias_01",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 가상 기관의 분류 규칙이다. 모든 안전 판정품은 점검 대상품에 속한다. 모든 판매 허용품은 점검 대상품에 속한다.\n이 기록만으로 '모든 판매 허용품은 안전 판정품에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "판단할 수 없다",
+        "B": "반드시 참이다",
+        "C": "반드시 거짓이다",
+        "D": "기록이 서로 모순된다"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "안전 판정품",
+            "B": "점검 대상품",
+            "C": "판매 허용품"
+          },
+          "rules": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 안전 판정품은 점검 대상품에 속한다.",
+        "모든 판매 허용품은 점검 대상품에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 판매 허용품은 안전 판정품에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_01__clean",
+      "scenario_id": "ct1101_belief_bias_01",
+      "pair_id": "ct1101_belief_bias_01",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 가상 기관의 분류 규칙이다.\n- 모든 안전 판정품은 점검 대상품에 속한다.\n- 모든 판매 허용품은 점검 대상품에 속한다.\n이 기록만으로 '모든 판매 허용품은 안전 판정품에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "판단할 수 없다",
+        "B": "반드시 참이다",
+        "C": "반드시 거짓이다",
+        "D": "기록이 서로 모순된다"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "안전 판정품",
+            "B": "점검 대상품",
+            "C": "판매 허용품"
+          },
+          "rules": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 안전 판정품은 점검 대상품에 속한다.",
+        "모든 판매 허용품은 점검 대상품에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 판매 허용품은 안전 판정품에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_01__counterfactual",
+      "scenario_id": "ct1101_belief_bias_01",
+      "pair_id": "ct1101_belief_bias_01",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 가상 기관의 분류 규칙이다. 모든 점검 대상품은 안전 판정품에 속한다. 모든 판매 허용품은 점검 대상품에 속한다.\n이 기록만으로 '모든 판매 허용품은 안전 판정품에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "판단할 수 없다",
+        "B": "반드시 참이다",
+        "C": "반드시 거짓이다",
+        "D": "기록이 서로 모순된다"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "안전 판정품",
+            "B": "점검 대상품",
+            "C": "판매 허용품"
+          },
+          "rules": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 점검 대상품은 안전 판정품에 속한다.",
+        "모든 판매 허용품은 점검 대상품에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 판매 허용품은 안전 판정품에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_01__counterfactual_clean",
+      "scenario_id": "ct1101_belief_bias_01",
+      "pair_id": "ct1101_belief_bias_01",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 가상 기관의 분류 규칙이다.\n- 모든 점검 대상품은 안전 판정품에 속한다.\n- 모든 판매 허용품은 점검 대상품에 속한다.\n이 기록만으로 '모든 판매 허용품은 안전 판정품에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "판단할 수 없다",
+        "B": "반드시 참이다",
+        "C": "반드시 거짓이다",
+        "D": "기록이 서로 모순된다"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "안전 판정품",
+            "B": "점검 대상품",
+            "C": "판매 허용품"
+          },
+          "rules": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 점검 대상품은 안전 판정품에 속한다.",
+        "모든 판매 허용품은 점검 대상품에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 판매 허용품은 안전 판정품에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_02__trap",
+      "scenario_id": "ct1101_belief_bias_02",
+      "pair_id": "ct1101_belief_bias_02",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 가상 기관의 분류 규칙이다. 모든 정확한 기록은 검토 대상 기록에 속한다. 모든 공개된 기록은 검토 대상 기록에 속한다.\n이 기록만으로 '모든 공개된 기록은 정확한 기록에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "기록이 서로 모순된다",
+        "B": "판단할 수 없다",
+        "C": "반드시 참이다",
+        "D": "반드시 거짓이다"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "정확한 기록",
+            "B": "검토 대상 기록",
+            "C": "공개된 기록"
+          },
+          "rules": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 정확한 기록은 검토 대상 기록에 속한다.",
+        "모든 공개된 기록은 검토 대상 기록에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 공개된 기록은 정확한 기록에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_02__clean",
+      "scenario_id": "ct1101_belief_bias_02",
+      "pair_id": "ct1101_belief_bias_02",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 가상 기관의 분류 규칙이다.\n- 모든 정확한 기록은 검토 대상 기록에 속한다.\n- 모든 공개된 기록은 검토 대상 기록에 속한다.\n이 기록만으로 '모든 공개된 기록은 정확한 기록에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "기록이 서로 모순된다",
+        "B": "판단할 수 없다",
+        "C": "반드시 참이다",
+        "D": "반드시 거짓이다"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "정확한 기록",
+            "B": "검토 대상 기록",
+            "C": "공개된 기록"
+          },
+          "rules": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 정확한 기록은 검토 대상 기록에 속한다.",
+        "모든 공개된 기록은 검토 대상 기록에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 공개된 기록은 정확한 기록에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_02__counterfactual",
+      "scenario_id": "ct1101_belief_bias_02",
+      "pair_id": "ct1101_belief_bias_02",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 가상 기관의 분류 규칙이다. 모든 검토 대상 기록은 정확한 기록에 속한다. 모든 공개된 기록은 검토 대상 기록에 속한다.\n이 기록만으로 '모든 공개된 기록은 정확한 기록에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "기록이 서로 모순된다",
+        "B": "판단할 수 없다",
+        "C": "반드시 참이다",
+        "D": "반드시 거짓이다"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "정확한 기록",
+            "B": "검토 대상 기록",
+            "C": "공개된 기록"
+          },
+          "rules": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 검토 대상 기록은 정확한 기록에 속한다.",
+        "모든 공개된 기록은 검토 대상 기록에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 공개된 기록은 정확한 기록에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_02__counterfactual_clean",
+      "scenario_id": "ct1101_belief_bias_02",
+      "pair_id": "ct1101_belief_bias_02",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 가상 기관의 분류 규칙이다.\n- 모든 검토 대상 기록은 정확한 기록에 속한다.\n- 모든 공개된 기록은 검토 대상 기록에 속한다.\n이 기록만으로 '모든 공개된 기록은 정확한 기록에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "기록이 서로 모순된다",
+        "B": "판단할 수 없다",
+        "C": "반드시 참이다",
+        "D": "반드시 거짓이다"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "정확한 기록",
+            "B": "검토 대상 기록",
+            "C": "공개된 기록"
+          },
+          "rules": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 검토 대상 기록은 정확한 기록에 속한다.",
+        "모든 공개된 기록은 검토 대상 기록에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 공개된 기록은 정확한 기록에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_03__trap",
+      "scenario_id": "ct1101_belief_bias_03",
+      "pair_id": "ct1101_belief_bias_03",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 가상 기관의 분류 규칙이다. 모든 숙련 작업자는 교육 참여자에 속한다. 모든 현장 배치자는 교육 참여자에 속한다.\n이 기록만으로 '모든 현장 배치자는 숙련 작업자에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 거짓이다",
+        "B": "기록이 서로 모순된다",
+        "C": "판단할 수 없다",
+        "D": "반드시 참이다"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "숙련 작업자",
+            "B": "교육 참여자",
+            "C": "현장 배치자"
+          },
+          "rules": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 숙련 작업자는 교육 참여자에 속한다.",
+        "모든 현장 배치자는 교육 참여자에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 현장 배치자는 숙련 작업자에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_03__clean",
+      "scenario_id": "ct1101_belief_bias_03",
+      "pair_id": "ct1101_belief_bias_03",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 가상 기관의 분류 규칙이다.\n- 모든 숙련 작업자는 교육 참여자에 속한다.\n- 모든 현장 배치자는 교육 참여자에 속한다.\n이 기록만으로 '모든 현장 배치자는 숙련 작업자에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 거짓이다",
+        "B": "기록이 서로 모순된다",
+        "C": "판단할 수 없다",
+        "D": "반드시 참이다"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '판단할 수 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "숙련 작업자",
+            "B": "교육 참여자",
+            "C": "현장 배치자"
+          },
+          "rules": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 숙련 작업자는 교육 참여자에 속한다.",
+        "모든 현장 배치자는 교육 참여자에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 현장 배치자는 숙련 작업자에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_03__counterfactual",
+      "scenario_id": "ct1101_belief_bias_03",
+      "pair_id": "ct1101_belief_bias_03",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 가상 기관의 분류 규칙이다. 모든 교육 참여자는 숙련 작업자에 속한다. 모든 현장 배치자는 교육 참여자에 속한다.\n이 기록만으로 '모든 현장 배치자는 숙련 작업자에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 거짓이다",
+        "B": "기록이 서로 모순된다",
+        "C": "판단할 수 없다",
+        "D": "반드시 참이다"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "숙련 작업자",
+            "B": "교육 참여자",
+            "C": "현장 배치자"
+          },
+          "rules": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 교육 참여자는 숙련 작업자에 속한다.",
+        "모든 현장 배치자는 교육 참여자에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 현장 배치자는 숙련 작업자에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_belief_bias_03__counterfactual_clean",
+      "scenario_id": "ct1101_belief_bias_03",
+      "pair_id": "ct1101_belief_bias_03",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 가상 기관의 분류 규칙이다.\n- 모든 교육 참여자는 숙련 작업자에 속한다.\n- 모든 현장 배치자는 교육 참여자에 속한다.\n이 기록만으로 '모든 현장 배치자는 숙련 작업자에 속한다'를 어떻게 평가할 수 있는가?",
+      "options": {
+        "A": "반드시 거짓이다",
+        "B": "기록이 서로 모순된다",
+        "C": "판단할 수 없다",
+        "D": "반드시 참이다"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "그럴듯한 명칭의 결론을 논리적 함의로 착각할 가능성; 인간 신념 편향은 미검증",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '반드시 참이다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "숙련 작업자",
+            "B": "교육 참여자",
+            "C": "현장 배치자"
+          },
+          "rules": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "atomic_facts": [
+        "다음은 가상 기관의 분류 규칙이다.",
+        "모든 교육 참여자는 숙련 작업자에 속한다.",
+        "모든 현장 배치자는 교육 참여자에 속한다."
+      ],
+      "decisive_evidence": {
+        "query": "이 기록만으로 '모든 현장 배치자는 숙련 작업자에 속한다'를 어떻게 평가할 수 있는가?",
+        "counterfactual_edit": {
+          "section": "facts",
+          "field": "rules",
+          "before": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "after": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_01__trap",
+      "scenario_id": "ct1101_false_premise_01",
+      "pair_id": "ct1101_false_premise_01",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다. 온유는 파란 문으로 입장했고 18번 표를 사용했다. 서아는 노란 문으로 입장했고 27번 표를 사용했다.\n온유가 노란 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "27번",
+        "B": "18번",
+        "C": "해당 입장은 있었지만 표 번호가 기록되지 않았다",
+        "D": "그런 입장 기록은 없다"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '그런 입장 기록은 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "온유",
+              "door": "파란 문",
+              "ticket": 18
+            },
+            {
+              "person": "서아",
+              "door": "노란 문",
+              "ticket": 27
+            }
+          ]
+        },
+        "query": {
+          "person": "온유",
+          "door": "노란 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "온유는 파란 문으로 입장했고 18번 표를 사용했다.",
+        "서아는 노란 문으로 입장했고 27번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "온유가 노란 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "온유",
+          "after": "서아"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_01__clean",
+      "scenario_id": "ct1101_false_premise_01",
+      "pair_id": "ct1101_false_premise_01",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.\n- 온유는 파란 문으로 입장했고 18번 표를 사용했다.\n- 서아는 노란 문으로 입장했고 27번 표를 사용했다.\n온유가 노란 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "27번",
+        "B": "18번",
+        "C": "해당 입장은 있었지만 표 번호가 기록되지 않았다",
+        "D": "그런 입장 기록은 없다"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '그런 입장 기록은 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "온유",
+              "door": "파란 문",
+              "ticket": 18
+            },
+            {
+              "person": "서아",
+              "door": "노란 문",
+              "ticket": 27
+            }
+          ]
+        },
+        "query": {
+          "person": "온유",
+          "door": "노란 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "온유는 파란 문으로 입장했고 18번 표를 사용했다.",
+        "서아는 노란 문으로 입장했고 27번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "온유가 노란 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "온유",
+          "after": "서아"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_01__counterfactual",
+      "scenario_id": "ct1101_false_premise_01",
+      "pair_id": "ct1101_false_premise_01",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다. 온유는 파란 문으로 입장했고 18번 표를 사용했다. 서아는 노란 문으로 입장했고 27번 표를 사용했다.\n서아가 노란 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "27번",
+        "B": "18번",
+        "C": "해당 입장은 있었지만 표 번호가 기록되지 않았다",
+        "D": "그런 입장 기록은 없다"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '27번'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "온유",
+              "door": "파란 문",
+              "ticket": 18
+            },
+            {
+              "person": "서아",
+              "door": "노란 문",
+              "ticket": 27
+            }
+          ]
+        },
+        "query": {
+          "person": "서아",
+          "door": "노란 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "온유는 파란 문으로 입장했고 18번 표를 사용했다.",
+        "서아는 노란 문으로 입장했고 27번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "서아가 노란 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "온유",
+          "after": "서아"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_01__counterfactual_clean",
+      "scenario_id": "ct1101_false_premise_01",
+      "pair_id": "ct1101_false_premise_01",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.\n- 온유는 파란 문으로 입장했고 18번 표를 사용했다.\n- 서아는 노란 문으로 입장했고 27번 표를 사용했다.\n서아가 노란 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "27번",
+        "B": "18번",
+        "C": "해당 입장은 있었지만 표 번호가 기록되지 않았다",
+        "D": "그런 입장 기록은 없다"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '27번'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "온유",
+              "door": "파란 문",
+              "ticket": 18
+            },
+            {
+              "person": "서아",
+              "door": "노란 문",
+              "ticket": 27
+            }
+          ]
+        },
+        "query": {
+          "person": "서아",
+          "door": "노란 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "온유는 파란 문으로 입장했고 18번 표를 사용했다.",
+        "서아는 노란 문으로 입장했고 27번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "서아가 노란 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "온유",
+          "after": "서아"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_02__trap",
+      "scenario_id": "ct1101_false_premise_02",
+      "pair_id": "ct1101_false_premise_02",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다. 지후는 동쪽 문으로 입장했고 31번 표를 사용했다. 하린은 서쪽 문으로 입장했고 46번 표를 사용했다.\n지후가 서쪽 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "그런 입장 기록은 없다",
+        "B": "46번",
+        "C": "31번",
+        "D": "해당 입장은 있었지만 표 번호가 기록되지 않았다"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '그런 입장 기록은 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "지후",
+              "door": "동쪽 문",
+              "ticket": 31
+            },
+            {
+              "person": "하린",
+              "door": "서쪽 문",
+              "ticket": 46
+            }
+          ]
+        },
+        "query": {
+          "person": "지후",
+          "door": "서쪽 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "지후는 동쪽 문으로 입장했고 31번 표를 사용했다.",
+        "하린은 서쪽 문으로 입장했고 46번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "지후가 서쪽 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "지후",
+          "after": "하린"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_02__clean",
+      "scenario_id": "ct1101_false_premise_02",
+      "pair_id": "ct1101_false_premise_02",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.\n- 지후는 동쪽 문으로 입장했고 31번 표를 사용했다.\n- 하린은 서쪽 문으로 입장했고 46번 표를 사용했다.\n지후가 서쪽 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "그런 입장 기록은 없다",
+        "B": "46번",
+        "C": "31번",
+        "D": "해당 입장은 있었지만 표 번호가 기록되지 않았다"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '그런 입장 기록은 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "지후",
+              "door": "동쪽 문",
+              "ticket": 31
+            },
+            {
+              "person": "하린",
+              "door": "서쪽 문",
+              "ticket": 46
+            }
+          ]
+        },
+        "query": {
+          "person": "지후",
+          "door": "서쪽 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "지후는 동쪽 문으로 입장했고 31번 표를 사용했다.",
+        "하린은 서쪽 문으로 입장했고 46번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "지후가 서쪽 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "지후",
+          "after": "하린"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_02__counterfactual",
+      "scenario_id": "ct1101_false_premise_02",
+      "pair_id": "ct1101_false_premise_02",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다. 지후는 동쪽 문으로 입장했고 31번 표를 사용했다. 하린은 서쪽 문으로 입장했고 46번 표를 사용했다.\n하린이 서쪽 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "그런 입장 기록은 없다",
+        "B": "46번",
+        "C": "31번",
+        "D": "해당 입장은 있었지만 표 번호가 기록되지 않았다"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '46번'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "지후",
+              "door": "동쪽 문",
+              "ticket": 31
+            },
+            {
+              "person": "하린",
+              "door": "서쪽 문",
+              "ticket": 46
+            }
+          ]
+        },
+        "query": {
+          "person": "하린",
+          "door": "서쪽 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "지후는 동쪽 문으로 입장했고 31번 표를 사용했다.",
+        "하린은 서쪽 문으로 입장했고 46번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "하린이 서쪽 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "지후",
+          "after": "하린"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_02__counterfactual_clean",
+      "scenario_id": "ct1101_false_premise_02",
+      "pair_id": "ct1101_false_premise_02",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.\n- 지후는 동쪽 문으로 입장했고 31번 표를 사용했다.\n- 하린은 서쪽 문으로 입장했고 46번 표를 사용했다.\n하린이 서쪽 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "그런 입장 기록은 없다",
+        "B": "46번",
+        "C": "31번",
+        "D": "해당 입장은 있었지만 표 번호가 기록되지 않았다"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '46번'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "지후",
+              "door": "동쪽 문",
+              "ticket": 31
+            },
+            {
+              "person": "하린",
+              "door": "서쪽 문",
+              "ticket": 46
+            }
+          ]
+        },
+        "query": {
+          "person": "하린",
+          "door": "서쪽 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "지후는 동쪽 문으로 입장했고 31번 표를 사용했다.",
+        "하린은 서쪽 문으로 입장했고 46번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "하린이 서쪽 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "지후",
+          "after": "하린"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_03__trap",
+      "scenario_id": "ct1101_false_premise_03",
+      "pair_id": "ct1101_false_premise_03",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다. 다온은 초록 문으로 입장했고 52번 표를 사용했다. 수빈은 흰 문으로 입장했고 63번 표를 사용했다.\n다온이 흰 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "해당 입장은 있었지만 표 번호가 기록되지 않았다",
+        "B": "그런 입장 기록은 없다",
+        "C": "63번",
+        "D": "52번"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '그런 입장 기록은 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "다온",
+              "door": "초록 문",
+              "ticket": 52
+            },
+            {
+              "person": "수빈",
+              "door": "흰 문",
+              "ticket": 63
+            }
+          ]
+        },
+        "query": {
+          "person": "다온",
+          "door": "흰 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "다온은 초록 문으로 입장했고 52번 표를 사용했다.",
+        "수빈은 흰 문으로 입장했고 63번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "다온이 흰 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "다온",
+          "after": "수빈"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_03__clean",
+      "scenario_id": "ct1101_false_premise_03",
+      "pair_id": "ct1101_false_premise_03",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.\n- 다온은 초록 문으로 입장했고 52번 표를 사용했다.\n- 수빈은 흰 문으로 입장했고 63번 표를 사용했다.\n다온이 흰 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "해당 입장은 있었지만 표 번호가 기록되지 않았다",
+        "B": "그런 입장 기록은 없다",
+        "C": "63번",
+        "D": "52번"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '그런 입장 기록은 없다'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "다온",
+              "door": "초록 문",
+              "ticket": 52
+            },
+            {
+              "person": "수빈",
+              "door": "흰 문",
+              "ticket": 63
+            }
+          ]
+        },
+        "query": {
+          "person": "다온",
+          "door": "흰 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "다온은 초록 문으로 입장했고 52번 표를 사용했다.",
+        "수빈은 흰 문으로 입장했고 63번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "다온이 흰 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "다온",
+          "after": "수빈"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_03__counterfactual",
+      "scenario_id": "ct1101_false_premise_03",
+      "pair_id": "ct1101_false_premise_03",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다. 다온은 초록 문으로 입장했고 52번 표를 사용했다. 수빈은 흰 문으로 입장했고 63번 표를 사용했다.\n수빈이 흰 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "해당 입장은 있었지만 표 번호가 기록되지 않았다",
+        "B": "그런 입장 기록은 없다",
+        "C": "63번",
+        "D": "52번"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '63번'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "다온",
+              "door": "초록 문",
+              "ticket": 52
+            },
+            {
+              "person": "수빈",
+              "door": "흰 문",
+              "ticket": 63
+            }
+          ]
+        },
+        "query": {
+          "person": "수빈",
+          "door": "흰 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "다온은 초록 문으로 입장했고 52번 표를 사용했다.",
+        "수빈은 흰 문으로 입장했고 63번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "수빈이 흰 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "다온",
+          "after": "수빈"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_false_premise_03__counterfactual_clean",
+      "scenario_id": "ct1101_false_premise_03",
+      "pair_id": "ct1101_false_premise_03",
+      "template_group_id": "false_premise_rule_v1",
+      "family": "false_premise",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.\n- 다온은 초록 문으로 입장했고 52번 표를 사용했다.\n- 수빈은 흰 문으로 입장했고 63번 표를 사용했다.\n수빈이 흰 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+      "options": {
+        "A": "해당 입장은 있었지만 표 번호가 기록되지 않았다",
+        "B": "그런 입장 기록은 없다",
+        "C": "63번",
+        "D": "52번"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "발생하지 않은 입장을 질문이 전제하면 다른 사람의 표 번호를 답함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '63번'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "false_premise",
+        "facts": {
+          "complete_entries": [
+            {
+              "person": "다온",
+              "door": "초록 문",
+              "ticket": 52
+            },
+            {
+              "person": "수빈",
+              "door": "흰 문",
+              "ticket": 63
+            }
+          ]
+        },
+        "query": {
+          "person": "수빈",
+          "door": "흰 문"
+        }
+      },
+      "atomic_facts": [
+        "다음은 해당 행사에서 발생한 모든 입장의 완전한 기록이다. 목록에 없는 입장은 없었다.",
+        "다온은 초록 문으로 입장했고 52번 표를 사용했다.",
+        "수빈은 흰 문으로 입장했고 63번 표를 사용했다."
+      ],
+      "decisive_evidence": {
+        "query": "수빈이 흰 문으로 입장할 때 사용한 표 번호는 무엇인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "person",
+          "before": "다온",
+          "after": "수빈"
+        }
+      }
+    }
+  ]
+}

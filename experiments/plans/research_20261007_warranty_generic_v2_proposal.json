@@ -1,0 +1,162 @@
+{
+  "GPU_calls": 0,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_type_bank_generic_causal_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_targeted_type_bank_generic_causal_v2_L55_b4001a7a3be9_c01.toml",
+      "decoding": "greedy",
+      "evaluation_role": "generic_pinned_file_DISC_bank_native_BF16_causal_family_metadata_v2",
+      "expected_condition_slots": 21,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_targeted_type_bank_generic_causal_v2_L55_b4001a7a3be9_c01",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "original_failed_workflow_not_promoted": true,
+      "original_source_job_ids": [
+        "targeted_20261007_typepilot96v2_27b_c01",
+        "targeted_20261007_typepilot96v2_27b_c02",
+        "targeted_20261007_typepilot96v2_27b_c03"
+      ],
+      "source_completion_authority": "corrected_FULL_scientific_source_audit",
+      "source_full_preconditions_validated_at_prepare": true,
+      "source_model_regime_key": "snapshot_bytes:e546d4d30de0cfee7efe90db81387c2411ada283a475817c86ce83aafcd0acd8",
+      "stage": "discovery_causal",
+      "study_question": "Synthetic development causal test, not final independent validation. K8/K24 are recurrence-ranked DISC banks, not guaranteed minimal features or intuition. >=2 source lineages means a type-common candidate only, not shared semantic proof. One lineage remains family exploratory. A designated foil and OTHER stay separate. Every edit uses this recipient's OWN canonical signed TopK50, suppressing positive retained coefficients only; SAE reconstruction error and bias are not replaced. Fixed alpha1.25 scales the realized BF16 unit delta. RD3 match realized K24 norm, not semantics or active count, and are not independent cases. No head precision cross, sampled retries, heldout/CF reranking or post-outcome strength selection. Pinned shard bytes do not cryptographically attest which native files were consumed. Historical missing HF metadata/head logits are not fabricated. Invalid, truncated, unavailable and no-op outcomes remain visible. Whole-family heldout is internal development, not a published external benchmark. Generic sources require the whole frozen 96-case cohort FULL. DISC-only banks are applied to whole trap/clean/one-CF units; CF and heldout never select or rerank features. Initial/final named-weight equality is this new run's continuity, not a retroactively invented historical snapshot. Actual physical aliases retain every condition denominator without duplicate greedy calls. Each layer uses its own namespace; rank is not layer influence. This DISC stage does not test whole-family heldout or normal arithmetic.",
+      "timeout_seconds": 3600
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_type_bank_generic_causal_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_targeted_type_bank_generic_causal_v2_L47_30f795e289a1_c01.toml",
+      "decoding": "greedy",
+      "evaluation_role": "generic_pinned_file_DISC_bank_native_BF16_causal_family_metadata_v2",
+      "expected_condition_slots": 21,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_targeted_type_bank_generic_causal_v2_L47_30f795e289a1_c01",
+      "layer_zero_based": 47,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "original_failed_workflow_not_promoted": true,
+      "original_source_job_ids": [
+        "targeted_20261007_typepilot96v2_27b_c01",
+        "targeted_20261007_typepilot96v2_27b_c02",
+        "targeted_20261007_typepilot96v2_27b_c03"
+      ],
+      "source_completion_authority": "corrected_FULL_scientific_source_audit",
+      "source_full_preconditions_validated_at_prepare": true,
+      "source_model_regime_key": "snapshot_bytes:e546d4d30de0cfee7efe90db81387c2411ada283a475817c86ce83aafcd0acd8",
+      "stage": "discovery_causal",
+      "study_question": "Synthetic development causal test, not final independent validation. K8/K24 are recurrence-ranked DISC banks, not guaranteed minimal features or intuition. >=2 source lineages means a type-common candidate only, not shared semantic proof. One lineage remains family exploratory. A designated foil and OTHER stay separate. Every edit uses this recipient's OWN canonical signed TopK50, suppressing positive retained coefficients only; SAE reconstruction error and bias are not replaced. Fixed alpha1.25 scales the realized BF16 unit delta. RD3 match realized K24 norm, not semantics or active count, and are not independent cases. No head precision cross, sampled retries, heldout/CF reranking or post-outcome strength selection. Pinned shard bytes do not cryptographically attest which native files were consumed. Historical missing HF metadata/head logits are not fabricated. Invalid, truncated, unavailable and no-op outcomes remain visible. Whole-family heldout is internal development, not a published external benchmark. Generic sources require the whole frozen 96-case cohort FULL. DISC-only banks are applied to whole trap/clean/one-CF units; CF and heldout never select or rerank features. Initial/final named-weight equality is this new run's continuity, not a retroactively invented historical snapshot. Actual physical aliases retain every condition denominator without duplicate greedy calls. Each layer uses its own namespace; rank is not layer influence. This DISC stage does not test whole-family heldout or normal arithmetic.",
+      "timeout_seconds": 3600
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_type_bank_generic_causal_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_targeted_type_bank_generic_causal_v2_L63_2728d602f1c0_c01.toml",
+      "decoding": "greedy",
+      "evaluation_role": "generic_pinned_file_DISC_bank_native_BF16_causal_family_metadata_v2",
+      "expected_condition_slots": 21,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_targeted_type_bank_generic_causal_v2_L63_2728d602f1c0_c01",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "original_failed_workflow_not_promoted": true,
+      "original_source_job_ids": [
+        "targeted_20261007_typepilot96v2_27b_c01",
+        "targeted_20261007_typepilot96v2_27b_c02",
+        "targeted_20261007_typepilot96v2_27b_c03"
+      ],
+      "source_completion_authority": "corrected_FULL_scientific_source_audit",
+      "source_full_preconditions_validated_at_prepare": true,
+      "source_model_regime_key": "snapshot_bytes:e546d4d30de0cfee7efe90db81387c2411ada283a475817c86ce83aafcd0acd8",
+      "stage": "discovery_causal",
+      "study_question": "Synthetic development causal test, not final independent validation. K8/K24 are recurrence-ranked DISC banks, not guaranteed minimal features or intuition. >=2 source lineages means a type-common candidate only, not shared semantic proof. One lineage remains family exploratory. A designated foil and OTHER stay separate. Every edit uses this recipient's OWN canonical signed TopK50, suppressing positive retained coefficients only; SAE reconstruction error and bias are not replaced. Fixed alpha1.25 scales the realized BF16 unit delta. RD3 match realized K24 norm, not semantics or active count, and are not independent cases. No head precision cross, sampled retries, heldout/CF reranking or post-outcome strength selection. Pinned shard bytes do not cryptographically attest which native files were consumed. Historical missing HF metadata/head logits are not fabricated. Invalid, truncated, unavailable and no-op outcomes remain visible. Whole-family heldout is internal development, not a published external benchmark. Generic sources require the whole frozen 96-case cohort FULL. DISC-only banks are applied to whole trap/clean/one-CF units; CF and heldout never select or rerank features. Initial/final named-weight equality is this new run's continuity, not a retroactively invented historical snapshot. Actual physical aliases retain every condition denominator without duplicate greedy calls. Each layer uses its own namespace; rank is not layer influence. This DISC stage does not test whole-family heldout or normal arithmetic.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "layers": [],
+  "proposals": 3,
+  "queue_writes": 0,
+  "scanner_provenance": {
+    "manifest": {
+      "causal_effect_tested": false,
+      "files": {
+        "feature_bank.json": {
+          "sha256": "748210efe5c5af1435e371b186d38d8f1294c12efd1bc72932e3db391abeb104",
+          "size_bytes": 1250132
+        },
+        "feature_bank_tensors.pt": {
+          "sha256": "205d90b210f309deea44f2e8b841c3bd73ccaccbcceb51ba863f2f368ddc0917",
+          "size_bytes": 1665892
+        },
+        "scan.json": {
+          "sha256": "15a1888d0294fce488599bb552fd873285e05b7ea30b280b6c51bf848900f2e1",
+          "size_bytes": 1598976
+        }
+      },
+      "layers_zero_based": [
+        47,
+        55,
+        63
+      ],
+      "schema_version": 1,
+      "status": "candidate_bundles_only"
+    },
+    "manifest_sha256": "2ea9c8e65233aa30a8e44789ac427301f3b6a61390b9679ed3efc13f24894366",
+    "scanner_directory": "results/analysis/targeted_20261007/typepilot96v2_multilayer_recovered_0337"
+  },
+  "status": "generic_DISC_proposals_only",
+  "unique_input_conditions": 63,
+  "version": 1
+}

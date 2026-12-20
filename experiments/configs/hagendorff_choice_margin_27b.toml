@@ -1,0 +1,26 @@
+# Behavior gate for the externally sourced Hagendorff CRT-150.  J-lens readout
+# is meaningful for the target claim only on items where thinking-OFF actually
+# prefers the intuitive answer.
+[run]
+name = "hagendorff_choice_margin_27b"
+job = "crt_choice_margins"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[dataset]
+id = "hagendorff_crt"
+families = ["crt_difference", "crt_rate", "crt_growth"]
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

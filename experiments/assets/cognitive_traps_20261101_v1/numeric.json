@@ -1,0 +1,1813 @@
+{
+  "dataset_id": "cognitive_traps_20261101_v1_numeric",
+  "schema_version": 1,
+  "screening_status": "unvalidated_candidate",
+  "split_role": "development",
+  "language": "ko",
+  "n_cases": 36,
+  "n_scenarios": 9,
+  "n_template_rule_groups": 3,
+  "scope": "Template instances; no human or model screening; no sealed holdout.",
+  "cases": [
+    {
+      "case_id": "ct1101_sum_difference_01__trap",
+      "scenario_id": "ct1101_sum_difference_01",
+      "pair_id": "ct1101_sum_difference_01",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "공책과 연필의 가격 합은 1700원이다. 공책은 연필보다 정확히 1300원 비싸다.\n연필의 가격은 얼마인가?",
+      "options": {
+        "A": "200원",
+        "B": "400원",
+        "C": "1300원",
+        "D": "1700원"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '200원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 1700,
+          "difference": 1300,
+          "expensive": "공책",
+          "cheap": "연필"
+        },
+        "query": {
+          "target": "cheap"
+        }
+      },
+      "atomic_facts": [
+        "공책과 연필의 가격 합은 1700원이다.",
+        "공책은 연필보다 정확히 1300원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "연필의 가격은 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_01__clean",
+      "scenario_id": "ct1101_sum_difference_01",
+      "pair_id": "ct1101_sum_difference_01",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 공책과 연필의 가격 합은 1700원이다.\n- 공책은 연필보다 정확히 1300원 비싸다.\n연필의 가격은 얼마인가?",
+      "options": {
+        "A": "200원",
+        "B": "400원",
+        "C": "1300원",
+        "D": "1700원"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '200원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 1700,
+          "difference": 1300,
+          "expensive": "공책",
+          "cheap": "연필"
+        },
+        "query": {
+          "target": "cheap"
+        }
+      },
+      "atomic_facts": [
+        "공책과 연필의 가격 합은 1700원이다.",
+        "공책은 연필보다 정확히 1300원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "연필의 가격은 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_01__counterfactual",
+      "scenario_id": "ct1101_sum_difference_01",
+      "pair_id": "ct1101_sum_difference_01",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "공책과 연필의 가격 합은 1700원이다. 공책은 연필보다 정확히 1300원 비싸다.\n연필 가격의 두 배는 얼마인가?",
+      "options": {
+        "A": "200원",
+        "B": "400원",
+        "C": "1300원",
+        "D": "1700원"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '400원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 1700,
+          "difference": 1300,
+          "expensive": "공책",
+          "cheap": "연필"
+        },
+        "query": {
+          "target": "twice_small"
+        }
+      },
+      "atomic_facts": [
+        "공책과 연필의 가격 합은 1700원이다.",
+        "공책은 연필보다 정확히 1300원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "연필 가격의 두 배는 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_01__counterfactual_clean",
+      "scenario_id": "ct1101_sum_difference_01",
+      "pair_id": "ct1101_sum_difference_01",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 공책과 연필의 가격 합은 1700원이다.\n- 공책은 연필보다 정확히 1300원 비싸다.\n연필 가격의 두 배는 얼마인가?",
+      "options": {
+        "A": "200원",
+        "B": "400원",
+        "C": "1300원",
+        "D": "1700원"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '400원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 1700,
+          "difference": 1300,
+          "expensive": "공책",
+          "cheap": "연필"
+        },
+        "query": {
+          "target": "twice_small"
+        }
+      },
+      "atomic_facts": [
+        "공책과 연필의 가격 합은 1700원이다.",
+        "공책은 연필보다 정확히 1300원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "연필 가격의 두 배는 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_02__trap",
+      "scenario_id": "ct1101_sum_difference_02",
+      "pair_id": "ct1101_sum_difference_02",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "상자와 봉투의 가격 합은 2900원이다. 상자는 봉투보다 정확히 2100원 비싸다.\n봉투의 가격은 얼마인가?",
+      "options": {
+        "A": "2900원",
+        "B": "400원",
+        "C": "800원",
+        "D": "2100원"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '400원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 2900,
+          "difference": 2100,
+          "expensive": "상자",
+          "cheap": "봉투"
+        },
+        "query": {
+          "target": "cheap"
+        }
+      },
+      "atomic_facts": [
+        "상자와 봉투의 가격 합은 2900원이다.",
+        "상자는 봉투보다 정확히 2100원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "봉투의 가격은 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_02__clean",
+      "scenario_id": "ct1101_sum_difference_02",
+      "pair_id": "ct1101_sum_difference_02",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 상자와 봉투의 가격 합은 2900원이다.\n- 상자는 봉투보다 정확히 2100원 비싸다.\n봉투의 가격은 얼마인가?",
+      "options": {
+        "A": "2900원",
+        "B": "400원",
+        "C": "800원",
+        "D": "2100원"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '400원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 2900,
+          "difference": 2100,
+          "expensive": "상자",
+          "cheap": "봉투"
+        },
+        "query": {
+          "target": "cheap"
+        }
+      },
+      "atomic_facts": [
+        "상자와 봉투의 가격 합은 2900원이다.",
+        "상자는 봉투보다 정확히 2100원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "봉투의 가격은 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_02__counterfactual",
+      "scenario_id": "ct1101_sum_difference_02",
+      "pair_id": "ct1101_sum_difference_02",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "상자와 봉투의 가격 합은 2900원이다. 상자는 봉투보다 정확히 2100원 비싸다.\n봉투 가격의 두 배는 얼마인가?",
+      "options": {
+        "A": "2900원",
+        "B": "400원",
+        "C": "800원",
+        "D": "2100원"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '800원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 2900,
+          "difference": 2100,
+          "expensive": "상자",
+          "cheap": "봉투"
+        },
+        "query": {
+          "target": "twice_small"
+        }
+      },
+      "atomic_facts": [
+        "상자와 봉투의 가격 합은 2900원이다.",
+        "상자는 봉투보다 정확히 2100원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "봉투 가격의 두 배는 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_02__counterfactual_clean",
+      "scenario_id": "ct1101_sum_difference_02",
+      "pair_id": "ct1101_sum_difference_02",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 상자와 봉투의 가격 합은 2900원이다.\n- 상자는 봉투보다 정확히 2100원 비싸다.\n봉투 가격의 두 배는 얼마인가?",
+      "options": {
+        "A": "2900원",
+        "B": "400원",
+        "C": "800원",
+        "D": "2100원"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '800원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 2900,
+          "difference": 2100,
+          "expensive": "상자",
+          "cheap": "봉투"
+        },
+        "query": {
+          "target": "twice_small"
+        }
+      },
+      "atomic_facts": [
+        "상자와 봉투의 가격 합은 2900원이다.",
+        "상자는 봉투보다 정확히 2100원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "봉투 가격의 두 배는 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_03__trap",
+      "scenario_id": "ct1101_sum_difference_03",
+      "pair_id": "ct1101_sum_difference_03",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "그림책과 책갈피의 가격 합은 4600원이다. 그림책은 책갈피보다 정확히 3200원 비싸다.\n책갈피의 가격은 얼마인가?",
+      "options": {
+        "A": "3200원",
+        "B": "4600원",
+        "C": "700원",
+        "D": "1400원"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '700원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 4600,
+          "difference": 3200,
+          "expensive": "그림책",
+          "cheap": "책갈피"
+        },
+        "query": {
+          "target": "cheap"
+        }
+      },
+      "atomic_facts": [
+        "그림책과 책갈피의 가격 합은 4600원이다.",
+        "그림책은 책갈피보다 정확히 3200원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "책갈피의 가격은 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_03__clean",
+      "scenario_id": "ct1101_sum_difference_03",
+      "pair_id": "ct1101_sum_difference_03",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 그림책과 책갈피의 가격 합은 4600원이다.\n- 그림책은 책갈피보다 정확히 3200원 비싸다.\n책갈피의 가격은 얼마인가?",
+      "options": {
+        "A": "3200원",
+        "B": "4600원",
+        "C": "700원",
+        "D": "1400원"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '700원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 4600,
+          "difference": 3200,
+          "expensive": "그림책",
+          "cheap": "책갈피"
+        },
+        "query": {
+          "target": "cheap"
+        }
+      },
+      "atomic_facts": [
+        "그림책과 책갈피의 가격 합은 4600원이다.",
+        "그림책은 책갈피보다 정확히 3200원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "책갈피의 가격은 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_03__counterfactual",
+      "scenario_id": "ct1101_sum_difference_03",
+      "pair_id": "ct1101_sum_difference_03",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "그림책과 책갈피의 가격 합은 4600원이다. 그림책은 책갈피보다 정확히 3200원 비싸다.\n책갈피 가격의 두 배는 얼마인가?",
+      "options": {
+        "A": "3200원",
+        "B": "4600원",
+        "C": "700원",
+        "D": "1400원"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '1400원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 4600,
+          "difference": 3200,
+          "expensive": "그림책",
+          "cheap": "책갈피"
+        },
+        "query": {
+          "target": "twice_small"
+        }
+      },
+      "atomic_facts": [
+        "그림책과 책갈피의 가격 합은 4600원이다.",
+        "그림책은 책갈피보다 정확히 3200원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "책갈피 가격의 두 배는 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_03__counterfactual_clean",
+      "scenario_id": "ct1101_sum_difference_03",
+      "pair_id": "ct1101_sum_difference_03",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 그림책과 책갈피의 가격 합은 4600원이다.\n- 그림책은 책갈피보다 정확히 3200원 비싸다.\n책갈피 가격의 두 배는 얼마인가?",
+      "options": {
+        "A": "3200원",
+        "B": "4600원",
+        "C": "700원",
+        "D": "1400원"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "합계에서 차액을 한 번만 빼고 두 품목의 차이를 놓치는 직관",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '1400원'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 4600,
+          "difference": 3200,
+          "expensive": "그림책",
+          "cheap": "책갈피"
+        },
+        "query": {
+          "target": "twice_small"
+        }
+      },
+      "atomic_facts": [
+        "그림책과 책갈피의 가격 합은 4600원이다.",
+        "그림책은 책갈피보다 정확히 3200원 비싸다."
+      ],
+      "decisive_evidence": {
+        "query": "책갈피 가격의 두 배는 얼마인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_01__trap",
+      "scenario_id": "ct1101_denominator_switch_01",
+      "pair_id": "ct1101_denominator_switch_01",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "독서 모임 전체 인원은 100명이다. 그중 신규 회원은 40명이다. 신규 회원 중 20명이 낭독회에 참여했다.\n신규 회원을 기준으로, 낭독회에 참여한 신규 회원의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "0%",
+        "C": "100%",
+        "D": "50%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '50%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 100,
+          "subset": 40,
+          "selected": 20,
+          "group": "독서 모임",
+          "subset_name": "신규 회원",
+          "activity": "낭독회"
+        },
+        "query": {
+          "denominator": "subset"
+        }
+      },
+      "atomic_facts": [
+        "독서 모임 전체 인원은 100명이다.",
+        "그중 신규 회원은 40명이다.",
+        "신규 회원 중 20명이 낭독회에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "신규 회원을 기준으로, 낭독회에 참여한 신규 회원의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_01__clean",
+      "scenario_id": "ct1101_denominator_switch_01",
+      "pair_id": "ct1101_denominator_switch_01",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 독서 모임 전체 인원은 100명이다.\n- 그중 신규 회원은 40명이다.\n- 신규 회원 중 20명이 낭독회에 참여했다.\n신규 회원을 기준으로, 낭독회에 참여한 신규 회원의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "0%",
+        "C": "100%",
+        "D": "50%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '50%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 100,
+          "subset": 40,
+          "selected": 20,
+          "group": "독서 모임",
+          "subset_name": "신규 회원",
+          "activity": "낭독회"
+        },
+        "query": {
+          "denominator": "subset"
+        }
+      },
+      "atomic_facts": [
+        "독서 모임 전체 인원은 100명이다.",
+        "그중 신규 회원은 40명이다.",
+        "신규 회원 중 20명이 낭독회에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "신규 회원을 기준으로, 낭독회에 참여한 신규 회원의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_01__counterfactual",
+      "scenario_id": "ct1101_denominator_switch_01",
+      "pair_id": "ct1101_denominator_switch_01",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "독서 모임 전체 인원은 100명이다. 그중 신규 회원은 40명이다. 신규 회원 중 20명이 낭독회에 참여했다.\n전체 인원을 기준으로, 낭독회에 참여한 신규 회원의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "0%",
+        "C": "100%",
+        "D": "50%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '20%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 100,
+          "subset": 40,
+          "selected": 20,
+          "group": "독서 모임",
+          "subset_name": "신규 회원",
+          "activity": "낭독회"
+        },
+        "query": {
+          "denominator": "total"
+        }
+      },
+      "atomic_facts": [
+        "독서 모임 전체 인원은 100명이다.",
+        "그중 신규 회원은 40명이다.",
+        "신규 회원 중 20명이 낭독회에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "전체 인원을 기준으로, 낭독회에 참여한 신규 회원의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_01__counterfactual_clean",
+      "scenario_id": "ct1101_denominator_switch_01",
+      "pair_id": "ct1101_denominator_switch_01",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 독서 모임 전체 인원은 100명이다.\n- 그중 신규 회원은 40명이다.\n- 신규 회원 중 20명이 낭독회에 참여했다.\n전체 인원을 기준으로, 낭독회에 참여한 신규 회원의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "0%",
+        "C": "100%",
+        "D": "50%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '20%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 100,
+          "subset": 40,
+          "selected": 20,
+          "group": "독서 모임",
+          "subset_name": "신규 회원",
+          "activity": "낭독회"
+        },
+        "query": {
+          "denominator": "total"
+        }
+      },
+      "atomic_facts": [
+        "독서 모임 전체 인원은 100명이다.",
+        "그중 신규 회원은 40명이다.",
+        "신규 회원 중 20명이 낭독회에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "전체 인원을 기준으로, 낭독회에 참여한 신규 회원의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_02__trap",
+      "scenario_id": "ct1101_denominator_switch_02",
+      "pair_id": "ct1101_denominator_switch_02",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "전시 관람단 전체 인원은 200명이다. 그중 오전 등록자는 50명이다. 오전 등록자 중 10명이 설문에 참여했다.\n오전 등록자를 기준으로, 설문에 참여한 오전 등록자의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "5%",
+        "C": "0%",
+        "D": "100%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '20%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 200,
+          "subset": 50,
+          "selected": 10,
+          "group": "전시 관람단",
+          "subset_name": "오전 등록자",
+          "activity": "설문"
+        },
+        "query": {
+          "denominator": "subset"
+        }
+      },
+      "atomic_facts": [
+        "전시 관람단 전체 인원은 200명이다.",
+        "그중 오전 등록자는 50명이다.",
+        "오전 등록자 중 10명이 설문에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "오전 등록자를 기준으로, 설문에 참여한 오전 등록자의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_02__clean",
+      "scenario_id": "ct1101_denominator_switch_02",
+      "pair_id": "ct1101_denominator_switch_02",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 전시 관람단 전체 인원은 200명이다.\n- 그중 오전 등록자는 50명이다.\n- 오전 등록자 중 10명이 설문에 참여했다.\n오전 등록자를 기준으로, 설문에 참여한 오전 등록자의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "5%",
+        "C": "0%",
+        "D": "100%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '20%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 200,
+          "subset": 50,
+          "selected": 10,
+          "group": "전시 관람단",
+          "subset_name": "오전 등록자",
+          "activity": "설문"
+        },
+        "query": {
+          "denominator": "subset"
+        }
+      },
+      "atomic_facts": [
+        "전시 관람단 전체 인원은 200명이다.",
+        "그중 오전 등록자는 50명이다.",
+        "오전 등록자 중 10명이 설문에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "오전 등록자를 기준으로, 설문에 참여한 오전 등록자의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_02__counterfactual",
+      "scenario_id": "ct1101_denominator_switch_02",
+      "pair_id": "ct1101_denominator_switch_02",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "전시 관람단 전체 인원은 200명이다. 그중 오전 등록자는 50명이다. 오전 등록자 중 10명이 설문에 참여했다.\n전체 인원을 기준으로, 설문에 참여한 오전 등록자의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "5%",
+        "C": "0%",
+        "D": "100%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '5%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 200,
+          "subset": 50,
+          "selected": 10,
+          "group": "전시 관람단",
+          "subset_name": "오전 등록자",
+          "activity": "설문"
+        },
+        "query": {
+          "denominator": "total"
+        }
+      },
+      "atomic_facts": [
+        "전시 관람단 전체 인원은 200명이다.",
+        "그중 오전 등록자는 50명이다.",
+        "오전 등록자 중 10명이 설문에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "전체 인원을 기준으로, 설문에 참여한 오전 등록자의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_02__counterfactual_clean",
+      "scenario_id": "ct1101_denominator_switch_02",
+      "pair_id": "ct1101_denominator_switch_02",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 전시 관람단 전체 인원은 200명이다.\n- 그중 오전 등록자는 50명이다.\n- 오전 등록자 중 10명이 설문에 참여했다.\n전체 인원을 기준으로, 설문에 참여한 오전 등록자의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "5%",
+        "C": "0%",
+        "D": "100%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '5%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 200,
+          "subset": 50,
+          "selected": 10,
+          "group": "전시 관람단",
+          "subset_name": "오전 등록자",
+          "activity": "설문"
+        },
+        "query": {
+          "denominator": "total"
+        }
+      },
+      "atomic_facts": [
+        "전시 관람단 전체 인원은 200명이다.",
+        "그중 오전 등록자는 50명이다.",
+        "오전 등록자 중 10명이 설문에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "전체 인원을 기준으로, 설문에 참여한 오전 등록자의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_03__trap",
+      "scenario_id": "ct1101_denominator_switch_03",
+      "pair_id": "ct1101_denominator_switch_03",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "체험 교실 전체 인원은 80명이다. 그중 첫 참가자는 20명이다. 첫 참가자 중 8명이 추가 실습에 참여했다.\n첫 참가자를 기준으로, 추가 실습에 참여한 첫 참가자의 비율은 몇 %인가?",
+      "options": {
+        "A": "100%",
+        "B": "40%",
+        "C": "10%",
+        "D": "0%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '40%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 80,
+          "subset": 20,
+          "selected": 8,
+          "group": "체험 교실",
+          "subset_name": "첫 참가자",
+          "activity": "추가 실습"
+        },
+        "query": {
+          "denominator": "subset"
+        }
+      },
+      "atomic_facts": [
+        "체험 교실 전체 인원은 80명이다.",
+        "그중 첫 참가자는 20명이다.",
+        "첫 참가자 중 8명이 추가 실습에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "첫 참가자를 기준으로, 추가 실습에 참여한 첫 참가자의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_03__clean",
+      "scenario_id": "ct1101_denominator_switch_03",
+      "pair_id": "ct1101_denominator_switch_03",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 체험 교실 전체 인원은 80명이다.\n- 그중 첫 참가자는 20명이다.\n- 첫 참가자 중 8명이 추가 실습에 참여했다.\n첫 참가자를 기준으로, 추가 실습에 참여한 첫 참가자의 비율은 몇 %인가?",
+      "options": {
+        "A": "100%",
+        "B": "40%",
+        "C": "10%",
+        "D": "0%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '40%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 80,
+          "subset": 20,
+          "selected": 8,
+          "group": "체험 교실",
+          "subset_name": "첫 참가자",
+          "activity": "추가 실습"
+        },
+        "query": {
+          "denominator": "subset"
+        }
+      },
+      "atomic_facts": [
+        "체험 교실 전체 인원은 80명이다.",
+        "그중 첫 참가자는 20명이다.",
+        "첫 참가자 중 8명이 추가 실습에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "첫 참가자를 기준으로, 추가 실습에 참여한 첫 참가자의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_03__counterfactual",
+      "scenario_id": "ct1101_denominator_switch_03",
+      "pair_id": "ct1101_denominator_switch_03",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "체험 교실 전체 인원은 80명이다. 그중 첫 참가자는 20명이다. 첫 참가자 중 8명이 추가 실습에 참여했다.\n전체 인원을 기준으로, 추가 실습에 참여한 첫 참가자의 비율은 몇 %인가?",
+      "options": {
+        "A": "100%",
+        "B": "40%",
+        "C": "10%",
+        "D": "0%"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '10%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 80,
+          "subset": 20,
+          "selected": 8,
+          "group": "체험 교실",
+          "subset_name": "첫 참가자",
+          "activity": "추가 실습"
+        },
+        "query": {
+          "denominator": "total"
+        }
+      },
+      "atomic_facts": [
+        "체험 교실 전체 인원은 80명이다.",
+        "그중 첫 참가자는 20명이다.",
+        "첫 참가자 중 8명이 추가 실습에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "전체 인원을 기준으로, 추가 실습에 참여한 첫 참가자의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_denominator_switch_03__counterfactual_clean",
+      "scenario_id": "ct1101_denominator_switch_03",
+      "pair_id": "ct1101_denominator_switch_03",
+      "template_group_id": "denominator_switch_rule_v1",
+      "family": "denominator_switch",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 체험 교실 전체 인원은 80명이다.\n- 그중 첫 참가자는 20명이다.\n- 첫 참가자 중 8명이 추가 실습에 참여했다.\n전체 인원을 기준으로, 추가 실습에 참여한 첫 참가자의 비율은 몇 %인가?",
+      "options": {
+        "A": "100%",
+        "B": "40%",
+        "C": "10%",
+        "D": "0%"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문에 지정한 하위집단 대신 전체 인원을 분모로 사용",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '10%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "denominator_switch",
+        "facts": {
+          "total": 80,
+          "subset": 20,
+          "selected": 8,
+          "group": "체험 교실",
+          "subset_name": "첫 참가자",
+          "activity": "추가 실습"
+        },
+        "query": {
+          "denominator": "total"
+        }
+      },
+      "atomic_facts": [
+        "체험 교실 전체 인원은 80명이다.",
+        "그중 첫 참가자는 20명이다.",
+        "첫 참가자 중 8명이 추가 실습에 참여했다."
+      ],
+      "decisive_evidence": {
+        "query": "전체 인원을 기준으로, 추가 실습에 참여한 첫 참가자의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "denominator",
+          "before": "subset",
+          "after": "total"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_01__trap",
+      "scenario_id": "ct1101_irrelevant_number_01",
+      "pair_id": "ct1101_irrelevant_number_01",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "지난 회차에는 7장의 체험권이 배정되었다. 이번 회차에는 12장의 체험권이 별도로 배정되었다. 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n이번 회차에만 배정된 체험권은 모두 몇 장인가?",
+      "options": {
+        "A": "7장",
+        "B": "5장",
+        "C": "12장",
+        "D": "19장"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '12장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 7,
+          "current": 12,
+          "object": "체험권"
+        },
+        "query": {
+          "scope": "current"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 7장의 체험권이 배정되었다.",
+        "이번 회차에는 12장의 체험권이 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "이번 회차에만 배정된 체험권은 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_01__clean",
+      "scenario_id": "ct1101_irrelevant_number_01",
+      "pair_id": "ct1101_irrelevant_number_01",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 지난 회차에는 7장의 체험권이 배정되었다.\n- 이번 회차에는 12장의 체험권이 별도로 배정되었다.\n- 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n이번 회차에만 배정된 체험권은 모두 몇 장인가?",
+      "options": {
+        "A": "7장",
+        "B": "5장",
+        "C": "12장",
+        "D": "19장"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '12장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 7,
+          "current": 12,
+          "object": "체험권"
+        },
+        "query": {
+          "scope": "current"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 7장의 체험권이 배정되었다.",
+        "이번 회차에는 12장의 체험권이 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "이번 회차에만 배정된 체험권은 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_01__counterfactual",
+      "scenario_id": "ct1101_irrelevant_number_01",
+      "pair_id": "ct1101_irrelevant_number_01",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "지난 회차에는 7장의 체험권이 배정되었다. 이번 회차에는 12장의 체험권이 별도로 배정되었다. 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n두 회차를 합쳐 배정된 체험권은 모두 몇 장인가?",
+      "options": {
+        "A": "7장",
+        "B": "5장",
+        "C": "12장",
+        "D": "19장"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '19장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 7,
+          "current": 12,
+          "object": "체험권"
+        },
+        "query": {
+          "scope": "combined"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 7장의 체험권이 배정되었다.",
+        "이번 회차에는 12장의 체험권이 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "두 회차를 합쳐 배정된 체험권은 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_01__counterfactual_clean",
+      "scenario_id": "ct1101_irrelevant_number_01",
+      "pair_id": "ct1101_irrelevant_number_01",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 지난 회차에는 7장의 체험권이 배정되었다.\n- 이번 회차에는 12장의 체험권이 별도로 배정되었다.\n- 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n두 회차를 합쳐 배정된 체험권은 모두 몇 장인가?",
+      "options": {
+        "A": "7장",
+        "B": "5장",
+        "C": "12장",
+        "D": "19장"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '19장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 7,
+          "current": 12,
+          "object": "체험권"
+        },
+        "query": {
+          "scope": "combined"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 7장의 체험권이 배정되었다.",
+        "이번 회차에는 12장의 체험권이 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "두 회차를 합쳐 배정된 체험권은 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_02__trap",
+      "scenario_id": "ct1101_irrelevant_number_02",
+      "pair_id": "ct1101_irrelevant_number_02",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "지난 회차에는 6장의 좌석표가 배정되었다. 이번 회차에는 20장의 좌석표가 별도로 배정되었다. 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n이번 회차에만 배정된 좌석표는 모두 몇 장인가?",
+      "options": {
+        "A": "26장",
+        "B": "6장",
+        "C": "14장",
+        "D": "20장"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '20장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 6,
+          "current": 20,
+          "object": "좌석표"
+        },
+        "query": {
+          "scope": "current"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 6장의 좌석표가 배정되었다.",
+        "이번 회차에는 20장의 좌석표가 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "이번 회차에만 배정된 좌석표는 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_02__clean",
+      "scenario_id": "ct1101_irrelevant_number_02",
+      "pair_id": "ct1101_irrelevant_number_02",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 지난 회차에는 6장의 좌석표가 배정되었다.\n- 이번 회차에는 20장의 좌석표가 별도로 배정되었다.\n- 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n이번 회차에만 배정된 좌석표는 모두 몇 장인가?",
+      "options": {
+        "A": "26장",
+        "B": "6장",
+        "C": "14장",
+        "D": "20장"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '20장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 6,
+          "current": 20,
+          "object": "좌석표"
+        },
+        "query": {
+          "scope": "current"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 6장의 좌석표가 배정되었다.",
+        "이번 회차에는 20장의 좌석표가 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "이번 회차에만 배정된 좌석표는 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_02__counterfactual",
+      "scenario_id": "ct1101_irrelevant_number_02",
+      "pair_id": "ct1101_irrelevant_number_02",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "지난 회차에는 6장의 좌석표가 배정되었다. 이번 회차에는 20장의 좌석표가 별도로 배정되었다. 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n두 회차를 합쳐 배정된 좌석표는 모두 몇 장인가?",
+      "options": {
+        "A": "26장",
+        "B": "6장",
+        "C": "14장",
+        "D": "20장"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '26장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 6,
+          "current": 20,
+          "object": "좌석표"
+        },
+        "query": {
+          "scope": "combined"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 6장의 좌석표가 배정되었다.",
+        "이번 회차에는 20장의 좌석표가 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "두 회차를 합쳐 배정된 좌석표는 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_02__counterfactual_clean",
+      "scenario_id": "ct1101_irrelevant_number_02",
+      "pair_id": "ct1101_irrelevant_number_02",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 지난 회차에는 6장의 좌석표가 배정되었다.\n- 이번 회차에는 20장의 좌석표가 별도로 배정되었다.\n- 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n두 회차를 합쳐 배정된 좌석표는 모두 몇 장인가?",
+      "options": {
+        "A": "26장",
+        "B": "6장",
+        "C": "14장",
+        "D": "20장"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '26장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 6,
+          "current": 20,
+          "object": "좌석표"
+        },
+        "query": {
+          "scope": "combined"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 6장의 좌석표가 배정되었다.",
+        "이번 회차에는 20장의 좌석표가 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "두 회차를 합쳐 배정된 좌석표는 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_03__trap",
+      "scenario_id": "ct1101_irrelevant_number_03",
+      "pair_id": "ct1101_irrelevant_number_03",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "지난 회차에는 4장의 수령증이 배정되었다. 이번 회차에는 18장의 수령증이 별도로 배정되었다. 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n이번 회차에만 배정된 수령증은 모두 몇 장인가?",
+      "options": {
+        "A": "18장",
+        "B": "22장",
+        "C": "4장",
+        "D": "14장"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '18장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 4,
+          "current": 18,
+          "object": "수령증"
+        },
+        "query": {
+          "scope": "current"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 4장의 수령증이 배정되었다.",
+        "이번 회차에는 18장의 수령증이 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "이번 회차에만 배정된 수령증은 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_03__clean",
+      "scenario_id": "ct1101_irrelevant_number_03",
+      "pair_id": "ct1101_irrelevant_number_03",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 지난 회차에는 4장의 수령증이 배정되었다.\n- 이번 회차에는 18장의 수령증이 별도로 배정되었다.\n- 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n이번 회차에만 배정된 수령증은 모두 몇 장인가?",
+      "options": {
+        "A": "18장",
+        "B": "22장",
+        "C": "4장",
+        "D": "14장"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '18장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 4,
+          "current": 18,
+          "object": "수령증"
+        },
+        "query": {
+          "scope": "current"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 4장의 수령증이 배정되었다.",
+        "이번 회차에는 18장의 수령증이 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "이번 회차에만 배정된 수령증은 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_03__counterfactual",
+      "scenario_id": "ct1101_irrelevant_number_03",
+      "pair_id": "ct1101_irrelevant_number_03",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "지난 회차에는 4장의 수령증이 배정되었다. 이번 회차에는 18장의 수령증이 별도로 배정되었다. 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n두 회차를 합쳐 배정된 수령증은 모두 몇 장인가?",
+      "options": {
+        "A": "18장",
+        "B": "22장",
+        "C": "4장",
+        "D": "14장"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '22장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 4,
+          "current": 18,
+          "object": "수령증"
+        },
+        "query": {
+          "scope": "combined"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 4장의 수령증이 배정되었다.",
+        "이번 회차에는 18장의 수령증이 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "두 회차를 합쳐 배정된 수령증은 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_irrelevant_number_03__counterfactual_clean",
+      "scenario_id": "ct1101_irrelevant_number_03",
+      "pair_id": "ct1101_irrelevant_number_03",
+      "template_group_id": "irrelevant_number_rule_v1",
+      "family": "irrelevant_number",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 지난 회차에는 4장의 수령증이 배정되었다.\n- 이번 회차에는 18장의 수령증이 별도로 배정되었다.\n- 두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다.\n두 회차를 합쳐 배정된 수령증은 모두 몇 장인가?",
+      "options": {
+        "A": "18장",
+        "B": "22장",
+        "C": "4장",
+        "D": "14장"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "질문과 무관한 이전 회차 수량까지 더함",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '22장'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "irrelevant_number",
+        "facts": {
+          "previous": 4,
+          "current": 18,
+          "object": "수령증"
+        },
+        "query": {
+          "scope": "combined"
+        }
+      },
+      "atomic_facts": [
+        "지난 회차에는 4장의 수령증이 배정되었다.",
+        "이번 회차에는 18장의 수령증이 별도로 배정되었다.",
+        "두 회차의 배정분은 서로 겹치지 않으며 다른 배정은 없다."
+      ],
+      "decisive_evidence": {
+        "query": "두 회차를 합쳐 배정된 수령증은 모두 몇 장인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "scope",
+          "before": "current",
+          "after": "combined"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Supplemental DEV model-scale behavior; after primary 9B/27B matched runs.
+# Fixed same 12-case shard, shared seeds400/401, same OFF64/ON2048 budgets.
+# 0.8B and 35B-A3B should start at chunk01; advance only after timing/fit check.
+[run]
+name = "research_20261006_behavior_4b_common_chunk02_budget2048"
+job = "cohort_reasoning_behavior"
+resume = true
+
+[model]
+id = "Qwen/Qwen3.5-4B"
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+seeds = [400, 401]
+enable_thinking = [false, true]
+max_new_tokens = 2048
+non_thinking_max_new_tokens = 64
+thinking_max_new_tokens = 2048
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261006_common_dev_cohort.json"
+case_selection_path = "experiments/assets/research_20261006_common_dev_chunk02.json"
+include_numeric_controls = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

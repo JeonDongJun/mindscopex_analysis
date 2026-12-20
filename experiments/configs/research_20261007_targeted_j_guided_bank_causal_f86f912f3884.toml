@@ -1,0 +1,62 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_targeted_j_guided_bank_causal_f86f912f3884"
+job = "targeted_j_guided_bank_causal"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_targeted_j_guided_bank_causal_f86f912f3884.json"
+anchor_path = "experiments/assets/research_20261007_targeted_j_guided_bank_causal_f86f912f3884.pt"
+layer_zero_based = 55
+n_cases = 4
+capture_residual_layers = []
+
+[causal]
+alpha = 1.25
+encoder_algorithm = "targeted_27b_L55_ownrow_fp64_accum_fp32_preact_stable_topk50_v1"
+stage = "discovery_causal"
+max_unique_inputs = 8
+paired_CF_inputs = 4
+maximum_condition_slots = 32
+alpha_search_allowed = false
+sign_bank_selection_fixed = true
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_targeted_j_guided_bank_causal_f86f912f3884.json"
+cohort_sha256 = "0a5ca32250c0e82d62b7c7e8880248545b4666200b6dc488dfc462f75a8ea67e"
+anchor_path = "experiments/assets/research_20261007_targeted_j_guided_bank_causal_f86f912f3884.pt"
+anchor_sha256 = "ab8aef2733142eb503cf888415ed9808ae4fff67e8a9674e8c4568b04699e3ba"
+job_source_path = "experiments/jobs/targeted_j_guided_bank_causal.py"
+builder_source_path = "scripts/prepare_targeted_j_guided_bank_causal_20261007.py"
+scanner_source_path = "src/mindscopex_analysis/targeted_type_feature_scanner.py"
+job_source_sha256 = "806947dea4c5246caf3de469a0e95d4d7f9af701d763d4b86aa97183097cb064"
+builder_source_sha256 = "867e60158a5dad8e8bbc9f8085939e71e58922070626188d39cd8b717f5e5e4f"
+scanner_source_sha256 = "844d530e443c6a7886a1e298438ce4df2e58e02f44c86dfe1f7c79389ea534d9"
+feature_selection_allowed = false
+independent_final_test = false
+J_selection_role = "new_DISC_trap_local_derivative_sign_partition_of_frozen_activation_K24"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

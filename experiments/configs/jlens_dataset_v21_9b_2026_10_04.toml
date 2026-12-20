@@ -1,0 +1,33 @@
+[run]
+name = "jlens_dataset_v21_9b_2026_10_04"
+job = "jlens_dataset_sweep"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+
+[lens]
+artifact_path = "/content/jlens_9b_105fit.pt"
+fit_prompts = 105
+source_layers = [15, 23]
+positions = [-6, 0]
+top_k = 20
+
+[probe]
+seed = 42
+prompt_format = "chat"
+
+[[datasets]]
+id = "goal_affordance_traps_v21"
+conditions = ["absent", "offered", "immediate", "explicit", "counterfactual"]
+max_pairs_per_family = 5
+tier = "frontier_refereed_low_lure_exploratory"
+comparison = "dose_five_levels_counterfactual_answer_flips"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

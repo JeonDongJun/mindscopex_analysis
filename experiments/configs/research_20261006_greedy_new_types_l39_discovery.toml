@@ -1,0 +1,77 @@
+# Prespecified DEV layer discovery; not an optimal or universal-type claim.
+[run]
+name = "research_20261006_greedy_new_types_l39_discovery"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 39
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+operation = "suppress"
+top_n_per_type = 6
+min_group_support = 1
+encode_batch_size = 32
+fractions = [0.5, 1.0]
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+max_new_tokens = 64
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261006_common_dev_cohort.json"
+include_numeric_controls = true
+include_transfer_probes = false
+evaluate_discovery = false
+discovery_requires_behavior = true
+min_trap_lure = 1
+min_clean_correct = 1
+token_site = "last"
+evaluation_role = "development"
+
+[discovery_design]
+research_phase = "exploratory_associated_family_layer_discovery"
+prespecified_layers = [31, 39, 63]
+sae_dictionary_training = "existing_official_per_layer_pretrained"
+independence_unit = "semantic_group"
+behavior_gate = "trap_designated_lure_and_clean_correct_at_greedy_seed42"
+minimum_positive_semantic_group_support = 1
+all_types_including_empty_retained = true
+type_universal_claim = false
+layer_optimum_claim = false
+fresh_outcomes_read_for_selection = false
+later_transfer_requires_verified_frozen_bank = true
+interpretation_limit = "Prespecified DEVELOPMENT layer comparison using separately pretrained SAE dictionaries. Behavior-gated contrasts can have support from just one semantic family. Neither a universal type mechanism nor an optimal layer is established. Empty types and failed behavior gates remain visible. Fresh transfer cases and outcomes are not read for selection; every usable source bank must later be frozen and verified before a separate all-case transfer. Layers are not selected by transfer outcomes."
+
+[provenance]
+cohort_path = "experiments/assets/research_20261006_common_dev_cohort.json"
+cohort_sha256 = "303a1bbb275448d83779fb68faf8e6ae8f13c9fda5b030446a9f57c9b0a86f46"
+evaluation_role = "development"
+research_phase = "exploratory_associated_family_layer_discovery"
+prespecified_layers = [31, 39, 63]
+feature_selection_allowed = true
+feature_selection_split = "discovery"
+fresh_outcomes_read_for_selection = false
+layer_selection_by_transfer_outcome = false
+type_universal_claim = false
+layer_optimum_claim = false
+independent_final_test = false
+same_system_prompt_all_conditions = true
+interpretation_limit = "Prespecified DEVELOPMENT layer comparison using separately pretrained SAE dictionaries. Behavior-gated contrasts can have support from just one semantic family. Neither a universal type mechanism nor an optimal layer is established. Empty types and failed behavior gates remain visible. Fresh transfer cases and outcomes are not read for selection; every usable source bank must later be frozen and verified before a separate all-case transfer. Layers are not selected by transfer outcomes."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

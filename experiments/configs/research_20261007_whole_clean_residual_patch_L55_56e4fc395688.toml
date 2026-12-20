@@ -1,0 +1,58 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_whole_clean_residual_patch_L55_56e4fc395688"
+job = "targeted_whole_clean_residual_patch"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_whole_clean_residual_patch_L55_56e4fc395688.json"
+anchor_path = "experiments/assets/research_20261007_whole_clean_residual_patch_L55_56e4fc395688.pt"
+layer_zero_based = 55
+n_cases = 2
+capture_residual_layers = []
+
+[causal]
+alpha = 1.0
+stage = "DISC_residual_direction_diagnostic"
+max_unique_inputs = 2
+maximum_condition_slots = 12
+SAE_loaded = false
+intervention_scope = "one_layer_final_prompt_token_only"
+alpha_search_allowed = false
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_whole_clean_residual_patch_L55_56e4fc395688.json"
+cohort_sha256 = "a43f3647ae7583da692437357990de950cde4650a4067833f7f5b9c5dd75465d"
+anchor_path = "experiments/assets/research_20261007_whole_clean_residual_patch_L55_56e4fc395688.pt"
+anchor_sha256 = "991e77f2ce8a37a4c3dfc682c92e1007a651163ee147961b0cfa9febabb6342a"
+job_source_path = "experiments/jobs/targeted_whole_clean_residual_patch.py"
+builder_source_path = "scripts/prepare_targeted_whole_clean_residual_patch_20261007.py"
+job_source_sha256 = "f76073a2125ef504413c327d582a84fd3f52a0c545d9a415ac4b6853d2338519"
+builder_source_sha256 = "7ab897e1faa19e85051807842b78698eb0f8338ea3e002a81846445158459aeb"
+feature_selection_allowed = false
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

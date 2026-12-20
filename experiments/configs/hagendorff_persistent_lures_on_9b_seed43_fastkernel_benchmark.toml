@@ -1,0 +1,42 @@
+# Same 11 cases, seed and generation settings as the completed baseline.
+# Run only after installing optional Qwen3.5 fast kernels in the Colab VM.
+[run]
+name = "hagendorff_persistent_lures_on_9b_seed43_fastkernel_benchmark"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+case_ids = [
+  "hagendorff_crt_difference_003",
+  "hagendorff_crt_difference_008",
+  "hagendorff_crt_difference_012",
+  "hagendorff_crt_difference_014",
+  "hagendorff_crt_difference_028",
+  "hagendorff_crt_difference_030",
+  "hagendorff_crt_difference_032",
+  "hagendorff_crt_difference_040",
+  "hagendorff_crt_difference_048",
+  "hagendorff_crt_rate_004",
+  "hagendorff_crt_growth_035",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [43]
+thinking_modes = [true]
+output_mode = "free"
+max_new_tokens = 4096
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "model_id": "Qwen/Qwen3.5-27B",
+  "layer": 47,
+  "sae_repo_id": "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50",
+  "evaluation_role": "development",
+  "selection_note": "Prespecified frozen development candidates; no new-run outcomes used to choose IDs. Current positive recipient coefficients only, never fixed source amplitudes.",
+  "source": "/mnt/d/dev/colab/results/runs/20261005-074044_daytime_roleext_L47_k16_s2_20261005",
+  "selections": {
+    "familiar": {
+      "source_type": "familiar",
+      "n_discovery_groups": 3,
+      "n_discovery_pairs": 5,
+      "discovery_groups": [
+        "calendar_exact_day_count",
+        "fishing_extra_neighbour",
+        "lily_changed_interval_or_target"
+      ],
+      "require_behavior": true,
+      "min_group_support": 2,
+      "top_n": 16,
+      "n_eligible_features": 9,
+      "members": [
+        {
+          "feature_id": 75367,
+          "mean_group_contrast": 1.9398207664489746,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 1.0000001192092896,
+          "selection_score": 1.93982099769363
+        },
+        {
+          "feature_id": 54771,
+          "mean_group_contrast": 1.351239760716756,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 0.9999998211860657,
+          "selection_score": 1.3512395190962583
+        },
+        {
+          "feature_id": 67341,
+          "mean_group_contrast": 1.0102399190266926,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 0.9999999403953552,
+          "selection_score": 1.0102398588117012
+        },
+        {
+          "feature_id": 50235,
+          "mean_group_contrast": 0.8825135760837131,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 1.000000238418579,
+          "selection_score": 0.8825137864913459
+        },
+        {
+          "feature_id": 77301,
+          "mean_group_contrast": 0.7860012054443359,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 1.0000004768371582,
+          "selection_score": 0.7860015802389171
+        },
+        {
+          "feature_id": 2566,
+          "mean_group_contrast": 0.6150328318277994,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 1,
+          "selection_score": 0.6150328318277994
+        },
+        {
+          "feature_id": 40030,
+          "mean_group_contrast": 0.515603224436442,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 0.9999991059303284,
+          "selection_score": 0.5156027634512365
+        },
+        {
+          "feature_id": 1699,
+          "mean_group_contrast": 0.4694830311669243,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 0.9999993443489075,
+          "selection_score": 0.469482723349862
+        },
+        {
+          "feature_id": 78298,
+          "mean_group_contrast": 0.36325640148586696,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 0.9999992847442627,
+          "selection_score": 0.3632561416646417
+        }
+      ],
+      "parent_type": "familiar",
+      "refinement_kind": "group"
+    },
+    "premise": {
+      "source_type": "premise",
+      "n_discovery_groups": 2,
+      "n_discovery_pairs": 3,
+      "discovery_groups": [
+        "already_dead_cat",
+        "race_third_rider_chain"
+      ],
+      "require_behavior": true,
+      "min_group_support": 2,
+      "top_n": 16,
+      "n_eligible_features": 6,
+      "members": [
+        {
+          "feature_id": 77301,
+          "mean_group_contrast": 1.2877252101898193,
+          "positive_group_support": 2,
+          "n_discovery_groups": 2,
+          "decoder_norm": 1.0000004768371582,
+          "selection_score": 1.287725824225049
+        },
+        {
+          "feature_id": 78298,
+          "mean_group_contrast": 0.886670708656311,
+          "positive_group_support": 2,
+          "n_discovery_groups": 2,
+          "decoder_norm": 0.9999992847442627,
+          "selection_score": 0.8866700744599996
+        },
+        {
+          "feature_id": 24714,
+          "mean_group_contrast": 0.5300276279449463,
+          "positive_group_support": 2,
+          "n_discovery_groups": 2,
+          "decoder_norm": 0.9999995827674866,
+          "selection_score": 0.5300274068001869
+        },
+        {
+          "feature_id": 30919,
+          "mean_group_contrast": 0.39136314392089844,
+          "positive_group_support": 2,
+          "n_discovery_groups": 2,
+          "decoder_norm": 0.9999996423721313,
+          "selection_score": 0.3913630039585314
+        },
+        {
+          "feature_id": 22013,
+          "mean_group_contrast": 0.33079469203948975,
+          "positive_group_support": 2,
+          "n_discovery_groups": 2,
+          "decoder_norm": 0.9999994039535522,
+          "selection_score": 0.3307944948704886
+        },
+        {
+          "feature_id": 49775,
+          "mean_group_contrast": 0.32141315937042236,
+          "positive_group_support": 2,
+          "n_discovery_groups": 2,
+          "decoder_norm": 0.9999996423721313,
+          "selection_score": 0.3214130444241192
+        }
+      ],
+      "parent_type": "premise",
+      "refinement_kind": "group"
+    },
+    "common": {
+      "source_type": "common",
+      "parent_type": "common",
+      "refinement_kind": "intersection",
+      "selection": "Intersection of previously frozen familiar/premise IDs; exploratory, not a new concept discovery.",
+      "members": [
+        {
+          "feature_id": 77301,
+          "mean_group_contrast": 0.7860012054443359,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 1.0000004768371582,
+          "selection_score": 0.7860015802389171
+        },
+        {
+          "feature_id": 78298,
+          "mean_group_contrast": 0.36325640148586696,
+          "positive_group_support": 2,
+          "n_discovery_groups": 3,
+          "decoder_norm": 0.9999992847442627,
+          "selection_score": 0.3632561416646417
+        }
+      ]
+    }
+  }
+}

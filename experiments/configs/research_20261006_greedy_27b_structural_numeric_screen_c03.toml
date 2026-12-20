@@ -1,0 +1,78 @@
+# Frozen 27B source continuation; same structural96 input asset.
+[run]
+name = "research_20261006_greedy_27b_structural_numeric_screen_c03"
+job = "greedy_structural_numeric_screen_27b"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+dtype = "bfloat16"
+device_map = "auto"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [false, true]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+non_thinking_max_new_tokens = 64
+thinking_max_new_tokens = 4096
+max_retries = 0
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_structural_numeric_screen_v1.json"
+chunk = 3
+stage = "structural_behavior"
+layers = [47, 55, 63]
+split_recipe = { unit = "whole_semantic_template_group_including_both_parameter_rows", heldout_templates = ["equal_distance_speed", "goal_print_compatibility", "role_versions", "familiar_lockers"], counterfactual_split = "safety_only", candidate_selection_split = "discovery", internal_heldout_is_external_final_test = false, parameter_variants_are_independent_families = false, heldout_and_safety_feature_selection_allowed = false }
+
+[continuity]
+source_bridge_path = "experiments/assets/greedy_20261006_structural_27b_source_bridge.json"
+source_bridge_sha256 = "e8727236c1f67ca9c3d0afaca6a54bf69624f6ef9dc00019f4e9d7bd93da6dfb"
+source_anchor_path = "experiments/assets/greedy_20261006_structural_27b_source_anchors.pt"
+source_anchor_sha256 = "ac7f21abef863a84c07feb4d47a0922f5171c6bf7cc6c0d042f284a3938de03e"
+expected_weight_snapshot_sha256 = "7af7413f8ecf34f5e40299784c028c6577bb8c3fdb892bfc14e6bad1fc74c62e"
+required_bridge_job = "research_20261006_greedy_27b_structural_numeric_screen_source_bridge"
+parameter_check_before_generation = true
+all_named_parameter_SHA_exact = true
+HF_metadata_alone_used_as_weight_proof = false
+
+[startup]
+revision_scope = "startup_directory_only"
+allowed_preexisting_regular_files = ["job.log"]
+allowed_preexisting_files = [{ name = "job.log", size_bytes = 0, sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" }]
+empty_directory_allowed = true
+existing_scientific_checkpoint_reuse_allowed = false
+original_scientific_definitions_reused_exactly = true
+scientific_recipe_changed = false
+source_bootstrap_sha256 = "5b47e00ab7459ce3022e73d77ae97546a98ff4ea83ec24426d139b1cbaa14f12"
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_structural_numeric_screen_v1.json"
+cohort_sha256 = "4d35ccc1266538711d3593b655425abd5b679c09ba4093e0dce55c772dcd519c"
+evaluation_role = "posthoc_development_same_structural_questions_model_size_comparison"
+feature_selection_allowed = false
+causal_interpretation_allowed = false
+independent_final_test = false
+posthoc_development = true
+job_source_sha256 = "c0d8c460d2cc23bfe1809e5c166bfcd02801fc9dae3232793661b0b1ac095549"
+builder_source_sha256 = "656656c7365f975f8e6dcd5e8462e4ce5a77e7b1bcc5f01aac62a98daff2ab36"
+generation_source_sha256 = "15fea6720e2ae6cee5d8db49363f9af28692a42408879a0a284fc2fbc7f0029d"
+model_loader_source_sha256 = "6ffebaa1da0720147259517b13c4e7783746557c23b0865f9fb5456d2a304904"
+native_behavior_helper_source_sha256 = "98c25106d45a01a86e78f0395b0fb20b204ee7b775852ee8782af057700d72eb"
+precision_helper_source_sha256 = "cc485a02d8c5c195f11d5d1b8177b81a969acb89c9719569cce386b6fa9a0fcc"
+prefill_helper_source_sha256 = "b3c8f8d768d736ef6cf7e9dd9c34fb0373a954937a108d014abf310afe4982c8"
+original_scientific_job_source_sha256 = "a9899ddd27b44edf5f511c13f86427770588b63762b7c133292a7310dd8c886c"
+startup_revision_job_source_sha256 = "aa1534429bc7253dfdeeec9e0b7b6b3ca9fe0b6808b0b5399105cef0ba11577c"
+original_scientific_builder_source_sha256 = "cb1216bf751d847a8e570c0441144b117e3438f73c6412347e31839a406217fd"
+startup_revision_builder_source_sha256 = "c91ee0589bd9a879f68d7ca360c60355f640e76889c57d95f80f600a033962f2"
+source_bootstrap_sha256 = "5b47e00ab7459ce3022e73d77ae97546a98ff4ea83ec24426d139b1cbaa14f12"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

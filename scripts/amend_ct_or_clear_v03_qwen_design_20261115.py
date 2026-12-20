@@ -1,0 +1,6 @@
+from pathlib import Path
+import hashlib,json
+R=Path(__file__).resolve().parents[1];O=R/'results/ct_or_clear_v03_qwen_sae_20261115'
+p=O/'causal_design_amendment1.json';assert not p.exists()
+d={'date':'2026-11-15','parent_design_sha256':hashlib.sha256((O/'causal_design.json').read_bytes()).hexdigest(),'reason':'QA resolves preimplementation formulas and context sampling; no TSP outcomes used.','raw_screen_prompts':'Sort trainTSP worlds bysha256(screen1115|world_id); greedilychoose first2withdistinctcontext_family_id. Require>=2trainingcontexts.','matched_nonTSP':'Samefamily trainworlds withvalidCcorrect AND validTcorrect. Sortsha256(nonTSP1115|world_id), take atmost numberoftrainTSP. No validation latentcodes usedforvectorconstruction.','candidate_ranking_formula':'abs(mean_trainTSP(zC-zT) - mean_matched_nonTSP(zC-zT)) * ||D_j||2; missingnonTSPmean=0; naturalweights remainmean_trainTSP(zC-zT). Descscore thenfeatureIDties.','screen_evidence':'Store eachdistinctcontext fullsequencegain and aggregate. Validation anduntouchedholdout determinegeneratedansweracceptance; two rawscreenprompts are exploratory.','scope':'No pooledfallback. No change toalreadyfrozen baseline system/budget.'}
+p.write_text(json.dumps(d,ensure_ascii=False,indent=2));print(json.dumps({'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}))

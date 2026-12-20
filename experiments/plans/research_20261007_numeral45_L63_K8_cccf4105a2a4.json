@@ -1,0 +1,54 @@
+{
+  "GPU_calls": 0,
+  "actual_generations_not_claimed_before_runtime": true,
+  "aliases_are_independent_samples": false,
+  "feature_fit_allowed": false,
+  "feature_selection_allowed": false,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "-X",
+            "pycache_prefix=/home/jdj98/mindscopex_supervision/targeted_validation_20261007/cpu_pycache",
+            "scripts/prepare_targeted_numeral45_fixed_bank_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_numeral45_L63_K8_9f9a9e25dd38.toml",
+      "decoding": "greedy",
+      "evaluation_role": "fixed_source_L63_K8_normal_addition_first_digit4_vs5_posthoc_safety",
+      "expected_actual_generations": null,
+      "expected_condition_slots": 48,
+      "expected_unique_inputs": 8,
+      "feature_fit_allowed": false,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_numeral45_L63_K8_9f9a9e25dd38",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "physical_exact_aliases_preserved": true,
+      "source_family_count": 1,
+      "study_question": "One posthoc normal-addition family: all eight prespecified inputs, not traps, clean repairs, CRT or independent mechanisms. Existing warranty-source L63K8 and alpha1.25 remain fixed; no new feature, layer, width, strength or recipient-outcome selection. L63 is the last/readout block. Only the last actual first-prefill prompt token is edited; decode/cache-history stays native. This tests answer-first-digit4/5 safety, not a semantic intuition-feature claim. Right operands and answer values also change, so this is not a pure digit-only causal contrast. Actual token IDs must be inspected. Each recipient supplies its own positive retained signedTopK50 coefficients; negative coefficients, decoder bias and reconstruction error stay unchanged. Actual identity and recipient-specific physical-norm RD3 controls, BF16 native head/weight continuity and restoration retain the frozen protocol. Forty-eight planned logical conditions are separate from actual generations, same-input exact-physical aliases and unavailable conditions; aliases are not independent interventions. All wrong/correct/invalid/truncated/inactive/harmed outcomes remain. Actual 27B source FULL must precede proposal; sealed runtime needs no historical run directories, while native SCI reaudits source FULL. Original math6 scope, source rows, bank and scientific authority stay unchanged.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "logical_conditions": 48,
+  "logical_conditions_if_ready": 48,
+  "normal_control_not_reasoning_lure": true,
+  "proposals": 1,
+  "queue_writes": 0,
+  "source_family_count": 1,
+  "status": "fixed_L63_K8_numeral45control8_proposals",
+  "version": 1
+}

@@ -1,0 +1,60 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_targeted_j_guided_disc_dose_421d0ebd5fd7"
+job = "targeted_j_guided_disc_dose"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_targeted_j_guided_disc_dose_421d0ebd5fd7.json"
+anchor_path = "experiments/assets/research_20261007_targeted_j_guided_disc_dose_421d0ebd5fd7.pt"
+layer_zero_based = 55
+n_cases = 2
+capture_residual_layers = []
+
+[causal]
+alpha_grid = [0.25, 0.5, 1.0, 1.5, 2.0]
+encoder_algorithm = "targeted_27b_L55_ownrow_fp64_accum_fp32_preact_stable_topk50_v1"
+stage = "DISC_only_fixed_grid_strength_fit"
+max_unique_inputs = 2
+maximum_condition_slots = 44
+old1p25_reference_generation_calls = 0
+CF_math_heldout_used_for_strength_fit = false
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_targeted_j_guided_disc_dose_421d0ebd5fd7.json"
+cohort_sha256 = "3929202770b4712491e5b60fbac3026b49ff91ecc650e580ca6378eaf5e290e3"
+anchor_path = "experiments/assets/research_20261007_targeted_j_guided_disc_dose_421d0ebd5fd7.pt"
+anchor_sha256 = "800c52d446931fbaf5549237900a6337588c6ac810bf991d0e256118b3c6ec80"
+job_source_path = "experiments/jobs/targeted_j_guided_disc_dose.py"
+builder_source_path = "scripts/prepare_targeted_j_guided_disc_dose_20261007.py"
+scanner_source_path = "src/mindscopex_analysis/targeted_type_feature_scanner.py"
+job_source_sha256 = "d7e5fd68109fa09e1dad9fe7b2b0e1ab83498d487b20f81017232b0bc0500474"
+builder_source_sha256 = "5aecaf3053d4103f340d23e8ecf9f23f1f322d8cb70d3cadb6a66dfc316c9110"
+scanner_source_sha256 = "844d530e443c6a7886a1e298438ce4df2e58e02f44c86dfe1f7c79389ea534d9"
+feature_selection_allowed = false
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

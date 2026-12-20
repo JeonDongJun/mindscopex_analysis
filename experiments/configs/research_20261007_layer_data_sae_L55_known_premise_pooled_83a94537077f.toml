@@ -1,0 +1,70 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_layer_data_sae_L55_known_premise_pooled_83a94537077f"
+job = "layer_data_sae_intervention_20261007"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_layer_data_sae_L55_known_premise_pooled_83a94537077f.json"
+anchor_path = "experiments/assets/research_20261007_layer_data_sae_L55_known_premise_pooled_83a94537077f.pt"
+layer_zero_based = 55
+n_cases = 100
+capture_residual_layers = []
+
+[causal]
+alpha = 1.25
+encoder_algorithm = "targeted_27b_L55_ownrow_fp64_accum_fp32_preact_stable_topk50_v1"
+stage = "discovery_causal"
+max_unique_inputs = 100
+paired_CF_inputs = 100
+maximum_condition_slots = 700
+bank_group = "known_premise_pooled"
+OFF_only_discovery = true
+reasoning_success_required = false
+metadata_family_protocol = "source_template_family_exact_scored_row_family_primary_type"
+source_named_weight_snapshot_available = true
+source_named_weight_snapshot_matched = false
+source_named_weight_snapshot_runtime_match_required = true
+historical_named_snapshot_claimed = true
+whole100_FULL_required = true
+RD_norm_reference_arm = "K24"
+recipient_condition_routing = false
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_layer_data_sae_L55_known_premise_pooled_83a94537077f.json"
+cohort_sha256 = "0f3dfa9980769579289a563cdd4f7deddecf5bde4811718d7189d861aac78213"
+anchor_path = "experiments/assets/research_20261007_layer_data_sae_L55_known_premise_pooled_83a94537077f.pt"
+anchor_sha256 = "41ab88730d4846057e688a4a106555b018c5ba392de7b48b4a079ef247e0abcb"
+job_source_path = "experiments/jobs/layer_data_sae_intervention_20261007.py"
+builder_source_path = "scripts/prepare_layer_data_sae_intervention_20261007.py"
+scanner_source_path = "src/mindscopex_analysis/targeted_type_feature_scanner.py"
+job_source_sha256 = "33b7d5bedf55f1d56bc1ed6c162b9835a3c81fcd752705e61b756cc6d8c9491f"
+builder_source_sha256 = "5fa2d89de64c1b564abac39aa079f9b292b0d1b7e1f950daf6a4e955bbd88b6e"
+scanner_source_sha256 = "844d530e443c6a7886a1e298438ce4df2e58e02f44c86dfe1f7c79389ea534d9"
+feature_selection_allowed = false
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

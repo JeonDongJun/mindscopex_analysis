@@ -1,0 +1,30 @@
+[run]
+name = "canonical_subspace_patching_2b"
+job = "canonical_subspace_patching"
+
+[dataset]
+id = "canonical_traps_v1"
+
+[model]
+ids = ["Qwen/Qwen3.5-2B"]
+dtype = "auto"
+device_map = "auto"
+
+[prompt]
+enable_thinking = false
+
+[selection]
+trap_minimum = 0.5
+clean_maximum = -0.5
+
+[subspace]
+layers = [15, 19, 21]
+ranks = [1, 2, 4]
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

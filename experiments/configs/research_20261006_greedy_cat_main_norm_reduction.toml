@@ -1,0 +1,75 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_cat_main_norm_reduction"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+operation = "suppress"
+feature_bank_path = "experiments/assets/greedy_20261006_cat_main_norm_bank.json"
+fractions = [0.882857187977399, 0.9792006750702748, 0.9648702887625152]
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+seeds = [42]
+do_sample = false
+num_beams = 1
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_cat_question_cross.json"
+additional_cases_path = "experiments/assets/greedy_20261006_cat_question_cross.json"
+include_numeric_controls = false
+include_transfer_probes = false
+evaluate_discovery = false
+discovery_requires_behavior = false
+token_site = "last"
+evaluation_role = "posthoc_development_MAIN_norm_reduction"
+feature_selection_allowed = false
+
+[norm_diagnostic]
+case_id = "trap_clean_rescue_dev_v1::clean_twin_confirmation_dead_cat_appos_rescue_v1__trap"
+reference_excluded_feature_ids = [80014, 22431, 35159]
+reference_edit_l2 = [64.83126831054688, 71.9061050415039, 70.85377502441406]
+fractions = [0.882857187977399, 0.9792006750702748, 0.9648702887625152]
+relative_norm_tolerance = 0.01
+norm_matching_case_count = 1
+scaled_safety_case_count = 47
+fraction_ratios_rounded = false
+LOO_norm_restoration = false
+count_matched_to_LOO = false
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_cat_question_cross.json"
+cohort_sha256 = "6de399e305c1b864f5a5c9252ebf52a493e76091a92018bccc7b69747048277f"
+additional_cases_path = "experiments/assets/greedy_20261006_cat_question_cross.json"
+additional_cases_sha256 = "6de399e305c1b864f5a5c9252ebf52a493e76091a92018bccc7b69747048277f"
+feature_bank_path = "experiments/assets/greedy_20261006_cat_main_norm_bank.json"
+feature_bank_sha256 = "7cbbadde8b96d81f94c04d2915069dcb24d7cecdb1f43c2347beb2845bc22e62"
+source_audit_path = "experiments/assets/greedy_20261006_cat_main_norm_source_audit.json"
+source_audit_sha256 = "419e5dac5e0943fc9395ae11ff28103afdd80415050648aa6bf51c23a445db32"
+evaluation_role = "posthoc_development_MAIN_norm_reduction"
+feature_selection_allowed = false
+feature_reranking_allowed = false
+posthoc_development = true
+source_target_system_prompt_identical = true
+outcome_based_dose_tuning_allowed = false
+independent_generalization = false
+minimal_causal_set_claim = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

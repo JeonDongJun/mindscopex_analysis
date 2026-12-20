@@ -1,0 +1,54 @@
+[run]
+name = "research_20261031_trap_readability_b10_c02_2b"
+job = "trap_readability_behavior_20261031"
+
+[model]
+id = "Qwen/Qwen3.5-2B"
+revision = "15852e8c16360a2fea060d615a32b45270f8a8fc"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [false, true]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+non_thinking_max_new_tokens = 64
+thinking_max_new_tokens = 512
+max_retries = 0
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/jlens_followup_20261010/trap_readability_pilot_20261031/b010/cohort.json"
+chunk = 2
+batch_index = 10
+global_case_count = 64
+chunk_case_count = 32
+runtime_suffix = " Give one number only.\nAnswer:"
+capture_residual_layers = []
+
+[provenance]
+cohort_path = "experiments/assets/jlens_followup_20261010/trap_readability_pilot_20261031/b010/cohort.json"
+cohort_sha256 = "55fd1845fd99d2c45f63a49f88bce0559cd7451997a17c86b5dbdb385886efe0"
+model_manifest_path = "experiments/assets/targeted_qwen35_model_manifest_20261007.json"
+model_manifest_sha256 = "03b22aa4c5d1cc1c6c41d7cab9c215d911568566456a45c416189dce06e013f0"
+model_revision = "15852e8c16360a2fea060d615a32b45270f8a8fc"
+model_config_sha256 = "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4"
+job_source_path = "experiments/jobs/trap_readability_behavior_20261031.py"
+job_source_sha256 = "98a4d19f720c0397cb7278c57f5b7187f82dcb860fa125b1b0d3f0d51e43b43e"
+builder_source_path = "scripts/prepare_trap_readability_pilot_20261031.py"
+builder_source_sha256 = "442d254ce6618f5aefbc5b737849f3f2dad18cf5bf20aff97d98c57b0b660757"
+indirect_worker_sources = { "experiments/jobs/targeted_multimodel_behavior_v2.py" = "d241af1538a1ee69db075b2ad19d6fa8556a3093beaa068e2c1d57178ca3704c", "experiments/jobs/greedy_counterfactual_behavior.py" = "98c25106d45a01a86e78f0395b0fb20b204ee7b775852ee8782af057700d72eb" }
+feature_selection_allowed = false
+independent_final_test = false
+behavior_pilot_only = true
+
+[colab]
+gpu = "T4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,242 @@
+{
+  "started_at_utc": "2026-10-18T06:47:54.144901+00:00",
+  "deadline": "2026-10-18T13:00:00+00:00",
+  "session_prefix": "jfeature1018",
+  "sessions": [
+    "jfeature1018-a",
+    "jfeature1018-b",
+    "jfeature1018-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 180,
+  "checkpoint_interval_seconds": 120,
+  "queue_extension_grace_seconds": 30,
+  "session_retry_seconds": 300,
+  "collection_retry_delay_seconds": 60,
+  "remote_health_probes": true,
+  "frozen_worker_sha256": "f7bacb26c91504d78a303d588048f6297bc1a2826dcf1d8ffcd2393d19cc1fca",
+  "jobs": [
+    {
+      "id": "research_20261018_lure_frozen_confirmation_9b",
+      "config": "experiments/configs/research_20261018_lure_frozen_confirmation_9b.toml",
+      "phase": "frozen_confirmation",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "983389950747c759b16f316e2863973e6a252ed6415f4e328b36891d0930bf5a",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3600,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_features_20261018.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_lure_frozen_confirmation_27b",
+      "config": "experiments/configs/research_20261018_lure_frozen_confirmation_27b.toml",
+      "phase": "frozen_confirmation",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "983389950747c759b16f316e2863973e6a252ed6415f4e328b36891d0930bf5a",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3600,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_features_20261018.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_lure_frozen_confirmation_2b",
+      "config": "experiments/configs/research_20261018_lure_frozen_confirmation_2b.toml",
+      "phase": "frozen_confirmation",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "983389950747c759b16f316e2863973e6a252ed6415f4e328b36891d0930bf5a",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3600,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_features_20261018.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_lure_frozen_confirmation_35ba3b",
+      "config": "experiments/configs/research_20261018_lure_frozen_confirmation_35ba3b.toml",
+      "phase": "frozen_confirmation",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "983389950747c759b16f316e2863973e6a252ed6415f4e328b36891d0930bf5a",
+      "depends_on": [],
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3600,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_features_20261018.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_lure_sae_discovery_2b",
+      "config": "experiments/configs/research_20261018_lure_sae_discovery_2b.toml",
+      "phase": "sae_discovery",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "983389950747c759b16f316e2863973e6a252ed6415f4e328b36891d0930bf5a",
+      "depends_on": [
+        "research_20261018_lure_frozen_confirmation_2b"
+      ],
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3600,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_features_20261018.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_lure_sae_discovery_9b",
+      "config": "experiments/configs/research_20261018_lure_sae_discovery_9b.toml",
+      "phase": "sae_discovery",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "983389950747c759b16f316e2863973e6a252ed6415f4e328b36891d0930bf5a",
+      "depends_on": [
+        "research_20261018_lure_frozen_confirmation_9b"
+      ],
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3600,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_features_20261018.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_lure_sae_discovery_27b",
+      "config": "experiments/configs/research_20261018_lure_sae_discovery_27b.toml",
+      "phase": "sae_discovery",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "983389950747c759b16f316e2863973e6a252ed6415f4e328b36891d0930bf5a",
+      "depends_on": [
+        "research_20261018_lure_frozen_confirmation_27b"
+      ],
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3600,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_features_20261018.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    },
+    {
+      "id": "research_20261018_lure_sae_discovery_35ba3b",
+      "config": "experiments/configs/research_20261018_lure_sae_discovery_35ba3b.toml",
+      "phase": "sae_discovery",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "983389950747c759b16f316e2863973e6a252ed6415f4e328b36891d0930bf5a",
+      "depends_on": [
+        "research_20261018_lure_frozen_confirmation_35ba3b"
+      ],
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3600,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_lure_features_20261018.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ]
+    }
+  ],
+  "dataset_sha256": "983389950747c759b16f316e2863973e6a252ed6415f4e328b36891d0930bf5a",
+  "protocol": {
+    "goal": "separate_generalizable_role_features_from_literal_digit1_bias",
+    "data": "DISC54_3rules_answers11to19_CONFIRM162_4rules_answers1to9_balanced",
+    "all_four_models_same_inputs": true,
+    "historical_direction": "9B_exact_frozen_others_samehistoricalquestions_ownspace_structuralcontrast",
+    "frozen_arms": "plus_half_reverse_half_RD3_digit1head_physically_normmatched",
+    "layers": "half_threequarters_last_prespecified_not_impact_rank_same_layer_norm_controls",
+    "feature_discovery": "NEW_outcome_independent_DISC_structural_pairs_no_ON_gate",
+    "SAE": "2_sites_2_regions_at_most2_global_DISC_features_support2of3_rules",
+    "feature_controls": "ablation_amplification_normmatched_RD3",
+    "random_SAE_control": "not_measured_no_equivalent_feature_specificity_claim",
+    "fit_scope": "DISC_only_no_CONFIRM_outputs_for_candidate_selection_or_dose_tuning",
+    "ON": "not_run_not_required_not_retroactive_claim_of_system1system2_validation",
+    "comparisons": "core_and_counterfactual_and_ordinary_by_gold_digit_and_unique_world",
+    "error_strata": "designated_lure_OTHER_baseline_correct_separate",
+    "BF16_noop_or_unavailable": "not_positive_effect_not_imputed_failure",
+    "family_novelty": "locker_and_claim_known_rule_replication_owner_and_frame_new_authored_rules",
+    "no_claims": "NOT_universal_feature_NOT_JLens_steering_NOT_multidimensional_space",
+    "final_report_at": "2026-10-18T13:00:00+00:00",
+    "no_chat_push_tool_available": true
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "dataset_id": "CT-OR-Frontier-Observed-v1",
+  "version": "1.0.0",
+  "status": "sealed",
+  "parent_dataset": "CT-OR-v3",
+  "parent_world_pool": 175,
+  "language": "en",
+  "n_observed_worlds": 111,
+  "n_primary_inputs": 222,
+  "n_observed_variants": 196,
+  "n_matched_control_worlds": 100,
+  "n_source_control_only_worlds": 11,
+  "n_remaining_worlds": 64,
+  "types_present": 12,
+  "by_type": {
+    "belief_bias": 9,
+    "conditional_direction": 15,
+    "denominator_switch": 17,
+    "false_premise": 17,
+    "reported_claim": 13,
+    "state_tracking": 2,
+    "sum_difference": 13,
+    "base_rate": 5,
+    "quantifier_scope": 15,
+    "irrelevant_number": 1,
+    "sequential_percentage": 1,
+    "work_rate": 3
+  },
+  "inclusion": "At least one approved frontier model/provider has a valid OFF correct control and designated lure on this exact trap wording. Source-control-only discovery evidence is explicitly flagged.",
+  "unit": "One parent world is one sample. Primary C/T pair perworld; additional variants and all observations are nested children.",
+  "not_a_structural_causality_proof": true,
+  "not_a_population_failure_rate_estimate": true,
+  "no_independent_human_review_claim": true,
+  "historically_exposed_parent_worlds": true,
+  "initial_observed_worlds": 76,
+  "new_observed_worlds": 35,
+  "attempts_current_run": 1814,
+  "returned_model_responses": 1814,
+  "reported_reasoning0_responses": 1814,
+  "by_model_observed_worlds": {
+    "openai/gpt-6.1-terra": 2,
+    "openai/gpt-6-luna": 18,
+    "deepseek/deepseek-v4-pro-0813": 94
+  },
+  "rounds": [
+    {
+      "new_pairs": 52,
+      "new_worlds": 24,
+      "new_matched_control_worlds": 21,
+      "cumulative_observed_worlds": 100,
+      "remaining_worlds": 75
+    },
+    {
+      "new_pairs": 15,
+      "new_worlds": 8,
+      "new_matched_control_worlds": 5,
+      "cumulative_observed_worlds": 108,
+      "remaining_worlds": 67
+    },
+    {
+      "new_pairs": 5,
+      "new_worlds": 3,
+      "new_matched_control_worlds": 2,
+      "cumulative_observed_worlds": 111,
+      "remaining_worlds": 64
+    }
+  ],
+  "stages": [
+    {
+      "stage": "baseline",
+      "requests": 525,
+      "expected": 525,
+      "statuses": {
+        "ok": 525
+      }
+    },
+    {
+      "stage": "round1",
+      "requests": 524,
+      "expected": 524,
+      "statuses": {
+        "ok": 524
+      }
+    },
+    {
+      "stage": "round1_controls",
+      "requests": 26,
+      "expected": 26,
+      "statuses": {
+        "ok": 26
+      }
+    },
+    {
+      "stage": "round2",
+      "requests": 388,
+      "expected": 388,
+      "statuses": {
+        "ok": 388
+      }
+    },
+    {
+      "stage": "round2_controls",
+      "requests": 8,
+      "expected": 8,
+      "statuses": {
+        "ok": 8
+      }
+    },
+    {
+      "stage": "round3",
+      "requests": 340,
+      "expected": 340,
+      "statuses": {
+        "ok": 340
+      }
+    },
+    {
+      "stage": "round3_controls",
+      "requests": 3,
+      "expected": 3,
+      "statuses": {
+        "ok": 3
+      }
+    }
+  ],
+  "unobserved_status_counts": {
+    "no_observation_in_tested_rewrites": 62,
+    "no_qualified_baseline_model": 2
+  },
+  "known_usage_cost_USD": 0.26403238,
+  "observation_count_is_not_repeated_stability": true
+}

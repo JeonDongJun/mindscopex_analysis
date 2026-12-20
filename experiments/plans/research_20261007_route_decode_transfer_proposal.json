@@ -1,0 +1,200 @@
+{
+  "GPU_calls": 0,
+  "applied": false,
+  "new_jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_route_temporal_transfer_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_route_decode_transfer_0a398a54c687_math.toml",
+      "decoding": "greedy",
+      "depends_on": [],
+      "evaluation_role": "posthoc_DISC_fixed_L55_K24_decode_only_HELD_and_normal_diagnostic",
+      "expected_condition_slots": 36,
+      "expected_unique_inputs": 6,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_route_decode_transfer_0a398a54c687_math",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "posthoc_bank_authority_sha256": "a068c82c831c0c22771130dc46b1f93617349dacde6f93290f15a41f04d8c378",
+      "recipient_scope": "normal_math",
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "A new explicit posthoc diagnostic permission, only after the actual FULL decode-only DISC trap rescue and DISC clean preservation. The original source's transfer flag remains False and is not treated as permission. Fixed own L55 K24/alpha1.25, OFF64 greedy42; no feature, strength, layer or recipient-outcome selection. All24 whole-family internal development HELD recipients plus six known arithmetic controls, separate strata; neither is a new independent final benchmark. Every decode step uses current recipient signed TopK50 positive coefficients only. RD3 match each RD trajectory's hypothetical current K24 norm, not the main path. Baseline/identity/raw tokens/h0/head/whole named weights must match. Inactive, wrong, invalid, EOS and truncated outputs remain in the denominator. No transfer success from merely preserving already-correct inactive inputs.",
+      "timeout_seconds": 3600
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_route_temporal_transfer_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_route_decode_transfer_0a398a54c687_h01.toml",
+      "decoding": "greedy",
+      "depends_on": [],
+      "evaluation_role": "posthoc_DISC_fixed_L55_K24_decode_only_HELD_and_normal_diagnostic",
+      "expected_condition_slots": 48,
+      "expected_unique_inputs": 8,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_route_decode_transfer_0a398a54c687_h01",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "posthoc_bank_authority_sha256": "a068c82c831c0c22771130dc46b1f93617349dacde6f93290f15a41f04d8c378",
+      "recipient_scope": "whole_family_HELD_development",
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "A new explicit posthoc diagnostic permission, only after the actual FULL decode-only DISC trap rescue and DISC clean preservation. The original source's transfer flag remains False and is not treated as permission. Fixed own L55 K24/alpha1.25, OFF64 greedy42; no feature, strength, layer or recipient-outcome selection. All24 whole-family internal development HELD recipients plus six known arithmetic controls, separate strata; neither is a new independent final benchmark. Every decode step uses current recipient signed TopK50 positive coefficients only. RD3 match each RD trajectory's hypothetical current K24 norm, not the main path. Baseline/identity/raw tokens/h0/head/whole named weights must match. Inactive, wrong, invalid, EOS and truncated outputs remain in the denominator. No transfer success from merely preserving already-correct inactive inputs.",
+      "timeout_seconds": 3600
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_route_temporal_transfer_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_route_decode_transfer_0a398a54c687_h02.toml",
+      "decoding": "greedy",
+      "depends_on": [],
+      "evaluation_role": "posthoc_DISC_fixed_L55_K24_decode_only_HELD_and_normal_diagnostic",
+      "expected_condition_slots": 48,
+      "expected_unique_inputs": 8,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_route_decode_transfer_0a398a54c687_h02",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "posthoc_bank_authority_sha256": "a068c82c831c0c22771130dc46b1f93617349dacde6f93290f15a41f04d8c378",
+      "recipient_scope": "whole_family_HELD_development",
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "A new explicit posthoc diagnostic permission, only after the actual FULL decode-only DISC trap rescue and DISC clean preservation. The original source's transfer flag remains False and is not treated as permission. Fixed own L55 K24/alpha1.25, OFF64 greedy42; no feature, strength, layer or recipient-outcome selection. All24 whole-family internal development HELD recipients plus six known arithmetic controls, separate strata; neither is a new independent final benchmark. Every decode step uses current recipient signed TopK50 positive coefficients only. RD3 match each RD trajectory's hypothetical current K24 norm, not the main path. Baseline/identity/raw tokens/h0/head/whole named weights must match. Inactive, wrong, invalid, EOS and truncated outputs remain in the denominator. No transfer success from merely preserving already-correct inactive inputs.",
+      "timeout_seconds": 3600
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_route_temporal_transfer_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_route_decode_transfer_0a398a54c687_h03.toml",
+      "decoding": "greedy",
+      "depends_on": [],
+      "evaluation_role": "posthoc_DISC_fixed_L55_K24_decode_only_HELD_and_normal_diagnostic",
+      "expected_condition_slots": 48,
+      "expected_unique_inputs": 8,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_route_decode_transfer_0a398a54c687_h03",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "posthoc_bank_authority_sha256": "a068c82c831c0c22771130dc46b1f93617349dacde6f93290f15a41f04d8c378",
+      "recipient_scope": "whole_family_HELD_development",
+      "source_full_preconditions_validated_at_prepare": true,
+      "study_question": "A new explicit posthoc diagnostic permission, only after the actual FULL decode-only DISC trap rescue and DISC clean preservation. The original source's transfer flag remains False and is not treated as permission. Fixed own L55 K24/alpha1.25, OFF64 greedy42; no feature, strength, layer or recipient-outcome selection. All24 whole-family internal development HELD recipients plus six known arithmetic controls, separate strata; neither is a new independent final benchmark. Every decode step uses current recipient signed TopK50 positive coefficients only. RD3 match each RD trajectory's hypothetical current K24 norm, not the main path. Baseline/identity/raw tokens/h0/head/whole named weights must match. Inactive, wrong, invalid, EOS and truncated outputs remain in the denominator. No transfer success from merely preserving already-correct inactive inputs.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "planned_conditions": 180,
+  "proposals": 4,
+  "proposed_files": {
+    "experiments/assets/research_20261007_route_decode_transfer_0a398a54c687_h01.json": {
+      "bytes": 1903351,
+      "sha256": "531d1824211928323499d9d0171b79b556f80a01087a7da787060da692a43eda"
+    },
+    "experiments/assets/research_20261007_route_decode_transfer_0a398a54c687_h01.pt": {
+      "bytes": 1382397,
+      "sha256": "3517aeb414243c6a5502afd38fff0731b7954908d1d5aa0b78fd5681dc08449d"
+    },
+    "experiments/assets/research_20261007_route_decode_transfer_0a398a54c687_h02.json": {
+      "bytes": 1914344,
+      "sha256": "3c4d52a798fa359e24bda50e282a5c85a9071aa35139db9dd2b672b8f457df5e"
+    },
+    "experiments/assets/research_20261007_route_decode_transfer_0a398a54c687_h02.pt": {
+      "bytes": 1382333,
+      "sha256": "dcbd88ba2a6e756ff06527c9a1cd93b69fdb2832ccee46f1f1f9815c9f148e02"
+    },
+    "experiments/assets/research_20261007_route_decode_transfer_0a398a54c687_h03.json": {
+      "bytes": 1906198,
+      "sha256": "bcbaf504c714f5082fca507d7fd9a897ce4413f807ac7ea4cc5e2dc1de3c545f"
+    },
+    "experiments/assets/research_20261007_route_decode_transfer_0a398a54c687_h03.pt": {
+      "bytes": 1382333,
+      "sha256": "bab784119c20961c6e4eee3c703de9fe3b935dbad7ffe36df77499aaa8780316"
+    },
+    "experiments/assets/research_20261007_route_decode_transfer_0a398a54c687_math.json": {
+      "bytes": 1566607,
+      "sha256": "9880408fafac9efe0de35df1b7e0e0a132590f80a452e14f9c11aa0a32f9f35f"
+    },
+    "experiments/assets/research_20261007_route_decode_transfer_0a398a54c687_math.pt": {
+      "bytes": 1340233,
+      "sha256": "892e0ca304ab30856cf43e4a63b2a4291d869874dcd7d6ca1a701656b85f1ef3"
+    },
+    "experiments/configs/research_20261007_route_decode_transfer_0a398a54c687_h01.toml": {
+      "bytes": 2993,
+      "sha256": "d814a6f0aef3c9f4dcade7be723d21e219df2b482917391ea6c352283e020884"
+    },
+    "experiments/configs/research_20261007_route_decode_transfer_0a398a54c687_h02.toml": {
+      "bytes": 2993,
+      "sha256": "87a49f68ebbec49650876758b7580be7b520eb0c56e964f9c4b7167062292a30"
+    },
+    "experiments/configs/research_20261007_route_decode_transfer_0a398a54c687_h03.toml": {
+      "bytes": 2993,
+      "sha256": "1c30e22931cd099aa297876a8ecf8145b7bab0ade29b613e25c3836fce0c9888"
+    },
+    "experiments/configs/research_20261007_route_decode_transfer_0a398a54c687_math.toml": {
+      "bytes": 2998,
+      "sha256": "39dd6773392017bb415a4e68c44760004b993ba2d8a58c8afb850fabb380f8cb"
+    }
+  },
+  "source_original_transfer_flag": false,
+  "status": "sealed_posthoc_fixed_decode_transfer_proposal"
+}

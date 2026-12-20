@@ -1,0 +1,72 @@
+{
+  "dataset_id": "cognitive_traps_20261101_v1",
+  "schema_version": 1,
+  "screening_status": "unvalidated_candidate",
+  "language": "ko",
+  "n_cases": 96,
+  "n_scenario_worlds": 24,
+  "n_template_rule_groups": 8,
+  "condition_counts": {
+    "trap": 24,
+    "clean": 24,
+    "counterfactual": 24,
+    "counterfactual_clean": 24
+  },
+  "correct_answer_counts": {
+    "A": 24,
+    "B": 24,
+    "C": 24,
+    "D": 24
+  },
+  "split_counts": {
+    "development": 96
+  },
+  "participant_forms": 4,
+  "rows_per_form": 8,
+  "limitations": [
+    "All rows are unvalidated development candidates, not empirical trap successes.",
+    "Three scenarios per family are template instances, not independent mechanisms.",
+    "The eight family names are hypotheses; belief-bias shares implication logic with conditional-direction.",
+    "Clean changes prose into an ordered list, not necessarily the hypothesized mechanism.",
+    "Forms are short pilot assignments, not a complete factorial human study.",
+    "Give each participant only one form; private_key.csv and examples.csv are researcher-only."
+  ],
+  "files": {
+    "context.json": {
+      "sha256": "73d303cb079ff5d2bc9f5e8d4b241e7a6e17867118f80641421f374f037850ed",
+      "bytes": 54780
+    },
+    "examples.csv": {
+      "sha256": "a37f5b6fca42f542340d219d43a1a6197fa47513669828f79c5546d58ab1494b",
+      "bytes": 62039
+    },
+    "language.json": {
+      "sha256": "187326895d9b3b6b8be82cc10a2989a48c2c11a2642e04e2f75baecf92daaf08",
+      "bytes": 88599
+    },
+    "numeric.json": {
+      "sha256": "565441e8f1b1a3d0f42980df0d3a7b8044bc3082a6c708a95913aed1ee14bde7",
+      "bytes": 70640
+    },
+    "participants/form_1.csv": {
+      "sha256": "4a5a9bd55bc26a0ff3cc2053166084adc0dc01bb5a96c85f6650afa43f8e7047",
+      "bytes": 2848
+    },
+    "participants/form_2.csv": {
+      "sha256": "363b10a9724d611654da220e6eeab4b5a305c44ba59e8de0c6e510107eb5c22b",
+      "bytes": 2852
+    },
+    "participants/form_3.csv": {
+      "sha256": "14dd669bc66153e756bf0c63284577c63c6e2e76a4eacbbf23dc383af03f3c9f",
+      "bytes": 2875
+    },
+    "participants/form_4.csv": {
+      "sha256": "92080e24dee0a80785a5df9aa99cce3f363ca039f6cf4d6c33b3c853cbb1b365",
+      "bytes": 2827
+    },
+    "private_key.csv": {
+      "sha256": "31484de7710accc0e74e9463025d3af56464de2dd3208bae9d9dcce2d2c413f7",
+      "bytes": 3960
+    }
+  }
+}

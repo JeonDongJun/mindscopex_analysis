@@ -1,0 +1,33 @@
+[run]
+name = "overnight_group_refinement_L55_20261004"
+job = "sae_group_refinement"
+
+[dataset]
+id = "trap_clean_rescue_dev_v1"
+pair_ids = ["clean_twin_confirmation_dead_cat_appos_rescue_v1"]
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+frozen_members_path = "experiments/assets/sae_l55_cat43_frozen_20261004.json"
+confirmation_features = 8
+random_seeds = [9601, 9602, 9603]
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+discovery_seeds = [128, 129, 130, 131, 132, 133, 134, 135]
+confirmation_seeds = [136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151]
+max_new_tokens = 64
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

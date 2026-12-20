@@ -1,0 +1,32 @@
+# New greedy experiment. Earlier sampled runs are preserved.
+[run]
+name = "research_20261006_greedy_hagendorff_9b_c06_8192_retry"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+case_selection_path = "experiments/assets/overnight_generated/research_20261006_greedy_hagendorff_9b_c06_4096_truncated_cases.json"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [true]
+output_mode = "free"
+max_new_tokens = 8192
+max_retries = 0
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

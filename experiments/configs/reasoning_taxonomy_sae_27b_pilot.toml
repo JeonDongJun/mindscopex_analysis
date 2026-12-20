@@ -1,0 +1,24 @@
+[run]
+name = "reasoning_taxonomy_sae_27b_pilot"
+job = "taxonomy_sae_probe"
+
+[model]
+profile = "27b"
+dtype = "auto"
+sae_device = "cpu"
+
+[probe]
+layers = [15, 31]
+seed = 42
+main_per_stratum = 10
+exploratory_per_stratum = 4
+sae_batch_size = 8
+top_n = 5
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

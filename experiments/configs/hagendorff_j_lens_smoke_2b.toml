@@ -1,0 +1,39 @@
+# Cheap pipeline validation.  This is not the final 27B mechanistic result.
+[run]
+name = "hagendorff_j_lens_smoke_2b"
+job = "jacobian_lens_crt"
+
+[model]
+ids = ["Qwen/Qwen3.5-2B"]
+dtype = "auto"
+device_map = "auto"
+
+[dataset]
+id = "hagendorff_crt"
+families = ["crt_difference", "crt_rate", "crt_growth"]
+fit_per_family = 1
+eval_per_family = 1
+split_seed = 42
+
+[prompt]
+enable_thinking = false
+
+[lens]
+source_layers = [5, 11, 17, 21]
+target_layer = 22
+positions = [-12, -6, -1, 0]
+fit_max_seq_len = 128
+fit_prompt_format = "plain_control"
+skip_first = 16
+dim_batch = 8
+checkpoint_every = 1
+top_k = 8
+keep_fit_checkpoint = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

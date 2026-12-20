@@ -1,0 +1,29 @@
+# Behavior gate for the cross-task J-Lens readout: actual free answers, not
+# constrained answer-choice margins. Contains both wording arms of 23 pairs.
+[run]
+name = "taxonomy_canonical_freegen_off_2b_seed42"
+job = "crt_text_responses"
+
+[dataset]
+preset = "canonical_traps_v1"
+
+[model]
+ids = ["Qwen/Qwen3.5-2B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false]
+output_mode = "free"
+max_new_tokens = 64
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

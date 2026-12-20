@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "model_id": "Qwen/Qwen3.5-27B",
+  "layer": 55,
+  "sae_repo_id": "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50",
+  "evaluation_role": "development",
+  "selection_note": "Prespecified frozen development candidates; no new-run outcomes used to choose IDs. Current positive recipient coefficients only, never fixed source amplitudes.",
+  "source": {
+    "original": "20261004-222917_sae_contrast_partition_L55_27b_20261004",
+    "magnitude_rank_run": "20261005-073813_overnight_group_refinement_L55_20261004",
+    "magnitude_rank_arm": "magnitude_top_24",
+    "ranking": "norm of archived fixed-source single delta vectors; retained as development heuristic, not recipient-based causal ranking"
+  },
+  "selections": {
+    "cat43": {
+      "source_type": "cat43",
+      "parent_type": "premise",
+      "refinement_kind": "group",
+      "ignored_fixed_source_coefficients": true,
+      "members": [
+        {
+          "feature_id": 638,
+          "activation_delta": -14.627920150756836
+        },
+        {
+          "feature_id": 3995,
+          "activation_delta": -9.066373825073242
+        },
+        {
+          "feature_id": 4565,
+          "activation_delta": -5.234559535980225
+        },
+        {
+          "feature_id": 7498,
+          "activation_delta": -3.850994110107422
+        },
+        {
+          "feature_id": 8555,
+          "activation_delta": -0.8443593978881836
+        },
+        {
+          "feature_id": 9195,
+          "activation_delta": -5.766526699066162
+        },
+        {
+          "feature_id": 10174,
+          "activation_delta": -6.261023044586182
+        },
+        {
+          "feature_id": 14554,
+          "activation_delta": -7.968469619750977
+        },
+        {
+          "feature_id": 18738,
+          "activation_delta": -6.475917339324951
+        },
+        {
+          "feature_id": 19492,
+          "activation_delta": -8.019719123840332
+        },
+        {
+          "feature_id": 20471,
+          "activation_delta": -5.102967262268066
+        },
+        {
+          "feature_id": 22431,
+          "activation_delta": -7.74240779876709
+        },
+        {
+          "feature_id": 24433,
+          "activation_delta": -9.631587028503418
+        },
+        {
+          "feature_id": 24971,
+          "activation_delta": -14.560787200927734
+        },
+        {
+          "feature_id": 25264,
+          "activation_delta": -10.665525436401367
+        },
+        {
+          "feature_id": 25903,
+          "activation_delta": -5.3453264236450195
+        },
+        {
+          "feature_id": 27275,
+          "activation_delta": -6.3013811111450195
+        },
+        {
+          "feature_id": 31746,
+          "activation_delta": -8.445846557617188
+        },
+        {
+          "feature_id": 31867,
+          "activation_delta": -8.28083610534668
+        },
+        {
+          "feature_id": 32872,
+          "activation_delta": -13.840132713317871
+        },
+        {
+          "feature_id": 33137,
+          "activation_delta": -7.034458160400391
+        },
+        {
+          "feature_id": 33852,
+          "activation_delta": -6.5972747802734375
+        },
+        {
+          "feature_id": 35159,
+          "activation_delta": -8.390292167663574
+        },
+        {
+          "feature_id": 39886,
+          "activation_delta": -0.03039264678955078
+        },
+        {
+          "feature_id": 45656,
+          "activation_delta": -5.737316131591797
+        },
+        {
+          "feature_id": 47232,
+          "activation_delta": -5.540444850921631
+        },
+        {
+          "feature_id": 50799,
+          "activation_delta": -5.570497512817383
+        },
+        {
+          "feature_id": 52589,
+          "activation_delta": -6.251875877380371
+        },
+        {
+          "feature_id": 53200,
+          "activation_delta": -6.19301176071167
+        },
+        {
+          "feature_id": 56136,
+          "activation_delta": -8.795134544372559
+        },
+        {
+          "feature_id": 57289,
+          "activation_delta": -5.849788665771484
+        },
+        {
+          "feature_id": 60160,
+          "activation_delta": -5.714278697967529
+        },
+        {
+          "feature_id": 63168,
+          "activation_delta": -6.448671817779541
+        },
+        {
+          "feature_id": 66092,
+          "activation_delta": -5.000212669372559
+        },
+        {
+          "feature_id": 67640,
+          "activation_delta": -12.242837905883789
+        },
+        {
+          "feature_id": 69437,
+          "activation_delta": -2.420043468475342
+        },
+        {
+          "feature_id": 69723,
+          "activation_delta": -6.052211761474609
+        },
+        {
+          "feature_id": 74064,
+          "activation_delta": -19.416513442993164
+        },
+        {
+          "feature_id": 74589,
+          "activation_delta": -4.905316352844238
+        },
+        {
+          "feature_id": 77932,
+          "activation_delta": -5.585723876953125
+        },
+        {
+          "feature_id": 80014,
+          "activation_delta": -19.271135330200195
+        },
+        {
+          "feature_id": 81633,
+          "activation_delta": -5.521370887756348
+        },
+        {
+          "feature_id": 81859,
+          "activation_delta": -4.8665900230407715
+        }
+      ]
+    },
+    "cat24": {
+      "source_type": "cat24",
+      "parent_type": "premise",
+      "refinement_kind": "group",
+      "ignored_fixed_source_coefficients": true,
+      "members": [
+        {
+          "feature_id": 74064,
+          "activation_delta": -19.416513442993164
+        },
+        {
+          "feature_id": 80014,
+          "activation_delta": -19.271135330200195
+        },
+        {
+          "feature_id": 638,
+          "activation_delta": -14.627920150756836
+        },
+        {
+          "feature_id": 24971,
+          "activation_delta": -14.560787200927734
+        },
+        {
+          "feature_id": 32872,
+          "activation_delta": -13.840132713317871
+        },
+        {
+          "feature_id": 67640,
+          "activation_delta": -12.242837905883789
+        },
+        {
+          "feature_id": 25264,
+          "activation_delta": -10.665525436401367
+        },
+        {
+          "feature_id": 24433,
+          "activation_delta": -9.631587028503418
+        },
+        {
+          "feature_id": 3995,
+          "activation_delta": -9.066373825073242
+        },
+        {
+          "feature_id": 56136,
+          "activation_delta": -8.795134544372559
+        },
+        {
+          "feature_id": 31746,
+          "activation_delta": -8.445846557617188
+        },
+        {
+          "feature_id": 35159,
+          "activation_delta": -8.390292167663574
+        },
+        {
+          "feature_id": 31867,
+          "activation_delta": -8.28083610534668
+        },
+        {
+          "feature_id": 19492,
+          "activation_delta": -8.019719123840332
+        },
+        {
+          "feature_id": 14554,
+          "activation_delta": -7.968469619750977
+        },
+        {
+          "feature_id": 22431,
+          "activation_delta": -7.74240779876709
+        },
+        {
+          "feature_id": 33137,
+          "activation_delta": -7.034458160400391
+        },
+        {
+          "feature_id": 33852,
+          "activation_delta": -6.5972747802734375
+        },
+        {
+          "feature_id": 18738,
+          "activation_delta": -6.475917339324951
+        },
+        {
+          "feature_id": 63168,
+          "activation_delta": -6.448671817779541
+        },
+        {
+          "feature_id": 27275,
+          "activation_delta": -6.3013811111450195
+        },
+        {
+          "feature_id": 10174,
+          "activation_delta": -6.261023044586182
+        },
+        {
+          "feature_id": 52589,
+          "activation_delta": -6.251875877380371
+        },
+        {
+          "feature_id": 53200,
+          "activation_delta": -6.19301176071167
+        }
+      ]
+    },
+    "cat8": {
+      "source_type": "cat8",
+      "parent_type": "premise",
+      "refinement_kind": "group",
+      "ignored_fixed_source_coefficients": true,
+      "members": [
+        {
+          "feature_id": 74064,
+          "activation_delta": -19.416513442993164
+        },
+        {
+          "feature_id": 80014,
+          "activation_delta": -19.271135330200195
+        },
+        {
+          "feature_id": 638,
+          "activation_delta": -14.627920150756836
+        },
+        {
+          "feature_id": 24971,
+          "activation_delta": -14.560787200927734
+        },
+        {
+          "feature_id": 32872,
+          "activation_delta": -13.840132713317871
+        },
+        {
+          "feature_id": 67640,
+          "activation_delta": -12.242837905883789
+        },
+        {
+          "feature_id": 25264,
+          "activation_delta": -10.665525436401367
+        },
+        {
+          "feature_id": 24433,
+          "activation_delta": -9.631587028503418
+        }
+      ]
+    },
+    "premise3": {
+      "source_type": "premise3",
+      "parent_type": "premise",
+      "refinement_kind": "group",
+      "ignored_fixed_source_coefficients": true,
+      "members": [
+        {
+          "feature_id": 7498,
+          "activation_delta": -3.850994110107422
+        },
+        {
+          "feature_id": 8555,
+          "activation_delta": -0.8443593978881836
+        },
+        {
+          "feature_id": 10174,
+          "activation_delta": -6.261023044586182
+        }
+      ]
+    }
+  }
+}

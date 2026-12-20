@@ -1,0 +1,52 @@
+{
+  "status": "proposed_before_new_model_responses",
+  "model_calls": 0,
+  "primary_unit": "base_situation",
+  "n_units_per_family": 30,
+  "split_unit": "material_group_with_bilingual_condition_quartet_kept_together",
+  "planned_units_per_family": {
+    "feature_discovery": 18,
+    "feature_validation": 6,
+    "reserved_test": 6
+  },
+  "discovery": "Choose candidate features, layers, token regions and thresholds only here.",
+  "validation": "Freeze a small candidate list and thresholds before looking at reserved test.",
+  "test": "Report all reserved situations and clean eligibility, including failures.",
+  "comparisons": [
+    "within_family_trap_vs_clean",
+    "within_family_trap_vs_counterfactual",
+    "prose_vs_list_format_negative_control",
+    "answer_identity_negative_control",
+    "error_vs_correct_within_prose",
+    "other_family_specificity_comparison"
+  ],
+  "token_regions": [
+    "atomic_facts",
+    "target_query",
+    "pre_final_answer"
+  ],
+  "statistics": "Aggregate within situation; bootstrap or permute situations, not tokens.",
+  "many_features": "All-layer/SAE feature search is discovery; reserve validation for selection.",
+  "confounds": [
+    "list markers",
+    "shared question templates",
+    "answer identity",
+    "sentence length",
+    "token count",
+    "reasoning length",
+    "logical families often have undetermined as original gold"
+  ],
+  "limitations": [
+    "30 situations is an exploratory budget, not a power calculation.",
+    "Conditions and translations do not increase independent situation count.",
+    "Six new material groups vary content within one canonical rule per family.",
+    "No feature activation or causal effect has been measured in this build.",
+    "Reserved test is a planned public partition, not a sealed benchmark.",
+    "Do not tune held-out situations to produce desired errors."
+  ],
+  "causal_followup": "After replication, compare feature interventions with matched random controls.",
+  "sources": [
+    "https://www.transformer-circuits.pub/2024/scaling-monosemanticity/index.html",
+    "https://arxiv.org/abs/2405.08366v3"
+  ]
+}

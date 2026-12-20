@@ -1,0 +1,13 @@
+{
+  "dataset_id": "CT-OR-v3",
+  "version": "3.0.0",
+  "dataset_path": "experiments/assets/cognitive_traps_open_response_v3_20261105/en/all.json",
+  "primary_view_path": "experiments/assets/cognitive_traps_open_response_v3_20261105/en/core.json",
+  "dataset_sha256": "110e729c9122e25483b91d1eb8962ac43da08bb7fe0241f5c752533f6e7a2039",
+  "primary_view_sha256": "ff25b5b6b4627e72ac8b121c5edaa3ef883dd57b25aa4b2b0eb11139e60074f6",
+  "manifest_sha256": "b261f549b12aca0a0b28f6047a843e0adb945ba84e5d210a40a6a6bef1c18c0c",
+  "language": "en",
+  "n_worlds": 175,
+  "n_primary_inputs": 700,
+  "n_all_inputs": 962
+}

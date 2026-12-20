@@ -1,0 +1,188 @@
+{
+  "GPU_calls": 0,
+  "case_count": 12,
+  "feature_selection_allowed": false,
+  "new_jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "f8490e74a5d72b93467220c5a464b9c9b621421e9c01540cdb7e85166e8e7838",
+      "builder_source_sha256": "6926cfc64092eec3be3422a9441e70e40d83490f7422c3d76dbace279786e4f9",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_warrantyfactorial12_2b_c01.toml",
+      "dataset_sha256": "f8490e74a5d72b93467220c5a464b9c9b621421e9c01540cdb7e85166e8e7838",
+      "decoding": "greedy",
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "expected_generations": 24,
+      "expected_same_answer_pairs": 4,
+      "expected_target_changed_CF": 4,
+      "expected_unique_cases": 12,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_warrantyfactorial12_2b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "source_family_count": 1,
+      "source_reference_asset_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051",
+      "study_question": "One previously observed warranty-exclusion semantic lineage, posthoc development. Four same-fact, same-target, same-answer reordered pairs plus four changed-target safety questions. Reordered clean means a wording condition, not verified correct behavior. All twelve model behaviors are unvalidated. This is not twelve independent mechanisms, a new external benchmark or new feature-fitting data. Existing L63 K8 features/alpha1.25 may only be evaluated later as a separately frozen bank; this asset grants no causal authority. Preserve wrong, invalid and truncated outputs. Existing source questions, labels, banks and evaluation policies are unchanged.",
+      "timeout_seconds": 10800
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "f8490e74a5d72b93467220c5a464b9c9b621421e9c01540cdb7e85166e8e7838",
+      "builder_source_sha256": "6926cfc64092eec3be3422a9441e70e40d83490f7422c3d76dbace279786e4f9",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_warrantyfactorial12_9b_c01.toml",
+      "dataset_sha256": "f8490e74a5d72b93467220c5a464b9c9b621421e9c01540cdb7e85166e8e7838",
+      "decoding": "greedy",
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "expected_generations": 24,
+      "expected_same_answer_pairs": 4,
+      "expected_target_changed_CF": 4,
+      "expected_unique_cases": 12,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_warrantyfactorial12_9b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "source_family_count": 1,
+      "source_reference_asset_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051",
+      "study_question": "One previously observed warranty-exclusion semantic lineage, posthoc development. Four same-fact, same-target, same-answer reordered pairs plus four changed-target safety questions. Reordered clean means a wording condition, not verified correct behavior. All twelve model behaviors are unvalidated. This is not twelve independent mechanisms, a new external benchmark or new feature-fitting data. Existing L63 K8 features/alpha1.25 may only be evaluated later as a separately frozen bank; this asset grants no causal authority. Preserve wrong, invalid and truncated outputs. Existing source questions, labels, banks and evaluation policies are unchanged.",
+      "timeout_seconds": 10800
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "f8490e74a5d72b93467220c5a464b9c9b621421e9c01540cdb7e85166e8e7838",
+      "builder_source_sha256": "6926cfc64092eec3be3422a9441e70e40d83490f7422c3d76dbace279786e4f9",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_warrantyfactorial12_27b_c01.toml",
+      "dataset_sha256": "f8490e74a5d72b93467220c5a464b9c9b621421e9c01540cdb7e85166e8e7838",
+      "decoding": "greedy",
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "expected_generations": 24,
+      "expected_same_answer_pairs": 4,
+      "expected_target_changed_CF": 4,
+      "expected_unique_cases": 12,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_warrantyfactorial12_27b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "source_family_count": 1,
+      "source_reference_asset_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051",
+      "study_question": "One previously observed warranty-exclusion semantic lineage, posthoc development. Four same-fact, same-target, same-answer reordered pairs plus four changed-target safety questions. Reordered clean means a wording condition, not verified correct behavior. All twelve model behaviors are unvalidated. This is not twelve independent mechanisms, a new external benchmark or new feature-fitting data. Existing L63 K8 features/alpha1.25 may only be evaluated later as a separately frozen bank; this asset grants no causal authority. Preserve wrong, invalid and truncated outputs. Existing source questions, labels, banks and evaluation policies are unchanged.",
+      "timeout_seconds": 10800
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "f8490e74a5d72b93467220c5a464b9c9b621421e9c01540cdb7e85166e8e7838",
+      "builder_source_sha256": "6926cfc64092eec3be3422a9441e70e40d83490f7422c3d76dbace279786e4f9",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_warrantyfactorial12_35ba3b_c01.toml",
+      "dataset_sha256": "f8490e74a5d72b93467220c5a464b9c9b621421e9c01540cdb7e85166e8e7838",
+      "decoding": "greedy",
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "expected_generations": 24,
+      "expected_same_answer_pairs": 4,
+      "expected_target_changed_CF": 4,
+      "expected_unique_cases": 12,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_warrantyfactorial12_35ba3b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "source_family_count": 1,
+      "source_reference_asset_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051",
+      "study_question": "One previously observed warranty-exclusion semantic lineage, posthoc development. Four same-fact, same-target, same-answer reordered pairs plus four changed-target safety questions. Reordered clean means a wording condition, not verified correct behavior. All twelve model behaviors are unvalidated. This is not twelve independent mechanisms, a new external benchmark or new feature-fitting data. Existing L63 K8 features/alpha1.25 may only be evaluated later as a separately frozen bank; this asset grants no causal authority. Preserve wrong, invalid and truncated outputs. Existing source questions, labels, banks and evaluation policies are unchanged.",
+      "timeout_seconds": 10800
+    }
+  ],
+  "planned_actual_generations": 96,
+  "queue_writes": 0,
+  "semantic_lineages": 1,
+  "source_scope": "posthoc_known_warranty_family_factorial_not_independent_test",
+  "version": 1
+}

@@ -1,0 +1,6 @@
+[suite]
+name = "qwen_27b_race_replication_20261003"
+configs = [
+  "../configs/frontier_race_trap_27b_replication.toml",
+  "../configs/frontier_race_clean_27b_replication.toml",
+]

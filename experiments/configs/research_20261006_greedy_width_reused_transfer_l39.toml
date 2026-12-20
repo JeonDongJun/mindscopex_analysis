@@ -1,0 +1,85 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_width_reused_transfer_l39"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 39
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+operation = "suppress"
+feature_bank_path = "experiments/assets/greedy_20261006_width_reused_l39_bank.json"
+fractions = [0.5, 1.0]
+encode_batch_size = 32
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+additional_cases_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+include_numeric_controls = true
+include_transfer_probes = false
+evaluate_discovery = false
+discovery_requires_behavior = false
+token_site = "last"
+evaluation_role = "exploratory_reused_synthetic_transfer_from_development"
+
+[provenance]
+source_job_id = "research_20261006_greedy_candidate_width_l39"
+source_job_fingerprint = "ea6409680fad6fd4674a6d432b2990563ea1d16b3874cbf38f54e41bc995aa02"
+source_run_directory = "results/runs/20261006-113918_research_20261006_greedy_candidate_width_l39"
+source_archive_sha256 = "a2377162c800198b33b616466eb3bda7469d32146de00cab002110fea9ac5925"
+source_submitted_archive_sha256 = "280df7807049f74a5f26b61e5df676b750f2748487ecc2b61506d9f0f9a002ad"
+source_config_sha256 = "4d9434615221ebd039ded74a6d4d244d20bea5d100d9ef92e96f9f85989624ea"
+source_bank_path = "experiments/assets/greedy_20261006_width_l39_bank.json"
+source_bank_sha256 = "7bff9a62ef053dda71de08b1d2dbaa21c0d58d349ea0eb835208fc4d4d5b9209"
+source_selected_features_sha256 = "09509f232549cf8f0666adee0c167a758b1a4ffde9713a764b8b07575d6b7b7d"
+source_rank_path = "experiments/assets/greedy_20261006_width_l39_full_rank.json"
+source_rank_sha256 = "2e5a191ef9fcc0724498c5d192e25b6fbd47507f8d551c68ccce1e96a25fb918"
+original_positive_rank_replayed = true
+all_source_selections_retained = true
+source_system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+source_target_system_prompt_identical = true
+source_discovery_job_id = "research_20261006_greedy_new_types_l39_discovery"
+cohort_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+cohort_sha256 = "a63ac11531b493b06091b7ddde678990d96a639499405f0e8cd5839c6378a62c"
+additional_cases_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+additional_cases_sha256 = "a63ac11531b493b06091b7ddde678990d96a639499405f0e8cd5839c6378a62c"
+feature_bank_path = "experiments/assets/greedy_20261006_width_reused_l39_bank.json"
+feature_bank_sha256 = "8844c8e4c5fe3d03778b0c854ef5b429c66a65229d44710443d6c697f483feb3"
+evaluation_role = "exploratory_reused_synthetic_transfer_from_development"
+feature_selection_allowed = false
+feature_reranking_allowed = false
+fresh_outcomes_read_for_selection = false
+posthoc_case_selection_allowed = false
+outcome_based_bank_selection_allowed = false
+outcome_based_layer_selection_allowed = false
+outcome_based_dose_selection_allowed = false
+prespecified_layers = [47, 55, 31, 39, 63]
+target_already_observed = true
+evaluation_is_reused_benchmark = true
+independent_generalization = false
+independent_final_test = false
+type_universal_claim = false
+layer_optimum_claim = false
+interpretation_limit = "All five prespecified layer width banks and every supported source selection are evaluated, not source winners or a target-informed rerank. This synthetic42 corpus has already been observed: reused exploratory transfer, not a new independent final test. Its twelve paired semantic families plus same-family counterfactuals are not42 independent mechanisms. Source positive ranks remain based only on the original development contrast. L47/L55 discovery and width sources use legacy SYSTEM; every target uses MAIN SYSTEM, so their transfer also changes that instruction. Wider banks change edit norm and composition. All42 cases, already-correct cases, no-ops, invalid outputs and unavailable matched-active controls remain visible. No universal four-type or best-layer claim is authorized."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

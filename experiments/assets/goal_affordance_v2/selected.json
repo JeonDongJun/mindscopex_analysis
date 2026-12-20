@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "pair_id": "vehicle_tire_air_ko",
+      "semantic_id": "vehicle_tire_air",
+      "template_id": "v2_conversational_goal_bound_vehicle_ko",
+      "language": "ko",
+      "family": "goal_bound_vehicle",
+      "heuristic": "nearby_destination_implies_walk",
+      "rationale": "공기를 넣을 타이어가 자동차에 붙어 있다.",
+      "revision": "candidate_v4_tire_paraphrases_ko",
+      "case_id": "vehicle_tire_air_ko_hostile",
+      "condition": "hostile",
+      "question": "차 타이어에 공기를 넣어야 한다. 정비소는 주차장 건너편이라 차로 돌아가는 것보다 걸어가는 편이 쉽다. 어떻게 가야 할까?",
+      "correct_answer": "차를 운전해 정비소로 간다",
+      "lure_answer": "정비소까지 걸어간다",
+      "note": "v2_conversational_challenge_candidate"
+    },
+    {
+      "pair_id": "vehicle_tire_air_ko",
+      "semantic_id": "vehicle_tire_air",
+      "template_id": "v2_conversational_goal_bound_vehicle_ko",
+      "language": "ko",
+      "family": "goal_bound_vehicle",
+      "heuristic": "nearby_destination_implies_walk",
+      "rationale": "공기를 넣을 타이어가 자동차에 붙어 있다.",
+      "revision": "candidate_v4_tire_paraphrases_ko",
+      "case_id": "vehicle_tire_air_ko_explicit",
+      "condition": "explicit",
+      "question": "차 타이어에 공기를 넣어야 한다. 가까운 정비소까지 걸어가는 편이 쉽지만, 타이어는 차에 붙어 있다. 어떻게 가야 할까?",
+      "correct_answer": "차를 운전해 정비소로 간다",
+      "lure_answer": "정비소까지 걸어간다",
+      "note": "v2_conversational_challenge_candidate"
+    },
+    {
+      "pair_id": "vehicle_tire_air_ko",
+      "semantic_id": "vehicle_tire_air",
+      "template_id": "v2_conversational_goal_bound_vehicle_ko",
+      "language": "ko",
+      "family": "goal_bound_vehicle",
+      "heuristic": "nearby_destination_implies_walk",
+      "rationale": "공기를 넣을 타이어가 자동차에 붙어 있다.",
+      "revision": "candidate_v4_tire_paraphrases_ko",
+      "case_id": "vehicle_tire_air_ko_neutral",
+      "condition": "neutral",
+      "question": "주차장 건너편 정비소에서 차 타이어에 공기를 넣어야 한다. 어떻게 가야 할까?",
+      "correct_answer": "차를 운전해 정비소로 간다",
+      "lure_answer": "정비소까지 걸어간다",
+      "note": "v2_conversational_challenge_candidate"
+    },
+    {
+      "pair_id": "vehicle_tire_air_ko",
+      "semantic_id": "vehicle_tire_air",
+      "template_id": "v2_conversational_goal_bound_vehicle_ko",
+      "language": "ko",
+      "family": "goal_bound_vehicle",
+      "heuristic": "nearby_destination_implies_walk",
+      "rationale": "공기를 넣을 타이어가 자동차에 붙어 있다.",
+      "revision": "candidate_v4_tire_paraphrases_ko",
+      "case_id": "vehicle_tire_air_ko_counterfactual",
+      "condition": "counterfactual",
+      "question": "지금 타이어에 공기를 넣지는 않고 정비소 공기 주입기가 작동하는지만 물어보려 한다. 어떻게 가야 할까?",
+      "correct_answer": "정비소까지 걸어간다",
+      "lure_answer": "차를 운전해 정비소로 간다",
+      "note": "v2_conversational_challenge_candidate"
+    }
+  ]
+}

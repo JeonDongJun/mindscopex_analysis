@@ -1,0 +1,73 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261008_multisize_sae_9b_a385eb47bb74"
+job = "multisize_sae_transfer_20261008"
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [false]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+non_thinking_max_new_tokens = 64
+max_retries = 0
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/research_20261008_multisize_sae_9b_a385eb47bb74.json"
+dataset_path = "experiments/assets/layer_data_expansion_20261007_v1.json"
+global_case_count = 100
+runtime_suffix = " Give one number only.\nAnswer:"
+capture_residual_layers = [23, 27, 31]
+
+[causal]
+layers_zero_based = [23, 27, 31]
+alphas = [0.5, 1.25]
+RD_seeds = [19101, 19102, 19103]
+bank_widths = [8, 24]
+max_unique_inputs = 100
+maximum_condition_slots = 3400
+SAE_loaded = true
+reasoning_enabled = false
+exact_SAE_training_match = false
+base_to_posttrained_transfer = true
+intervention_scope = "one_layer_last_prompt_token_only"
+alpha_search_allowed = false
+recipient_condition_routing = false
+RD_norm_reference_arm = "K24"
+dynamic_DISC_only_bank_selection = true
+
+[provenance]
+cohort_path = "experiments/assets/research_20261008_multisize_sae_9b_a385eb47bb74.json"
+cohort_sha256 = "8cbf4ff0fbb840fc2b76a003b8c03ef72e4b5eea9ade14f4b4d2211b089a8879"
+anchor_path = "experiments/assets/research_20261008_multisize_sae_9b_a385eb47bb74.pt"
+anchor_sha256 = "b36d87e4376a473f62dfd91a9b73c44492e937425620e888c1f9d216a3c5c778"
+dataset_path = "experiments/assets/layer_data_expansion_20261007_v1.json"
+dataset_sha256 = "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37"
+model_manifest_path = "experiments/assets/targeted_qwen35_model_manifest_20261007.json"
+model_manifest_sha256 = "03b22aa4c5d1cc1c6c41d7cab9c215d911568566456a45c416189dce06e013f0"
+sae_manifest_path = "experiments/assets/multisize_sae_manifest_20261008.json"
+sae_manifest_sha256 = "618632214887186331c1b9596d46144bb30daae8dfe4255dc828bd686db5d3fb"
+job_source_path = "experiments/jobs/multisize_sae_transfer_20261008.py"
+job_source_sha256 = "2a573931c2e64b4bb36692992906f16a202500094ed651e9565140572408efa3"
+builder_source_path = "scripts/prepare_multisize_sae_transfer_20261008.py"
+builder_source_sha256 = "b7519f3d572ede2169de29565ccc18cc9f21cd16c08f6b85937400465e198907"
+model_revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+model_config_sha256 = "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+feature_selection_allowed = true
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

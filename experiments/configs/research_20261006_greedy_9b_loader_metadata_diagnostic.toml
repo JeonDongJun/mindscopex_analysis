@@ -1,0 +1,48 @@
+# Prespecified DEV layer discovery; not an optimal or universal-type claim.
+[run]
+name = "research_20261006_greedy_9b_loader_metadata_diagnostic"
+job = "pinned_model_loader_diagnostic"
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[probe]
+case_selection_path = "experiments/assets/research_20261006_greedy_9b_loader_metadata_diagnostic_source_evidence.json"
+
+[diagnostic]
+evaluation_role = "development_zero_generation_pinned_loader_metadata_diagnostic"
+forward_allowed = false
+generation_allowed = false
+sae_load_allowed = false
+weight_cast_allowed = false
+weights_revision_established = false
+feature_selection_allowed = false
+causal_interpretation_allowed = false
+scientific_pass = false
+interpretation_limit = "Zero-forward, zero-generation DEVELOPMENT metadata diagnosis only. The requested HF revision and downloaded config SHA are checked, but model-weight revision is NOT established by this diagnostic. Missing/matching/nonmatching commit metadata and head dtype are descriptive observations, never a weight-integrity, SAE-trust, feature, causal or scientific pass. The original failed preflight is preserved, not relaxed. Older 9B behavior runs have unknown weight revision; no same-weights claim is made."
+
+[provenance]
+case_selection_path = "experiments/assets/research_20261006_greedy_9b_loader_metadata_diagnostic_source_evidence.json"
+case_selection_sha256 = "71c45d90c59be766405259a81329afe549ff8195db7b673802bf2417b27acd39"
+model_revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+model_config_sha256 = "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+source_run_name = "research_20261006_greedy_sae_9b_base_to_post_preflight"
+source_archive_sha256 = "51465f2dd39bfe99c9d9b9b2a6bb5000be7dcf278eaf2088c8c4ea1e140e3c0a"
+source_input_zip_sha256 = "3d24c6a7a8fa06cc0bbc47f50f5d08b44b8d136b910593fac4dd356c659b2f2d"
+source_submitted_config_sha256 = "209be9572ff93633ac5b8c397940be7c8eaa45c68bda117eaac50f040bdf024c"
+source_reference_is_failed_not_success_dependency = true
+weights_revision_established = false
+source_old_weights_revision_known = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

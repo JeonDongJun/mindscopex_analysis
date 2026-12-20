@@ -1,0 +1,59 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_route_conditional_f6222f804ac7"
+job = "targeted_conditional_sae_sensitivity"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_route_conditional_f6222f804ac7.json"
+anchor_path = "experiments/assets/research_20261007_route_conditional_f6222f804ac7.pt"
+layer_zero_based = 55
+n_cases = 1
+capture_residual_layers = []
+
+[causal]
+stage = "cached_conditional_second_digit"
+layer_zero_based = 55
+steps = [0.03, 0.1]
+finite_probe_slots = 96
+teacherforced_prefix = [16]
+source_budget_qualification = 8192
+whole_answer_probability = false
+full_prefix_alternative = false
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_route_conditional_f6222f804ac7.json"
+cohort_sha256 = "9e33bd2ef19bc59e97fcbb99c80c57eec3e398d919819b52e6ad966f38d551f4"
+anchor_path = "experiments/assets/research_20261007_route_conditional_f6222f804ac7.pt"
+anchor_sha256 = "5d1686d34df648f3edb1a64d85d9cd16949f623184805ca93765c662b515f11e"
+job_source_path = "experiments/jobs/targeted_conditional_sae_sensitivity.py"
+job_source_sha256 = "7890e8d487368548b96d60afa5611275978241c9fe543a76993b6354a08ab027"
+builder_source_path = "scripts/prepare_targeted_conditional_sae_sensitivity_20261007.py"
+builder_source_sha256 = "29720c7b8ea19bbd85f162f77e210ac8c3543597808fd6700c83639cf49f257e"
+feature_selection_allowed = false
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

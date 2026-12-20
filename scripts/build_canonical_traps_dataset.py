@@ -35,6 +35,10 @@ from openrouter_common import read_json, write_json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "results" / "canonical_traps_final" / "items.json"
+FROZEN = ROOT / "experiments/assets/canonical_traps_v1"
+USE_FROZEN = not SOURCE.exists()
+if USE_FROZEN:
+    SOURCE = FROZEN / "items.json"
 QWEN_REPORT = ROOT / "results" / "canonical_traps_final" / "qwen_report.json"
 DESTINATION = ROOT / "src" / "mindscopex_analysis" / "data" / "canonical_traps_v1.json"
 
@@ -128,6 +132,8 @@ def qwen27b_status(margin: float | None) -> str:
 def qwen27b_backgrounded_margins() -> dict[str, float]:
     """Per-seed backgrounded margin on 27B, or ``{}`` when the report is absent."""
 
+    if USE_FROZEN:
+        return read_json(FROZEN / "backgrounded_margins.json")
     if not QWEN_REPORT.exists():
         return {}
     per_seed = read_json(QWEN_REPORT)["margins"]["27b"]["per_seed"]

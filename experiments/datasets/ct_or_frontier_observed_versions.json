@@ -1,0 +1,23 @@
+{
+  "dataset_family": "CT-OR-Frontier-Observed",
+  "current_version": "1.1.0",
+  "current_pointer": "experiments/datasets/ct_or_frontier_observed_current.json",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "n_worlds": 111,
+      "n_inputs": 222,
+      "dataset_path": "experiments/assets/cognitive_traps_frontier_observed_v1_20261108/release/en/core.json",
+      "dataset_sha256": "0d4f454e08ed17e08e4d86bc1d01763e1ec0531b197a9b69a20c68f2c810c134",
+      "status": "preserved"
+    },
+    {
+      "version": "1.1.0",
+      "n_worlds": 138,
+      "n_inputs": 275,
+      "release_record": "experiments/datasets/releases/ct_or_frontier_observed/v1.1.0.json",
+      "release_record_sha256": "432cecece63698fca9e71b940b46d787658ae111cf00ef6b591c614b44a7dfde",
+      "status": "current_frozen"
+    }
+  ]
+}

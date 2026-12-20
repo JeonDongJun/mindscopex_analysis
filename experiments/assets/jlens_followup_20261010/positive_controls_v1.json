@@ -1,0 +1,1542 @@
+{
+  "authorship": "Codex static arithmetic controls; no external benchmark/model-call validation",
+  "cases": [
+    {
+      "cached_27b_token_ids": {
+        "concept": 19,
+        "concept_foil": 20,
+        "foil": 23,
+        "gold": 22
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::combined_packet::surface1::a",
+      "concept_family": "combined_packet",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "7",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "4",
+      "external_validation": false,
+      "foil_intermediate_concept": "5",
+      "intermediate_then_final_operation": "combined_packet",
+      "intermediate_value": 4,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "8",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "7",
+        "intermediate": 4,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "8"
+      },
+      "pair_id": "combined_packet::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "combined_packet::surface1",
+      "probe_region": {
+        "char_end": 58,
+        "char_start": 0,
+        "text": "One packet contains one red marker and three blue markers."
+      },
+      "question": "One packet contains one red marker and three blue markers. The packet is emptied into a jar already containing three green markers. How many markers are in the jar now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 58,
+          "char_start": 0,
+          "text": "One packet contains one red marker and three blue markers."
+        },
+        "lure_cue": {
+          "char_end": 58,
+          "char_start": 0,
+          "text": "One packet contains one red marker and three blue markers."
+        },
+        "question_target": {
+          "char_end": 168,
+          "char_start": 59,
+          "text": "The packet is emptied into a jar already containing three green markers. How many markers are in the jar now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 20,
+        "concept_foil": 19,
+        "foil": 22,
+        "gold": 23
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::combined_packet::surface1::b",
+      "concept_family": "combined_packet",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "8",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "5",
+      "external_validation": false,
+      "foil_intermediate_concept": "4",
+      "intermediate_then_final_operation": "combined_packet",
+      "intermediate_value": 5,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "7",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "8",
+        "intermediate": 5,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "7"
+      },
+      "pair_id": "combined_packet::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "combined_packet::surface1",
+      "probe_region": {
+        "char_end": 59,
+        "char_start": 0,
+        "text": "One packet contains two red markers and three blue markers."
+      },
+      "question": "One packet contains two red markers and three blue markers. The packet is emptied into a jar already containing three green markers. How many markers are in the jar now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 59,
+          "char_start": 0,
+          "text": "One packet contains two red markers and three blue markers."
+        },
+        "lure_cue": {
+          "char_end": 59,
+          "char_start": 0,
+          "text": "One packet contains two red markers and three blue markers."
+        },
+        "question_target": {
+          "char_end": 169,
+          "char_start": 60,
+          "text": "The packet is emptied into a jar already containing three green markers. How many markers are in the jar now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 20,
+        "concept_foil": 19,
+        "foil": 22,
+        "gold": 23
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::combined_packet::surface2::a",
+      "concept_family": "combined_packet",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "8",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "5",
+      "external_validation": false,
+      "foil_intermediate_concept": "4",
+      "intermediate_then_final_operation": "combined_packet",
+      "intermediate_value": 5,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "7",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "8",
+        "intermediate": 5,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "7"
+      },
+      "pair_id": "combined_packet::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "combined_packet::surface2",
+      "probe_region": {
+        "char_end": 59,
+        "char_start": 0,
+        "text": "One packet contains two red markers and three blue markers."
+      },
+      "question": "One packet contains two red markers and three blue markers.\nThe packet is emptied into a jar already containing three green markers. How many markers are in the jar now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 59,
+          "char_start": 0,
+          "text": "One packet contains two red markers and three blue markers."
+        },
+        "lure_cue": {
+          "char_end": 59,
+          "char_start": 0,
+          "text": "One packet contains two red markers and three blue markers."
+        },
+        "question_target": {
+          "char_end": 169,
+          "char_start": 60,
+          "text": "The packet is emptied into a jar already containing three green markers. How many markers are in the jar now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 19,
+        "concept_foil": 20,
+        "foil": 23,
+        "gold": 22
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::combined_packet::surface2::b",
+      "concept_family": "combined_packet",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "7",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "4",
+      "external_validation": false,
+      "foil_intermediate_concept": "5",
+      "intermediate_then_final_operation": "combined_packet",
+      "intermediate_value": 4,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "8",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "7",
+        "intermediate": 4,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "8"
+      },
+      "pair_id": "combined_packet::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "combined_packet::surface2",
+      "probe_region": {
+        "char_end": 58,
+        "char_start": 0,
+        "text": "One packet contains one red marker and three blue markers."
+      },
+      "question": "One packet contains one red marker and three blue markers.\nThe packet is emptied into a jar already containing three green markers. How many markers are in the jar now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 58,
+          "char_start": 0,
+          "text": "One packet contains one red marker and three blue markers."
+        },
+        "lure_cue": {
+          "char_end": 58,
+          "char_start": 0,
+          "text": "One packet contains one red marker and three blue markers."
+        },
+        "question_target": {
+          "char_end": 168,
+          "char_start": 59,
+          "text": "The packet is emptied into a jar already containing three green markers. How many markers are in the jar now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 18,
+        "concept_foil": 17,
+        "foil": 21,
+        "gold": 22
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::remaining_then_merge::surface1::a",
+      "concept_family": "remaining_then_merge",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "7",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "3",
+      "external_validation": false,
+      "foil_intermediate_concept": "2",
+      "intermediate_then_final_operation": "remaining_then_merge",
+      "intermediate_value": 3,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "6",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "7",
+        "intermediate": 3,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "6"
+      },
+      "pair_id": "remaining_then_merge::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "remaining_then_merge::surface1",
+      "probe_region": {
+        "char_end": 56,
+        "char_start": 0,
+        "text": "A tray starts with eight counters, and five are removed."
+      },
+      "question": "A tray starts with eight counters, and five are removed. All counters remaining on the tray are put into a jar already containing four counters. How many counters are in the jar now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 56,
+          "char_start": 0,
+          "text": "A tray starts with eight counters, and five are removed."
+        },
+        "lure_cue": {
+          "char_end": 56,
+          "char_start": 0,
+          "text": "A tray starts with eight counters, and five are removed."
+        },
+        "question_target": {
+          "char_end": 182,
+          "char_start": 57,
+          "text": "All counters remaining on the tray are put into a jar already containing four counters. How many counters are in the jar now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 17,
+        "concept_foil": 18,
+        "foil": 22,
+        "gold": 21
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::remaining_then_merge::surface1::b",
+      "concept_family": "remaining_then_merge",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "6",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "2",
+      "external_validation": false,
+      "foil_intermediate_concept": "3",
+      "intermediate_then_final_operation": "remaining_then_merge",
+      "intermediate_value": 2,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "7",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "6",
+        "intermediate": 2,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "7"
+      },
+      "pair_id": "remaining_then_merge::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "remaining_then_merge::surface1",
+      "probe_region": {
+        "char_end": 55,
+        "char_start": 0,
+        "text": "A tray starts with eight counters, and six are removed."
+      },
+      "question": "A tray starts with eight counters, and six are removed. All counters remaining on the tray are put into a jar already containing four counters. How many counters are in the jar now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 55,
+          "char_start": 0,
+          "text": "A tray starts with eight counters, and six are removed."
+        },
+        "lure_cue": {
+          "char_end": 55,
+          "char_start": 0,
+          "text": "A tray starts with eight counters, and six are removed."
+        },
+        "question_target": {
+          "char_end": 181,
+          "char_start": 56,
+          "text": "All counters remaining on the tray are put into a jar already containing four counters. How many counters are in the jar now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 17,
+        "concept_foil": 18,
+        "foil": 22,
+        "gold": 21
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::remaining_then_merge::surface2::a",
+      "concept_family": "remaining_then_merge",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "6",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "2",
+      "external_validation": false,
+      "foil_intermediate_concept": "3",
+      "intermediate_then_final_operation": "remaining_then_merge",
+      "intermediate_value": 2,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "7",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "6",
+        "intermediate": 2,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "7"
+      },
+      "pair_id": "remaining_then_merge::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "remaining_then_merge::surface2",
+      "probe_region": {
+        "char_end": 55,
+        "char_start": 0,
+        "text": "A tray starts with eight counters, and six are removed."
+      },
+      "question": "A tray starts with eight counters, and six are removed.\nAll counters remaining on the tray are put into a jar already containing four counters. How many counters are in the jar now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 55,
+          "char_start": 0,
+          "text": "A tray starts with eight counters, and six are removed."
+        },
+        "lure_cue": {
+          "char_end": 55,
+          "char_start": 0,
+          "text": "A tray starts with eight counters, and six are removed."
+        },
+        "question_target": {
+          "char_end": 181,
+          "char_start": 56,
+          "text": "All counters remaining on the tray are put into a jar already containing four counters. How many counters are in the jar now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 18,
+        "concept_foil": 17,
+        "foil": 21,
+        "gold": 22
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::remaining_then_merge::surface2::b",
+      "concept_family": "remaining_then_merge",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "7",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "3",
+      "external_validation": false,
+      "foil_intermediate_concept": "2",
+      "intermediate_then_final_operation": "remaining_then_merge",
+      "intermediate_value": 3,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "6",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "7",
+        "intermediate": 3,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "6"
+      },
+      "pair_id": "remaining_then_merge::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "remaining_then_merge::surface2",
+      "probe_region": {
+        "char_end": 56,
+        "char_start": 0,
+        "text": "A tray starts with eight counters, and five are removed."
+      },
+      "question": "A tray starts with eight counters, and five are removed.\nAll counters remaining on the tray are put into a jar already containing four counters. How many counters are in the jar now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 56,
+          "char_start": 0,
+          "text": "A tray starts with eight counters, and five are removed."
+        },
+        "lure_cue": {
+          "char_end": 56,
+          "char_start": 0,
+          "text": "A tray starts with eight counters, and five are removed."
+        },
+        "question_target": {
+          "char_end": 182,
+          "char_start": 57,
+          "text": "All counters remaining on the tray are put into a jar already containing four counters. How many counters are in the jar now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 19,
+        "concept_foil": 18,
+        "foil": 16,
+        "gold": 17
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::equal_split_then_spend::surface1::a",
+      "concept_family": "equal_split_then_spend",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "2",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "4",
+      "external_validation": false,
+      "foil_intermediate_concept": "3",
+      "intermediate_then_final_operation": "equal_split_then_spend",
+      "intermediate_value": 4,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "1",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "2",
+        "intermediate": 4,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "1"
+      },
+      "pair_id": "equal_split_then_spend::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "equal_split_then_spend::surface1",
+      "probe_region": {
+        "char_end": 49,
+        "char_start": 0,
+        "text": "Eight coins are split equally between two people."
+      },
+      "question": "Eight coins are split equally between two people. One of these people spends two of the coins received. How many of those coins does that person keep?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 49,
+          "char_start": 0,
+          "text": "Eight coins are split equally between two people."
+        },
+        "lure_cue": {
+          "char_end": 49,
+          "char_start": 0,
+          "text": "Eight coins are split equally between two people."
+        },
+        "question_target": {
+          "char_end": 150,
+          "char_start": 50,
+          "text": "One of these people spends two of the coins received. How many of those coins does that person keep?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 18,
+        "concept_foil": 19,
+        "foil": 17,
+        "gold": 16
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::equal_split_then_spend::surface1::b",
+      "concept_family": "equal_split_then_spend",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "1",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "3",
+      "external_validation": false,
+      "foil_intermediate_concept": "4",
+      "intermediate_then_final_operation": "equal_split_then_spend",
+      "intermediate_value": 3,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "2",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "1",
+        "intermediate": 3,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "2"
+      },
+      "pair_id": "equal_split_then_spend::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "equal_split_then_spend::surface1",
+      "probe_region": {
+        "char_end": 47,
+        "char_start": 0,
+        "text": "Six coins are split equally between two people."
+      },
+      "question": "Six coins are split equally between two people. One of these people spends two of the coins received. How many of those coins does that person keep?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 47,
+          "char_start": 0,
+          "text": "Six coins are split equally between two people."
+        },
+        "lure_cue": {
+          "char_end": 47,
+          "char_start": 0,
+          "text": "Six coins are split equally between two people."
+        },
+        "question_target": {
+          "char_end": 148,
+          "char_start": 48,
+          "text": "One of these people spends two of the coins received. How many of those coins does that person keep?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 18,
+        "concept_foil": 19,
+        "foil": 17,
+        "gold": 16
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::equal_split_then_spend::surface2::a",
+      "concept_family": "equal_split_then_spend",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "1",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "3",
+      "external_validation": false,
+      "foil_intermediate_concept": "4",
+      "intermediate_then_final_operation": "equal_split_then_spend",
+      "intermediate_value": 3,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "2",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "1",
+        "intermediate": 3,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "2"
+      },
+      "pair_id": "equal_split_then_spend::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "equal_split_then_spend::surface2",
+      "probe_region": {
+        "char_end": 47,
+        "char_start": 0,
+        "text": "Six coins are split equally between two people."
+      },
+      "question": "Six coins are split equally between two people.\nOne of these people spends two of the coins received. How many of those coins does that person keep?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 47,
+          "char_start": 0,
+          "text": "Six coins are split equally between two people."
+        },
+        "lure_cue": {
+          "char_end": 47,
+          "char_start": 0,
+          "text": "Six coins are split equally between two people."
+        },
+        "question_target": {
+          "char_end": 148,
+          "char_start": 48,
+          "text": "One of these people spends two of the coins received. How many of those coins does that person keep?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 19,
+        "concept_foil": 18,
+        "foil": 16,
+        "gold": 17
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::equal_split_then_spend::surface2::b",
+      "concept_family": "equal_split_then_spend",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "2",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "4",
+      "external_validation": false,
+      "foil_intermediate_concept": "3",
+      "intermediate_then_final_operation": "equal_split_then_spend",
+      "intermediate_value": 4,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "1",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "2",
+        "intermediate": 4,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "1"
+      },
+      "pair_id": "equal_split_then_spend::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "equal_split_then_spend::surface2",
+      "probe_region": {
+        "char_end": 49,
+        "char_start": 0,
+        "text": "Eight coins are split equally between two people."
+      },
+      "question": "Eight coins are split equally between two people.\nOne of these people spends two of the coins received. How many of those coins does that person keep?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 49,
+          "char_start": 0,
+          "text": "Eight coins are split equally between two people."
+        },
+        "lure_cue": {
+          "char_end": 49,
+          "char_start": 0,
+          "text": "Eight coins are split equally between two people."
+        },
+        "question_target": {
+          "char_end": 150,
+          "char_start": 50,
+          "text": "One of these people spends two of the coins received. How many of those coins does that person keep?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 18,
+        "concept_foil": 17,
+        "foil": 21,
+        "gold": 22
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::equal_group_then_add::surface1::a",
+      "concept_family": "equal_group_then_add",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "7",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "3",
+      "external_validation": false,
+      "foil_intermediate_concept": "2",
+      "intermediate_then_final_operation": "equal_group_then_add",
+      "intermediate_value": 3,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "6",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "7",
+        "intermediate": 3,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "6"
+      },
+      "pair_id": "equal_group_then_add::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "equal_group_then_add::surface1",
+      "probe_region": {
+        "char_end": 50,
+        "char_start": 0,
+        "text": "Fifteen beads are divided equally among five bags."
+      },
+      "question": "Fifteen beads are divided equally among five bags. Four extra beads are then added to one bag. How many beads are in that bag now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 50,
+          "char_start": 0,
+          "text": "Fifteen beads are divided equally among five bags."
+        },
+        "lure_cue": {
+          "char_end": 50,
+          "char_start": 0,
+          "text": "Fifteen beads are divided equally among five bags."
+        },
+        "question_target": {
+          "char_end": 130,
+          "char_start": 51,
+          "text": "Four extra beads are then added to one bag. How many beads are in that bag now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 17,
+        "concept_foil": 18,
+        "foil": 22,
+        "gold": 21
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::equal_group_then_add::surface1::b",
+      "concept_family": "equal_group_then_add",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "6",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "2",
+      "external_validation": false,
+      "foil_intermediate_concept": "3",
+      "intermediate_then_final_operation": "equal_group_then_add",
+      "intermediate_value": 2,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "7",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "6",
+        "intermediate": 2,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "7"
+      },
+      "pair_id": "equal_group_then_add::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "equal_group_then_add::surface1",
+      "probe_region": {
+        "char_end": 52,
+        "char_start": 0,
+        "text": "Fourteen beads are divided equally among seven bags."
+      },
+      "question": "Fourteen beads are divided equally among seven bags. Four extra beads are then added to one bag. How many beads are in that bag now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 52,
+          "char_start": 0,
+          "text": "Fourteen beads are divided equally among seven bags."
+        },
+        "lure_cue": {
+          "char_end": 52,
+          "char_start": 0,
+          "text": "Fourteen beads are divided equally among seven bags."
+        },
+        "question_target": {
+          "char_end": 132,
+          "char_start": 53,
+          "text": "Four extra beads are then added to one bag. How many beads are in that bag now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 17,
+        "concept_foil": 18,
+        "foil": 22,
+        "gold": 21
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::equal_group_then_add::surface2::a",
+      "concept_family": "equal_group_then_add",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "6",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "2",
+      "external_validation": false,
+      "foil_intermediate_concept": "3",
+      "intermediate_then_final_operation": "equal_group_then_add",
+      "intermediate_value": 2,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "7",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "6",
+        "intermediate": 2,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "7"
+      },
+      "pair_id": "equal_group_then_add::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "equal_group_then_add::surface2",
+      "probe_region": {
+        "char_end": 52,
+        "char_start": 0,
+        "text": "Fourteen beads are divided equally among seven bags."
+      },
+      "question": "Fourteen beads are divided equally among seven bags.\nFour extra beads are then added to one bag. How many beads are in that bag now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 52,
+          "char_start": 0,
+          "text": "Fourteen beads are divided equally among seven bags."
+        },
+        "lure_cue": {
+          "char_end": 52,
+          "char_start": 0,
+          "text": "Fourteen beads are divided equally among seven bags."
+        },
+        "question_target": {
+          "char_end": 132,
+          "char_start": 53,
+          "text": "Four extra beads are then added to one bag. How many beads are in that bag now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 18,
+        "concept_foil": 17,
+        "foil": 21,
+        "gold": 22
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::equal_group_then_add::surface2::b",
+      "concept_family": "equal_group_then_add",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "7",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "3",
+      "external_validation": false,
+      "foil_intermediate_concept": "2",
+      "intermediate_then_final_operation": "equal_group_then_add",
+      "intermediate_value": 3,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "6",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "7",
+        "intermediate": 3,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "6"
+      },
+      "pair_id": "equal_group_then_add::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "equal_group_then_add::surface2",
+      "probe_region": {
+        "char_end": 50,
+        "char_start": 0,
+        "text": "Fifteen beads are divided equally among five bags."
+      },
+      "question": "Fifteen beads are divided equally among five bags.\nFour extra beads are then added to one bag. How many beads are in that bag now?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 50,
+          "char_start": 0,
+          "text": "Fifteen beads are divided equally among five bags."
+        },
+        "lure_cue": {
+          "char_end": 50,
+          "char_start": 0,
+          "text": "Fifteen beads are divided equally among five bags."
+        },
+        "question_target": {
+          "char_end": 130,
+          "char_start": 51,
+          "text": "Four extra beads are then added to one bag. How many beads are in that bag now?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 21,
+        "concept_foil": 23,
+        "foil": 16,
+        "gold": 18
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::rectangle_boundary_remainder::surface1::a",
+      "concept_family": "rectangle_boundary_remainder",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "3",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "6",
+      "external_validation": false,
+      "foil_intermediate_concept": "8",
+      "intermediate_then_final_operation": "rectangle_boundary_remainder",
+      "intermediate_value": 6,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "1",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "3",
+        "intermediate": 6,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "1"
+      },
+      "pair_id": "rectangle_boundary_remainder::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "rectangle_boundary_remainder::surface1",
+      "probe_region": {
+        "char_end": 48,
+        "char_start": 0,
+        "text": "A rectangle is one unit wide and two units long."
+      },
+      "question": "A rectangle is one unit wide and two units long. A nine-unit cord runs once around its boundary. How many units of cord remain unused?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 48,
+          "char_start": 0,
+          "text": "A rectangle is one unit wide and two units long."
+        },
+        "lure_cue": {
+          "char_end": 48,
+          "char_start": 0,
+          "text": "A rectangle is one unit wide and two units long."
+        },
+        "question_target": {
+          "char_end": 134,
+          "char_start": 49,
+          "text": "A nine-unit cord runs once around its boundary. How many units of cord remain unused?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 23,
+        "concept_foil": 21,
+        "foil": 18,
+        "gold": 16
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::rectangle_boundary_remainder::surface1::b",
+      "concept_family": "rectangle_boundary_remainder",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "1",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "8",
+      "external_validation": false,
+      "foil_intermediate_concept": "6",
+      "intermediate_then_final_operation": "rectangle_boundary_remainder",
+      "intermediate_value": 8,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "3",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "1",
+        "intermediate": 8,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "3"
+      },
+      "pair_id": "rectangle_boundary_remainder::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "rectangle_boundary_remainder::surface1",
+      "probe_region": {
+        "char_end": 50,
+        "char_start": 0,
+        "text": "A rectangle is one unit wide and three units long."
+      },
+      "question": "A rectangle is one unit wide and three units long. A nine-unit cord runs once around its boundary. How many units of cord remain unused?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 50,
+          "char_start": 0,
+          "text": "A rectangle is one unit wide and three units long."
+        },
+        "lure_cue": {
+          "char_end": 50,
+          "char_start": 0,
+          "text": "A rectangle is one unit wide and three units long."
+        },
+        "question_target": {
+          "char_end": 136,
+          "char_start": 51,
+          "text": "A nine-unit cord runs once around its boundary. How many units of cord remain unused?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 23,
+        "concept_foil": 21,
+        "foil": 18,
+        "gold": 16
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::rectangle_boundary_remainder::surface2::a",
+      "concept_family": "rectangle_boundary_remainder",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "1",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "8",
+      "external_validation": false,
+      "foil_intermediate_concept": "6",
+      "intermediate_then_final_operation": "rectangle_boundary_remainder",
+      "intermediate_value": 8,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "3",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "1",
+        "intermediate": 8,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "3"
+      },
+      "pair_id": "rectangle_boundary_remainder::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "rectangle_boundary_remainder::surface2",
+      "probe_region": {
+        "char_end": 50,
+        "char_start": 0,
+        "text": "A rectangle is one unit wide and three units long."
+      },
+      "question": "A rectangle is one unit wide and three units long.\nA nine-unit cord runs once around its boundary. How many units of cord remain unused?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 50,
+          "char_start": 0,
+          "text": "A rectangle is one unit wide and three units long."
+        },
+        "lure_cue": {
+          "char_end": 50,
+          "char_start": 0,
+          "text": "A rectangle is one unit wide and three units long."
+        },
+        "question_target": {
+          "char_end": 136,
+          "char_start": 51,
+          "text": "A nine-unit cord runs once around its boundary. How many units of cord remain unused?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 21,
+        "concept_foil": 23,
+        "foil": 16,
+        "gold": 18
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::rectangle_boundary_remainder::surface2::b",
+      "concept_family": "rectangle_boundary_remainder",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "3",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "6",
+      "external_validation": false,
+      "foil_intermediate_concept": "8",
+      "intermediate_then_final_operation": "rectangle_boundary_remainder",
+      "intermediate_value": 6,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "1",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "3",
+        "intermediate": 6,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "1"
+      },
+      "pair_id": "rectangle_boundary_remainder::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "rectangle_boundary_remainder::surface2",
+      "probe_region": {
+        "char_end": 48,
+        "char_start": 0,
+        "text": "A rectangle is one unit wide and two units long."
+      },
+      "question": "A rectangle is one unit wide and two units long.\nA nine-unit cord runs once around its boundary. How many units of cord remain unused?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 48,
+          "char_start": 0,
+          "text": "A rectangle is one unit wide and two units long."
+        },
+        "lure_cue": {
+          "char_end": 48,
+          "char_start": 0,
+          "text": "A rectangle is one unit wide and two units long."
+        },
+        "question_target": {
+          "char_end": 134,
+          "char_start": 49,
+          "text": "A nine-unit cord runs once around its boundary. How many units of cord remain unused?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 23,
+        "concept_foil": 21,
+        "foil": 18,
+        "gold": 16
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::bundle_total_remainder::surface1::a",
+      "concept_family": "bundle_total_remainder",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "1",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "8",
+      "external_validation": false,
+      "foil_intermediate_concept": "6",
+      "intermediate_then_final_operation": "bundle_total_remainder",
+      "intermediate_value": 8,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "3",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "1",
+        "intermediate": 8,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "3"
+      },
+      "pair_id": "bundle_total_remainder::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "bundle_total_remainder::surface1",
+      "probe_region": {
+        "char_end": 60,
+        "char_start": 0,
+        "text": "A shipment consists of four bundles with two sticks in each."
+      },
+      "question": "A shipment consists of four bundles with two sticks in each. A rack can hold nine sticks. All shipped sticks are put on it. How many more sticks can the rack hold?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 60,
+          "char_start": 0,
+          "text": "A shipment consists of four bundles with two sticks in each."
+        },
+        "lure_cue": {
+          "char_end": 60,
+          "char_start": 0,
+          "text": "A shipment consists of four bundles with two sticks in each."
+        },
+        "question_target": {
+          "char_end": 163,
+          "char_start": 61,
+          "text": "A rack can hold nine sticks. All shipped sticks are put on it. How many more sticks can the rack hold?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 21,
+        "concept_foil": 23,
+        "foil": 16,
+        "gold": 18
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::bundle_total_remainder::surface1::b",
+      "concept_family": "bundle_total_remainder",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "3",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "6",
+      "external_validation": false,
+      "foil_intermediate_concept": "8",
+      "intermediate_then_final_operation": "bundle_total_remainder",
+      "intermediate_value": 6,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "1",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "3",
+        "intermediate": 6,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "1"
+      },
+      "pair_id": "bundle_total_remainder::surface1",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "bundle_total_remainder::surface1",
+      "probe_region": {
+        "char_end": 61,
+        "char_start": 0,
+        "text": "A shipment consists of three bundles with two sticks in each."
+      },
+      "question": "A shipment consists of three bundles with two sticks in each. A rack can hold nine sticks. All shipped sticks are put on it. How many more sticks can the rack hold?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 61,
+          "char_start": 0,
+          "text": "A shipment consists of three bundles with two sticks in each."
+        },
+        "lure_cue": {
+          "char_end": 61,
+          "char_start": 0,
+          "text": "A shipment consists of three bundles with two sticks in each."
+        },
+        "question_target": {
+          "char_end": 164,
+          "char_start": 62,
+          "text": "A rack can hold nine sticks. All shipped sticks are put on it. How many more sticks can the rack hold?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 21,
+        "concept_foil": 23,
+        "foil": 16,
+        "gold": 18
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::bundle_total_remainder::surface2::a",
+      "concept_family": "bundle_total_remainder",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "3",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "6",
+      "external_validation": false,
+      "foil_intermediate_concept": "8",
+      "intermediate_then_final_operation": "bundle_total_remainder",
+      "intermediate_value": 6,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "1",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "3",
+        "intermediate": 6,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "1"
+      },
+      "pair_id": "bundle_total_remainder::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "bundle_total_remainder::surface2",
+      "probe_region": {
+        "char_end": 61,
+        "char_start": 0,
+        "text": "A shipment consists of three bundles with two sticks in each."
+      },
+      "question": "A shipment consists of three bundles with two sticks in each.\nA rack can hold nine sticks. All shipped sticks are put on it. How many more sticks can the rack hold?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 61,
+          "char_start": 0,
+          "text": "A shipment consists of three bundles with two sticks in each."
+        },
+        "lure_cue": {
+          "char_end": 61,
+          "char_start": 0,
+          "text": "A shipment consists of three bundles with two sticks in each."
+        },
+        "question_target": {
+          "char_end": 164,
+          "char_start": 62,
+          "text": "A rack can hold nine sticks. All shipped sticks are put on it. How many more sticks can the rack hold?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    },
+    {
+      "cached_27b_token_ids": {
+        "concept": 23,
+        "concept_foil": 21,
+        "foil": 18,
+        "gold": 16
+      },
+      "case_id": "jlens_followup_positive_controls_20261010_v1::bundle_total_remainder::surface2::b",
+      "concept_family": "bundle_total_remainder",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "1",
+      "dataset": "jlens_followup_positive_controls_20261010_v1",
+      "expected_concept_semantics": "unstated intermediate numeric result, not a claimed general semantic concept",
+      "expected_intermediate_concept": "8",
+      "external_validation": false,
+      "foil_intermediate_concept": "6",
+      "intermediate_then_final_operation": "bundle_total_remainder",
+      "intermediate_value": 8,
+      "lure_annotation": "paired_control_answer_not_established_model_lure",
+      "lure_answer": "3",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "1",
+        "intermediate": 8,
+        "method": "explicit_two_step_integer_arithmetic",
+        "paired_other_answer": "3"
+      },
+      "pair_id": "bundle_total_remainder::surface2",
+      "phase": "LENS_CALIBRATION_DEVELOPMENT",
+      "positive_pair_id": "bundle_total_remainder::surface2",
+      "probe_region": {
+        "char_end": 60,
+        "char_start": 0,
+        "text": "A shipment consists of four bundles with two sticks in each."
+      },
+      "question": "A shipment consists of four bundles with two sticks in each.\nA rack can hold nine sticks. All shipped sticks are put on it. How many more sticks can the rack hold?",
+      "runtime_all_models_preflight_required": true,
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 60,
+          "char_start": 0,
+          "text": "A shipment consists of four bundles with two sticks in each."
+        },
+        "lure_cue": {
+          "char_end": 60,
+          "char_start": 0,
+          "text": "A shipment consists of four bundles with two sticks in each."
+        },
+        "question_target": {
+          "char_end": 163,
+          "char_start": 61,
+          "text": "A rack can hold nine sticks. All shipped sticks are put on it. How many more sticks can the rack hold?"
+        }
+      },
+      "single_token_preflight_27b": true,
+      "split": "DISC",
+      "token_surface_policy": "bare_numeric_no_leading_space"
+    }
+  ],
+  "dataset_id": "jlens_followup_positive_controls_20261010_v1",
+  "limits": [
+    "Controls test readability of unstated intermediate numbers, not universal concept decoding or steering causality.",
+    "Bare digits are single-token in the checked tokenizer; space-prefixed digits are two-token and must not be used as single-token targets.",
+    "Only the local 27B tokenizer was checked here. Every actual model tokenizer must be checked at runtime.",
+    "All twelve paired surfaces are related to six mechanism templates, not twelve independent concepts.",
+    "A concept read at the last full-question position can coincide with the final answer's planning; inspect the first-sentence probe region too."
+  ],
+  "minimum_runtime_qualified_pairs": 8,
+  "n_cases": 24,
+  "n_mechanisms": 6,
+  "n_pairs": 12,
+  "phase": "LENS_CALIBRATION_DEVELOPMENT",
+  "schema_version": 2,
+  "surface_variants_are_not_independent_mechanisms": true,
+  "tokenizer_preflight": {
+    "bare_numeric": {
+      "0": [
+        15
+      ],
+      "1": [
+        16
+      ],
+      "2": [
+        17
+      ],
+      "3": [
+        18
+      ],
+      "4": [
+        19
+      ],
+      "5": [
+        20
+      ],
+      "6": [
+        21
+      ],
+      "7": [
+        22
+      ],
+      "8": [
+        23
+      ],
+      "9": [
+        24
+      ]
+    },
+    "exactly_one_token_bare": true,
+    "leading_space_numeric": {
+      "0": [
+        220,
+        15
+      ],
+      "1": [
+        220,
+        16
+      ],
+      "2": [
+        220,
+        17
+      ],
+      "3": [
+        220,
+        18
+      ],
+      "4": [
+        220,
+        19
+      ],
+      "5": [
+        220,
+        20
+      ],
+      "6": [
+        220,
+        21
+      ],
+      "7": [
+        220,
+        22
+      ],
+      "8": [
+        220,
+        23
+      ],
+      "9": [
+        220,
+        24
+      ]
+    },
+    "model_id": "Qwen/Qwen3.5-27B",
+    "other_model_tokenizers_verified": false,
+    "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+    "runtime_requirement": "All four actual model tokenizers must verify every target/foil before any positive-control use; use bare numeric surface, not a prepended space.",
+    "tokenizer_json_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+  }
+}

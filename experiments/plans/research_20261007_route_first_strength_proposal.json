@@ -1,0 +1,68 @@
+{
+  "GPU_calls": 0,
+  "applied": false,
+  "new_jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "-X",
+            "pycache_prefix=/home/jdj98/mindscopex_supervision/targeted_validation_20261007/cpu_pycache",
+            "scripts/prepare_targeted_route_first_decode_strength_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "archived_alpha125_conditions": 12,
+      "archived_alpha125_new_generations": 0,
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_route_first_dose_76032c1a939b.toml",
+      "decoding": "greedy",
+      "depends_on": [],
+      "evaluation_role": "one_DISC_route_fixed_L55_K24_first_decode_prespecified_strength_diagnostic",
+      "expected_condition_slots": 42,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_route_first_dose_76032c1a939b",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "prespecified_alpha_grid": [
+        0.5,
+        1.0,
+        1.25,
+        1.5
+      ],
+      "source_full_preconditions_validated_at_prepare": true,
+      "source_run_directory": "results/runs/20261007-053212_research_20261007_route_decode_position_0a398a54c687",
+      "study_question": "One known DISC route pair and its same-lineage safety CF. Fixed own L55 K24; prespecified contribution subtraction 50%, 100%, 125%, 150%, not optimal-alpha fitting. Alpha1 means subtracting 100% of selected positive SAE decoder contribution, NOT guaranteed zero re-encoded feature activation in an overcomplete nonorthogonal dictionary. Alpha1.25 subtracts 125% of that contribution, not 125% of thought. Source first-decode alpha1.25 12 conditions are fresh FULL-audited zero-replay references. New alpha.5/1/1.5 each use native forward ordinal1 only, own current signed TopK50 and own BF16 RD3 norm. No token-value/answer trigger, feature refit, independent validation, best-dose/minimum-feature/semantic-intuition/J-Lens claim. CF EOS-only changes are completion safety, not correction of its already emitted answer.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "proposals": 1,
+  "proposed_files": {
+    "experiments/assets/research_20261007_route_first_dose_76032c1a939b.json": {
+      "bytes": 1164254,
+      "sha256": "c79fa7190e388924bf10848773039c236f6b7aad3009d995f818432e6cbcd0c9"
+    },
+    "experiments/assets/research_20261007_route_first_dose_76032c1a939b.pt": {
+      "bytes": 639039,
+      "sha256": "432cca979155d388be97083b1691251b29ed4853b0a6ca982fd14539a464e0f6"
+    },
+    "experiments/configs/research_20261007_route_first_dose_76032c1a939b.toml": {
+      "bytes": 3140,
+      "sha256": "561a5912c0433ddce862bf16316b37b4c65d0c910bbc90ca7292bcb3688f3c4e"
+    }
+  },
+  "queue_writes": 0,
+  "source_prefill_new_generations": 0,
+  "status": "frozen_first_decode_42_plus_12_archived_curve"
+}

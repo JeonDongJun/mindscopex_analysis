@@ -1,0 +1,32 @@
+{
+  "asset_id": "research_20261006_common_dev_chunk05",
+  "cohort_path": "experiments/assets/research_20261006_common_dev_cohort.json",
+  "case_ids": [
+    "hagendorff_same_answer_clean_dev_v1::hagclean_hagendorff_crt_growth_035__trap",
+    "hagendorff_same_answer_clean_dev_v1::hagclean_hagendorff_crt_growth_035__clean",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_dead_erased_source_mirror__trap",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_dead_erased_source_mirror__clean",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_return_pass_replay__trap",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_return_pass_replay__clean",
+    "trap_clean_rescue_dev_v1::frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06_rescue_v1__trap",
+    "trap_clean_rescue_dev_v1::frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06_rescue_v1__clean",
+    "role_target_extension_dev_20261004::subset_clinicians__trap",
+    "role_target_extension_dev_20261004::subset_clinicians__clean",
+    "canonical_traps_v1::sock_black__backgrounded",
+    "canonical_traps_v1::sock_black__focused"
+  ],
+  "pair_ids": [
+    "hagendorff_same_answer_clean_dev_v1::hagclean_hagendorff_crt_growth_035",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_dead_erased_source_mirror",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_return_pass_replay",
+    "trap_clean_rescue_dev_v1::frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06_rescue_v1",
+    "role_target_extension_dev_20261004::subset_clinicians",
+    "canonical_traps_v1::sock_black"
+  ],
+  "evaluation_role": "development",
+  "selection_strategy": "Prespecified complete-pair shard for job runtime, balanced four-type coverage; no observed new outcomes used.",
+  "behavior_results_used_for_selection": false,
+  "n_pairs": 6,
+  "n_cases": 12,
+  "n_semantic_groups": 6
+}

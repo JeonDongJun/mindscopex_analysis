@@ -1,0 +1,25 @@
+# Precision-matched 2B rerun for comparison with 9B, 27B, and 35B-A3B.
+# The 2026-09-19 2B screen explicitly used float16; these follow-ups use
+# recommended_dtype_name() via auto on the same G4 hardware.
+[run]
+name = "frontier_qwen_matched_candidates_choice_margin_2b_auto"
+job = "crt_choice_margins"
+
+[dataset]
+id = "frontier_qwen_matched_candidates_v1"
+
+[model]
+ids = ["Qwen/Qwen3.5-2B"]
+dtype = "auto"
+device_map = "auto"
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

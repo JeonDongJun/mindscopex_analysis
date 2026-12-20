@@ -1,0 +1,23 @@
+{
+  "plan_id": "cognitive_traps_2b_forced_final_20261103",
+  "status": "FIXED_BEFORE_NEW_POLICY_INFERENCE",
+  "generation_policy": "native_thinking_budget_close_then_separate_final_v1",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "n_worlds": 2,
+  "cases_per_budget": 4,
+  "reasoning_budgets": [
+    32,
+    2048
+  ],
+  "final_budget": 64,
+  "planned_new_policy_responses": 8,
+  "insertion_text": "\n</think>\n\n",
+  "short_budget_purpose": "Exercise forced closing, not estimate reasoning accuracy.",
+  "native_budget_purpose": "Exercise natural closure and recover final from old loop example.",
+  "failure_policy": "Keep errors, wrong finals and final-budget truncation as observed.",
+  "reproducibility_limit": "Two-phase full prefill can change numerics at natural boundary; this is a separate policy, not a patch to old results.",
+  "source_dataset_sha256": "90a2b125f6ad353748917693a9a316cd75e1c95aaa9f2866c76dc0844f7a9cbc",
+  "worker_path": "experiments/jobs/cognitive_traps_budget_close_20261103.py",
+  "dataset_path": "experiments/assets/cognitive_traps_2b_forced_final_20261103/smoke.json"
+}

@@ -1,0 +1,65 @@
+{
+  "GPU_calls": 0,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_type_bank_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "bank_scope": "family_exploratory_candidate",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_targeted_type_bank_causal_db43fa26b898_c01.toml",
+      "decoding": "greedy",
+      "evaluation_role": "prespecified_DISC_only_L55_positive_bank_native_BF16_causal_development",
+      "expected_condition_slots": 28,
+      "expected_unique_inputs": 4,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_targeted_type_bank_causal_db43fa26b898_c01",
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "source_bundle_id": "L55_4d35ccc12665_ee4fd56f9528",
+      "stage": "discovery_causal",
+      "study_question": "Synthetic development causal test, not final independent validation. K8/K24 are recurrence-ranked DISC banks, not guaranteed minimal features or intuition. >=2 source lineages means a type-common candidate only, not shared semantic proof. One lineage remains family exploratory. A designated foil and OTHER stay separate. Every edit uses this recipient's OWN canonical signed TopK50, suppressing positive retained coefficients only; SAE reconstruction error and bias are not replaced. Fixed alpha1.25 scales the realized BF16 unit delta. RD3 match realized K24 norm, not semantics or active count, and are not independent cases. No head precision cross, sampled retries, heldout/CF reranking or post-outcome strength selection. Pinned shard bytes do not cryptographically attest which native files were consumed. Historical missing HF metadata/head logits are not fabricated. Invalid, truncated, unavailable and no-op outcomes remain visible. Whole-family heldout is internal development, not a published external benchmark.",
+      "timeout_seconds": 7200
+    }
+  ],
+  "manifest": {
+    "causal_effect_tested": false,
+    "files": {
+      "feature_bank.json": {
+        "sha256": "61c12917b210b13caf9b5189bdf785f36bf71fdcec0316f63da53a732eb74522",
+        "size_bytes": 225438
+      },
+      "feature_bank_tensors.pt": {
+        "sha256": "76a20431510065a993661da43c116da820f74caa17c127b36d3f8807fe344b66",
+        "size_bytes": 535257
+      },
+      "scan.json": {
+        "sha256": "3ed494beea66936065ba3f54994e578ebe0ef01fcddf327c4f3fee0b6f1ac75a",
+        "size_bytes": 368883
+      }
+    },
+    "new_algorithm_not_old_numeric_replication": true,
+    "schema_version": 1,
+    "status": "candidate_bundles_only"
+  },
+  "manifest_sha256": "320d9a6af3b495f0d0c739c441b5da3c3bcd0561db67af04840f2833e5746fbc",
+  "proposals": 1,
+  "queue_writes": 0,
+  "scanner_directory": "results/analysis/targeted_20261007/structural27b_L55_partial_0030",
+  "stage": "discovery_causal",
+  "status": "causal_proposals_only",
+  "version": 1
+}

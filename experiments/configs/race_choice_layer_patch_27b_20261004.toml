@@ -1,0 +1,27 @@
+# Cross-model replication of the development-selected race pair.
+[run]
+name = "race_choice_layer_patch_27b_20261004"
+job = "choice_layer_patching"
+
+[dataset]
+id = "frontier_qwen_matched_candidates_v1"
+pair_id = "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06"
+trap_condition = "trap"
+clean_condition = "clean"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+layers = [7, 15, 23, 31, 39, 47, 55, 63]
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

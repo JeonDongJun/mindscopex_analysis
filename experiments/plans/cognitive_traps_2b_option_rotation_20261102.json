@@ -1,0 +1,25 @@
+{
+  "dataset_path": "/content/cognitive_traps_2b_option_rotation_20261102/source/experiments/assets/cognitive_traps_2b_option_rotation_20261102/all_rot1.json",
+  "output_dir": "/content/cognitive_traps_2b_option_rotation_20261102/results/off_rot1",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "model_dtype": "float16",
+  "device": "cuda:0",
+  "attn_implementation": "sdpa",
+  "modes": [
+    false
+  ],
+  "max_new_tokens_off": 64,
+  "max_new_tokens_on": 2048,
+  "seed": 42,
+  "sae_entries": [],
+  "expected_cases": 192,
+  "expected_behavior_sequences": 192,
+  "protocol_revision": "v2_explicit_final_letter_and_native_chat_eos",
+  "provenance": {
+    "original_dataset_sha256": "90a2b125f6ad353748917693a9a316cd75e1c95aaa9f2866c76dc0844f7a9cbc",
+    "rotated_dataset_sha256": "81d01a61e7513d229c6037191081abb0fcccb3b86c9f919e1e20cb1c179215c4",
+    "reference_model_receipt_sha256": "ffd02a43ab970885667152033d669dfc455153cf6bb4ef0658129cf8f7cb08bd"
+  },
+  "hypothesis_scope": "Post-outcome exploratory single-order control; all192 selected; no causal position-bias conclusion."
+}

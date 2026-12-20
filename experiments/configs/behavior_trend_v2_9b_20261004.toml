@@ -1,0 +1,33 @@
+[run]
+name = "behavior_trend_v2_9b_20261004"
+job = "crt_text_responses"
+
+[dataset]
+preset = "trap_clean_structural_expansion_dev_v2"
+case_ids = [
+  "structexp_v2_race_leader_withdrawal_update__trap",
+  "structexp_v2_race_leader_withdrawal_update__clean",
+  "structexp_v2_crt_rate_interpreter_segment_workload__trap",
+  "structexp_v2_crt_rate_interpreter_segment_workload__clean",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [80, 81, 82, 83, 84, 85, 86, 87]
+thinking_modes = [false]
+output_mode = "free"
+max_new_tokens = 64
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

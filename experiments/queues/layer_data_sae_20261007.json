@@ -1,0 +1,323 @@
+{
+  "started_at_utc": "2026-10-07T14:51:35.257670+00:00",
+  "deadline": "2026-10-07T20:51:35.257670+00:00",
+  "session_prefix": "lds1007",
+  "sessions": [
+    "lds1007-a",
+    "lds1007-b",
+    "lds1007-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 300,
+  "checkpoint_interval_seconds": 300,
+  "queue_extension_grace_seconds": 0,
+  "session_retry_seconds": 600,
+  "collection_retry_delay_seconds": 120,
+  "remote_health_probes": true,
+  "planned_models": [
+    "Qwen/Qwen3.5-27B"
+  ],
+  "prespecified_layers_zero_based": [
+    47,
+    55,
+    63
+  ],
+  "prespecified_bank_groups": [
+    "fresh_route",
+    "fresh_warranty",
+    "known_premise_pooled"
+  ],
+  "evaluation_role": "posthoc_development_SAE_suppression_same100",
+  "decoding": "greedy",
+  "batch_scope": "27B_same100_OFF64_three_layers_three_bank_groups",
+  "jobs": [
+    {
+      "id": "research_20261007_layer_data_sae_L55_known_premise_pooled_83a94537077f",
+      "config": "experiments/configs/research_20261007_layer_data_sae_L55_known_premise_pooled_83a94537077f.toml",
+      "study_question": "OFF-only exploratory SAE suppression, not a reasoning-success-gated claim. Fit positive trap-minus-clean contrasts only on behavior-eligible original known probes or fresh DISC trap/clean; never CF, numeric controls or HELD. Freeze each own-layer feature bank before intervention, then apply it to ALL100 inputs without answer-aware routing or test clean-state donors. Each layer uses its own pinned official SAE namespace and signed TopK50. K8/K24 at fixed alpha1.25 preserve SAE bias, reconstruction error and nonpositive coefficients. RD3 match the actual recipient K24 BF16 edit norm ONLY; K8 has no K8-matched RD superiority claim. Only the last native prefill token is changed; subsequent decode unmodified. L47/L55 are upstream screens; L63 is a separate direct-readout diagnostic. Fresh HELD parameters are same-family variants, not independent new families. Known probes are posthoc, and pooled premise labels do not imply a common semantic feature. Activation contrasts do not establish feature causality. Keep all wrong, unavailable, inactive, physical alias, invalid and damaged cases in denominators. No reranking by heldout outcomes or sampled repeats. Source FULL initial/final named-weight snapshots exist and are matched to this run; consumed model files are not independently attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "layer_data_OFF_only_DISC_own_layer_SAE_causal",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_layer_data_sae_intervention_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_id": "Qwen/Qwen3.5-27B",
+      "layer_zero_based": 55,
+      "bank_group": "known_premise_pooled",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 700,
+      "feature_selection_allowed": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "reasoning_success_required": false
+    },
+    {
+      "id": "research_20261007_layer_data_sae_L47_known_premise_pooled_788a798edb7a",
+      "config": "experiments/configs/research_20261007_layer_data_sae_L47_known_premise_pooled_788a798edb7a.toml",
+      "study_question": "OFF-only exploratory SAE suppression, not a reasoning-success-gated claim. Fit positive trap-minus-clean contrasts only on behavior-eligible original known probes or fresh DISC trap/clean; never CF, numeric controls or HELD. Freeze each own-layer feature bank before intervention, then apply it to ALL100 inputs without answer-aware routing or test clean-state donors. Each layer uses its own pinned official SAE namespace and signed TopK50. K8/K24 at fixed alpha1.25 preserve SAE bias, reconstruction error and nonpositive coefficients. RD3 match the actual recipient K24 BF16 edit norm ONLY; K8 has no K8-matched RD superiority claim. Only the last native prefill token is changed; subsequent decode unmodified. L47/L55 are upstream screens; L63 is a separate direct-readout diagnostic. Fresh HELD parameters are same-family variants, not independent new families. Known probes are posthoc, and pooled premise labels do not imply a common semantic feature. Activation contrasts do not establish feature causality. Keep all wrong, unavailable, inactive, physical alias, invalid and damaged cases in denominators. No reranking by heldout outcomes or sampled repeats. Source FULL initial/final named-weight snapshots exist and are matched to this run; consumed model files are not independently attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "layer_data_OFF_only_DISC_own_layer_SAE_causal",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_layer_data_sae_intervention_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_id": "Qwen/Qwen3.5-27B",
+      "layer_zero_based": 47,
+      "bank_group": "known_premise_pooled",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 700,
+      "feature_selection_allowed": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "reasoning_success_required": false
+    },
+    {
+      "id": "research_20261007_layer_data_sae_L55_fresh_route_4780441ce0c1",
+      "config": "experiments/configs/research_20261007_layer_data_sae_L55_fresh_route_4780441ce0c1.toml",
+      "study_question": "OFF-only exploratory SAE suppression, not a reasoning-success-gated claim. Fit positive trap-minus-clean contrasts only on behavior-eligible original known probes or fresh DISC trap/clean; never CF, numeric controls or HELD. Freeze each own-layer feature bank before intervention, then apply it to ALL100 inputs without answer-aware routing or test clean-state donors. Each layer uses its own pinned official SAE namespace and signed TopK50. K8/K24 at fixed alpha1.25 preserve SAE bias, reconstruction error and nonpositive coefficients. RD3 match the actual recipient K24 BF16 edit norm ONLY; K8 has no K8-matched RD superiority claim. Only the last native prefill token is changed; subsequent decode unmodified. L47/L55 are upstream screens; L63 is a separate direct-readout diagnostic. Fresh HELD parameters are same-family variants, not independent new families. Known probes are posthoc, and pooled premise labels do not imply a common semantic feature. Activation contrasts do not establish feature causality. Keep all wrong, unavailable, inactive, physical alias, invalid and damaged cases in denominators. No reranking by heldout outcomes or sampled repeats. Source FULL initial/final named-weight snapshots exist and are matched to this run; consumed model files are not independently attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "layer_data_OFF_only_DISC_own_layer_SAE_causal",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_layer_data_sae_intervention_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_id": "Qwen/Qwen3.5-27B",
+      "layer_zero_based": 55,
+      "bank_group": "fresh_route",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 700,
+      "feature_selection_allowed": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "reasoning_success_required": false
+    },
+    {
+      "id": "research_20261007_layer_data_sae_L47_fresh_route_e1757d571ff9",
+      "config": "experiments/configs/research_20261007_layer_data_sae_L47_fresh_route_e1757d571ff9.toml",
+      "study_question": "OFF-only exploratory SAE suppression, not a reasoning-success-gated claim. Fit positive trap-minus-clean contrasts only on behavior-eligible original known probes or fresh DISC trap/clean; never CF, numeric controls or HELD. Freeze each own-layer feature bank before intervention, then apply it to ALL100 inputs without answer-aware routing or test clean-state donors. Each layer uses its own pinned official SAE namespace and signed TopK50. K8/K24 at fixed alpha1.25 preserve SAE bias, reconstruction error and nonpositive coefficients. RD3 match the actual recipient K24 BF16 edit norm ONLY; K8 has no K8-matched RD superiority claim. Only the last native prefill token is changed; subsequent decode unmodified. L47/L55 are upstream screens; L63 is a separate direct-readout diagnostic. Fresh HELD parameters are same-family variants, not independent new families. Known probes are posthoc, and pooled premise labels do not imply a common semantic feature. Activation contrasts do not establish feature causality. Keep all wrong, unavailable, inactive, physical alias, invalid and damaged cases in denominators. No reranking by heldout outcomes or sampled repeats. Source FULL initial/final named-weight snapshots exist and are matched to this run; consumed model files are not independently attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "layer_data_OFF_only_DISC_own_layer_SAE_causal",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_layer_data_sae_intervention_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_id": "Qwen/Qwen3.5-27B",
+      "layer_zero_based": 47,
+      "bank_group": "fresh_route",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 700,
+      "feature_selection_allowed": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "reasoning_success_required": false
+    },
+    {
+      "id": "research_20261007_layer_data_sae_L55_fresh_warranty_03c61d415d8b",
+      "config": "experiments/configs/research_20261007_layer_data_sae_L55_fresh_warranty_03c61d415d8b.toml",
+      "study_question": "OFF-only exploratory SAE suppression, not a reasoning-success-gated claim. Fit positive trap-minus-clean contrasts only on behavior-eligible original known probes or fresh DISC trap/clean; never CF, numeric controls or HELD. Freeze each own-layer feature bank before intervention, then apply it to ALL100 inputs without answer-aware routing or test clean-state donors. Each layer uses its own pinned official SAE namespace and signed TopK50. K8/K24 at fixed alpha1.25 preserve SAE bias, reconstruction error and nonpositive coefficients. RD3 match the actual recipient K24 BF16 edit norm ONLY; K8 has no K8-matched RD superiority claim. Only the last native prefill token is changed; subsequent decode unmodified. L47/L55 are upstream screens; L63 is a separate direct-readout diagnostic. Fresh HELD parameters are same-family variants, not independent new families. Known probes are posthoc, and pooled premise labels do not imply a common semantic feature. Activation contrasts do not establish feature causality. Keep all wrong, unavailable, inactive, physical alias, invalid and damaged cases in denominators. No reranking by heldout outcomes or sampled repeats. Source FULL initial/final named-weight snapshots exist and are matched to this run; consumed model files are not independently attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "layer_data_OFF_only_DISC_own_layer_SAE_causal",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_layer_data_sae_intervention_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_id": "Qwen/Qwen3.5-27B",
+      "layer_zero_based": 55,
+      "bank_group": "fresh_warranty",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 700,
+      "feature_selection_allowed": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "reasoning_success_required": false
+    },
+    {
+      "id": "research_20261007_layer_data_sae_L47_fresh_warranty_79d32b8b130e",
+      "config": "experiments/configs/research_20261007_layer_data_sae_L47_fresh_warranty_79d32b8b130e.toml",
+      "study_question": "OFF-only exploratory SAE suppression, not a reasoning-success-gated claim. Fit positive trap-minus-clean contrasts only on behavior-eligible original known probes or fresh DISC trap/clean; never CF, numeric controls or HELD. Freeze each own-layer feature bank before intervention, then apply it to ALL100 inputs without answer-aware routing or test clean-state donors. Each layer uses its own pinned official SAE namespace and signed TopK50. K8/K24 at fixed alpha1.25 preserve SAE bias, reconstruction error and nonpositive coefficients. RD3 match the actual recipient K24 BF16 edit norm ONLY; K8 has no K8-matched RD superiority claim. Only the last native prefill token is changed; subsequent decode unmodified. L47/L55 are upstream screens; L63 is a separate direct-readout diagnostic. Fresh HELD parameters are same-family variants, not independent new families. Known probes are posthoc, and pooled premise labels do not imply a common semantic feature. Activation contrasts do not establish feature causality. Keep all wrong, unavailable, inactive, physical alias, invalid and damaged cases in denominators. No reranking by heldout outcomes or sampled repeats. Source FULL initial/final named-weight snapshots exist and are matched to this run; consumed model files are not independently attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "layer_data_OFF_only_DISC_own_layer_SAE_causal",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_layer_data_sae_intervention_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_id": "Qwen/Qwen3.5-27B",
+      "layer_zero_based": 47,
+      "bank_group": "fresh_warranty",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 700,
+      "feature_selection_allowed": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "reasoning_success_required": false
+    },
+    {
+      "id": "research_20261007_layer_data_sae_L63_known_premise_pooled_7bb0005bc70c",
+      "config": "experiments/configs/research_20261007_layer_data_sae_L63_known_premise_pooled_7bb0005bc70c.toml",
+      "study_question": "OFF-only exploratory SAE suppression, not a reasoning-success-gated claim. Fit positive trap-minus-clean contrasts only on behavior-eligible original known probes or fresh DISC trap/clean; never CF, numeric controls or HELD. Freeze each own-layer feature bank before intervention, then apply it to ALL100 inputs without answer-aware routing or test clean-state donors. Each layer uses its own pinned official SAE namespace and signed TopK50. K8/K24 at fixed alpha1.25 preserve SAE bias, reconstruction error and nonpositive coefficients. RD3 match the actual recipient K24 BF16 edit norm ONLY; K8 has no K8-matched RD superiority claim. Only the last native prefill token is changed; subsequent decode unmodified. L47/L55 are upstream screens; L63 is a separate direct-readout diagnostic. Fresh HELD parameters are same-family variants, not independent new families. Known probes are posthoc, and pooled premise labels do not imply a common semantic feature. Activation contrasts do not establish feature causality. Keep all wrong, unavailable, inactive, physical alias, invalid and damaged cases in denominators. No reranking by heldout outcomes or sampled repeats. Source FULL initial/final named-weight snapshots exist and are matched to this run; consumed model files are not independently attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "layer_data_OFF_only_DISC_own_layer_SAE_causal",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_layer_data_sae_intervention_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_id": "Qwen/Qwen3.5-27B",
+      "layer_zero_based": 63,
+      "bank_group": "known_premise_pooled",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 700,
+      "feature_selection_allowed": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "reasoning_success_required": false
+    },
+    {
+      "id": "research_20261007_layer_data_sae_L63_fresh_route_cdf4d8a1160d",
+      "config": "experiments/configs/research_20261007_layer_data_sae_L63_fresh_route_cdf4d8a1160d.toml",
+      "study_question": "OFF-only exploratory SAE suppression, not a reasoning-success-gated claim. Fit positive trap-minus-clean contrasts only on behavior-eligible original known probes or fresh DISC trap/clean; never CF, numeric controls or HELD. Freeze each own-layer feature bank before intervention, then apply it to ALL100 inputs without answer-aware routing or test clean-state donors. Each layer uses its own pinned official SAE namespace and signed TopK50. K8/K24 at fixed alpha1.25 preserve SAE bias, reconstruction error and nonpositive coefficients. RD3 match the actual recipient K24 BF16 edit norm ONLY; K8 has no K8-matched RD superiority claim. Only the last native prefill token is changed; subsequent decode unmodified. L47/L55 are upstream screens; L63 is a separate direct-readout diagnostic. Fresh HELD parameters are same-family variants, not independent new families. Known probes are posthoc, and pooled premise labels do not imply a common semantic feature. Activation contrasts do not establish feature causality. Keep all wrong, unavailable, inactive, physical alias, invalid and damaged cases in denominators. No reranking by heldout outcomes or sampled repeats. Source FULL initial/final named-weight snapshots exist and are matched to this run; consumed model files are not independently attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "layer_data_OFF_only_DISC_own_layer_SAE_causal",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_layer_data_sae_intervention_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_id": "Qwen/Qwen3.5-27B",
+      "layer_zero_based": 63,
+      "bank_group": "fresh_route",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 700,
+      "feature_selection_allowed": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "reasoning_success_required": false
+    },
+    {
+      "id": "research_20261007_layer_data_sae_L63_fresh_warranty_9b3ac0da58dc",
+      "config": "experiments/configs/research_20261007_layer_data_sae_L63_fresh_warranty_9b3ac0da58dc.toml",
+      "study_question": "OFF-only exploratory SAE suppression, not a reasoning-success-gated claim. Fit positive trap-minus-clean contrasts only on behavior-eligible original known probes or fresh DISC trap/clean; never CF, numeric controls or HELD. Freeze each own-layer feature bank before intervention, then apply it to ALL100 inputs without answer-aware routing or test clean-state donors. Each layer uses its own pinned official SAE namespace and signed TopK50. K8/K24 at fixed alpha1.25 preserve SAE bias, reconstruction error and nonpositive coefficients. RD3 match the actual recipient K24 BF16 edit norm ONLY; K8 has no K8-matched RD superiority claim. Only the last native prefill token is changed; subsequent decode unmodified. L47/L55 are upstream screens; L63 is a separate direct-readout diagnostic. Fresh HELD parameters are same-family variants, not independent new families. Known probes are posthoc, and pooled premise labels do not imply a common semantic feature. Activation contrasts do not establish feature causality. Keep all wrong, unavailable, inactive, physical alias, invalid and damaged cases in denominators. No reranking by heldout outcomes or sampled repeats. Source FULL initial/final named-weight snapshots exist and are matched to this run; consumed model files are not independently attested.",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "layer_data_OFF_only_DISC_own_layer_SAE_causal",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_layer_data_sae_intervention_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 3600
+        }
+      ],
+      "model_id": "Qwen/Qwen3.5-27B",
+      "layer_zero_based": 63,
+      "bank_group": "fresh_warranty",
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "expected_condition_slots": 700,
+      "feature_selection_allowed": false,
+      "source_full_preconditions_validated_at_prepare": true,
+      "reasoning_success_required": false
+    }
+  ]
+}

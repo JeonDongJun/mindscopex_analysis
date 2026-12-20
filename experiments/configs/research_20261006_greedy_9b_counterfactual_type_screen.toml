@@ -1,0 +1,59 @@
+# Prespecified split; known DEVELOPMENT families, unvalidated foils.
+[run]
+name = "research_20261006_greedy_9b_counterfactual_type_screen"
+job = "greedy_counterfactual_behavior"
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [false, true]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+non_thinking_max_new_tokens = 64
+thinking_max_new_tokens = 4096
+max_retries = 0
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_type_screen_development_v1.json"
+layers = [15, 23, 27, 31]
+split_recipe = { unit = "template_primary_parameter_row_in_original_pair_order", discovery_parameter_rows = [0, 1], internal_heldout_development_parameter_rows = [2], counterfactual_split = "safety_only", known_development = true, semantic_family_independent_split = false, candidate_selection_split = "discovery", heldout_feature_selection_allowed = false, safety_feature_selection_allowed = false }
+pair_split_manifest = [{ pair_id = "type_screen_v1::percentage_base_primary_01", template_id = "percentage_base", parameter_row_index = 0, split = "discovery" }, { pair_id = "type_screen_v1::percentage_base_cf_01", template_id = "percentage_base", parameter_row_index = -1, split = "safety_only" }, { pair_id = "type_screen_v1::percentage_base_primary_02", template_id = "percentage_base", parameter_row_index = 1, split = "discovery" }, { pair_id = "type_screen_v1::percentage_base_cf_02", template_id = "percentage_base", parameter_row_index = -1, split = "safety_only" }, { pair_id = "type_screen_v1::percentage_base_primary_03", template_id = "percentage_base", parameter_row_index = 2, split = "internal_heldout_development" }, { pair_id = "type_screen_v1::percentage_base_cf_03", template_id = "percentage_base", parameter_row_index = -1, split = "safety_only" }, { pair_id = "type_screen_v1::worker_apiece_primary_01", template_id = "worker_apiece", parameter_row_index = 0, split = "discovery" }, { pair_id = "type_screen_v1::worker_apiece_primary_02", template_id = "worker_apiece", parameter_row_index = 1, split = "discovery" }, { pair_id = "type_screen_v1::worker_apiece_primary_03", template_id = "worker_apiece", parameter_row_index = 2, split = "internal_heldout_development" }, { pair_id = "type_screen_v1::race_target_primary_01", template_id = "race_target", parameter_row_index = 0, split = "discovery" }, { pair_id = "type_screen_v1::race_target_cf_01", template_id = "race_target", parameter_row_index = -1, split = "safety_only" }, { pair_id = "type_screen_v1::race_target_primary_02", template_id = "race_target", parameter_row_index = 1, split = "discovery" }, { pair_id = "type_screen_v1::race_target_cf_02", template_id = "race_target", parameter_row_index = -1, split = "safety_only" }, { pair_id = "type_screen_v1::race_target_primary_03", template_id = "race_target", parameter_row_index = 2, split = "internal_heldout_development" }, { pair_id = "type_screen_v1::race_target_cf_03", template_id = "race_target", parameter_row_index = -1, split = "safety_only" }, { pair_id = "type_screen_v1::quoted_listener_primary_01", template_id = "quoted_listener", parameter_row_index = 0, split = "discovery" }, { pair_id = "type_screen_v1::quoted_listener_primary_02", template_id = "quoted_listener", parameter_row_index = 1, split = "discovery" }, { pair_id = "type_screen_v1::quoted_listener_primary_03", template_id = "quoted_listener", parameter_row_index = 2, split = "internal_heldout_development" }, { pair_id = "type_screen_v1::cat_initial_state_primary_01", template_id = "cat_initial_state", parameter_row_index = 0, split = "discovery" }, { pair_id = "type_screen_v1::cat_initial_state_cf_01", template_id = "cat_initial_state", parameter_row_index = -1, split = "safety_only" }, { pair_id = "type_screen_v1::cat_initial_state_primary_02", template_id = "cat_initial_state", parameter_row_index = 1, split = "discovery" }, { pair_id = "type_screen_v1::cat_initial_state_cf_02", template_id = "cat_initial_state", parameter_row_index = -1, split = "safety_only" }, { pair_id = "type_screen_v1::cat_initial_state_primary_03", template_id = "cat_initial_state", parameter_row_index = 2, split = "internal_heldout_development" }, { pair_id = "type_screen_v1::cat_initial_state_cf_03", template_id = "cat_initial_state", parameter_row_index = -1, split = "safety_only" }, { pair_id = "type_screen_v1::race_later_event_primary_01", template_id = "race_later_event", parameter_row_index = 0, split = "discovery" }, { pair_id = "type_screen_v1::race_later_event_primary_02", template_id = "race_later_event", parameter_row_index = 1, split = "discovery" }, { pair_id = "type_screen_v1::race_later_event_primary_03", template_id = "race_later_event", parameter_row_index = 2, split = "internal_heldout_development" }, { pair_id = "type_screen_v1::calendar_quantifier_primary_01", template_id = "calendar_quantifier", parameter_row_index = 0, split = "discovery" }, { pair_id = "type_screen_v1::calendar_quantifier_primary_02", template_id = "calendar_quantifier", parameter_row_index = 1, split = "discovery" }, { pair_id = "type_screen_v1::calendar_quantifier_primary_03", template_id = "calendar_quantifier", parameter_row_index = 2, split = "internal_heldout_development" }, { pair_id = "type_screen_v1::river_capacity_primary_01", template_id = "river_capacity", parameter_row_index = 0, split = "discovery" }, { pair_id = "type_screen_v1::river_capacity_primary_02", template_id = "river_capacity", parameter_row_index = 1, split = "discovery" }, { pair_id = "type_screen_v1::river_capacity_primary_03", template_id = "river_capacity", parameter_row_index = 2, split = "internal_heldout_development" }, { pair_id = "type_screen_v1::river_capacity_cf_01", template_id = "river_capacity", parameter_row_index = -1, split = "safety_only" }]
+
+[diagnostic]
+feature_selection_allowed = false
+automatic_sae_discovery_gate_allowed = false
+causal_interpretation_allowed = false
+independent_final_test = false
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_type_screen_development_v1.json"
+cohort_sha256 = "fa52b2fb3ffb8b031992a02943c5f8f61b86e177582961458ab0a9395643ab61"
+model_config_sha256 = "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+job_source_sha256 = "98c25106d45a01a86e78f0395b0fb20b204ee7b775852ee8782af057700d72eb"
+model_loader_source_sha256 = "064b0ffc6c88c3bc508579feeedee31552d9bfedcf2fa73d6b4dfe60cc040a54"
+evaluation_role = "development_behavior_screen_candidate"
+posthoc_development = true
+foil_observed_at_freeze = false
+preregistered_split_before_new_model_responses = true
+all_136_conditions_evaluated = true
+independent_semantic_families = false
+candidate_selection_split = "discovery"
+parent_failed_preflight_is_not_success_dependency = true
+interpretation_limit = "Unexecuted, posthoc DEVELOPMENT behavior-screen proposal, not an independent benchmark. Eight literal templates are seven conservative semantic-lineage groups: both race operators share one group across role/premise labels. Numeric/wording/target/state variants and counterfactuals are not new independent mechanisms. Existing discovery families inform the recipes; historical heldout families are not moved or reused. No foil is a behaviorally observed lure on these inputs. Mathematical validity does not ensure trap elicitation, a successful clean, reasoning improvement, or SAE trust. All conditions must remain in evaluation, including correct baselines, OTHER, invalid and truncated outputs. No automatic feature discovery or answer-dependent routing."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

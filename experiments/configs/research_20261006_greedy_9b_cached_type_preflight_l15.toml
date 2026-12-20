@@ -1,0 +1,71 @@
+# Cached DEVELOPMENT quality diagnosis; no feature discovery.
+[run]
+name = "research_20261006_greedy_9b_cached_type_preflight_l15"
+job = "sae_cached_type_preflight"
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+block_path_template = "model.language_model.layers.{layer}"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-9B-Base-W64K-L0_50"
+revision = "7bb2370d360e566b2d8acb8b3d15a0b2b88f52a8"
+training_model_id = "Qwen/Qwen3.5-9B-Base"
+layer = 15
+d_model = 4096
+d_sae = 65536
+top_k = 50
+dtype = "float32"
+device = "cpu"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+max_new_tokens = 64
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+enable_thinking = false
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/research_20261006_greedy_9b_cached_type_preflight_source.json"
+anchor_path = "experiments/assets/research_20261006_greedy_9b_cached_type_preflight_source.pt"
+anchor_sha256 = "0f01c94338fefec00e5a4e69ff28f8e32014c0b2b667fed6393340e158edad06"
+token_site = "last"
+evaluation_role = "development_cached_base_to_post_sae_quality_preflight"
+
+[diagnostic]
+feature_selection_allowed = false
+automatic_reuse_allowed = false
+causal_interpretation_allowed = false
+independent_validation = false
+reconstruction_is_feature_ablation = false
+numerical_quality_threshold_predeclared = false
+max_full_sae_layers_in_memory = 1
+
+[audit]
+metric_rtol = 1e-10
+metric_atol = 1e-12
+decoder_recompute_rtol = 1e-05
+decoder_recompute_atol = 1e-06
+
+[provenance]
+cohort_path = "experiments/assets/research_20261006_greedy_9b_cached_type_preflight_source.json"
+cohort_sha256 = "78f922fa6032a4f350abc76aedd28d4a24adaccb12f425afc2c57789e24c8917"
+model_revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+model_config_sha256 = "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+job_source_sha256 = "0a990bb8835b312daf0c359bf47452aef3df6d9483f8cfec552f415e57ac4f56"
+preflight_helper_sha256 = "ebdfb18f156a56e6f32ef79d4a5b19459515151598b62e99567a9dbaf60302d7"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

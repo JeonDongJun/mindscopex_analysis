@@ -1,0 +1,57 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_targeted_type_bank_causal_db43fa26b898_c01"
+job = "targeted_type_bank_causal"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_targeted_type_bank_causal_db43fa26b898_c01.json"
+anchor_path = "experiments/assets/research_20261007_targeted_type_bank_causal_db43fa26b898_c01.pt"
+layer_zero_based = 55
+n_cases = 4
+capture_residual_layers = []
+
+[causal]
+alpha = 1.25
+encoder_algorithm = "targeted_27b_L55_ownrow_fp64_accum_fp32_preact_stable_topk50_v1"
+stage = "discovery_causal"
+max_unique_inputs = 8
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_targeted_type_bank_causal_db43fa26b898_c01.json"
+cohort_sha256 = "fe3980822f5ad4c90d342a620eb0c66c273788d6e90d9a0b8259657ba98dc793"
+anchor_path = "experiments/assets/research_20261007_targeted_type_bank_causal_db43fa26b898_c01.pt"
+anchor_sha256 = "7a8c0d30dee9e7d0ffc82db29c0b0eab47d2f9f31f9b06321e6409ea84a0c532"
+job_source_path = "experiments/jobs/targeted_type_bank_causal.py"
+builder_source_path = "scripts/prepare_targeted_type_bank_causal_20261007.py"
+scanner_source_path = "src/mindscopex_analysis/targeted_type_feature_scanner.py"
+job_source_sha256 = "9dec9dd849c8061d0dfdfeccbed946c7ec45593e2001bce2676137c93aecda12"
+builder_source_sha256 = "d8bbdc572349cfca6b6fc89301632c7d2b9c439ee898f8b37e00caa2c4a71e69"
+scanner_source_sha256 = "844d530e443c6a7886a1e298438ce4df2e58e02f44c86dfe1f7c79389ea534d9"
+feature_selection_allowed = false
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

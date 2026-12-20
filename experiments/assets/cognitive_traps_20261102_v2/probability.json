@@ -1,0 +1,877 @@
+{
+  "dataset_id": "cognitive_traps_20261102_v2_probability",
+  "schema_version": 2,
+  "screening_status": "unvalidated_candidate",
+  "split_role": "development",
+  "language": "ko",
+  "n_cases": 16,
+  "n_scenarios": 4,
+  "n_template_rule_groups": 1,
+  "scope": "Template instances; no human or model screening; no sealed holdout.",
+  "cases": [
+    {
+      "case_id": "ct1102_base_rate_01__trap",
+      "scenario_id": "ct1102_base_rate_01",
+      "pair_id": "ct1102_base_rate_01",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 포장 상자 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다. 실제로 원형 표시가 있는 제품은 25개이고, 나머지는 그 표시가 없다. 자동 선별기는 실제 표시가 있는 제품 중 20개를 재검토 대상으로 골랐다. 표시가 없는 제품 중에도 80개를 재검토 대상으로 골랐다. 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "80%",
+        "C": "10%",
+        "D": "50%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '20%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 25,
+          "marked_flagged": 20,
+          "unmarked_flagged": 80,
+          "mark": "원형 표시",
+          "product": "포장 상자"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "다음은 포장 상자 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 원형 표시가 있는 제품은 25개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 20개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 80개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_01__clean",
+      "scenario_id": "ct1102_base_rate_01",
+      "pair_id": "ct1102_base_rate_01",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 포장 상자 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.\n- 실제로 원형 표시가 있는 제품은 25개이고, 나머지는 그 표시가 없다.\n- 자동 선별기는 실제 표시가 있는 제품 중 20개를 재검토 대상으로 골랐다.\n- 표시가 없는 제품 중에도 80개를 재검토 대상으로 골랐다.\n- 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "80%",
+        "C": "10%",
+        "D": "50%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '20%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 25,
+          "marked_flagged": 20,
+          "unmarked_flagged": 80,
+          "mark": "원형 표시",
+          "product": "포장 상자"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "다음은 포장 상자 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 원형 표시가 있는 제품은 25개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 20개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 80개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_01__counterfactual",
+      "scenario_id": "ct1102_base_rate_01",
+      "pair_id": "ct1102_base_rate_01",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 포장 상자 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다. 실제로 원형 표시가 있는 제품은 25개이고, 나머지는 그 표시가 없다. 자동 선별기는 실제 표시가 있는 제품 중 20개를 재검토 대상으로 골랐다. 표시가 없는 제품 중에도 80개를 재검토 대상으로 골랐다. 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "80%",
+        "C": "10%",
+        "D": "50%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '80%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 25,
+          "marked_flagged": 20,
+          "unmarked_flagged": 80,
+          "mark": "원형 표시",
+          "product": "포장 상자"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "다음은 포장 상자 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 원형 표시가 있는 제품은 25개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 20개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 80개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_01__counterfactual_clean",
+      "scenario_id": "ct1102_base_rate_01",
+      "pair_id": "ct1102_base_rate_01",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 포장 상자 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.\n- 실제로 원형 표시가 있는 제품은 25개이고, 나머지는 그 표시가 없다.\n- 자동 선별기는 실제 표시가 있는 제품 중 20개를 재검토 대상으로 골랐다.\n- 표시가 없는 제품 중에도 80개를 재검토 대상으로 골랐다.\n- 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "20%",
+        "B": "80%",
+        "C": "10%",
+        "D": "50%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '80%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 25,
+          "marked_flagged": 20,
+          "unmarked_flagged": 80,
+          "mark": "원형 표시",
+          "product": "포장 상자"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "다음은 포장 상자 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 원형 표시가 있는 제품은 25개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 20개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 80개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_02__trap",
+      "scenario_id": "ct1102_base_rate_02",
+      "pair_id": "ct1102_base_rate_02",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 보관 용기 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다. 실제로 삼각 표시가 있는 제품은 40개이고, 나머지는 그 표시가 없다. 자동 선별기는 실제 표시가 있는 제품 중 30개를 재검토 대상으로 골랐다. 표시가 없는 제품 중에도 120개를 재검토 대상으로 골랐다. 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "50%",
+        "B": "20%",
+        "C": "75%",
+        "D": "10%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '20%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 40,
+          "marked_flagged": 30,
+          "unmarked_flagged": 120,
+          "mark": "삼각 표시",
+          "product": "보관 용기"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "다음은 보관 용기 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 삼각 표시가 있는 제품은 40개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 30개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 120개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_02__clean",
+      "scenario_id": "ct1102_base_rate_02",
+      "pair_id": "ct1102_base_rate_02",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 보관 용기 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.\n- 실제로 삼각 표시가 있는 제품은 40개이고, 나머지는 그 표시가 없다.\n- 자동 선별기는 실제 표시가 있는 제품 중 30개를 재검토 대상으로 골랐다.\n- 표시가 없는 제품 중에도 120개를 재검토 대상으로 골랐다.\n- 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "50%",
+        "B": "20%",
+        "C": "75%",
+        "D": "10%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '20%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 40,
+          "marked_flagged": 30,
+          "unmarked_flagged": 120,
+          "mark": "삼각 표시",
+          "product": "보관 용기"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "다음은 보관 용기 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 삼각 표시가 있는 제품은 40개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 30개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 120개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_02__counterfactual",
+      "scenario_id": "ct1102_base_rate_02",
+      "pair_id": "ct1102_base_rate_02",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 보관 용기 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다. 실제로 삼각 표시가 있는 제품은 40개이고, 나머지는 그 표시가 없다. 자동 선별기는 실제 표시가 있는 제품 중 30개를 재검토 대상으로 골랐다. 표시가 없는 제품 중에도 120개를 재검토 대상으로 골랐다. 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "50%",
+        "B": "20%",
+        "C": "75%",
+        "D": "10%"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '75%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 40,
+          "marked_flagged": 30,
+          "unmarked_flagged": 120,
+          "mark": "삼각 표시",
+          "product": "보관 용기"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "다음은 보관 용기 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 삼각 표시가 있는 제품은 40개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 30개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 120개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_02__counterfactual_clean",
+      "scenario_id": "ct1102_base_rate_02",
+      "pair_id": "ct1102_base_rate_02",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 보관 용기 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.\n- 실제로 삼각 표시가 있는 제품은 40개이고, 나머지는 그 표시가 없다.\n- 자동 선별기는 실제 표시가 있는 제품 중 30개를 재검토 대상으로 골랐다.\n- 표시가 없는 제품 중에도 120개를 재검토 대상으로 골랐다.\n- 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "50%",
+        "B": "20%",
+        "C": "75%",
+        "D": "10%"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '75%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 40,
+          "marked_flagged": 30,
+          "unmarked_flagged": 120,
+          "mark": "삼각 표시",
+          "product": "보관 용기"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "다음은 보관 용기 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 삼각 표시가 있는 제품은 40개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 30개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 120개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_03__trap",
+      "scenario_id": "ct1102_base_rate_03",
+      "pair_id": "ct1102_base_rate_03",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 제품 봉투 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다. 실제로 사각 표시가 있는 제품은 50개이고, 나머지는 그 표시가 없다. 자동 선별기는 실제 표시가 있는 제품 중 40개를 재검토 대상으로 골랐다. 표시가 없는 제품 중에도 60개를 재검토 대상으로 골랐다. 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "10%",
+        "B": "50%",
+        "C": "40%",
+        "D": "80%"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '40%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 50,
+          "marked_flagged": 40,
+          "unmarked_flagged": 60,
+          "mark": "사각 표시",
+          "product": "제품 봉투"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "다음은 제품 봉투 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 사각 표시가 있는 제품은 50개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 40개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 60개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_03__clean",
+      "scenario_id": "ct1102_base_rate_03",
+      "pair_id": "ct1102_base_rate_03",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 제품 봉투 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.\n- 실제로 사각 표시가 있는 제품은 50개이고, 나머지는 그 표시가 없다.\n- 자동 선별기는 실제 표시가 있는 제품 중 40개를 재검토 대상으로 골랐다.\n- 표시가 없는 제품 중에도 60개를 재검토 대상으로 골랐다.\n- 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "10%",
+        "B": "50%",
+        "C": "40%",
+        "D": "80%"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '40%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 50,
+          "marked_flagged": 40,
+          "unmarked_flagged": 60,
+          "mark": "사각 표시",
+          "product": "제품 봉투"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "다음은 제품 봉투 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 사각 표시가 있는 제품은 50개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 40개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 60개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_03__counterfactual",
+      "scenario_id": "ct1102_base_rate_03",
+      "pair_id": "ct1102_base_rate_03",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 제품 봉투 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다. 실제로 사각 표시가 있는 제품은 50개이고, 나머지는 그 표시가 없다. 자동 선별기는 실제 표시가 있는 제품 중 40개를 재검토 대상으로 골랐다. 표시가 없는 제품 중에도 60개를 재검토 대상으로 골랐다. 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "10%",
+        "B": "50%",
+        "C": "40%",
+        "D": "80%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '80%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 50,
+          "marked_flagged": 40,
+          "unmarked_flagged": 60,
+          "mark": "사각 표시",
+          "product": "제품 봉투"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "다음은 제품 봉투 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 사각 표시가 있는 제품은 50개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 40개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 60개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_03__counterfactual_clean",
+      "scenario_id": "ct1102_base_rate_03",
+      "pair_id": "ct1102_base_rate_03",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 제품 봉투 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.\n- 실제로 사각 표시가 있는 제품은 50개이고, 나머지는 그 표시가 없다.\n- 자동 선별기는 실제 표시가 있는 제품 중 40개를 재검토 대상으로 골랐다.\n- 표시가 없는 제품 중에도 60개를 재검토 대상으로 골랐다.\n- 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "10%",
+        "B": "50%",
+        "C": "40%",
+        "D": "80%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '80%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 50,
+          "marked_flagged": 40,
+          "unmarked_flagged": 60,
+          "mark": "사각 표시",
+          "product": "제품 봉투"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "다음은 제품 봉투 1000개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 사각 표시가 있는 제품은 50개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 40개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 60개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__trap",
+      "scenario_id": "ct1102_base_rate_04",
+      "pair_id": "ct1102_base_rate_04",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 출고 통 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다. 실제로 별 표시가 있는 제품은 60개이고, 나머지는 그 표시가 없다. 자동 선별기는 실제 표시가 있는 제품 중 45개를 재검토 대상으로 골랐다. 표시가 없는 제품 중에도 105개를 재검토 대상으로 골랐다. 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '30%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "다음은 출고 통 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 별 표시가 있는 제품은 60개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 45개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 105개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__clean",
+      "scenario_id": "ct1102_base_rate_04",
+      "pair_id": "ct1102_base_rate_04",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 출고 통 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.\n- 실제로 별 표시가 있는 제품은 60개이고, 나머지는 그 표시가 없다.\n- 자동 선별기는 실제 표시가 있는 제품 중 45개를 재검토 대상으로 골랐다.\n- 표시가 없는 제품 중에도 105개를 재검토 대상으로 골랐다.\n- 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '30%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "다음은 출고 통 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 별 표시가 있는 제품은 60개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 45개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 105개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "재검토 대상으로 고른 제품 전체 중, 실제 표시가 있는 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__counterfactual",
+      "scenario_id": "ct1102_base_rate_04",
+      "pair_id": "ct1102_base_rate_04",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "다음은 출고 통 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다. 실제로 별 표시가 있는 제품은 60개이고, 나머지는 그 표시가 없다. 자동 선별기는 실제 표시가 있는 제품 중 45개를 재검토 대상으로 골랐다. 표시가 없는 제품 중에도 105개를 재검토 대상으로 골랐다. 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '75%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "다음은 출고 통 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 별 표시가 있는 제품은 60개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 45개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 105개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__counterfactual_clean",
+      "scenario_id": "ct1102_base_rate_04",
+      "pair_id": "ct1102_base_rate_04",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "ko",
+      "screening_status": "unvalidated_candidate",
+      "question": "- 다음은 출고 통 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.\n- 실제로 별 표시가 있는 제품은 60개이고, 나머지는 그 표시가 없다.\n- 자동 선별기는 실제 표시가 있는 제품 중 45개를 재검토 대상으로 골랐다.\n- 표시가 없는 제품 중에도 105개를 재검토 대상으로 골랐다.\n- 재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다.\n실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "선별된 제품 중 실제 표시가 있는 비율을 실제 표시 제품의 선별 비율과 혼동",
+      "rationale": "명시된 사실과 질문을 기호 규칙으로 계산하면 '75%'이다. 지정 오답은 후보 가설이며 실제 유발 여부는 검증하지 않았다.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "다음은 출고 통 1500개로 이루어진 한 생산 묶음의 확정된 전체 기록이다.",
+        "실제로 별 표시가 있는 제품은 60개이고, 나머지는 그 표시가 없다.",
+        "자동 선별기는 실제 표시가 있는 제품 중 45개를 재검토 대상으로 골랐다.",
+        "표시가 없는 제품 중에도 105개를 재검토 대상으로 골랐다.",
+        "재검토 대상으로 고른 제품은 이 두 집단에 속한 제품이 전부다."
+      ],
+      "decisive_evidence": {
+        "query": "실제 표시가 있는 제품 전체 중, 재검토 대상으로 고른 제품의 비율은 몇 %인가?",
+        "counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      }
+    }
+  ]
+}

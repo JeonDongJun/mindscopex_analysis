@@ -1,0 +1,48 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_cat_v4_lofo_150f80ab79d5"
+job = "targeted_cat_v4_leave_one_out"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "bfloat16"
+device_map = "auto"
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+seeds = [42]
+do_sample = false
+num_beams = 1
+max_new_tokens = 64
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_cat_v4_lofo_150f80ab79d5.json"
+anchor_path = "experiments/assets/research_20261007_cat_v4_lofo_150f80ab79d5.pt"
+evaluation_role = "posthoc_same_DISC_cat_v4_bank_composition_necessity_development"
+feature_selection_allowed = false
+
+[causal]
+alpha = 1.25
+ordered_feature_ids = [74064, 80014, 638, 24971, 32872, 67640, 25264, 24433, 3995, 56136, 31746, 35159, 31867, 19492, 14554, 22431, 33137, 33852, 18738, 63168, 27275, 10174, 52589, 53200]
+native_BF16_only = true
+logical_slots = 127
+max_actual_current_generations = 121
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_cat_v4_lofo_150f80ab79d5.json"
+cohort_sha256 = "fc8e640b776b1b6b3f95ba10e15647f90d660509c2d0d5830181aa86a7cf801a"
+anchor_path = "experiments/assets/research_20261007_cat_v4_lofo_150f80ab79d5.pt"
+anchor_sha256 = "489a09a00600778c7fdd6f3ffd4b2264f36e0ddf72fc2f4a1946c32eba4da107"
+source_FULL_archive_sha256 = "8d32d7a7c5e6f4aea16d1530edda818d4c6f78398b2de959ac49dc6596d13ca4"
+source_code_inventory_sha256 = "60362ff7afcbc97adb2a94104833da61729a2fbda35989dadf11b7b2f5b0258f"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

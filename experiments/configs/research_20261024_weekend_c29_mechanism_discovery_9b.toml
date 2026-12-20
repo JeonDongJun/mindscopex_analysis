@@ -1,0 +1,54 @@
+[run]
+name = "research_20261024_weekend_c29_mechanism_discovery_9b"
+job = "lure_mechanism_search_v2_20261024"
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+[probe]
+phase = "mechanism_discovery"
+cycle_index = 29
+dataset_path = "experiments/assets/jlens_followup_20261010/weekend_mechanism_20261024/c29/cohort.json"
+dataset_sha256 = "21229d66030e8775a3ac3cc303ba202e1018d5eb241c84fed37e9f72ea9f4894"
+model_manifest_path = "experiments/assets/targeted_qwen35_model_manifest_20261007.json"
+model_manifest_sha256 = "03b22aa4c5d1cc1c6c41d7cab9c215d911568566456a45c416189dce06e013f0"
+bank_path = "experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_9b.pt"
+bank_sha256 = "8199c6091b2385e98ba4c7bb95427e9da0915d1a6193615a4a67ce45b61e99cd"
+bank_manifest_path = "experiments/assets/jlens_followup_20261010/features_20261018/historical_bank_9b.json"
+bank_manifest_sha256 = "65c66ada21f4203d04f39a086e54b85678cb2ffd56f12fddcae9a909ca3f8515"
+capture_layers = [15, 23, 27, 31]
+direction_layers = [15, 23, 31]
+sae_layers = [23, 27, 31]
+sae_regions = ["last_prefill", "question_target", "decisive_premise"]
+mechanism_regions = ["last_prefill", "question_target", "decisive_premise"]
+direction_alpha = 0.5
+random_direction_seeds = [19101, 19102, 19103]
+max_sae_features = 16
+max_disc_candidates = 24
+max_diagnostic_pairs = 6
+max_pool_features = 24
+single_features = 8
+group_sizes = [4, 8, 16]
+sae_alphas = [0.25, 0.5, 1.0]
+screen_pair_limit = 4
+full_screen_limit = 3
+off_max_new_tokens = 64
+sae_alpha = 1.0
+[provenance]
+job_source_sha256 = "da21199605d8857d7a2e6a4c3a19ecc6e1a7b72b33ec7d4c4071eaff5fd2d70c"
+development_job_source_sha256 = "6a4e4f48c93efbfa3aecff063456c3843acb0b8bd2b5d38ead57efee7906c224"
+generation_adapter_sha256 = "d39a859ab4a47cdb119743c87a179f390a27a63fa597a0037722360badcd2361"
+final_job_source_sha256 = "88e10ed9f829daf97018a23eb7fc7f9e38fdf8d7c6d477e94be53297759ed0c1"
+legacy_followup_source_sha256 = "f9ff6b1cf8c829a2a69411bf27931edaeb211490bba0d35dc045b2a0d26f70ef"
+worker_contract_sources = { "experiments/jobs/jlens_generalization_20261010.py" = "6a4e4f48c93efbfa3aecff063456c3843acb0b8bd2b5d38ead57efee7906c224", "experiments/jobs/jlens_generalization_v2_20261010.py" = "d39a859ab4a47cdb119743c87a179f390a27a63fa597a0037722360badcd2361", "experiments/jobs/jlens_generalization_final_20261010.py" = "88e10ed9f829daf97018a23eb7fc7f9e38fdf8d7c6d477e94be53297759ed0c1", "experiments/jobs/jlens_followup_20261010.py" = "f9ff6b1cf8c829a2a69411bf27931edaeb211490bba0d35dc045b2a0d26f70ef", "experiments/jobs/sae_precision_bridge.py" = "cc485a02d8c5c195f11d5d1b8177b81a969acb89c9719569cce386b6fa9a0fcc", "src/mindscopex_analysis/native_local_jacobian.py" = "093126f1a2b486a4e46d01807ee625fb838b22b5ffe34ec516b78fba6135d8a7", "src/mindscopex_analysis/qwen_scope.py" = "2bcc495495e3645d9a7cab46bacc1d4359aaaced187e2263c7deba172dc51198", "src/mindscopex_analysis/generation_patching.py" = "b3c8f8d768d736ef6cf7e9dd9c34fb0373a954937a108d014abf310afe4982c8" }
+cohort_path = "experiments/assets/jlens_followup_20261010/weekend_mechanism_20261024/c29/cohort.json"
+cohort_sha256 = "21229d66030e8775a3ac3cc303ba202e1018d5eb241c84fed37e9f72ea9f4894"
+iteration_dataset_builder_sha256 = "fe12a3c9abf324ae7c2b34372d8271c480ccf7824a7c4dfc77640dd92f9d48c3"
+indirect_runtime_sources = { "experiments/jobs/lure_feature_iteration_v1.py" = "1ca6d08aed9b36edcf85b46cfdddda470f928d3345c9198ec62b64a37910e1da", "scripts/prepare_feature_iteration_dataset.py" = "fa8eea89f452fad85f45beaf05f629ac8831df1c1f4528c5faea1c2c430330da" }
+[colab]
+gpu = "G4"
+[remote]
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

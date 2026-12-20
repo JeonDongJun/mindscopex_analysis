@@ -1,0 +1,7 @@
+[suite]
+name = "qwen_matched_cross_model_20261002"
+configs = [
+  "../configs/frontier_qwen_matched_candidates_choice_margin_9b.toml",
+  "../configs/frontier_qwen_matched_candidates_choice_margin_27b.toml",
+  "../configs/frontier_qwen_matched_candidates_choice_margin_35b_a3b.toml",
+]

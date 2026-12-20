@@ -1,0 +1,2120 @@
+{
+  "deadline": "2026-10-06T23:00:00+09:00",
+  "session_prefix": "research1006",
+  "sessions": [
+    "research1006-a",
+    "research1006-b",
+    "research1006-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 300,
+  "queue_extension_grace_seconds": 90000,
+  "checkpoint_interval_seconds": 600,
+  "session_retry_seconds": 600,
+  "notion_page_id": "3f00df78-43fe-8137-a20b-c01e930af603",
+  "evaluation_role": "development",
+  "jobs": [
+    {
+      "id": "research_20261006_l47_group_matrix",
+      "config": "experiments/configs/research_20261006_l47_group_matrix.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3180,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Frozen familiar/premise/intersection banks across four development types, clean, counterfactual and arithmetic controls.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 11440,
+      "estimated_minutes": [
+        30,
+        43
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_l55_group_matrix",
+      "config": "experiments/configs/research_20261006_l55_group_matrix.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 2940,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Frozen43/24/8 and previously frozen premise3 IDs using current active coefficients, not old fixed-source amplitudes; broad development safety.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 10208,
+      "estimated_minutes": [
+        27,
+        39
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk01_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk01_budget2048.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk01_budget8192_retry",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk01_budget8192_retry.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Retry only exact truncated ON attempts with 8192 tokens; do not repeat completed attempts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_27b_common_chunk01_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_l47_group_confirmation",
+      "config": "experiments/configs/research_20261006_l47_group_confirmation.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 2820,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Prespecified frozen banks, 32 new paired seeds on known development races and safety controls; sampling replication, not final-test generalization.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 9568,
+      "estimated_minutes": [
+        25,
+        37
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "when": {
+        "job": "research_20261006_l47_group_matrix",
+        "relative_path": "analysis.json",
+        "json_key": "signals.development_lure_rescue_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_l55_group_confirmation",
+      "config": "experiments/configs/research_20261006_l55_group_confirmation.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 2400,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Recipient-adaptive43/24 replication only if earlier development net gain includes real lure rescue; dead/alive/75-percent/race/arithmetic included.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 7168,
+      "estimated_minutes": [
+        20,
+        29
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "when": {
+        "job": "research_20261006_l55_group_matrix",
+        "relative_path": "analysis.json",
+        "json_key": "signals.development_lure_rescue_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk01_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk01_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_l47_common_refinement",
+      "config": "experiments/configs/research_20261006_l47_common_refinement.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 2400,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Two shared L47 features: group versus singles. Avoid duplicated two-feature leave-one-out arms.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 6760,
+      "estimated_minutes": [
+        19,
+        28
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_new_types_l47_discovery",
+      "config": "experiments/configs/research_20261006_new_types_l47_discovery.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 2820,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "New common DEV cohort: discovery semantic groups only select top6 candidates, support1 exploratory tier; validation groups alone test interventions.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 9528,
+      "estimated_minutes": [
+        25,
+        37
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_new_types_l55_discovery",
+      "config": "experiments/configs/research_20261006_new_types_l55_discovery.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 2820,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Same presplit common DEV cohort and candidate rule as L47; separate layer-specific IDs and validation effects.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 9528,
+      "estimated_minutes": [
+        25,
+        37
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_new_types_l47_confirmation",
+      "config": "experiments/configs/research_20261006_new_types_l47_confirmation.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3000,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze newly discovered L47 IDs, never rerank on confirmation labels; prospectively chosen validation pairs and arithmetic, 16 new seeds.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 10560,
+      "estimated_minutes": [
+        28,
+        40
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "when": {
+        "job": "research_20261006_new_types_l47_discovery",
+        "relative_path": "analysis.json",
+        "json_key": "signals.development_lure_rescue_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_new_types_l55_confirmation",
+      "config": "experiments/configs/research_20261006_new_types_l55_confirmation.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3000,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze newly discovered L55 IDs and repeat on prechosen development validation pairs; not a blind final-test claim.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 10560,
+      "estimated_minutes": [
+        28,
+        40
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "when": {
+        "job": "research_20261006_new_types_l55_discovery",
+        "relative_path": "analysis.json",
+        "json_key": "signals.development_lure_rescue_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_l47_familiar_refinement",
+      "config": "experiments/configs/research_20261006_l47_familiar_refinement.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 2400,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Recipient-adaptive familiar9 group, nine singles and nine leave-one-out arms; per-arm norm/count-matched controls.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 7020,
+      "estimated_minutes": [
+        19,
+        28
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_l47_premise_refinement",
+      "config": "experiments/configs/research_20261006_l47_premise_refinement.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 2820,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Recipient-adaptive premise6 group, six singles and six leave-one-out arms on race/clean/changed-target/arithmetic.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 9568,
+      "estimated_minutes": [
+        25,
+        37
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_l55_top24_refinement",
+      "config": "experiments/configs/research_20261006_l55_top24_refinement.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "min_remaining_seconds": 3000,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Cat24 group, prespecified magnitude-top8 singles/leave-one-out; dead/alive/75-percent/arithmetic bias diagnostics.",
+      "evaluation_role": "development",
+      "estimated_generation_rows_upper": 10560,
+      "estimated_minutes": [
+        28,
+        40
+      ],
+      "estimate_basis": "Measured prior same-model short-numeric generation ~0.15-0.17 seconds per response; estimate uses 0.14-0.20 plus 3-5 minutes load. No-op reuse and unmatched controls reduce work; allocation/collection excluded.",
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk02_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk02_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk02_budget8192_retry",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk02_budget8192_retry.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Retry only exact truncated ON attempts with 8192 tokens; do not repeat completed attempts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_9b_common_chunk02_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk02_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk02_budget2048.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk02_budget8192_retry",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk02_budget8192_retry.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Retry only exact truncated ON attempts with 8192 tokens; do not repeat completed attempts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_27b_common_chunk02_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk03_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk03_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk03_budget8192_retry",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk03_budget8192_retry.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Retry only exact truncated ON attempts with 8192 tokens; do not repeat completed attempts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_9b_common_chunk03_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk03_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk03_budget2048.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk03_budget8192_retry",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk03_budget8192_retry.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Retry only exact truncated ON attempts with 8192 tokens; do not repeat completed attempts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_27b_common_chunk03_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk04_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk04_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk04_budget8192_retry",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk04_budget8192_retry.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Retry only exact truncated ON attempts with 8192 tokens; do not repeat completed attempts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_9b_common_chunk04_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk04_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk04_budget2048.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk04_budget8192_retry",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk04_budget8192_retry.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Retry only exact truncated ON attempts with 8192 tokens; do not repeat completed attempts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_27b_common_chunk04_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk05_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk05_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk05_budget8192_retry",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk05_budget8192_retry.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Retry only exact truncated ON attempts with 8192 tokens; do not repeat completed attempts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_9b_common_chunk05_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk05_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk05_budget2048.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk05_budget8192_retry",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk05_budget8192_retry.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Retry only exact truncated ON attempts with 8192 tokens; do not repeat completed attempts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_27b_common_chunk05_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk01_budget8192_retry",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk01_budget8192_retry.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Retry only exact truncated ON attempts with 8192 tokens; do not repeat completed attempts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_9b_common_chunk01_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_2b_common_chunk01_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_2b_common_chunk01_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_4b_common_chunk01_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_4b_common_chunk01_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_0p8b_common_chunk01_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_0p8b_common_chunk01_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_35b_a3b_common_chunk01_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_35b_a3b_common_chunk01_budget2048.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_2b_common_chunk02_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_2b_common_chunk02_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_4b_common_chunk02_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_4b_common_chunk02_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_0p8b_common_chunk02_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_0p8b_common_chunk02_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_35b_a3b_common_chunk02_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_35b_a3b_common_chunk02_budget2048.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_2b_common_chunk03_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_2b_common_chunk03_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_4b_common_chunk03_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_4b_common_chunk03_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_0p8b_common_chunk03_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_0p8b_common_chunk03_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_35b_a3b_common_chunk03_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_35b_a3b_common_chunk03_budget2048.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_2b_common_chunk04_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_2b_common_chunk04_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_4b_common_chunk04_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_4b_common_chunk04_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_0p8b_common_chunk04_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_0p8b_common_chunk04_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_35b_a3b_common_chunk04_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_35b_a3b_common_chunk04_budget2048.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_2b_common_chunk05_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_2b_common_chunk05_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_4b_common_chunk05_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_4b_common_chunk05_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_0p8b_common_chunk05_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_0p8b_common_chunk05_budget2048.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_35b_a3b_common_chunk05_budget2048",
+      "config": "experiments/configs/research_20261006_behavior_35b_a3b_common_chunk05_budget2048.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 2700,
+      "evaluation_role": "development",
+      "study_question": "Same DEV trap/clean pairs: OFF64 versus ON2048, with separate length-limit counts.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk01_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk01_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_9b_common_chunk01_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk01_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk01_sampling_confirmation.toml",
+      "timeout_seconds": 21600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 7200,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_27b_common_chunk01_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk02_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk02_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_9b_common_chunk02_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk02_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk02_sampling_confirmation.toml",
+      "timeout_seconds": 21600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 7200,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_27b_common_chunk02_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk03_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk03_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_9b_common_chunk03_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk03_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk03_sampling_confirmation.toml",
+      "timeout_seconds": 21600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 7200,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_27b_common_chunk03_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk04_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk04_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_9b_common_chunk04_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk04_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk04_sampling_confirmation.toml",
+      "timeout_seconds": 21600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 7200,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_27b_common_chunk04_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_9b_common_chunk05_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_9b_common_chunk05_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_9b_common_chunk05_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_27b_common_chunk05_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_27b_common_chunk05_sampling_confirmation.toml",
+      "timeout_seconds": 21600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 7200,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_27b_common_chunk05_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_2b_common_chunk01_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_2b_common_chunk01_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_2b_common_chunk01_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_4b_common_chunk01_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_4b_common_chunk01_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_4b_common_chunk01_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_0p8b_common_chunk01_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_0p8b_common_chunk01_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_0p8b_common_chunk01_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_35b_a3b_common_chunk01_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_35b_a3b_common_chunk01_sampling_confirmation.toml",
+      "timeout_seconds": 21600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 7200,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_35b_a3b_common_chunk01_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_2b_common_chunk02_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_2b_common_chunk02_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_2b_common_chunk02_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_4b_common_chunk02_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_4b_common_chunk02_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_4b_common_chunk02_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_0p8b_common_chunk02_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_0p8b_common_chunk02_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_0p8b_common_chunk02_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_35b_a3b_common_chunk02_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_35b_a3b_common_chunk02_sampling_confirmation.toml",
+      "timeout_seconds": 21600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 7200,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_35b_a3b_common_chunk02_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_2b_common_chunk03_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_2b_common_chunk03_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_2b_common_chunk03_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_4b_common_chunk03_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_4b_common_chunk03_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_4b_common_chunk03_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_0p8b_common_chunk03_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_0p8b_common_chunk03_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_0p8b_common_chunk03_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_35b_a3b_common_chunk03_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_35b_a3b_common_chunk03_sampling_confirmation.toml",
+      "timeout_seconds": 21600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 7200,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_35b_a3b_common_chunk03_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_2b_common_chunk04_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_2b_common_chunk04_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_2b_common_chunk04_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_4b_common_chunk04_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_4b_common_chunk04_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_4b_common_chunk04_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_0p8b_common_chunk04_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_0p8b_common_chunk04_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_0p8b_common_chunk04_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_35b_a3b_common_chunk04_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_35b_a3b_common_chunk04_sampling_confirmation.toml",
+      "timeout_seconds": 21600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 7200,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_35b_a3b_common_chunk04_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_2b_common_chunk05_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_2b_common_chunk05_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_2b_common_chunk05_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_4b_common_chunk05_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_4b_common_chunk05_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_4b_common_chunk05_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_0p8b_common_chunk05_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_0p8b_common_chunk05_sampling_confirmation.toml",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 3600,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_0p8b_common_chunk05_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "research_20261006_behavior_35b_a3b_common_chunk05_sampling_confirmation",
+      "config": "experiments/configs/research_20261006_behavior_35b_a3b_common_chunk05_sampling_confirmation.toml",
+      "timeout_seconds": 21600,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 7200,
+      "evaluation_role": "development",
+      "study_question": "Freeze DEV pairs with OFF lure and clean success; 16 new seeds measure sampling stability, not new-family generalization.",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "research_20261006_behavior_35b_a3b_common_chunk05_budget2048",
+        "relative_path": "analysis.json",
+        "json_key": "signals.behavior_lure_candidate_pairs",
+        "op": ">",
+        "value": 0
+      }
+    }
+  ]
+}

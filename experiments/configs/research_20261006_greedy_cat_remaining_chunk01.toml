@@ -1,0 +1,67 @@
+# Known DEV norm diagnostic; four conditions are not four independent cases.
+[run]
+name = "research_20261006_greedy_cat_remaining_chunk01"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+feature_bank_path = "experiments/assets/greedy_20261006_cat_remaining_chunk01_bank.json"
+fractions = [1.0]
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+operation = "suppress"
+
+[generation]
+seeds = [42]
+do_sample = false
+num_beams = 1
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+max_new_tokens = 64
+
+[probe]
+split_seed = 20261004
+include_role_extension = true
+case_selection_path = "experiments/assets/greedy_20261006_cat_remaining_cases.json"
+include_numeric_controls = true
+include_transfer_probes = true
+evaluate_discovery = true
+discovery_requires_behavior = true
+min_trap_lure = 1
+min_clean_correct = 1
+token_site = "last"
+evaluation_role = "exploratory_development_component_decomposition"
+cohort_path = "experiments/assets/greedy_20261006_cat_remaining_cohort.json"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_cat_remaining_cohort.json"
+cohort_sha256 = "04c61b5ae8c0a125cc87ef2e1293bb564bcfb0f5bd04fd393d8e0b27e4e55862"
+case_selection_path = "experiments/assets/greedy_20261006_cat_remaining_cases.json"
+case_selection_sha256 = "2fd40f8bf5b89f07f0c97da7c130c855cbb6d07a49b361b1fa311980b644a1d2"
+feature_bank_path = "experiments/assets/greedy_20261006_cat_remaining_chunk01_bank.json"
+feature_bank_sha256 = "7ffa11a381587c1475d4a684b94c622970c2eea92babb5ae8d816d51222da6e7"
+source_audit_path = "experiments/assets/greedy_20261006_cat_remaining_source_audit.json"
+source_audit_sha256 = "05b509d14f98ea2ebf85c7321befc45396779bb0786f3aca97eed71d3d822f33"
+source_archive_sha256 = "6b25b969a34f3ad7a9b8f5ddc2db65e42d2222f1752f226129a52b562d466004"
+source_bank_sha256 = "1a68155aca45477f965cc87d650ec385a392e851fc96d360d0393f05cdf8179d"
+same_legacy_system_prompt = true
+same_source_cases_and_seed = true
+feature_selection_allowed = false
+fresh_outcomes_read_for_selection = false
+independent_generalization = false
+minimum_set_claim_allowed = false
+norm_confounded_comparisons = true
+

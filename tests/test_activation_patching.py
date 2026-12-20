@@ -9,6 +9,7 @@ from torch import nn
 from mindscopex_analysis.activation_patching import (
     bidirectional_choice_layer_patch,
     capture_layer_vectors,
+    find_text_token_anchor,
     logits_with_layer_patch,
     residual_choice_direction_transfer,
 )
@@ -31,6 +32,21 @@ class _Tokenizer:
             "input_ids": torch.tensor([[8, marker]]),
             "attention_mask": torch.ones((1, 2), dtype=torch.long),
         }
+
+
+class _AnchorTokenizer:
+    def encode(self, text: str, *, add_special_tokens: bool) -> list[int]:
+        del add_special_tokens
+        return {
+            " died": [21],
+            "died": [31],
+            " cat": [22],
+            "cat": [32],
+        }[text]
+
+    def decode(self, ids: list[int], **kwargs) -> str:
+        del kwargs
+        return {21: " died", 22: " cat", 31: "died", 32: "cat"}[ids[0]]
 
 
 class _IdentityBlock(nn.Module):
@@ -227,6 +243,32 @@ class ActivationPatchingTests(unittest.TestCase):
                 [0],
                 [0.0],
             )
+
+
+class TokenAnchorTests(unittest.TestCase):
+    def test_prefers_leading_space_tokenization_and_selects_occurrence(self) -> None:
+        anchor = find_text_token_anchor(
+            _AnchorTokenizer(),
+            torch.tensor([[8, 22, 9, 22, 21]]),
+            "cat",
+            occurrence=1,
+        )
+
+        self.assertEqual(anchor.token_index, 3)
+        self.assertEqual(anchor.token_id, 22)
+        self.assertEqual(anchor.token_text, " cat")
+        self.assertEqual(anchor.matched_text, " cat")
+
+    def test_falls_back_to_bare_tokenization(self) -> None:
+        anchor = find_text_token_anchor(_AnchorTokenizer(), [31, 9], "died")
+        self.assertEqual(anchor.token_index, 0)
+        self.assertEqual(anchor.matched_text, "died")
+
+    def test_rejects_missing_or_negative_occurrence(self) -> None:
+        with self.assertRaisesRegex(ValueError, "could not find"):
+            find_text_token_anchor(_AnchorTokenizer(), [8, 9], "cat")
+        with self.assertRaisesRegex(ValueError, "non-negative"):
+            find_text_token_anchor(_AnchorTokenizer(), [22], "cat", occurrence=-1)
 
 
 if __name__ == "__main__":

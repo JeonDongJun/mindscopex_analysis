@@ -1,0 +1,58 @@
+{
+  "dataset_id": "CT-OR-v3",
+  "status": "released",
+  "source_sha256": "2d3ffb7fc79b79d3ce429ebeffe48fd1b94a2eddba9405e62ba09f8cd044987a",
+  "files": {
+    "case_id_mapping.json": {
+      "sha256": "66b3ee96add42193a73c709a54a0815d90f7c799181a7debe0d5eb5de9cc7f66",
+      "bytes": 356368
+    },
+    "examples.html": {
+      "sha256": "e2aab8b9d3b4f5eafb89dc7e976e3b9a32682f09443141d77dbc067b3d7ce7a4",
+      "bytes": 14559
+    },
+    "examples.json": {
+      "sha256": "61cf55dd92d289f29efe993ec014beafc4c2ca96184faf6692aaec72286d0d20",
+      "bytes": 17641
+    },
+    "README.md": {
+      "sha256": "2f2b777e171daeda095b6699ed08078ce1160b99dd527bf282eedd6203d4bacc",
+      "bytes": 18025
+    },
+    "taxonomy.json": {
+      "sha256": "43509bcbf0023031ad91d6ac82963ac849b78e37d2dc0a92bf99ff8d8f9c0d1f",
+      "bytes": 4190
+    },
+    "type_TSP_counts.csv": {
+      "sha256": "64b3591fa33961e95fca8ef53af16611c3056c2d584ebd182946a117a7983ba7",
+      "bytes": 669
+    },
+    "en/all.json": {
+      "sha256": "110e729c9122e25483b91d1eb8962ac43da08bb7fe0241f5c752533f6e7a2039",
+      "bytes": 6056416
+    },
+    "en/core.json": {
+      "sha256": "ff25b5b6b4627e72ac8b121c5edaa3ef883dd57b25aa4b2b0eb11139e60074f6",
+      "bytes": 4534136
+    },
+    "en/public_inputs.jsonl": {
+      "sha256": "85a658fb5853a0d87d345f9c3e892cce67e5a62615ff6880050836743f402257",
+      "bytes": 589146
+    },
+    "observations/qwen_off.json": {
+      "sha256": "023f69a14bd65c74291a8dd0073ea12b40ec84e8544a903f86541db4c3028683",
+      "bytes": 2806804
+    },
+    "observations/TSP_by_model.json": {
+      "sha256": "1f32338a959db38e53c42abfb4299cca8c654aa67d6697accaf80b6c30378678",
+      "bytes": 7277
+    }
+  },
+  "content_identity_audit": "All962 question/answer_spec/oracle/facts/query/family/world fields unchanged",
+  "historical_TSP_counts": [
+    1,
+    30,
+    9,
+    15
+  ]
+}

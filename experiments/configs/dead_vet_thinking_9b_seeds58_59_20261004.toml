@@ -1,0 +1,28 @@
+[run]
+name = "dead_vet_thinking_9b_seeds58_59_20261004"
+job = "crt_text_responses"
+
+[dataset]
+preset = "frontier_qwen_matched_candidates_v1"
+case_ids = ["frontier_synth_dead_openai_gpt_5_6_sol_veterinary_certificate_07__trap"]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [58, 59]
+thinking_modes = [true]
+output_mode = "free"
+max_new_tokens = 4096
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

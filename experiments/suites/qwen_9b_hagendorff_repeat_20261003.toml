@@ -1,0 +1,6 @@
+[suite]
+name = "qwen_9b_hagendorff_repeat_20261003"
+configs = [
+  "../configs/hagendorff_lure_repeat_off_9b_43_45.toml",
+  "../configs/hagendorff_lure_repeat_on_9b_43_45.toml",
+]

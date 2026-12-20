@@ -1,0 +1,76 @@
+# Cached DEVELOPMENT quality diagnosis; no feature discovery.
+[run]
+name = "research_20261006_greedy_9b_cached_type_causal_l23"
+job = "sae_cached_type_causal"
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-9B-Base-W64K-L0_50"
+revision = "7bb2370d360e566b2d8acb8b3d15a0b2b88f52a8"
+training_model_id = "Qwen/Qwen3.5-9B-Base"
+layer = 23
+d_model = 4096
+d_sae = 65536
+top_k = 50
+dtype = "float32"
+device = "cpu"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+max_new_tokens = 64
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+enable_thinking = false
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/research_20261006_greedy_9b_cached_type_causal_l23_source.json"
+anchor_path = "experiments/assets/research_20261006_greedy_9b_cached_type_causal_l23_states.pt"
+anchor_sha256 = "8bba0ebfd98e7c669d185328bd666ce5256068193c7a14e51d3146fe77a1557c"
+decoder_path = "experiments/assets/research_20261006_greedy_9b_cached_type_causal_l23_decoder.pt"
+decoder_sha256 = "bd3aca552c2f526817e62fe3ba17a4a1715061f04322439538944edb3e174d4c"
+token_site = "last"
+evaluation_role = "development_frozen_positive_sae_causal_probe"
+selection_recipe = { version = "preregistered_positive_group_contrast_v1", fit_split = "discovery", requested_widths = [6, 12], actual_width = "min(requested_width,n_eligible_positive_features)", duplicate_ordered_feature_sets = "one_bank_with_all_requested_widths", score = "mean_equal_semantic_groups(trap_positive-clean_positive)*decoder_l2", one_eligible_group_support = 1, two_or_more_eligible_groups_support = 2, family_support_not_variant_count = true, tie_break = "ascending_feature_id", negative_retained_values = "preserved_in_source_and_stats_not_edited", edited_state = "BF16(original_h-minus-alpha*original_positive_decoder_contributions)", decoder_sum_order = "ascending_feature_id", reconstruction_error = "retain_original_error_with_respect_to_original_signed_reconstruction", reencode_original_68 = false, fresh_or_heldout_results_used_for_selection = false, independent_final_test = false }
+fractions = [0.5, 1.0]
+random_seeds = [9701, 9702, 9703]
+norm_relative_tolerance = 0.03
+norm_absolute_tolerance = 1e-05
+random_active_attempts = 32
+
+[diagnostic]
+independent_final_test = false
+automatic_layer_selection = false
+reencode_original_cases = false
+whole_reconstruction_quality_threshold = false
+negative_retained_values_edited = false
+reconstruction_error_retained = true
+heldout_or_safety_feature_selection = false
+all_eligible_banks_cross_all_targets = true
+
+[provenance]
+cohort_path = "experiments/assets/research_20261006_greedy_9b_cached_type_causal_l23_source.json"
+cohort_sha256 = "905b7a4336d7838546727a4c211d4ff936ac10d46aa760b7f95423a0f95d4e5a"
+model_revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+model_config_sha256 = "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+job_source_sha256 = "4b8acf1523a3b0c4454b3df2855543e9e355fa6c39add3829982bbc6828bed54"
+behavior_source_sha256 = "98c25106d45a01a86e78f0395b0fb20b204ee7b775852ee8782af057700d72eb"
+sae_helper_source_sha256 = "ebdfb18f156a56e6f32ef79d4a5b19459515151598b62e99567a9dbaf60302d7"
+preflight_helper_source_sha256 = "0a990bb8835b312daf0c359bf47452aef3df6d9483f8cfec552f415e57ac4f56"
+loader_source_sha256 = "064b0ffc6c88c3bc508579feeedee31552d9bfedcf2fa73d6b4dfe60cc040a54"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

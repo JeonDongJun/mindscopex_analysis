@@ -1,0 +1,165 @@
+{
+  "started_at_utc": "2026-10-08T12:15:27.058360+00:00",
+  "deadline": "2026-10-08T18:15:27.058360+00:00",
+  "session_prefix": "mst1008",
+  "sessions": [
+    "mst1008-a",
+    "mst1008-b",
+    "mst1008-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 300,
+  "checkpoint_interval_seconds": 300,
+  "queue_extension_grace_seconds": 0,
+  "session_retry_seconds": 600,
+  "collection_retry_delay_seconds": 120,
+  "remote_health_probes": true,
+  "planned_models": [
+    "Qwen/Qwen3.5-2B",
+    "Qwen/Qwen3.5-9B",
+    "Qwen/Qwen3.5-35B-A3B"
+  ],
+  "prespecified_layers_zero_based": {
+    "Qwen/Qwen3.5-2B": [
+      17,
+      20,
+      23
+    ],
+    "Qwen/Qwen3.5-9B": [
+      23,
+      27,
+      31
+    ],
+    "Qwen/Qwen3.5-35B-A3B": [
+      29,
+      34,
+      39
+    ]
+  },
+  "prespecified_strengths": [
+    0.5,
+    1.25
+  ],
+  "evaluation_role": "exploratory_Base_SAE_transfer_posttrained_same100",
+  "decoding": "greedy",
+  "batch_scope": "2B_9B_35B_A3B_same100_OFF64_three_own_layers",
+  "jobs": [
+    {
+      "id": "research_20261008_multisize_sae_2b_3911471e3c93",
+      "config": "experiments/configs/research_20261008_multisize_sae_2b_3911471e3c93.toml",
+      "study_question": "Exploratory own-size Base-SAE transfer to unchanged post-trained Qwen3.5, not an exact SAE training-checkpoint match. Same frozen 100 inputs and OFF64 greedy42. Discovery/known premise trap-clean pairs alone select features; heldout, CF and numeric cases never fit. All 100 recipients test each selected bank without answer-aware routing. K24 has independently norm-matched RD3 controls at each fixed alpha; K8 does not share that control claim. Last layer is direct-readout diagnostic. Reasoning solvability and new-semantic-family generalization remain unverified.",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "OFF_only_own_Base_SAE_transfer_to_posttrained_same100",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_multisize_sae_transfer_20261008.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 6000
+        }
+      ],
+      "model_key": "2B",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "layers_zero_based": [
+        17,
+        20,
+        23
+      ],
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "maximum_condition_slots": 3400,
+      "expected_max_actual_generations": 3400,
+      "dynamic_feature_groups": true,
+      "SAE_loaded": true,
+      "reasoning_enabled": false,
+      "base_to_posttrained_transfer": true,
+      "exact_SAE_training_match": false
+    },
+    {
+      "id": "research_20261008_multisize_sae_9b_a385eb47bb74",
+      "config": "experiments/configs/research_20261008_multisize_sae_9b_a385eb47bb74.toml",
+      "study_question": "Exploratory own-size Base-SAE transfer to unchanged post-trained Qwen3.5, not an exact SAE training-checkpoint match. Same frozen 100 inputs and OFF64 greedy42. Discovery/known premise trap-clean pairs alone select features; heldout, CF and numeric cases never fit. All 100 recipients test each selected bank without answer-aware routing. K24 has independently norm-matched RD3 controls at each fixed alpha; K8 does not share that control claim. Last layer is direct-readout diagnostic. Reasoning solvability and new-semantic-family generalization remain unverified.",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "OFF_only_own_Base_SAE_transfer_to_posttrained_same100",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_multisize_sae_transfer_20261008.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 6000
+        }
+      ],
+      "model_key": "9B",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "layers_zero_based": [
+        23,
+        27,
+        31
+      ],
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "maximum_condition_slots": 3400,
+      "expected_max_actual_generations": 3400,
+      "dynamic_feature_groups": true,
+      "SAE_loaded": true,
+      "reasoning_enabled": false,
+      "base_to_posttrained_transfer": true,
+      "exact_SAE_training_match": false
+    },
+    {
+      "id": "research_20261008_multisize_sae_35ba3b_d79375e6585e",
+      "config": "experiments/configs/research_20261008_multisize_sae_35ba3b_d79375e6585e.toml",
+      "study_question": "Exploratory own-size Base-SAE transfer to unchanged post-trained Qwen3.5, not an exact SAE training-checkpoint match. Same frozen 100 inputs and OFF64 greedy42. Discovery/known premise trap-clean pairs alone select features; heldout, CF and numeric cases never fit. All 100 recipients test each selected bank without answer-aware routing. K24 has independently norm-matched RD3 controls at each fixed alpha; K8 does not share that control claim. Last layer is direct-readout diagnostic. Reasoning solvability and new-semantic-family generalization remain unverified.",
+      "timeout_seconds": 14400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1800,
+      "evaluation_role": "OFF_only_own_Base_SAE_transfer_to_posttrained_same100",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/audit_multisize_sae_transfer_20261008.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 6000
+        }
+      ],
+      "model_key": "35B-A3B",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "layers_zero_based": [
+        29,
+        34,
+        39
+      ],
+      "expected_unique_inputs": 100,
+      "expected_baselines": 100,
+      "maximum_condition_slots": 3400,
+      "expected_max_actual_generations": 3400,
+      "dynamic_feature_groups": true,
+      "SAE_loaded": true,
+      "reasoning_enabled": false,
+      "base_to_posttrained_transfer": true,
+      "exact_SAE_training_match": false
+    }
+  ]
+}

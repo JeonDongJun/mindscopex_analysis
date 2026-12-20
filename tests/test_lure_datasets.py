@@ -16,6 +16,7 @@ from mindscopex_analysis import (
 )
 
 _EXPECTED = {
+    "role_target_extension_dev_20261004": 20,
     "canonical_retrieval_keys_v1": 17,
     "canonical_clean_twins_calibration_v1": 14,
     "canonical_clean_twins_confirmation_v1": 14,
@@ -24,6 +25,18 @@ _EXPECTED = {
     "canonical_trap_microsearch_calibration_v1": 24,
     "canonical_trap_microsearch_confirmation_v1": 24,
     "canonical_traps_v1": 64,
+    "frontier_canonical_ladders_smoke_v1": 12,
+    "frontier_canonical_ladders_targeted_v1": 8,
+    "frontier_canonical_ladders_validated_v1": 6,
+    "frontier_qwen_matched_candidates_v1": 24,
+    "frontier_qwen_matched_candidates_round2_v1": 24,
+    "frontier_qwen_matched_exploratory_v1": 10,
+    "frontier_qwen_matched_validated_v1": 4,
+    "trap_clean_rescue_dev_v1": 26,
+    "trap_clean_rescue_ab_dev_v1": 39,
+    "hagendorff_same_answer_clean_dev_v1": 22,
+    "trap_clean_structural_expansion_dev_v1": 18,
+    "trap_clean_structural_expansion_dev_v2": 18,
     "crt2": 4,
     "crt_fresh_v1": 30,
     "crt_fresh_v2": 150,

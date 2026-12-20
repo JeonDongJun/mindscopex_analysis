@@ -1,0 +1,1990 @@
+{
+  "deadline": "2026-10-05T20:00:00+09:00",
+  "session_prefix": "research-1005",
+  "sessions": [
+    "research-1005-a",
+    "research-1005-b",
+    "research-1005-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 150,
+  "queue_extension_grace_seconds": 300,
+  "jobs": [
+    {
+      "id": "overnight_group_refinement_L55_20261004",
+      "config": "experiments/configs/overnight_group_refinement_L55_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Which members individually rescue or conditionally support the frozen 43-feature group?"
+    },
+    {
+      "id": "daytime_roleext_L55_k16_s2_20261005",
+      "config": "experiments/configs/daytime_roleext_L55_k16_s2_20261005.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Expanded cohort; frozen discovery features tested only on heldout groups; L55, minimum 2 discovery groups, eight seeds",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "daytime_behavior_9b_balanced_budget4096_20261005",
+      "config": "experiments/configs/daytime_behavior_9b_balanced_budget4096_20261005.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Group-balanced OFF/ON behavior, including every new role candidate",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "daytime_frozen_confirm_L55_20261005",
+      "config": "experiments/configs/daytime_frozen_confirm_L55_20261005.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Freeze discovered IDs and test sixteen new seeds only when heldout net correct gain includes genuine lure-to-correct transitions",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "daytime_roleext_L55_k16_s2_20261005",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_lure_rescue_case_arms",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "daytime_frozen_confirm_L47_20261005",
+      "config": "experiments/configs/daytime_frozen_confirm_L47_20261005.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Freeze discovered IDs and test sixteen new seeds only when heldout net correct gain includes genuine lure-to-correct transitions",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "daytime_roleext_L47_k16_s2_20261005",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_lure_rescue_case_arms",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "daytime_frozen_confirm_L63_20261005",
+      "config": "experiments/configs/daytime_frozen_confirm_L63_20261005.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Freeze discovered IDs and test sixteen new seeds only when heldout net correct gain includes genuine lure-to-correct transitions",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "daytime_roleext_L63_k16_s2_20261005",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_lure_rescue_case_arms",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "daytime_roleext_L47_k16_s2_20261005",
+      "config": "experiments/configs/daytime_roleext_L47_k16_s2_20261005.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Expanded cohort; frozen discovery features tested only on heldout groups; L47, minimum 2 discovery groups, eight seeds",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "daytime_roleext_L63_k16_s2_20261005",
+      "config": "experiments/configs/daytime_roleext_L63_k16_s2_20261005.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Expanded cohort; frozen discovery features tested only on heldout groups; L63, minimum 2 discovery groups, eight seeds",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "daytime_roleext_L55_k16_s1_20261005",
+      "config": "experiments/configs/daytime_roleext_L55_k16_s1_20261005.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Expanded cohort; frozen discovery features tested only on heldout groups; L55, minimum 1 discovery groups, eight seeds",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "daytime_behavior_27b_balanced_budget4096_20261005",
+      "config": "experiments/configs/daytime_behavior_27b_balanced_budget4096_20261005.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Group-balanced OFF/ON behavior, including every new role candidate",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "daytime_behavior_9b_balanced_budget8192_retry_20261005",
+      "config": "experiments/configs/daytime_behavior_9b_balanced_budget8192_retry_20261005.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Only truncated ON cases; increased output budget",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "daytime_behavior_9b_balanced_budget4096_20261005",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "daytime_behavior_27b_balanced_budget8192_retry_20261005",
+      "config": "experiments/configs/daytime_behavior_27b_balanced_budget8192_retry_20261005.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "study_question": "Only truncated ON cases; increased output budget",
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "when": {
+        "job": "daytime_behavior_27b_balanced_budget4096_20261005",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "overnight_type_L55_k16_s2_r0_20261004",
+      "config": "experiments/configs/overnight_type_L55_k16_s2_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ]
+    },
+    {
+      "id": "overnight_type_L47_k16_s2_r0_20261004",
+      "config": "experiments/configs/overnight_type_L47_k16_s2_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ]
+    },
+    {
+      "id": "overnight_type_L63_k16_s2_r0_20261004",
+      "config": "experiments/configs/overnight_type_L63_k16_s2_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ]
+    },
+    {
+      "id": "overnight_behavior_2b_budget4096_20261004",
+      "config": "experiments/configs/overnight_behavior_2b_budget4096_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Across model sizes: which types are rescued by explicit reasoning?"
+    },
+    {
+      "id": "overnight_behavior_4b_budget4096_20261004",
+      "config": "experiments/configs/overnight_behavior_4b_budget4096_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Across model sizes: which types are rescued by explicit reasoning?"
+    },
+    {
+      "id": "overnight_behavior_0p8b_budget4096_20261004",
+      "config": "experiments/configs/overnight_behavior_0p8b_budget4096_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Across model sizes: which types are rescued by explicit reasoning?"
+    },
+    {
+      "id": "overnight_behavior_35b_a3b_budget4096_20261004",
+      "config": "experiments/configs/overnight_behavior_35b_a3b_budget4096_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Across model sizes: which types are rescued by explicit reasoning?"
+    },
+    {
+      "id": "overnight_roleext_L55_k16_s2_20261004",
+      "config": "experiments/configs/overnight_roleext_L55_k16_s2_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L47_k16_s2_20261004",
+      "config": "experiments/configs/overnight_roleext_L47_k16_s2_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L63_k16_s2_20261004",
+      "config": "experiments/configs/overnight_roleext_L63_k16_s2_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_behavior_27b_budget4096_20261004",
+      "config": "experiments/configs/overnight_behavior_27b_budget4096_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Across model sizes: which types are rescued by explicit reasoning?"
+    },
+    {
+      "id": "overnight_behavior_9b_budget4096_20261004",
+      "config": "experiments/configs/overnight_behavior_9b_budget4096_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Across model sizes: which types are rescued by explicit reasoning?"
+    },
+    {
+      "id": "overnight_type_L55_k16_s1_r0_20261004",
+      "config": "experiments/configs/overnight_type_L55_k16_s1_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159
+      ]
+    },
+    {
+      "id": "overnight_type_L47_k16_s1_r0_20261004",
+      "config": "experiments/configs/overnight_type_L47_k16_s1_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159
+      ]
+    },
+    {
+      "id": "overnight_type_L63_k16_s1_r0_20261004",
+      "config": "experiments/configs/overnight_type_L63_k16_s1_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159
+      ]
+    },
+    {
+      "id": "overnight_type_L7_k16_s2_r0_20261004",
+      "config": "experiments/configs/overnight_type_L7_k16_s2_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175
+      ]
+    },
+    {
+      "id": "overnight_type_L15_k16_s2_r0_20261004",
+      "config": "experiments/configs/overnight_type_L15_k16_s2_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175
+      ]
+    },
+    {
+      "id": "overnight_type_L23_k16_s2_r0_20261004",
+      "config": "experiments/configs/overnight_type_L23_k16_s2_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175
+      ]
+    },
+    {
+      "id": "overnight_type_L31_k16_s2_r0_20261004",
+      "config": "experiments/configs/overnight_type_L31_k16_s2_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175
+      ]
+    },
+    {
+      "id": "overnight_type_L39_k16_s2_r0_20261004",
+      "config": "experiments/configs/overnight_type_L39_k16_s2_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175
+      ]
+    },
+    {
+      "id": "overnight_type_L59_k16_s2_r0_20261004",
+      "config": "experiments/configs/overnight_type_L59_k16_s2_r0_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175
+      ]
+    },
+    {
+      "id": "overnight_behavior_27b_budget8192_retry_20261004",
+      "config": "experiments/configs/overnight_behavior_27b_budget8192_retry_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Retry only reasoning-on length-limit failures at a larger output budget",
+      "when": {
+        "job": "overnight_behavior_27b_budget4096_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "overnight_behavior_9b_budget8192_retry_20261004",
+      "config": "experiments/configs/overnight_behavior_9b_budget8192_retry_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Retry only reasoning-on length-limit failures at a larger output budget",
+      "when": {
+        "job": "overnight_behavior_9b_budget4096_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "overnight_behavior_2b_budget8192_retry_20261004",
+      "config": "experiments/configs/overnight_behavior_2b_budget8192_retry_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Retry only reasoning-on length-limit failures at a larger output budget",
+      "when": {
+        "job": "overnight_behavior_2b_budget4096_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "overnight_behavior_4b_budget8192_retry_20261004",
+      "config": "experiments/configs/overnight_behavior_4b_budget8192_retry_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Retry only reasoning-on length-limit failures at a larger output budget",
+      "when": {
+        "job": "overnight_behavior_4b_budget4096_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "overnight_behavior_0p8b_budget8192_retry_20261004",
+      "config": "experiments/configs/overnight_behavior_0p8b_budget8192_retry_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Retry only reasoning-on length-limit failures at a larger output budget",
+      "when": {
+        "job": "overnight_behavior_0p8b_budget4096_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "overnight_behavior_35b_a3b_budget8192_retry_20261004",
+      "config": "experiments/configs/overnight_behavior_35b_a3b_budget8192_retry_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Retry only reasoning-on length-limit failures at a larger output budget",
+      "when": {
+        "job": "overnight_behavior_35b_a3b_budget4096_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.reasoning_truncated_cases",
+        "op": ">",
+        "value": 0
+      }
+    },
+    {
+      "id": "overnight_roleext_L55_k16_s1_20261004",
+      "config": "experiments/configs/overnight_roleext_L55_k16_s1_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L47_k16_s1_20261004",
+      "config": "experiments/configs/overnight_roleext_L47_k16_s1_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L63_k16_s1_20261004",
+      "config": "experiments/configs/overnight_roleext_L63_k16_s1_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L31_k16_s2_20261004",
+      "config": "experiments/configs/overnight_roleext_L31_k16_s2_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L31_k16_s1_20261004",
+      "config": "experiments/configs/overnight_roleext_L31_k16_s1_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L39_k16_s2_20261004",
+      "config": "experiments/configs/overnight_roleext_L39_k16_s2_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L39_k16_s1_20261004",
+      "config": "experiments/configs/overnight_roleext_L39_k16_s1_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L23_k16_s2_20261004",
+      "config": "experiments/configs/overnight_roleext_L23_k16_s2_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L23_k16_s1_20261004",
+      "config": "experiments/configs/overnight_roleext_L23_k16_s1_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L15_k16_s2_20261004",
+      "config": "experiments/configs/overnight_roleext_L15_k16_s2_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L15_k16_s1_20261004",
+      "config": "experiments/configs/overnight_roleext_L15_k16_s1_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L7_k16_s2_20261004",
+      "config": "experiments/configs/overnight_roleext_L7_k16_s2_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_roleext_L7_k16_s1_20261004",
+      "config": "experiments/configs/overnight_roleext_L7_k16_s1_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "59-pair expanded cohort: group-disjoint role-feature transfer"
+    },
+    {
+      "id": "overnight_type_L55_k16_s2_r1_20261004",
+      "config": "experiments/configs/overnight_type_L55_k16_s2_r1_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "id": "overnight_type_L47_k16_s2_r1_20261004",
+      "config": "experiments/configs/overnight_type_L47_k16_s2_r1_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "id": "overnight_type_L63_k16_s2_r1_20261004",
+      "config": "experiments/configs/overnight_type_L63_k16_s2_r1_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "id": "overnight_type_L31_k16_s2_r1_20261004",
+      "config": "experiments/configs/overnight_type_L31_k16_s2_r1_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "id": "overnight_type_L39_k16_s2_r1_20261004",
+      "config": "experiments/configs/overnight_type_L39_k16_s2_r1_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "id": "overnight_type_L23_k16_s2_r1_20261004",
+      "config": "experiments/configs/overnight_type_L23_k16_s2_r1_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "id": "overnight_type_L15_k16_s2_r1_20261004",
+      "config": "experiments/configs/overnight_type_L15_k16_s2_r1_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "id": "overnight_type_L7_k16_s2_r1_20261004",
+      "config": "experiments/configs/overnight_type_L7_k16_s2_r1_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "id": "overnight_type_L55_k32_s1_r2_20261004",
+      "config": "experiments/configs/overnight_type_L55_k32_s1_r2_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ]
+    },
+    {
+      "id": "overnight_type_L47_k32_s1_r2_20261004",
+      "config": "experiments/configs/overnight_type_L47_k32_s1_r2_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ]
+    },
+    {
+      "id": "overnight_type_L63_k32_s1_r2_20261004",
+      "config": "experiments/configs/overnight_type_L63_k32_s1_r2_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ]
+    },
+    {
+      "id": "overnight_type_L31_k32_s1_r2_20261004",
+      "config": "experiments/configs/overnight_type_L31_k32_s1_r2_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ]
+    },
+    {
+      "id": "overnight_type_L39_k32_s1_r2_20261004",
+      "config": "experiments/configs/overnight_type_L39_k32_s1_r2_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ]
+    },
+    {
+      "id": "overnight_type_L23_k32_s1_r2_20261004",
+      "config": "experiments/configs/overnight_type_L23_k32_s1_r2_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Behavioral trap-associated feature transfer across types",
+      "unique_generation_seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207
+      ]
+    },
+    {
+      "id": "overnight_type_L55_k8_s2_r3_20261004",
+      "config": "experiments/configs/overnight_type_L55_k8_s2_r3_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ]
+    },
+    {
+      "id": "overnight_type_L47_k8_s2_r3_20261004",
+      "config": "experiments/configs/overnight_type_L47_k8_s2_r3_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ]
+    },
+    {
+      "id": "overnight_type_L63_k8_s2_r3_20261004",
+      "config": "experiments/configs/overnight_type_L63_k8_s2_r3_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ]
+    },
+    {
+      "id": "overnight_type_L31_k8_s2_r3_20261004",
+      "config": "experiments/configs/overnight_type_L31_k8_s2_r3_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ]
+    },
+    {
+      "id": "overnight_type_L39_k8_s2_r3_20261004",
+      "config": "experiments/configs/overnight_type_L39_k8_s2_r3_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ]
+    },
+    {
+      "id": "overnight_type_L23_k8_s2_r3_20261004",
+      "config": "experiments/configs/overnight_type_L23_k8_s2_r3_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ]
+    },
+    {
+      "id": "overnight_type_L15_k8_s2_r3_20261004",
+      "config": "experiments/configs/overnight_type_L15_k8_s2_r3_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ]
+    },
+    {
+      "id": "overnight_type_L7_k8_s2_r3_20261004",
+      "config": "experiments/configs/overnight_type_L7_k8_s2_r3_20261004.toml",
+      "timeout_seconds": 7200,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Exploratory structural contrast, regardless of behavioral firing",
+      "unique_generation_seeds": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223
+      ]
+    },
+    {
+      "id": "overnight_frozen_confirm_L55_20261004",
+      "config": "experiments/configs/overnight_frozen_confirm_L55_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "when": {
+        "job": "overnight_type_L55_k16_s2_r0_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_improved_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze existing feature IDs and repeat heldout trap intervention with 32 new generation seeds"
+    },
+    {
+      "id": "overnight_frozen_confirm_L47_20261004",
+      "config": "experiments/configs/overnight_frozen_confirm_L47_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "when": {
+        "job": "overnight_type_L47_k16_s2_r0_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_improved_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze existing feature IDs and repeat heldout trap intervention with 32 new generation seeds"
+    },
+    {
+      "id": "overnight_frozen_confirm_L63_20261004",
+      "config": "experiments/configs/overnight_frozen_confirm_L63_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "when": {
+        "job": "overnight_type_L63_k16_s2_r0_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_improved_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze existing feature IDs and repeat heldout trap intervention with 32 new generation seeds"
+    },
+    {
+      "id": "overnight_frozen_confirm_L7_20261004",
+      "config": "experiments/configs/overnight_frozen_confirm_L7_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "when": {
+        "job": "overnight_type_L7_k16_s2_r0_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_improved_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze existing feature IDs and repeat heldout trap intervention with 32 new generation seeds"
+    },
+    {
+      "id": "overnight_frozen_confirm_L15_20261004",
+      "config": "experiments/configs/overnight_frozen_confirm_L15_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "when": {
+        "job": "overnight_type_L15_k16_s2_r0_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_improved_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze existing feature IDs and repeat heldout trap intervention with 32 new generation seeds"
+    },
+    {
+      "id": "overnight_frozen_confirm_L23_20261004",
+      "config": "experiments/configs/overnight_frozen_confirm_L23_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "when": {
+        "job": "overnight_type_L23_k16_s2_r0_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_improved_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze existing feature IDs and repeat heldout trap intervention with 32 new generation seeds"
+    },
+    {
+      "id": "overnight_frozen_confirm_L31_20261004",
+      "config": "experiments/configs/overnight_frozen_confirm_L31_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "when": {
+        "job": "overnight_type_L31_k16_s2_r0_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_improved_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze existing feature IDs and repeat heldout trap intervention with 32 new generation seeds"
+    },
+    {
+      "id": "overnight_frozen_confirm_L39_20261004",
+      "config": "experiments/configs/overnight_frozen_confirm_L39_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "when": {
+        "job": "overnight_type_L39_k16_s2_r0_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_improved_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze existing feature IDs and repeat heldout trap intervention with 32 new generation seeds"
+    },
+    {
+      "id": "overnight_frozen_confirm_L59_20261004",
+      "config": "experiments/configs/overnight_frozen_confirm_L59_20261004.toml",
+      "timeout_seconds": 10800,
+      "max_attempts": 2,
+      "min_remaining_seconds": 480,
+      "when": {
+        "job": "overnight_type_L59_k16_s2_r0_20261004",
+        "relative_path": "analysis.json",
+        "json_key": "signals.heldout_trap_improved_case_arms",
+        "op": ">",
+        "value": 0
+      },
+      "analysis": [
+        {
+          "argv": [
+            "{python}",
+            "scripts/analyze_overnight_run.py",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ],
+      "study_question": "Freeze existing feature IDs and repeat heldout trap intervention with 32 new generation seeds"
+    }
+  ],
+  "recovery_source": "experiments/queues/overnight_20261004.json",
+  "recovery_reason": "00:10 KST local status-file PermissionError; incomplete runs preserved"
+}

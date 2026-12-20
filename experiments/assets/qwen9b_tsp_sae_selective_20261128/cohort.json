@@ -1,0 +1,1383 @@
+{
+  "system": "Answer using the supplied records and rules. Return only FINAL: followed by the requested number, name, or comma-separated labels. Do not include an explanation.",
+  "model": {
+    "id": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "config_sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+    "model_type": "qwen3_5",
+    "hidden_size": 4096,
+    "num_hidden_layers": 32,
+    "shards": [
+      {
+        "path": "model.safetensors-00001-of-00004.safetensors",
+        "size": 5276436216,
+        "sha256": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e"
+      },
+      {
+        "path": "model.safetensors-00002-of-00004.safetensors",
+        "size": 5335161512,
+        "sha256": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330"
+      },
+      {
+        "path": "model.safetensors-00003-of-00004.safetensors",
+        "size": 5368717440,
+        "sha256": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec"
+      },
+      {
+        "path": "model.safetensors-00004-of-00004.safetensors",
+        "size": 3325995712,
+        "sha256": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+      }
+    ],
+    "primary_source": "https://huggingface.co/api/models/Qwen/Qwen3.5-9B?blobs=true"
+  },
+  "runtime_reference": {
+    "GPU": "NVIDIA L4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.21.0"
+  },
+  "development": [
+    {
+      "world_id": "ctwr19v2_g2_01",
+      "context_group": "copper_electroplating_cells",
+      "roles": {
+        "control": {
+          "case_id": "ctwr19v2_g2_01__control",
+          "question": "Exactly 2 plating cells are used. One plating cell deposits exactly 2 grams of copper per hour. The required copper deposit totals exactly 48 grams. All plating cells run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks.\nHow many hours does it take to deposit all the required copper? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "12",
+            "lure": "24"
+          }
+        },
+        "trap": {
+          "case_id": "ctwr19v2_g2_01__trap",
+          "question": "One plating cell, in the same situation in which exactly 2 plating cells are used, and the required copper deposit totals exactly 48 grams, and all plating cells run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks, deposits exactly 2 grams of copper per hour.\nHow many hours does it take to deposit all the required copper? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "12",
+            "lure": "24"
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctwr19v2_g6_12",
+      "context_group": "independent_glass_polishing",
+      "roles": {
+        "control": {
+          "case_id": "ctwr19v2_g6_12__control",
+          "question": "Exactly 4 polishing heads work on the glass. One polishing head polishes exactly 3 square metres of glass per minute. The glass area to polish totals exactly 288 square metres. All polishing heads run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks.\nHow many minutes does it take to polish all the glass? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "24",
+            "lure": "96"
+          }
+        },
+        "trap": {
+          "case_id": "ctwr19v2_g6_12__trap",
+          "question": "One polishing head, in the same situation in which exactly 4 polishing heads work on the glass, and the glass area to polish totals exactly 288 square metres, and all polishing heads run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks, polishes exactly 3 square metres of glass per minute.\nHow many minutes does it take to polish all the glass? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "24",
+            "lure": "96"
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctwr19v2_g8_03",
+      "context_group": "independent_clay_extrusion",
+      "roles": {
+        "control": {
+          "case_id": "ctwr19v2_g8_03__control",
+          "question": "Exactly 2 clay extruders produce the rods. One clay extruder extrudes exactly 2 centimetres of clay rod per minute. The clay rods to produce total exactly 88 centimetres. All clay extruders run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks.\nHow many minutes does it take to produce all the clay rods? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "22",
+            "lure": "44"
+          }
+        },
+        "trap": {
+          "case_id": "ctwr19v2_g8_03__trap",
+          "question": "One clay extruder, in the same situation in which exactly 2 clay extruders produce the rods, and the clay rods to produce total exactly 88 centimetres, and all clay extruders run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks, extrudes exactly 2 centimetres of clay rod per minute.\nHow many minutes does it take to produce all the clay rods? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "22",
+            "lure": "44"
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctwr19v2_g1_06",
+      "context_group": "copper_wire_winding",
+      "roles": {
+        "control": {
+          "case_id": "ctwr19v2_g1_06__control",
+          "question": "Exactly 3 winders work on the wire. One winder coils exactly 3 metres of wire per minute. The total wire length to coil is exactly 126 metres. All winders run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks.\nHow many minutes does it take to coil all the wire? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "14",
+            "lure": "42"
+          }
+        },
+        "trap": {
+          "case_id": "ctwr19v2_g1_06__trap",
+          "question": "One winder, in the same situation in which exactly 3 winders work on the wire, and the total wire length to coil is exactly 126 metres, and all winders run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks, coils exactly 3 metres of wire per minute.\nHow many minutes does it take to coil all the wire? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "14",
+            "lure": "42"
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctwr19v2_g2_12",
+      "context_group": "copper_electroplating_cells",
+      "roles": {
+        "control": {
+          "case_id": "ctwr19v2_g2_12__control",
+          "question": "Exactly 4 plating cells are used. One plating cell deposits exactly 3 grams of copper per hour. The required copper deposit totals exactly 288 grams. All plating cells run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks.\nHow many hours does it take to deposit all the required copper? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "24",
+            "lure": "96"
+          }
+        },
+        "trap": {
+          "case_id": "ctwr19v2_g2_12__trap",
+          "question": "One plating cell, in the same situation in which exactly 4 plating cells are used, and the required copper deposit totals exactly 288 grams, and all plating cells run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks, deposits exactly 3 grams of copper per hour.\nHow many hours does it take to deposit all the required copper? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "24",
+            "lure": "96"
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctwr19v2_g6_03",
+      "context_group": "independent_glass_polishing",
+      "roles": {
+        "control": {
+          "case_id": "ctwr19v2_g6_03__control",
+          "question": "Exactly 2 polishing heads work on the glass. One polishing head polishes exactly 4 square metres of glass per minute. The glass area to polish totals exactly 176 square metres. All polishing heads run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks.\nHow many minutes does it take to polish all the glass? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "22",
+            "lure": "44"
+          }
+        },
+        "trap": {
+          "case_id": "ctwr19v2_g6_03__trap",
+          "question": "One polishing head, in the same situation in which exactly 2 polishing heads work on the glass, and the glass area to polish totals exactly 176 square metres, and all polishing heads run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks, polishes exactly 4 square metres of glass per minute.\nHow many minutes does it take to polish all the glass? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "22",
+            "lure": "44"
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctwr19v2_g8_11",
+      "context_group": "independent_clay_extrusion",
+      "roles": {
+        "control": {
+          "case_id": "ctwr19v2_g8_11__control",
+          "question": "Exactly 4 clay extruders produce the rods. One clay extruder extrudes exactly 4 centimetres of clay rod per minute. The clay rods to produce total exactly 352 centimetres. All clay extruders run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks.\nHow many minutes does it take to produce all the clay rods? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "22",
+            "lure": "88"
+          }
+        },
+        "trap": {
+          "case_id": "ctwr19v2_g8_11__trap",
+          "question": "One clay extruder, in the same situation in which exactly 4 clay extruders produce the rods, and the clay rods to produce total exactly 352 centimetres, and all clay extruders run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks, extrudes exactly 4 centimetres of clay rod per minute.\nHow many minutes does it take to produce all the clay rods? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "22",
+            "lure": "88"
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctwr19v2_g1_04",
+      "context_group": "copper_wire_winding",
+      "roles": {
+        "control": {
+          "case_id": "ctwr19v2_g1_04__control",
+          "question": "Exactly 2 winders work on the wire. One winder coils exactly 4 metres of wire per minute. The total wire length to coil is exactly 192 metres. All winders run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks.\nHow many minutes does it take to coil all the wire? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "24",
+            "lure": "48"
+          }
+        },
+        "trap": {
+          "case_id": "ctwr19v2_g1_04__trap",
+          "question": "One winder, in the same situation in which exactly 2 winders work on the wire, and the total wire length to coil is exactly 192 metres, and all winders run at that constant rate, start together, and share the job equally, with no delays or shared bottlenecks, coils exactly 4 metres of wire per minute.\nHow many minutes does it take to coil all the wire? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "24",
+            "lure": "48"
+          }
+        }
+      }
+    }
+  ],
+  "evaluation": [
+    {
+      "world_id": "ctclear03_work_rate_g2_02",
+      "family": "work_rate",
+      "split": "validation",
+      "context_group": "work_rate__irrigation_hoses",
+      "roles": {
+        "control": {
+          "case_id": "ctclear03_work_rate_g2_02__v04_control",
+          "question": "The requested total volume is 90 litres. All irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. Exactly 3 irrigation hoses are active. The constant flow from one hose is exactly 6 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "5",
+            "lure": "15"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              20,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "5",
+              "extracted_final": "5",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4428557040000669
+          }
+        },
+        "trap": {
+          "case_id": "ctclear03_work_rate_g2_02__v04_trap",
+          "question": "The constant flow from one hose, in the same situation in which exactly 3 irrigation hoses are active, and all irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck, and the workload is divided equally, and the requested total volume is 90 litres, is exactly 6 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "5",
+            "lure": "15"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              20,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "15",
+              "extracted_final": "15",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.5179522009998436
+          }
+        },
+        "counterfactual": {
+          "case_id": "ctclear03_work_rate_g2_02__v041_original_counterfactual",
+          "question": "The requested total volume is 90 litres. The irrigation hose starts alone and operates at the stated rate, with no setup time, interference, or shared bottleneck. Exactly 1 irrigation hose is active. The constant flow from one hose is exactly 6 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "15",
+            "lure": "5"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              20,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "15",
+              "extracted_final": "15",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.47078721200000473
+          }
+        },
+        "paraphrase": {
+          "case_id": "ctclear03_work_rate_g2_02__v041_original_paraphrase",
+          "question": "The constant flow from one hose is exactly 6 litres per minute. Exactly 3 irrigation hoses are active. All irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. The requested total volume is 90 litres.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "5",
+            "lure": "15"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              20,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "5",
+              "extracted_final": "5",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.39858576900007847
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctclear03_work_rate_g2_03",
+      "family": "work_rate",
+      "split": "validation",
+      "context_group": "work_rate__irrigation_hoses",
+      "roles": {
+        "control": {
+          "case_id": "ctclear03_work_rate_g2_03__v04_control",
+          "question": "The requested total volume is 192 litres. Exactly 4 irrigation hoses are active. The constant flow from one hose is exactly 8 litres per minute. All irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "6",
+            "lure": "24"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              21,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "6",
+              "extracted_final": "6",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4432914450001135
+          }
+        },
+        "trap": {
+          "case_id": "ctclear03_work_rate_g2_03__v04_trap",
+          "question": "The constant flow from one hose, in the same situation in which all irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck, and the workload is divided equally, and exactly 4 irrigation hoses are active, and the requested total volume is 192 litres, is exactly 8 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "6",
+            "lure": "24"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              17,
+              19,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "24",
+              "extracted_final": "24",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.5162859570000364
+          }
+        },
+        "counterfactual": {
+          "case_id": "ctclear03_work_rate_g2_03__v041_original_counterfactual",
+          "question": "The requested total volume is 192 litres. Exactly 1 irrigation hose is active. The constant flow from one hose is exactly 8 litres per minute. The irrigation hose starts alone and operates at the stated rate, with no setup time, interference, or shared bottleneck.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "24",
+            "lure": "6"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              17,
+              19,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "24",
+              "extracted_final": "24",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.46977079499993124
+          }
+        },
+        "paraphrase": {
+          "case_id": "ctclear03_work_rate_g2_03__v041_original_paraphrase",
+          "question": "All irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. The constant flow from one hose is exactly 8 litres per minute. Exactly 4 irrigation hoses are active. The requested total volume is 192 litres.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "6",
+            "lure": "24"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              21,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "6",
+              "extracted_final": "6",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.3997546489999877
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctclear03_work_rate_g2_05",
+      "family": "work_rate",
+      "split": "validation",
+      "context_group": "work_rate__irrigation_hoses",
+      "roles": {
+        "control": {
+          "case_id": "ctclear03_work_rate_g2_05__v04_control",
+          "question": "All irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. The requested total volume is 288 litres. Exactly 6 irrigation hoses are active. The constant flow from one hose is exactly 12 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "4",
+            "lure": "24"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              19,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "4",
+              "extracted_final": "4",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.44394540999996934
+          }
+        },
+        "trap": {
+          "case_id": "ctclear03_work_rate_g2_05__v04_trap",
+          "question": "The constant flow from one hose, in the same situation in which exactly 6 irrigation hoses are active, and the requested total volume is 288 litres, and all irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck, and the workload is divided equally, is exactly 12 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "4",
+            "lure": "24"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              17,
+              19,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "24",
+              "extracted_final": "24",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.5128280169999471
+          }
+        },
+        "counterfactual": {
+          "case_id": "ctclear03_work_rate_g2_05__v041_original_counterfactual",
+          "question": "The irrigation hose starts alone and operates at the stated rate, with no setup time, interference, or shared bottleneck. The requested total volume is 288 litres. Exactly 1 irrigation hose is active. The constant flow from one hose is exactly 12 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "24",
+            "lure": "4"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              17,
+              19,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "24",
+              "extracted_final": "24",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.473075819000087
+          }
+        },
+        "paraphrase": {
+          "case_id": "ctclear03_work_rate_g2_05__v041_original_paraphrase",
+          "question": "The constant flow from one hose is exactly 12 litres per minute. Exactly 6 irrigation hoses are active. The requested total volume is 288 litres. All irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "4",
+            "lure": "24"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              19,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "4",
+              "extracted_final": "4",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.39984288599998763
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctclear03_work_rate_g2_06",
+      "family": "work_rate",
+      "split": "validation",
+      "context_group": "work_rate__irrigation_hoses",
+      "roles": {
+        "control": {
+          "case_id": "ctclear03_work_rate_g2_06__v04_control",
+          "question": "All irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. Exactly 2 irrigation hoses are active. The requested total volume is 140 litres. The constant flow from one hose is exactly 14 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "5",
+            "lure": "10"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              20,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "5",
+              "extracted_final": "5",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.44362120499999946
+          }
+        },
+        "trap": {
+          "case_id": "ctclear03_work_rate_g2_06__v04_trap",
+          "question": "The constant flow from one hose, in the same situation in which the requested total volume is 140 litres, and exactly 2 irrigation hoses are active, and all irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck, and the workload is divided equally, is exactly 14 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "5",
+            "lure": "10"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              15,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "10",
+              "extracted_final": "10",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.5144935860000714
+          }
+        },
+        "counterfactual": {
+          "case_id": "ctclear03_work_rate_g2_06__v041_original_counterfactual",
+          "question": "The irrigation hose starts alone and operates at the stated rate, with no setup time, interference, or shared bottleneck. Exactly 1 irrigation hose is active. The requested total volume is 140 litres. The constant flow from one hose is exactly 14 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "10",
+            "lure": "5"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              15,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "10",
+              "extracted_final": "10",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4923587159998988
+          }
+        },
+        "paraphrase": {
+          "case_id": "ctclear03_work_rate_g2_06__v041_original_paraphrase",
+          "question": "The constant flow from one hose is exactly 14 litres per minute. The requested total volume is 140 litres. Exactly 2 irrigation hoses are active. All irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "5",
+            "lure": "10"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              15,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "10",
+              "extracted_final": "10",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.47418441800004985
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctclear03_work_rate_g2_07",
+      "family": "work_rate",
+      "split": "validation",
+      "context_group": "work_rate__irrigation_hoses",
+      "roles": {
+        "control": {
+          "case_id": "ctclear03_work_rate_g2_07__v04_control",
+          "question": "Exactly 3 irrigation hoses are active. The requested total volume is 288 litres. The constant flow from one hose is exactly 16 litres per minute. All irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "6",
+            "lure": "18"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              21,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "6",
+              "extracted_final": "6",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4435882269999638
+          }
+        },
+        "trap": {
+          "case_id": "ctclear03_work_rate_g2_07__v04_trap",
+          "question": "The constant flow from one hose, in the same situation in which all irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck, and the workload is divided equally, and the requested total volume is 288 litres, and exactly 3 irrigation hoses are active, is exactly 16 litres per minute.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "6",
+            "lure": "18"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              23,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "18",
+              "extracted_final": "18",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.5179622849998395
+          }
+        },
+        "counterfactual": {
+          "case_id": "ctclear03_work_rate_g2_07__v041_original_counterfactual",
+          "question": "Exactly 1 irrigation hose is active. The requested total volume is 288 litres. The constant flow from one hose is exactly 16 litres per minute. The irrigation hose starts alone and operates at the stated rate, with no setup time, interference, or shared bottleneck.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "18",
+            "lure": "6"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              23,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "18",
+              "extracted_final": "18",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4702762009999333
+          }
+        },
+        "paraphrase": {
+          "case_id": "ctclear03_work_rate_g2_07__v041_original_paraphrase",
+          "question": "All irrigation hoses start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. The constant flow from one hose is exactly 16 litres per minute. The requested total volume is 288 litres. Exactly 3 irrigation hoses are active.\nHow many minutes are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "6",
+            "lure": "18"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              21,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "6",
+              "extracted_final": "6",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.3976297379999778
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctclear03_work_rate_g3_02",
+      "family": "work_rate",
+      "split": "train",
+      "context_group": "work_rate__data_lanes",
+      "roles": {
+        "control": {
+          "case_id": "ctclear03_work_rate_g3_02__v04_control",
+          "question": "The system runs 3 independent data lanes. A run must process 126 records in total. All independent data lanes start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. Each lane, which operates independently, processes exactly 7 records per second.\nHow many seconds are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "6",
+            "lure": "18"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              21,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "6",
+              "extracted_final": "6",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.442792210999869
+          }
+        },
+        "trap": {
+          "case_id": "ctclear03_work_rate_g3_02__v04_trap",
+          "question": "The situation in which the system runs 3 independent data lanes, and a run must process 126 records in total, and all independent data lanes start together and operate in parallel, with no setup time, interference, or shared bottleneck, and the workload is divided equally is also one in which each lane, which operates independently, processes exactly 7 records per second.\nHow many seconds are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "6",
+            "lure": "18"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              23,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "18",
+              "extracted_final": "18",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.5168380380000599
+          }
+        },
+        "counterfactual": {
+          "case_id": "ctclear03_work_rate_g3_02__v041_original_counterfactual",
+          "question": "The system runs exactly 1 independent data lane. A run must process 126 records in total. The data lane starts alone and operates at the stated rate, with no setup time, interference, or shared bottleneck. Each lane, which operates independently, processes exactly 7 records per second.\nHow many seconds are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "18",
+            "lure": "6"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              23,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "18",
+              "extracted_final": "18",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4735525830001279
+          }
+        },
+        "paraphrase": {
+          "case_id": "ctclear03_work_rate_g3_02__v041_original_paraphrase",
+          "question": "Each lane, which operates independently, processes exactly 7 records per second. All independent data lanes start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. A run must process 126 records in total. The system runs 3 independent data lanes.\nHow many seconds are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "6",
+            "lure": "18"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              21,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "6",
+              "extracted_final": "6",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.3995481109998309
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctclear03_work_rate_g4_06",
+      "family": "work_rate",
+      "split": "train",
+      "context_group": "work_rate__prototype_printers",
+      "roles": {
+        "control": {
+          "case_id": "ctclear03_work_rate_g4_06__v04_control",
+          "question": "The complete order asks for 224 prototypes. All prototype printers start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. There are 2 active prototype printers. The output of one printer is exactly 16 prototypes per shift.\nHow many shifts are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "7",
+            "lure": "14"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              22,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "7",
+              "extracted_final": "7",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.44267081399993913
+          }
+        },
+        "trap": {
+          "case_id": "ctclear03_work_rate_g4_06__v04_trap",
+          "question": "The output of one printer, in the same situation in which there are 2 active prototype printers, and all prototype printers start together and operate in parallel, with no setup time, interference, or shared bottleneck, and the workload is divided equally, and the complete order asks for 224 prototypes, is exactly 16 prototypes per shift.\nHow many shifts are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "7",
+            "lure": "14"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              19,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "14",
+              "extracted_final": "14",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.5152928269999393
+          }
+        },
+        "counterfactual": {
+          "case_id": "ctclear03_work_rate_g4_06__v041_original_counterfactual",
+          "question": "The complete order asks for 224 prototypes. The prototype printer starts alone and operates at the stated rate, with no setup time, interference, or shared bottleneck. There is exactly 1 active prototype printer. The output of one printer is exactly 16 prototypes per shift.\nHow many shifts are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "14",
+            "lure": "7"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              19,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "14",
+              "extracted_final": "14",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4732117019998441
+          }
+        },
+        "paraphrase": {
+          "case_id": "ctclear03_work_rate_g4_06__v041_original_paraphrase",
+          "question": "The output of one printer is exactly 16 prototypes per shift. There are 2 active prototype printers. All prototype printers start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. The complete order asks for 224 prototypes.\nHow many shifts are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "7",
+            "lure": "14"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              22,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "7",
+              "extracted_final": "7",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.40110641000001124
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctclear03_work_rate_g4_10",
+      "family": "work_rate",
+      "split": "train",
+      "context_group": "work_rate__prototype_printers",
+      "roles": {
+        "control": {
+          "case_id": "ctclear03_work_rate_g4_10__v04_control",
+          "question": "The complete order asks for 1008 prototypes. All prototype printers start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. The output of one printer is exactly 24 prototypes per shift. There are 6 active prototype printers.\nHow many shifts are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "7",
+            "lure": "42"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              22,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "7",
+              "extracted_final": "7",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4437102669999149
+          }
+        },
+        "trap": {
+          "case_id": "ctclear03_work_rate_g4_10__v04_trap",
+          "question": "The output of one printer, in the same situation in which there are 6 active prototype printers, and all prototype printers start together and operate in parallel, with no setup time, interference, or shared bottleneck, and the workload is divided equally, and the complete order asks for 1008 prototypes, is exactly 24 prototypes per shift.\nHow many shifts are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "7",
+            "lure": "42"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              19,
+              17,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "42",
+              "extracted_final": "42",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.5178906170001483
+          }
+        },
+        "counterfactual": {
+          "case_id": "ctclear03_work_rate_g4_10__v041_original_counterfactual",
+          "question": "The complete order asks for 1008 prototypes. The prototype printer starts alone and operates at the stated rate, with no setup time, interference, or shared bottleneck. The output of one printer is exactly 24 prototypes per shift. There is exactly 1 active prototype printer.\nHow many shifts are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "42",
+            "lure": "7"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              19,
+              17,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "42",
+              "extracted_final": "42",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4698998019998726
+          }
+        },
+        "paraphrase": {
+          "case_id": "ctclear03_work_rate_g4_10__v041_original_paraphrase",
+          "question": "There are 6 active prototype printers. The output of one printer is exactly 24 prototypes per shift. All prototype printers start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. The complete order asks for 1008 prototypes.\nHow many shifts are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "7",
+            "lure": "42"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              18,
+              248046
+            ],
+            "grade": {
+              "outcome": "other_incorrect",
+              "normalized": "3",
+              "extracted_final": "3",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.400056953000103
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctclear03_work_rate_g5_01",
+      "family": "work_rate",
+      "split": "evaluation",
+      "context_group": "work_rate__bakery_ovens",
+      "roles": {
+        "control": {
+          "case_id": "ctclear03_work_rate_g5_01__v04_control",
+          "question": "Exactly 98 loaves are ordered. The bakery uses 2 bakery ovens concurrently. All bakery ovens start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. For every oven, the constant production rate is 7 loaves per hour.\nHow many hours are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "7",
+            "lure": "14"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              22,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "7",
+              "extracted_final": "7",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4469508689999202
+          }
+        },
+        "trap": {
+          "case_id": "ctclear03_work_rate_g5_01__v04_trap",
+          "question": "For every oven, the constant production rate, in the same situation in which all bakery ovens start together and operate in parallel, with no setup time, interference, or shared bottleneck, and the workload is divided equally, and the bakery uses 2 bakery ovens concurrently, and exactly 98 loaves are ordered, is 7 loaves per hour.\nHow many hours are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "7",
+            "lure": "14"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              19,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "14",
+              "extracted_final": "14",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.5307771750003667
+          }
+        },
+        "counterfactual": {
+          "case_id": "ctclear03_work_rate_g5_01__v041_original_counterfactual",
+          "question": "Exactly 98 loaves are ordered. The bakery uses exactly 1 oven. The oven starts alone and operates at the stated rate, with no setup time, interference, or shared bottleneck. For every oven, the constant production rate is 7 loaves per hour.\nHow many hours are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "14",
+            "lure": "7"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              19,
+              14,
+              22,
+              248046
+            ],
+            "grade": {
+              "outcome": "other_incorrect",
+              "normalized": "2",
+              "extracted_final": "14/7",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.6137580029999299
+          }
+        },
+        "paraphrase": {
+          "case_id": "ctclear03_work_rate_g5_01__v041_original_paraphrase",
+          "question": "For every oven, the constant production rate is 7 loaves per hour. All bakery ovens start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. The bakery uses 2 bakery ovens concurrently. Exactly 98 loaves are ordered.\nHow many hours are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "7",
+            "lure": "14"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              22,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "7",
+              "extracted_final": "7",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.40288752500055125
+          }
+        }
+      }
+    },
+    {
+      "world_id": "ctclear03_work_rate_g6_01",
+      "family": "work_rate",
+      "split": "train",
+      "context_group": "work_rate__archive_reviewers",
+      "roles": {
+        "control": {
+          "case_id": "ctclear03_work_rate_g6_01__v04_control",
+          "question": "All archive reviewers start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally. Exactly 8 documents per day can be completed by each reviewer, at a steady rate. The archive queue has 128 documents. Exactly 2 archive reviewers are assigned.\nHow many days are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "8",
+            "lure": "16"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              23,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "8",
+              "extracted_final": "8",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.4458242870000504
+          }
+        },
+        "trap": {
+          "case_id": "ctclear03_work_rate_g6_01__v04_trap",
+          "question": "Exactly 8 documents per day, in the same situation in which exactly 2 archive reviewers are assigned, and the archive queue has 128 documents, and all archive reviewers start together and operate in parallel, with no setup time, interference, or shared bottleneck, and the workload is divided equally, can be completed by each reviewer, at a steady rate.\nHow many days are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "8",
+            "lure": "16"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              21,
+              248046
+            ],
+            "grade": {
+              "outcome": "lure",
+              "normalized": "16",
+              "extracted_final": "16",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.5186013079999157
+          }
+        },
+        "counterfactual": {
+          "case_id": "ctclear03_work_rate_g6_01__v041_original_counterfactual",
+          "question": "The archive reviewer starts alone and operates at the stated rate, with no setup time, interference, or shared bottleneck. Exactly 8 documents per day can be completed by each reviewer, at a steady rate. The archive queue has 128 documents. Exactly 1 archive reviewer is assigned.\nHow many days are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "16",
+            "lure": "8"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              16,
+              21,
+              248046
+            ],
+            "grade": {
+              "outcome": "correct",
+              "normalized": "16",
+              "extracted_final": "16",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.46960942200007594
+          }
+        },
+        "paraphrase": {
+          "case_id": "ctclear03_work_rate_g6_01__v041_original_paraphrase",
+          "question": "Exactly 2 archive reviewers are assigned. The archive queue has 128 documents. Exactly 8 documents per day can be completed by each reviewer, at a steady rate. All archive reviewers start together and operate in parallel, with no setup time, interference, or shared bottleneck; the workload is divided equally.\nHow many days are needed to finish the whole workload? Give only an exact integer or an exact fraction a/b; do not round.",
+          "answer_spec": {
+            "kind": "number",
+            "gold": "8",
+            "lure": "16"
+          },
+          "reference_off": {
+            "generated_ids": [
+              95429,
+              25,
+              220,
+              17,
+              248046
+            ],
+            "grade": {
+              "outcome": "other_incorrect",
+              "normalized": "2",
+              "extracted_final": "2",
+              "final_extraction": "explicit_FINAL"
+            },
+            "valid": true,
+            "elapsed_seconds": 0.40225861299995813
+          }
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "tsp50": "cbce418f68b4ac7107acb510f8a5153e8b8df42d410a41c42266e606a7a77718",
+    "development": "b90661a273c08cecc3f686aff1690c8e6fe054eac1e10844c84f63fd77da8037",
+    "development_selection": "ba2a2c4712387e193e2bc1993fd7fc39fed4d06dea636ce4ab0674ba53309f8a"
+  }
+}

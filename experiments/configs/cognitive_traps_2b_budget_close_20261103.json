@@ -1,0 +1,14 @@
+{
+  "generation_policy": "native_thinking_budget_close_then_separate_final_v1",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "dataset_path": "experiments/assets/cognitive_traps_20261102_en_v2/all.json",
+  "output_dir": "results/cognitive_traps_2b_budget_close_full_20261103",
+  "reasoning_budget": 2048,
+  "final_budget": 64,
+  "insertion_text": "\n</think>\n\n",
+  "seed": 42,
+  "device": "cuda:0",
+  "model_dtype": "float16",
+  "attn_implementation": "sdpa"
+}

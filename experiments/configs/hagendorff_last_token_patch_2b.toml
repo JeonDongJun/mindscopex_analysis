@@ -1,0 +1,33 @@
+# Fourth disjoint cohort. Test the assistant/no-think generation-prefix token,
+# where prompt information may be integrated immediately before answer logits.
+[run]
+name = "hagendorff_last_token_patch_2b"
+job = "jlens_token_patching"
+
+[model]
+ids = ["Qwen/Qwen3.5-2B"]
+dtype = "auto"
+device_map = "auto"
+
+[dataset]
+id = "hagendorff_crt"
+families = ["crt_difference", "crt_rate", "crt_growth"]
+skip_per_family = 35
+eval_per_family = 10
+split_seed = 42
+
+[prompt]
+enable_thinking = false
+
+[sites]
+anchor = "last_prompt"
+layers = [3, 7, 11, 15, 19, 21, 22, 23]
+positions = [0]
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

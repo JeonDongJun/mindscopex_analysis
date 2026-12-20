@@ -1,0 +1,33 @@
+# New greedy experiment. Earlier sampled runs are preserved.
+[run]
+name = "research_20261006_greedy_behavior_27b_common_c05_4096"
+job = "cohort_reasoning_behavior"
+resume = true
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = [false, true]
+max_new_tokens = 4096
+non_thinking_max_new_tokens = 64
+thinking_max_new_tokens = 4096
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261006_common_dev_cohort.json"
+case_selection_path = "experiments/assets/research_20261006_common_dev_chunk05.json"
+include_numeric_controls = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

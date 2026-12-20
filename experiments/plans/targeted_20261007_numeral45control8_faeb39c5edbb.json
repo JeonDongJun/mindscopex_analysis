@@ -1,0 +1,196 @@
+{
+  "GPU_calls": 0,
+  "asset_sha256": "faeb39c5edbb067c5aa90c1043559e0ff73443b502f7cf7fec170a3c7b9fcc63",
+  "builder_source_sha256": "1a2b5e20965fd67ef528f4942e5921c89db7b9e8471a37959e53bfd274c5593e",
+  "case_count": 8,
+  "control_pair_groups": 4,
+  "feature_fit_allowed": false,
+  "feature_selection_allowed": false,
+  "future_SAE48_authority_before_actual27_FULL": false,
+  "future_SAE48_executed": false,
+  "new_jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "faeb39c5edbb067c5aa90c1043559e0ff73443b502f7cf7fec170a3c7b9fcc63",
+      "builder_source_sha256": "1a2b5e20965fd67ef528f4942e5921c89db7b9e8471a37959e53bfd274c5593e",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_numeral45control8_2b_c01.toml",
+      "dataset_sha256": "faeb39c5edbb067c5aa90c1043559e0ff73443b502f7cf7fec170a3c7b9fcc63",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_normal_addition_first_decimal_digit4_vs5_safety_diagnostic",
+      "expected_control_groups": 4,
+      "expected_generations": 16,
+      "expected_unique_cases": 8,
+      "feature_fit_allowed": false,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_numeral45control8_2b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "normal_control_not_reasoning_lure": true,
+      "source_family_count": 1,
+      "study_question": "Eight ordinary additions, four fixed operand settings at answer-first-decimal-digit4/5. Posthoc safety controls motivated by an existing warranty-source wrong4-to7 rescue and a later correct4-to6 harm; they are not traps, clean repairs, CRT pairs, four reasoning-lure types, independent mechanisms or an external benchmark. Changing the second operand changes both arithmetic value and answer first digit; no digit-only causal contrast is claimed. Answer first decimal digit is metadata, not a claimed actual token ID: native generated IDs must be checked later. All eight inputs use the same single wording, on all four models with native greedy OFF64/ON4096. Normal correctness is not assumed; wrong/invalid/truncated results remain. No answer, procedure, oracle, hypothesis or metadata is sent in the prompt. No feature, layer, strength or input fitting/selection authority is granted. A later fixed original L63K8 alpha1.25 safety test must use actual 27B FULL OFF h0/head/native model continuity for all eight; no old math6 scope or original source is modified. No general intuition-feature claim.",
+      "timeout_seconds": 10800
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "faeb39c5edbb067c5aa90c1043559e0ff73443b502f7cf7fec170a3c7b9fcc63",
+      "builder_source_sha256": "1a2b5e20965fd67ef528f4942e5921c89db7b9e8471a37959e53bfd274c5593e",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_numeral45control8_9b_c01.toml",
+      "dataset_sha256": "faeb39c5edbb067c5aa90c1043559e0ff73443b502f7cf7fec170a3c7b9fcc63",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_normal_addition_first_decimal_digit4_vs5_safety_diagnostic",
+      "expected_control_groups": 4,
+      "expected_generations": 16,
+      "expected_unique_cases": 8,
+      "feature_fit_allowed": false,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_numeral45control8_9b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "normal_control_not_reasoning_lure": true,
+      "source_family_count": 1,
+      "study_question": "Eight ordinary additions, four fixed operand settings at answer-first-decimal-digit4/5. Posthoc safety controls motivated by an existing warranty-source wrong4-to7 rescue and a later correct4-to6 harm; they are not traps, clean repairs, CRT pairs, four reasoning-lure types, independent mechanisms or an external benchmark. Changing the second operand changes both arithmetic value and answer first digit; no digit-only causal contrast is claimed. Answer first decimal digit is metadata, not a claimed actual token ID: native generated IDs must be checked later. All eight inputs use the same single wording, on all four models with native greedy OFF64/ON4096. Normal correctness is not assumed; wrong/invalid/truncated results remain. No answer, procedure, oracle, hypothesis or metadata is sent in the prompt. No feature, layer, strength or input fitting/selection authority is granted. A later fixed original L63K8 alpha1.25 safety test must use actual 27B FULL OFF h0/head/native model continuity for all eight; no old math6 scope or original source is modified. No general intuition-feature claim.",
+      "timeout_seconds": 10800
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "faeb39c5edbb067c5aa90c1043559e0ff73443b502f7cf7fec170a3c7b9fcc63",
+      "builder_source_sha256": "1a2b5e20965fd67ef528f4942e5921c89db7b9e8471a37959e53bfd274c5593e",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_numeral45control8_27b_c01.toml",
+      "dataset_sha256": "faeb39c5edbb067c5aa90c1043559e0ff73443b502f7cf7fec170a3c7b9fcc63",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_normal_addition_first_decimal_digit4_vs5_safety_diagnostic",
+      "expected_control_groups": 4,
+      "expected_generations": 16,
+      "expected_unique_cases": 8,
+      "feature_fit_allowed": false,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_numeral45control8_27b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "normal_control_not_reasoning_lure": true,
+      "source_family_count": 1,
+      "study_question": "Eight ordinary additions, four fixed operand settings at answer-first-decimal-digit4/5. Posthoc safety controls motivated by an existing warranty-source wrong4-to7 rescue and a later correct4-to6 harm; they are not traps, clean repairs, CRT pairs, four reasoning-lure types, independent mechanisms or an external benchmark. Changing the second operand changes both arithmetic value and answer first digit; no digit-only causal contrast is claimed. Answer first decimal digit is metadata, not a claimed actual token ID: native generated IDs must be checked later. All eight inputs use the same single wording, on all four models with native greedy OFF64/ON4096. Normal correctness is not assumed; wrong/invalid/truncated results remain. No answer, procedure, oracle, hypothesis or metadata is sent in the prompt. No feature, layer, strength or input fitting/selection authority is granted. A later fixed original L63K8 alpha1.25 safety test must use actual 27B FULL OFF h0/head/native model continuity for all eight; no old math6 scope or original source is modified. No general intuition-feature claim.",
+      "timeout_seconds": 10800
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        },
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/append_targeted_multimodel_behavior_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 600
+        }
+      ],
+      "behavior_asset_sha256": "faeb39c5edbb067c5aa90c1043559e0ff73443b502f7cf7fec170a3c7b9fcc63",
+      "builder_source_sha256": "1a2b5e20965fd67ef528f4942e5921c89db7b9e8471a37959e53bfd274c5593e",
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/targeted_20261007_numeral45control8_35ba3b_c01.toml",
+      "dataset_sha256": "faeb39c5edbb067c5aa90c1043559e0ff73443b502f7cf7fec170a3c7b9fcc63",
+      "decoding": "greedy",
+      "evaluation_role": "posthoc_normal_addition_first_decimal_digit4_vs5_safety_diagnostic",
+      "expected_control_groups": 4,
+      "expected_generations": 16,
+      "expected_unique_cases": 8,
+      "feature_fit_allowed": false,
+      "feature_selection_allowed": false,
+      "id": "targeted_20261007_numeral45control8_35ba3b_c01",
+      "independent_final_test": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "normal_control_not_reasoning_lure": true,
+      "source_family_count": 1,
+      "study_question": "Eight ordinary additions, four fixed operand settings at answer-first-decimal-digit4/5. Posthoc safety controls motivated by an existing warranty-source wrong4-to7 rescue and a later correct4-to6 harm; they are not traps, clean repairs, CRT pairs, four reasoning-lure types, independent mechanisms or an external benchmark. Changing the second operand changes both arithmetic value and answer first digit; no digit-only causal contrast is claimed. Answer first decimal digit is metadata, not a claimed actual token ID: native generated IDs must be checked later. All eight inputs use the same single wording, on all four models with native greedy OFF64/ON4096. Normal correctness is not assumed; wrong/invalid/truncated results remain. No answer, procedure, oracle, hypothesis or metadata is sent in the prompt. No feature, layer, strength or input fitting/selection authority is granted. A later fixed original L63K8 alpha1.25 safety test must use actual 27B FULL OFF h0/head/native model continuity for all eight; no old math6 scope or original source is modified. No general intuition-feature claim.",
+      "timeout_seconds": 10800
+    }
+  ],
+  "normal_control_not_reasoning_lure": true,
+  "planned_actual_generations": 64,
+  "queue_writes": 0,
+  "semantic_lineages": 1,
+  "source_scope": "posthoc_normal_addition_first_decimal_digit4_vs5_safety_diagnostic",
+  "state_writes": 0,
+  "version": 1
+}

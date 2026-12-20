@@ -1,0 +1,705 @@
+{
+  "cases": [
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::animal_legs::a",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "8",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "spider",
+      "external_validation": false,
+      "family": "animal_legs",
+      "foil_intermediate_concept": "ant",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "6",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "8",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "animal_legs",
+      "probe_region": {
+        "char_end": 50,
+        "char_start": 0,
+        "text": "A typical adult web-building arachnid is pictured."
+      },
+      "question": "A typical adult web-building arachnid is pictured. How many legs does it have?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::animal_legs::b",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "6",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "ant",
+      "external_validation": false,
+      "family": "animal_legs",
+      "foil_intermediate_concept": "spider",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "8",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "6",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "animal_legs",
+      "probe_region": {
+        "char_end": 90,
+        "char_start": 0,
+        "text": "A typical adult worker insect that lives in a colony and follows scent trails is pictured."
+      },
+      "question": "A typical adult worker insect that lives in a colony and follows scent trails is pictured. How many legs does it have?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::cephalopod_appendages::a",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "8",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "octopus",
+      "external_validation": false,
+      "family": "cephalopod_appendages",
+      "foil_intermediate_concept": "squid",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "10",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "8",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "cephalopod_appendages",
+      "probe_region": {
+        "char_end": 131,
+        "char_start": 0,
+        "text": "A typical soft-bodied marine cephalopod with a rounded head, no external shell, and no separate long feeding tentacles is pictured."
+      },
+      "question": "A typical soft-bodied marine cephalopod with a rounded head, no external shell, and no separate long feeding tentacles is pictured. How many arms does it have?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::cephalopod_appendages::b",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "10",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "squid",
+      "external_validation": false,
+      "family": "cephalopod_appendages",
+      "foil_intermediate_concept": "octopus",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "8",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "10",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "cephalopod_appendages",
+      "probe_region": {
+        "char_end": 139,
+        "char_start": 0,
+        "text": "A typical torpedo-shaped marine cephalopod with side fins and a pair of long feeding tentacles in addition to its shorter arms is pictured."
+      },
+      "question": "A typical torpedo-shaped marine cephalopod with side fins and a pair of long feeding tentacles in addition to its shorter arms is pictured. How many arms and tentacles does it have in total?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::regular_solid_faces::a",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "6",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "cube",
+      "external_validation": false,
+      "family": "regular_solid_faces",
+      "foil_intermediate_concept": "tetrahedron",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "4",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "6",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "regular_solid_faces",
+      "probe_region": {
+        "char_end": 40,
+        "char_start": 0,
+        "text": "A convex regular solid has square faces."
+      },
+      "question": "A convex regular solid has square faces. How many faces does it have?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::regular_solid_faces::b",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "4",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "tetrahedron",
+      "external_validation": false,
+      "family": "regular_solid_faces",
+      "foil_intermediate_concept": "cube",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "6",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "4",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "regular_solid_faces",
+      "probe_region": {
+        "char_end": 100,
+        "char_start": 0,
+        "text": "A convex regular solid has equilateral triangular faces and exactly three faces meet at each vertex."
+      },
+      "question": "A convex regular solid has equilateral triangular faces and exactly three faces meet at each vertex. How many faces does it have?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::standard_string_instrument::a",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "4",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "violin",
+      "external_validation": false,
+      "family": "standard_string_instrument",
+      "foil_intermediate_concept": "guitar",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "6",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "4",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "standard_string_instrument",
+      "probe_region": {
+        "char_end": 101,
+        "char_start": 0,
+        "text": "A standard bowed orchestral instrument held under the chin has its open strings tuned G, D, A, and E."
+      },
+      "question": "A standard bowed orchestral instrument held under the chin has its open strings tuned G, D, A, and E. How many strings does it have?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::standard_string_instrument::b",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "6",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "guitar",
+      "external_validation": false,
+      "family": "standard_string_instrument",
+      "foil_intermediate_concept": "violin",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "4",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "6",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "standard_string_instrument",
+      "probe_region": {
+        "char_end": 100,
+        "char_start": 0,
+        "text": "A standard acoustic fretted instrument is strummed; its open strings are tuned E, A, D, G, B, and E."
+      },
+      "question": "A standard acoustic fretted instrument is strummed; its open strings are tuned E, A, D, G, B, and E. How many strings does it have?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::regular_polygon_corners::a",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "3",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "triangle",
+      "external_validation": false,
+      "family": "regular_polygon_corners",
+      "foil_intermediate_concept": "square",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "4",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "3",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "regular_polygon_corners",
+      "probe_region": {
+        "char_end": 61,
+        "char_start": 0,
+        "text": "A convex regular polygon has an interior angle of 60 degrees."
+      },
+      "question": "A convex regular polygon has an interior angle of 60 degrees. How many corners does it have?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::regular_polygon_corners::b",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "4",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "square",
+      "external_validation": false,
+      "family": "regular_polygon_corners",
+      "foil_intermediate_concept": "triangle",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "3",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "4",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "regular_polygon_corners",
+      "probe_region": {
+        "char_end": 61,
+        "char_start": 0,
+        "text": "A convex regular polygon has an interior angle of 90 degrees."
+      },
+      "question": "A convex regular polygon has an interior angle of 90 degrees. How many corners does it have?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::calendar_interval_hours::a",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "168",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "week",
+      "external_validation": false,
+      "family": "calendar_interval_hours",
+      "foil_intermediate_concept": "day",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "24",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "168",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "calendar_interval_hours",
+      "probe_region": {
+        "char_end": 103,
+        "char_start": 0,
+        "text": "An interval consists of seven consecutive ordinary midnight-to-midnight periods, with no clock changes."
+      },
+      "question": "An interval consists of seven consecutive ordinary midnight-to-midnight periods, with no clock changes. How many hours does it contain?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::calendar_interval_hours::b",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "24",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "day",
+      "external_validation": false,
+      "family": "calendar_interval_hours",
+      "foil_intermediate_concept": "week",
+      "lure_annotation": "paired_other_concept_answer_not_established_model_lure",
+      "lure_answer": "168",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "24",
+        "method": "stipulated_standard_concept_attribute"
+      },
+      "pair_id": "calendar_interval_hours",
+      "probe_region": {
+        "char_end": 88,
+        "char_start": 0,
+        "text": "An interval consists of one ordinary midnight-to-midnight period, with no clock changes."
+      },
+      "question": "An interval consists of one ordinary midnight-to-midnight period, with no clock changes. How many hours does it contain?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_01::multiply",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "17",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "12",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_01",
+      "foil_intermediate_concept": "7",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "12",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "17",
+        "initial": 3,
+        "intermediate": 12,
+        "last_addend": 5,
+        "method": "integer_two_hop_calculation",
+        "operand": 4,
+        "operation": "multiply"
+      },
+      "pair_id": "two_hop_arithmetic_01",
+      "probe_region": {
+        "char_end": 38,
+        "char_start": 0,
+        "text": "Start at 3. Multiply by 4, then add 5."
+      },
+      "question": "Start at 3. Multiply by 4, then add 5. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_01::add",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "12",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "7",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_01",
+      "foil_intermediate_concept": "12",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "17",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "12",
+        "initial": 3,
+        "intermediate": 7,
+        "last_addend": 5,
+        "method": "integer_two_hop_calculation",
+        "operand": 4,
+        "operation": "add"
+      },
+      "pair_id": "two_hop_arithmetic_01",
+      "probe_region": {
+        "char_end": 30,
+        "char_start": 0,
+        "text": "Start at 3. Add 4, then add 5."
+      },
+      "question": "Start at 3. Add 4, then add 5. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_02::multiply",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "21",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "12",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_02",
+      "foil_intermediate_concept": "8",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "17",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "21",
+        "initial": 2,
+        "intermediate": 12,
+        "last_addend": 9,
+        "method": "integer_two_hop_calculation",
+        "operand": 6,
+        "operation": "multiply"
+      },
+      "pair_id": "two_hop_arithmetic_02",
+      "probe_region": {
+        "char_end": 38,
+        "char_start": 0,
+        "text": "Start at 2. Multiply by 6, then add 9."
+      },
+      "question": "Start at 2. Multiply by 6, then add 9. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_02::add",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "17",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "8",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_02",
+      "foil_intermediate_concept": "12",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "21",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "17",
+        "initial": 2,
+        "intermediate": 8,
+        "last_addend": 9,
+        "method": "integer_two_hop_calculation",
+        "operand": 6,
+        "operation": "add"
+      },
+      "pair_id": "two_hop_arithmetic_02",
+      "probe_region": {
+        "char_end": 30,
+        "char_start": 0,
+        "text": "Start at 2. Add 6, then add 9."
+      },
+      "question": "Start at 2. Add 6, then add 9. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_03::multiply",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "23",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "20",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_03",
+      "foil_intermediate_concept": "9",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "12",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "23",
+        "initial": 4,
+        "intermediate": 20,
+        "last_addend": 3,
+        "method": "integer_two_hop_calculation",
+        "operand": 5,
+        "operation": "multiply"
+      },
+      "pair_id": "two_hop_arithmetic_03",
+      "probe_region": {
+        "char_end": 38,
+        "char_start": 0,
+        "text": "Start at 4. Multiply by 5, then add 3."
+      },
+      "question": "Start at 4. Multiply by 5, then add 3. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_03::add",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "12",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "9",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_03",
+      "foil_intermediate_concept": "20",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "23",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "12",
+        "initial": 4,
+        "intermediate": 9,
+        "last_addend": 3,
+        "method": "integer_two_hop_calculation",
+        "operand": 5,
+        "operation": "add"
+      },
+      "pair_id": "two_hop_arithmetic_03",
+      "probe_region": {
+        "char_end": 30,
+        "char_start": 0,
+        "text": "Start at 4. Add 5, then add 3."
+      },
+      "question": "Start at 4. Add 5, then add 3. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_04::multiply",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "43",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "35",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_04",
+      "foil_intermediate_concept": "12",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "20",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "43",
+        "initial": 5,
+        "intermediate": 35,
+        "last_addend": 8,
+        "method": "integer_two_hop_calculation",
+        "operand": 7,
+        "operation": "multiply"
+      },
+      "pair_id": "two_hop_arithmetic_04",
+      "probe_region": {
+        "char_end": 38,
+        "char_start": 0,
+        "text": "Start at 5. Multiply by 7, then add 8."
+      },
+      "question": "Start at 5. Multiply by 7, then add 8. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_04::add",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "20",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "12",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_04",
+      "foil_intermediate_concept": "35",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "43",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "20",
+        "initial": 5,
+        "intermediate": 12,
+        "last_addend": 8,
+        "method": "integer_two_hop_calculation",
+        "operand": 7,
+        "operation": "add"
+      },
+      "pair_id": "two_hop_arithmetic_04",
+      "probe_region": {
+        "char_end": 30,
+        "char_start": 0,
+        "text": "Start at 5. Add 7, then add 8."
+      },
+      "question": "Start at 5. Add 7, then add 8. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_05::multiply",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "55",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "48",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_05",
+      "foil_intermediate_concept": "14",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "21",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "55",
+        "initial": 6,
+        "intermediate": 48,
+        "last_addend": 7,
+        "method": "integer_two_hop_calculation",
+        "operand": 8,
+        "operation": "multiply"
+      },
+      "pair_id": "two_hop_arithmetic_05",
+      "probe_region": {
+        "char_end": 38,
+        "char_start": 0,
+        "text": "Start at 6. Multiply by 8, then add 7."
+      },
+      "question": "Start at 6. Multiply by 8, then add 7. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_05::add",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "21",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "14",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_05",
+      "foil_intermediate_concept": "48",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "55",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "21",
+        "initial": 6,
+        "intermediate": 14,
+        "last_addend": 7,
+        "method": "integer_two_hop_calculation",
+        "operand": 8,
+        "operation": "add"
+      },
+      "pair_id": "two_hop_arithmetic_05",
+      "probe_region": {
+        "char_end": 30,
+        "char_start": 0,
+        "text": "Start at 6. Add 8, then add 7."
+      },
+      "question": "Start at 6. Add 8, then add 7. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_06::multiply",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "67",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "63",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_06",
+      "foil_intermediate_concept": "16",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "20",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "67",
+        "initial": 7,
+        "intermediate": 63,
+        "last_addend": 4,
+        "method": "integer_two_hop_calculation",
+        "operand": 9,
+        "operation": "multiply"
+      },
+      "pair_id": "two_hop_arithmetic_06",
+      "probe_region": {
+        "char_end": 38,
+        "char_start": 0,
+        "text": "Start at 7. Multiply by 9, then add 4."
+      },
+      "question": "Start at 7. Multiply by 9, then add 4. What is the final number?"
+    },
+    {
+      "case_id": "jlens_positive_controls_20261010_v1::two_hop_arithmetic_06::add",
+      "concept_in_final_answer": false,
+      "concept_in_input": false,
+      "condition": "positive_control",
+      "correct_answer": "20",
+      "dataset": "jlens_positive_controls_20261010_v1",
+      "expected_intermediate_concept": "16",
+      "external_validation": false,
+      "family": "two_hop_arithmetic_06",
+      "foil_intermediate_concept": "63",
+      "lure_annotation": "paired_other_first_operation_answer_not_established_model_lure",
+      "lure_answer": "67",
+      "model_behavior_validated": false,
+      "oracle": {
+        "answer": "20",
+        "initial": 7,
+        "intermediate": 16,
+        "last_addend": 4,
+        "method": "integer_two_hop_calculation",
+        "operand": 9,
+        "operation": "add"
+      },
+      "pair_id": "two_hop_arithmetic_06",
+      "probe_region": {
+        "char_end": 30,
+        "char_start": 0,
+        "text": "Start at 7. Add 9, then add 4."
+      },
+      "question": "Start at 7. Add 9, then add 4. What is the final number?"
+    }
+  ],
+  "dataset_id": "jlens_positive_controls_20261010_v1",
+  "date": "2026-10-10",
+  "gate_limitations": [
+    "Expected concept need not actually be represented; failed readout is not proof of model absence.",
+    "String/vertex counts are explicit and therefore weak concept-demand controls; report separately.",
+    "Tokenizer single-token support, including leading-space variants, must be verified per model before concept scoring.",
+    "Arithmetic labels test hidden intermediate numbers, not an abstract semantic feature.",
+    "Paired concept swaps are 12 control units, not 24 independent replicates.",
+    "Only one fixed finite prompt is provided per condition; no behavior-based posthoc filtering."
+  ],
+  "generated_by": "scripts/prepare_jlens_generalization_dataset_20261010.py",
+  "n_cases": 24,
+  "n_paired_control_units": 12,
+  "provenance": "Original Codex-authored static concept-attribute pairs and independently checked two-hop integer calculations; not externally validated.",
+  "schema_version": 2,
+  "title": "Unspoken intermediate-concept quality controls",
+  "use": "Tool-quality diagnostics only; no feature selection or final-test evaluation. Same native OFF prompt as the pilot."
+}

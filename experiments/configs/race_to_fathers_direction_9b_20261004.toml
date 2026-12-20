@@ -1,0 +1,38 @@
+# Exploratory cross-family transfer. Race correct=3, fathers lure=3, so copying answer bias should fail.
+[run]
+name = "race_to_fathers_direction_9b_20261004"
+job = "residual_direction_transfer"
+
+[source_dataset]
+id = "frontier_qwen_matched_candidates_v1"
+pair_id = "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06"
+trap_condition = "trap"
+clean_condition = "clean"
+
+[evaluation_dataset]
+id = "frontier_qwen_matched_candidates_v1"
+pair_id = "frontier_synth_fathers_openai_gpt_5_6_sol_disjoint_role_anglers_04"
+trap_condition = "trap"
+clean_condition = "clean"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+layers = [29, 30, 31]
+
+[intervention]
+alphas = [0.5, 1.0]
+primary_layer = 30
+primary_alpha = 1.0
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

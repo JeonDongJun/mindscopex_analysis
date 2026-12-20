@@ -1,0 +1,102 @@
+{
+  "GPU_calls": 0,
+  "applied": false,
+  "budget_composite_regime": true,
+  "layers": [],
+  "new_jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_type_bank_generic_causal_budget_v3_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "causal_generation_budget": 64,
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01.toml",
+      "decoding": "greedy",
+      "evaluation_role": "separate_ON8192_authorized_original_OFF_DISC_native_BF16_causal_v3",
+      "expected_condition_slots": 21,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "first_token_J_used_for_selection": false,
+      "id": "research_20261007_budget_causal_v3_L55_ffae82b67706_c01",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "original_ON4096_eligibility_unchanged": true,
+      "original_failed_workflow_not_promoted": true,
+      "original_source_job_ids": [
+        "targeted_20261007_typepilot96v2_27b_c01",
+        "targeted_20261007_typepilot96v2_27b_c02",
+        "targeted_20261007_typepilot96v2_27b_c03"
+      ],
+      "queue_alias_of_frozen_run_name": "research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01",
+      "queue_alias_reason": "The frozen run name exceeds the 80-character scheduler-ID limit; source, assets, config, uploaded run name and science gates are unchanged.",
+      "source_completion_authority": "separate_verified_ON8192_budget_composite_FULL",
+      "source_full_preconditions_validated_at_prepare": true,
+      "source_model_regime_key": "snapshot_bytes:e546d4d30de0cfee7efe90db81387c2411ada283a475817c86ce83aafcd0acd8",
+      "source_reasoning_budget_qualification": 8192,
+      "stage": "discovery_causal",
+      "study_question": "Synthetic development causal test, not final independent validation. K8/K24 are recurrence-ranked DISC banks, not guaranteed minimal features or intuition. >=2 source lineages means a type-common candidate only, not shared semantic proof. One lineage remains family exploratory. A designated foil and OTHER stay separate. Every edit uses this recipient's OWN canonical signed TopK50, suppressing positive retained coefficients only; SAE reconstruction error and bias are not replaced. Fixed alpha1.25 scales the realized BF16 unit delta. RD3 match realized K24 norm, not semantics or active count, and are not independent cases. No head precision cross, sampled retries, heldout/CF reranking or post-outcome strength selection. Pinned shard bytes do not cryptographically attest which native files were consumed. Historical missing HF metadata/head logits are not fabricated. Invalid, truncated, unavailable and no-op outcomes remain visible. Whole-family heldout is internal development, not a published external benchmark. Generic sources require the whole frozen 96-case cohort FULL. DISC-only banks are applied to whole trap/clean/one-CF units; CF and heldout never select or rerank features. Initial/final named-weight equality is this new run's continuity, not a retroactively invented historical snapshot. Actual physical aliases retain every condition denominator without duplicate greedy calls. Each layer uses its own namespace; rank is not layer influence. This DISC stage does not test whole-family heldout or normal arithmetic. Separate outcome-conditioned ON8192 discovery regime. Original ON4096 rows and original eligibility=None remain unchanged. Fitting uses only the original native OFF trap/clean states, never ON8192 hidden states. Initial scope is one known resource-constrained-path family and its fixed CF, not a type-common feature, independent benchmark or final transfer. No first-token J selection: actual wrong13 and gold10 share the first token. Fixed alpha1.25, K8/K24/identity/RD3; no strength search or heldout selection.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "original_ON4096_rows_modified": false,
+  "proposals": 1,
+  "proposed_files": {
+    "experiments/assets/research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01.json": {
+      "bytes": 513705,
+      "sha256": "05bfd7bd13305eba1b055a56271ca8a946e7ad1642ba64a57d862b6a869a6f69"
+    },
+    "experiments/assets/research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01.pt": {
+      "bytes": 639039,
+      "sha256": "1988e7bfc5631dabdc42a74e86b7b9f29397001aa9938ad2ed0c2cf76195b0cc"
+    },
+    "experiments/configs/research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01.toml": {
+      "bytes": 2919,
+      "sha256": "af73ea9769f9928d6459230609ac43013b840aa1fba5cb2991dde72a44968dbf"
+    }
+  },
+  "queue_alias_only": true,
+  "queue_writes": 0,
+  "scanner_provenance": {
+    "manifest": {
+      "causal_effect_tested": false,
+      "files": {
+        "feature_bank.json": {
+          "sha256": "2d9f96ba29b1002107be8fa760a84f2ca8e2ee333ff660fce5fb407e617e0b25",
+          "size_bytes": 617149
+        },
+        "feature_bank_tensors.pt": {
+          "sha256": "905e2d5b4ae97248d9938260d710dc6e0825559ac1bfbcb8914b8281f1f8583a",
+          "size_bytes": 556113
+        },
+        "scan.json": {
+          "sha256": "77eb59e47b970fdde7c58af51ff70959f3f89f460e52d67eca36f5e70d3f72f6",
+          "size_bytes": 2837648
+        }
+      },
+      "layers_zero_based": [
+        55
+      ],
+      "schema_version": 1,
+      "status": "candidate_bundles_only"
+    },
+    "manifest_sha256": "439c282254e289bda6645fa9f47a8d9974377a3a0f77123b9e1664d8b6544d20",
+    "scanner_directory": "results/analysis/targeted_20261007/budget_composite_route_L55_v2"
+  },
+  "scientific_success_predicted": false,
+  "status": "generic_DISC_proposals_only",
+  "unique_input_conditions": 21
+}

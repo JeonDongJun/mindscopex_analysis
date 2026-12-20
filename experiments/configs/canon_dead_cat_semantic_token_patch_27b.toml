@@ -1,0 +1,70 @@
+# Preregistered semantic-position follow-up to the rejected last-token direction.
+# The primary question is whether swapping the internal state at the shared words
+# "died" or "morning" changes the answer in both directions. "probability" is a
+# downstream readout control, the first "cat" is a causally identical-prefix null,
+# and the last prompt token reproduces the earlier answer-state positive control.
+[run]
+name = "canon_dead_cat_semantic_token_patch_27b"
+job = "semantic_token_patching"
+
+[dataset]
+id = "canonical_clean_twins_calibration_v1"
+pair_id = "clean_twin_calibration_dead_cat_appos"
+trap_condition = "trap"
+clean_condition = "clean_twin"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[prompt]
+enable_thinking = false
+
+[patch]
+block_layers = [15, 31, 39, 43, 47, 50, 55, 63]
+component_layers = [43, 47]
+attention_path_template = "model.language_model.layers.{layer}.self_attn"
+mlp_path_template = "model.language_model.layers.{layer}.mlp"
+
+[[targets]]
+name = "died"
+text = "died"
+occurrence = 0
+role = "semantic_primary"
+components = ["block", "attention", "mlp"]
+
+[[targets]]
+name = "morning"
+text = "morning"
+occurrence = 0
+role = "semantic_primary"
+components = ["block", "attention", "mlp"]
+
+[[targets]]
+name = "probability"
+text = "probability"
+occurrence = 0
+role = "downstream_control"
+components = ["block", "attention", "mlp"]
+
+[[targets]]
+name = "cat_prefix"
+text = "cat"
+occurrence = 0
+role = "identical_prefix_null"
+components = ["block"]
+
+[[targets]]
+name = "last_prompt"
+special = "last_prompt"
+role = "answer_state_positive_control"
+components = ["block"]
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

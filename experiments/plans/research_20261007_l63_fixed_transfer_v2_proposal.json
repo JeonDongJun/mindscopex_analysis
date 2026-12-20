@@ -1,0 +1,162 @@
+{
+  "GPU_calls": 0,
+  "feature_selection_allowed": false,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_fixed_bank_transfer_l63_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "bank_sealed_before_transfer": true,
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_l63_bank_transfer_v2_53cff4426b50.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261007_targeted_type_bank_generic_causal_v2_L63_2728d602f1c0_c01"
+      ],
+      "evaluation_role": "sealed_DISC_L63_K8_fixed_transfer_development",
+      "expected_condition_slots": 36,
+      "expected_unique_inputs": 6,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_l63_bank_transfer_v2_53cff4426b50",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "stage": "fixed_sealed_bank_transfer",
+      "study_question": "The L63 bank and strength are sealed from DISC only before this transfer. No transfer/CF/heldout outcome chooses features, width or strength. A one-family source is family exploratory, never type-common or an optimal layer proof. Same-family CFs are known development; typepilot whole-family holdout is internal synthetic development, not an external final benchmark. Arithmetic is normal preservation, not improvement evidence. Every recipient uses its own positive canonical signed TopK50 coefficients; error, bias and negative coefficients stay. Physical BF16-unit delta is scaled by the sealed alpha; RD3 match actual norm not semantics/count. Baseline-correct inactive noops are not transfer success. Historical named-source and pinned-file recipient proofs are distinct; a fresh initial/final named snapshot proves this run's continuity only. Pinned shard bytes do not attest the native consumed files. All aliases/unavailable/invalid/truncated conditions remain in denominators. L63 is the final transformer block, not an earlier-circuit localization. Source warranty DISC K8 corrected wrong4 to gold7 and preserved clean7 and CF12. Source RD3 matched K24, NOT K8; this new transfer matches the actual sealed K8 norm separately in each recipient. Source positive is hypothesis selection, not transfer proof. Transfer has four already-fixed unseen source families and six arithmetic controls, with every wrong, invalid, inactive and damaged answer reported. A general digit bias remains an alternative explanation. No dose authority or new feature/width/strength selection is accepted.",
+      "timeout_seconds": 3600,
+      "transfer_scope": "normal_math"
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_fixed_bank_transfer_l63_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "bank_sealed_before_transfer": true,
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_l63_bank_transfer_v2_46b61631769d.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261007_targeted_type_bank_generic_causal_v2_L63_2728d602f1c0_c01"
+      ],
+      "evaluation_role": "sealed_DISC_L63_K8_fixed_transfer_development",
+      "expected_condition_slots": 48,
+      "expected_unique_inputs": 8,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_l63_bank_transfer_v2_46b61631769d",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "stage": "fixed_sealed_bank_transfer",
+      "study_question": "The L63 bank and strength are sealed from DISC only before this transfer. No transfer/CF/heldout outcome chooses features, width or strength. A one-family source is family exploratory, never type-common or an optimal layer proof. Same-family CFs are known development; typepilot whole-family holdout is internal synthetic development, not an external final benchmark. Arithmetic is normal preservation, not improvement evidence. Every recipient uses its own positive canonical signed TopK50 coefficients; error, bias and negative coefficients stay. Physical BF16-unit delta is scaled by the sealed alpha; RD3 match actual norm not semantics/count. Baseline-correct inactive noops are not transfer success. Historical named-source and pinned-file recipient proofs are distinct; a fresh initial/final named snapshot proves this run's continuity only. Pinned shard bytes do not attest the native consumed files. All aliases/unavailable/invalid/truncated conditions remain in denominators. L63 is the final transformer block, not an earlier-circuit localization. Source warranty DISC K8 corrected wrong4 to gold7 and preserved clean7 and CF12. Source RD3 matched K24, NOT K8; this new transfer matches the actual sealed K8 norm separately in each recipient. Source positive is hypothesis selection, not transfer proof. Transfer has four already-fixed unseen source families and six arithmetic controls, with every wrong, invalid, inactive and damaged answer reported. A general digit bias remains an alternative explanation. No dose authority or new feature/width/strength selection is accepted.",
+      "timeout_seconds": 3600,
+      "transfer_scope": "typepilot_whole_family_held_development"
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_fixed_bank_transfer_l63_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "bank_sealed_before_transfer": true,
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_l63_bank_transfer_v2_37c2e8f63112.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261007_targeted_type_bank_generic_causal_v2_L63_2728d602f1c0_c01"
+      ],
+      "evaluation_role": "sealed_DISC_L63_K8_fixed_transfer_development",
+      "expected_condition_slots": 48,
+      "expected_unique_inputs": 8,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_l63_bank_transfer_v2_37c2e8f63112",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "stage": "fixed_sealed_bank_transfer",
+      "study_question": "The L63 bank and strength are sealed from DISC only before this transfer. No transfer/CF/heldout outcome chooses features, width or strength. A one-family source is family exploratory, never type-common or an optimal layer proof. Same-family CFs are known development; typepilot whole-family holdout is internal synthetic development, not an external final benchmark. Arithmetic is normal preservation, not improvement evidence. Every recipient uses its own positive canonical signed TopK50 coefficients; error, bias and negative coefficients stay. Physical BF16-unit delta is scaled by the sealed alpha; RD3 match actual norm not semantics/count. Baseline-correct inactive noops are not transfer success. Historical named-source and pinned-file recipient proofs are distinct; a fresh initial/final named snapshot proves this run's continuity only. Pinned shard bytes do not attest the native consumed files. All aliases/unavailable/invalid/truncated conditions remain in denominators. L63 is the final transformer block, not an earlier-circuit localization. Source warranty DISC K8 corrected wrong4 to gold7 and preserved clean7 and CF12. Source RD3 matched K24, NOT K8; this new transfer matches the actual sealed K8 norm separately in each recipient. Source positive is hypothesis selection, not transfer proof. Transfer has four already-fixed unseen source families and six arithmetic controls, with every wrong, invalid, inactive and damaged answer reported. A general digit bias remains an alternative explanation. No dose authority or new feature/width/strength selection is accepted.",
+      "timeout_seconds": 3600,
+      "transfer_scope": "typepilot_whole_family_held_development"
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_fixed_bank_transfer_l63_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "bank_sealed_before_transfer": true,
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_l63_bank_transfer_v2_9377d228b6f4.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261007_targeted_type_bank_generic_causal_v2_L63_2728d602f1c0_c01"
+      ],
+      "evaluation_role": "sealed_DISC_L63_K8_fixed_transfer_development",
+      "expected_condition_slots": 48,
+      "expected_unique_inputs": 8,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_l63_bank_transfer_v2_9377d228b6f4",
+      "layer_zero_based": 63,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "stage": "fixed_sealed_bank_transfer",
+      "study_question": "The L63 bank and strength are sealed from DISC only before this transfer. No transfer/CF/heldout outcome chooses features, width or strength. A one-family source is family exploratory, never type-common or an optimal layer proof. Same-family CFs are known development; typepilot whole-family holdout is internal synthetic development, not an external final benchmark. Arithmetic is normal preservation, not improvement evidence. Every recipient uses its own positive canonical signed TopK50 coefficients; error, bias and negative coefficients stay. Physical BF16-unit delta is scaled by the sealed alpha; RD3 match actual norm not semantics/count. Baseline-correct inactive noops are not transfer success. Historical named-source and pinned-file recipient proofs are distinct; a fresh initial/final named snapshot proves this run's continuity only. Pinned shard bytes do not attest the native consumed files. All aliases/unavailable/invalid/truncated conditions remain in denominators. L63 is the final transformer block, not an earlier-circuit localization. Source warranty DISC K8 corrected wrong4 to gold7 and preserved clean7 and CF12. Source RD3 matched K24, NOT K8; this new transfer matches the actual sealed K8 norm separately in each recipient. Source positive is hypothesis selection, not transfer proof. Transfer has four already-fixed unseen source families and six arithmetic controls, with every wrong, invalid, inactive and damaged answer reported. A general digit bias remains an alternative explanation. No dose authority or new feature/width/strength selection is accepted.",
+      "timeout_seconds": 3600,
+      "transfer_scope": "typepilot_whole_family_held_development"
+    }
+  ],
+  "layer_zero_based": 63,
+  "proposals": 4,
+  "queue_writes": 0,
+  "recipient_RD_matches_actual_fixed_K8_norm": true,
+  "source_RD_matches_K24_not_K8": true,
+  "status": "sealed_fixed_transfer_proposals",
+  "transfer_outcomes_used_for_selection": false,
+  "version": 1
+}

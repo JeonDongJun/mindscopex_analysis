@@ -1,0 +1,53 @@
+{
+  "experiment_id": "cognitive_traps_open_response_2b9b_off_20261103",
+  "status_at_freeze": "before_model_inference",
+  "user_scope": "OFF first, full English dataset, 2B and 9B",
+  "dataset_id": "cognitive_traps_open_response_v2_30_20261103",
+  "n_base_situations": 360,
+  "n_condition_inputs_per_model": 1440,
+  "n_total_model_generations": 2880,
+  "language": "en",
+  "models": {
+    "2b": {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+    },
+    "9b": {
+      "model_id": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    }
+  },
+  "dataset_sha256": "a9786f04a1d55dfc0a8524e52e0b76c736d3640931eeacc5de35e6aa910f2027",
+  "public_inputs_sha256": "e13899948b892262977dfbb5f9345f7fafb7a9070ebff0efe99fdd10a7193298",
+  "worker_sha256": "21a1f6d17b95440e5f868e7d828f08a2de021c9c44ab272d3ad9e2d98604121c",
+  "scorer_sha256": "5cf0327aea7baabe47d3934cec273c86b7de60bfb416c24b2e13298895b2abdd",
+  "hardware": "same newly owned NVIDIA L4, sequential 2B then 9B",
+  "dtype": "bfloat16, no quantization or CPU offloading",
+  "attn_implementation": "sdpa",
+  "decoding": "greedy, batch1, seed42, native enable_thinking=False, max_new_tokens64",
+  "input": "one unchanged public system message and one question; no choices or previous chat",
+  "case_order": "situation-index then family then four conditions; independent conversations",
+  "primary_grading": "frozen conservative source scorer; retain ambiguous free text as manual_review",
+  "adjudication": "If needed, add a separate response-level semantic review table; never edit raw grades.",
+  "truncation": "Length cap without EOS is reported separately even if answer text appears correct.",
+  "metrics": [
+    "overall_by_model",
+    "by_family_and_condition",
+    "designated_lure_rate",
+    "trap_lure_and_clean_correct_per_360_situations",
+    "all_controls_counterfactuals_correct_and_trap_lure",
+    "paired_model_response_transitions",
+    "by_planned_analysis_split"
+  ],
+  "not_in_scope": [
+    "reasoning ON",
+    "SAE activation extraction",
+    "new training",
+    "new dataset mutation"
+  ],
+  "scope_notes": [
+    "Behavior is measured over authored situation variants, not 2880 independent problems.",
+    "No test outcomes are used to edit input items or choose SAE features."
+  ],
+  "technical_preflight": "Attempt01 stopped before any generate: normalize native BatchEncoding IDs."
+}

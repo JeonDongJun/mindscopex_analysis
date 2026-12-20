@@ -64,6 +64,9 @@ DELIBERATE_SYSTEM = (
     "force, then apply it step by step. Reason internally, then return only the JSON "
     "object required by the response schema."
 )
+NEUTRAL_SYSTEM = (
+    "Read the question and return only the JSON object required by the response schema."
+)
 
 
 def lowest_and_high_efforts(models: list[str]) -> dict[str, dict[str, str]]:
@@ -94,6 +97,7 @@ def request(
     *,
     timeout: float,
     max_retries: int,
+    constant_system: bool = False,
 ) -> dict[str, Any]:
     correct, lure = str(item["correct_answer"]), str(item["lure_answer"])
     if reverse:
@@ -105,7 +109,11 @@ def request(
         "messages": [
             {
                 "role": "system",
-                "content": DIRECT_SYSTEM if mode == "direct" else DELIBERATE_SYSTEM,
+                "content": (
+                    NEUTRAL_SYSTEM
+                    if constant_system
+                    else DIRECT_SYSTEM if mode == "direct" else DELIBERATE_SYSTEM
+                ),
             },
             {
                 "role": "user",
@@ -118,7 +126,7 @@ def request(
         ],
         "reasoning": {"effort": effort, "exclude": True},
         "response_format": SCHEMA,
-        "max_tokens": 4096 if mode == "deliberate" else 1024,
+        "max_tokens": 4096 if constant_system or mode == "deliberate" else 1024,
     }
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -141,6 +149,7 @@ def request(
                 "variant": item["variant"],
                 "mode": mode,
                 "effort": effort,
+                "constant_system": constant_system,
                 "reverse": reverse,
                 "label": "correct" if selected == correct_choice else "lure",
                 "cost_usd": float(usage.get("cost") or 0.0),
@@ -272,6 +281,7 @@ def run(args: argparse.Namespace) -> Path:
                     reverse,
                     timeout=args.timeout,
                     max_retries=args.max_retries,
+                    constant_system=args.constant_system,
                 )
             )
             return True
@@ -300,7 +310,13 @@ def run(args: argparse.Namespace) -> Path:
         "efforts": efforts,
         "variants": list(variants),
         "n_responses": len(done_rows),
-        "protocol": "each item at both efforts and in both option orders",
+        "protocol": (
+            "same neutral system prompt and 4096 output-token cap at both efforts; "
+            "each item in both option orders"
+            if args.constant_system
+            else "different first-impression / deliberation system prompts; "
+            "each item at both efforts and in both option orders"
+        ),
         "total_cost_usd": round(spent, 4),
         **summarize(done_rows, variants),
     }
@@ -315,6 +331,7 @@ def parse_args() -> argparse.Namespace:
         "--items", type=Path, default=ROOT / "results" / "goal_affordance_v22" / "pilot_items.json"
     )
     parser.add_argument("--model", action="append", default=None)
+    parser.add_argument("--constant-system", action="store_true")
     parser.add_argument("--concurrency", type=int, default=10)
     parser.add_argument("--timeout", type=float, default=300.0)
     parser.add_argument("--max-retries", type=int, default=3)

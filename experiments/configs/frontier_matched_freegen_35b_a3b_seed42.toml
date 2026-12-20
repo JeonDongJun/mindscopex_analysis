@@ -1,0 +1,32 @@
+# The sole 35B-A3B strict crossing from the model-specific margin screen.
+[run]
+name = "frontier_matched_freegen_35b_a3b_seed42"
+job = "crt_text_responses"
+
+[dataset]
+preset = "frontier_qwen_matched_candidates_v1"
+case_ids = [
+  "frontier_synth_race_openai_gpt_5_6_sol_announcer_tracks_ben_05__trap",
+  "frontier_synth_race_openai_gpt_5_6_sol_announcer_tracks_ben_05__clean",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-35B-A3B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false, true]
+output_mode = "free"
+max_new_tokens = 4096
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

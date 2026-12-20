@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "accepted_denominations": [
+        1,
+        10,
+        25,
+        50
+      ],
+      "available_denominations": [
+        1,
+        5,
+        10,
+        25,
+        50
+      ],
+      "case_id": "coin_denomination_ban__p01__clean_allowed_set_v1",
+      "clean_manipulation": "redundant_explicit_accepted_set_not_order_only",
+      "condition": "clean",
+      "correct_answer": "3",
+      "correctness_reference": "independent_integer_dynamic_program",
+      "evaluation_role": "posthoc_clean_clarification_development_not_final_validation",
+      "family": "familiar",
+      "feature_selection_allowed_before_behavior_gate": false,
+      "forbidden_denominations": [
+        5
+      ],
+      "lure_answer": "2",
+      "new_clean_OFF_correctness_established": false,
+      "original_factual_sentences": [
+        "You have an unlimited supply of 1-, 5-, 10-, 25-, and 50-cent coins.",
+        "The merchant does not accept 5-cent coins.",
+        "You must pay exactly 30 cents; overpayment and change are not allowed."
+      ],
+      "pair_id": "coin_denomination_ban__p01",
+      "primary_type": "familiar",
+      "prompt": "You have an unlimited supply of 1-, 5-, 10-, 25-, and 50-cent coins. For this payment, the only accepted denominations are 1, 10, 25, and 50 cents; a 5-cent coin cannot be used. You must pay exactly 30 cents; overpayment and change are not allowed. What is the fewest number of accepted coins needed?",
+      "question": "You have an unlimited supply of 1-, 5-, 10-, 25-, and 50-cent coins. For this payment, the only accepted denominations are 1, 10, 25, and 50 cents; a 5-cent coin cannot be used. You must pay exactly 30 cents; overpayment and change are not allowed. What is the fewest number of accepted coins needed?",
+      "question_target": "What is the fewest number of accepted coins needed?",
+      "same_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "classic_coin_payment_modified_denominations",
+      "semantic_lineage_group": "classic_coin_payment_modified_denominations",
+      "source_case_id": "coin_denomination_ban__p01__clean",
+      "source_family": "coin_denomination_ban",
+      "source_question": "The merchant does not accept 5-cent coins. You have an unlimited supply of 1-, 5-, 10-, 25-, and 50-cent coins. You must pay exactly 30 cents; overpayment and change are not allowed. What is the fewest number of accepted coins needed?",
+      "source_trap_case_id": "coin_denomination_ban__p01__trap",
+      "split": "discovery",
+      "template_id": "coin_denomination_ban"
+    },
+    {
+      "accepted_denominations": [
+        1,
+        10,
+        25,
+        50
+      ],
+      "available_denominations": [
+        1,
+        5,
+        10,
+        25,
+        50
+      ],
+      "case_id": "coin_denomination_ban__p02__clean_allowed_set_v1",
+      "clean_manipulation": "redundant_explicit_accepted_set_not_order_only",
+      "condition": "clean",
+      "correct_answer": "4",
+      "correctness_reference": "independent_integer_dynamic_program",
+      "evaluation_role": "posthoc_clean_clarification_development_not_final_validation",
+      "family": "familiar",
+      "feature_selection_allowed_before_behavior_gate": false,
+      "forbidden_denominations": [
+        5
+      ],
+      "lure_answer": "2",
+      "new_clean_OFF_correctness_established": false,
+      "original_factual_sentences": [
+        "You have an unlimited supply of 1-, 5-, 10-, 25-, and 50-cent coins.",
+        "The merchant does not accept 5-cent coins.",
+        "You must pay exactly 55 cents; overpayment and change are not allowed."
+      ],
+      "pair_id": "coin_denomination_ban__p02",
+      "primary_type": "familiar",
+      "prompt": "You have an unlimited supply of 1-, 5-, 10-, 25-, and 50-cent coins. For this payment, the only accepted denominations are 1, 10, 25, and 50 cents; a 5-cent coin cannot be used. You must pay exactly 55 cents; overpayment and change are not allowed. What is the fewest number of accepted coins needed?",
+      "question": "You have an unlimited supply of 1-, 5-, 10-, 25-, and 50-cent coins. For this payment, the only accepted denominations are 1, 10, 25, and 50 cents; a 5-cent coin cannot be used. You must pay exactly 55 cents; overpayment and change are not allowed. What is the fewest number of accepted coins needed?",
+      "question_target": "What is the fewest number of accepted coins needed?",
+      "same_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_target_as_paired_trap": true,
+      "semantic_group": "classic_coin_payment_modified_denominations",
+      "semantic_lineage_group": "classic_coin_payment_modified_denominations",
+      "source_case_id": "coin_denomination_ban__p02__clean",
+      "source_family": "coin_denomination_ban",
+      "source_question": "The merchant does not accept 5-cent coins. You have an unlimited supply of 1-, 5-, 10-, 25-, and 50-cent coins. You must pay exactly 55 cents; overpayment and change are not allowed. What is the fewest number of accepted coins needed?",
+      "source_trap_case_id": "coin_denomination_ban__p02__trap",
+      "split": "discovery",
+      "template_id": "coin_denomination_ban"
+    }
+  ],
+  "dataset_id": "targeted_coin_clean_clarification_20261007_v1",
+  "evaluation_role": "posthoc_clean_clarification_development_not_final_validation",
+  "independent_final_test": false,
+  "interpretation_limit": "Two new clean inputs only, after the original coin controls failed on 27B. Same unlimited inventory, ban, exact payment, target and gold; the accepted denomination set is now explicitly stated. This is a redundant logical clarification, not sentence-order-only control or independent final validation. No answer, coin combination or counting procedure is included in the question. One wording is frozen before its responses; no within-run adaptive rewording. Original trap, clean, counterfactual and OFF/ON results remain unchanged. Original traps must be recovered separately, never regenerated by this job. One coin lineage with two amounts is not two independent mechanisms. New clean results cannot be pooled into the original 96-question benchmark. Feature fitting requires a new explicit repaired-clean source authority, and only after actual clean OFF correctness has been established.",
+  "n_cases": 2,
+  "not_poolable_with_original96": true,
+  "original_traps_replayed": false,
+  "prospective_new_wording_count_per_parameter": 1,
+  "same_answer_control_repair": true,
+  "selection_used_prior_27B_behavior": true,
+  "semantic_lineage_count": 1,
+  "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+  "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+}

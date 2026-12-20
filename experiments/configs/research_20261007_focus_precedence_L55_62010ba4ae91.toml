@@ -1,0 +1,64 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_focus_precedence_L55_62010ba4ae91"
+job = "targeted_opus_precedence_off_causal_20261007"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_focus_precedence_L55_62010ba4ae91.json"
+anchor_path = "experiments/assets/research_20261007_focus_precedence_L55_62010ba4ae91.pt"
+layer_zero_based = 55
+n_cases = 3
+capture_residual_layers = []
+
+[causal]
+alpha = 1.25
+encoder_algorithm = "targeted_27b_L55_ownrow_fp64_accum_fp32_preact_stable_topk50_v1"
+stage = "discovery_causal"
+max_unique_inputs = 8
+paired_CF_inputs = 3
+maximum_condition_slots = 21
+OFF_only_discovery = true
+reasoning_success_required = false
+whole96_FULL_required = false
+metadata_family_protocol = "source_template_family_exact_scored_row_family_primary_type"
+historical_named_snapshot_claimed = false
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_focus_precedence_L55_62010ba4ae91.json"
+cohort_sha256 = "f17064486c851296cad04c2886994f6786a8afa94d3913ec40675d63d83f2d39"
+anchor_path = "experiments/assets/research_20261007_focus_precedence_L55_62010ba4ae91.pt"
+anchor_sha256 = "1f4b447b8483f7f339cc7db8ccae9166fc782e7903a02a7d9ff4c18d8ec6bb22"
+job_source_path = "experiments/jobs/targeted_opus_precedence_off_causal_20261007.py"
+builder_source_path = "scripts/prepare_opus_precedence_off_causal_20261007.py"
+scanner_source_path = "src/mindscopex_analysis/targeted_type_feature_scanner.py"
+job_source_sha256 = "411de8197e3556c9584108645ea51fd8fe168af044da3fca2e158c2fcee971ad"
+builder_source_sha256 = "7e5e4b48a96c70586424893025d67cd89780aee526bca325d6dc19db5c5941e0"
+scanner_source_sha256 = "844d530e443c6a7886a1e298438ce4df2e58e02f44c86dfe1f7c79389ea534d9"
+feature_selection_allowed = false
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

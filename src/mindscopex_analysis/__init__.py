@@ -64,6 +64,14 @@ _MODULE_EXPORTS = {
         "score_answer_logprob",
         "trace_logits_multi_site",
     ),
+    "expansion_targeting": (
+        "family_profiles",
+        "rank_targets",
+    ),
+    "frontier_screening": (
+        "condition_summary",
+        "summarize_cases",
+    ),
     "generation": (
         "PremiseVerdict",
         "QwenTextResponse",
@@ -165,6 +173,13 @@ _MODULE_EXPORTS = {
         "mean_or_none",
         "paired_summary",
         "sign_flip_p",
+    ),
+    "trap_structure": (
+        "answer_profile",
+        "case_structure",
+        "compare_groups",
+        "edit_profile",
+        "structure_table",
     ),
     "trajectory": (
         "TokenPhase",

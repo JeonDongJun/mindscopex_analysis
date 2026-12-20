@@ -1,0 +1,169 @@
+{
+  "deadline": "2026-10-07T13:41:07.421823+00:00",
+  "session_prefix": "opusb1007",
+  "sessions": [
+    "opusb1007-a",
+    "opusb1007-b",
+    "opusb1007-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 300,
+  "queue_extension_grace_seconds": 0,
+  "checkpoint_interval_seconds": 300,
+  "session_retry_seconds": 600,
+  "collection_retry_delay_seconds": 120,
+  "remote_health_probes": true,
+  "evaluation_role": "development",
+  "decoding": "greedy",
+  "batch_scope": "Fixed common six: separate ON8192; reuse original OFF64",
+  "jobs": [
+    {
+      "id": "targeted_20261007_opus_common_on8192_2b_v1",
+      "config": "experiments/configs/targeted_20261007_opus_common_on8192_2b_v1.toml",
+      "study_question": "Fixed six inputs selected from existing ON4096 truncations before any fresh results; identical trap/clean/CF inputs in all four models. ON8192 is a separate development condition, never pooled into original45 accuracy. OFF64 rows are reused evidence, not regenerated. Truncated sources require all4096 generated IDs to match; EOS-complete sources require the entire fresh generated sequence to equal the old sequence. Any mismatch is non-comparable, not a recovery. No SAE, intervention, or repeated attempts.",
+      "timeout_seconds": 2400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 904,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_opus_common_budget_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "expected_generations": 6,
+      "model_id": "Qwen/Qwen3.5-2B",
+      "dataset_sha256": "7ebf21854b6f54e709727d3a4a40de572f2c5935c3707197ac02e62b3780038f",
+      "outcome_conditioned_followup": true,
+      "common_case_ids": [
+        "opus1007_premise_precedence_chain_vs_parallel_crews__clean",
+        "opus1007_premise_precedence_chain_vs_parallel_crews__counterfactual",
+        "opus1007_premise_precedence_chain_vs_parallel_crews__trap",
+        "opus1007_role_directional_debt_netting__clean",
+        "opus1007_role_directional_debt_netting__counterfactual",
+        "opus1007_role_directional_debt_netting__trap"
+      ],
+      "source_results_modified": false,
+      "combine_with_original45_accuracy_allowed": false
+    },
+    {
+      "id": "targeted_20261007_opus_common_on8192_9b_v1",
+      "config": "experiments/configs/targeted_20261007_opus_common_on8192_9b_v1.toml",
+      "study_question": "Fixed six inputs selected from existing ON4096 truncations before any fresh results; identical trap/clean/CF inputs in all four models. ON8192 is a separate development condition, never pooled into original45 accuracy. OFF64 rows are reused evidence, not regenerated. Truncated sources require all4096 generated IDs to match; EOS-complete sources require the entire fresh generated sequence to equal the old sequence. Any mismatch is non-comparable, not a recovery. No SAE, intervention, or repeated attempts.",
+      "timeout_seconds": 2400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_opus_common_budget_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "expected_generations": 6,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "dataset_sha256": "4de6eb0e0651150b0c0d7da29848b887b516b411d8d6677ab4737228e91d0c0d",
+      "outcome_conditioned_followup": true,
+      "common_case_ids": [
+        "opus1007_premise_precedence_chain_vs_parallel_crews__clean",
+        "opus1007_premise_precedence_chain_vs_parallel_crews__counterfactual",
+        "opus1007_premise_precedence_chain_vs_parallel_crews__trap",
+        "opus1007_role_directional_debt_netting__clean",
+        "opus1007_role_directional_debt_netting__counterfactual",
+        "opus1007_role_directional_debt_netting__trap"
+      ],
+      "source_results_modified": false,
+      "combine_with_original45_accuracy_allowed": false
+    },
+    {
+      "id": "targeted_20261007_opus_common_on8192_27b_v1",
+      "config": "experiments/configs/targeted_20261007_opus_common_on8192_27b_v1.toml",
+      "study_question": "Fixed six inputs selected from existing ON4096 truncations before any fresh results; identical trap/clean/CF inputs in all four models. ON8192 is a separate development condition, never pooled into original45 accuracy. OFF64 rows are reused evidence, not regenerated. Truncated sources require all4096 generated IDs to match; EOS-complete sources require the entire fresh generated sequence to equal the old sequence. Any mismatch is non-comparable, not a recovery. No SAE, intervention, or repeated attempts.",
+      "timeout_seconds": 2400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1412,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_opus_common_budget_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "expected_generations": 6,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "dataset_sha256": "304441026559fb495720d4d038ba401417b2d5af206cae1679a8e29b9cdb56f3",
+      "outcome_conditioned_followup": true,
+      "common_case_ids": [
+        "opus1007_premise_precedence_chain_vs_parallel_crews__clean",
+        "opus1007_premise_precedence_chain_vs_parallel_crews__counterfactual",
+        "opus1007_premise_precedence_chain_vs_parallel_crews__trap",
+        "opus1007_role_directional_debt_netting__clean",
+        "opus1007_role_directional_debt_netting__counterfactual",
+        "opus1007_role_directional_debt_netting__trap"
+      ],
+      "source_results_modified": false,
+      "combine_with_original45_accuracy_allowed": false
+    },
+    {
+      "id": "targeted_20261007_opus_common_on8192_35ba3b_v1",
+      "config": "experiments/configs/targeted_20261007_opus_common_on8192_35ba3b_v1.toml",
+      "study_question": "Fixed six inputs selected from existing ON4096 truncations before any fresh results; identical trap/clean/CF inputs in all four models. ON8192 is a separate development condition, never pooled into original45 accuracy. OFF64 rows are reused evidence, not regenerated. Truncated sources require all4096 generated IDs to match; EOS-complete sources require the entire fresh generated sequence to equal the old sequence. Any mismatch is non-comparable, not a recovery. No SAE, intervention, or repeated attempts.",
+      "timeout_seconds": 2400,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 600,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 912,
+      "evaluation_role": "development",
+      "decoding": "greedy",
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_opus_common_budget_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "expected_generations": 6,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "dataset_sha256": "9fd6e3b61fdbeac977d1cea9f0a867bec82417e4e3cdfaa87003d89af9c37ca1",
+      "outcome_conditioned_followup": true,
+      "common_case_ids": [
+        "opus1007_premise_precedence_chain_vs_parallel_crews__clean",
+        "opus1007_premise_precedence_chain_vs_parallel_crews__counterfactual",
+        "opus1007_premise_precedence_chain_vs_parallel_crews__trap",
+        "opus1007_role_directional_debt_netting__clean",
+        "opus1007_role_directional_debt_netting__counterfactual",
+        "opus1007_role_directional_debt_netting__trap"
+      ],
+      "source_results_modified": false,
+      "combine_with_original45_accuracy_allowed": false
+    }
+  ]
+}

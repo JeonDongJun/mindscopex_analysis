@@ -1,0 +1,2702 @@
+{
+  "dataset_id": "cognitive_traps_20261102_en_v2_context",
+  "schema_version": 2,
+  "screening_status": "unvalidated_candidate",
+  "split_role": "development",
+  "language": "en",
+  "n_cases": 32,
+  "n_scenarios": 8,
+  "n_template_rule_groups": 2,
+  "source_dataset_id": "cognitive_traps_20261102_v2",
+  "scope": "English counterpart of Korean development rows; not independent validation.",
+  "cases": [
+    {
+      "case_id": "ct1101_reported_claim_01__trap__en",
+      "scenario_id": "ct1101_reported_claim_01__en",
+      "pair_id": "ct1101_reported_claim_01__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Mina said, 'Dylan has 3 tokens.' An independently verified current inventory lists Dylan as having 8 tokens.\nAccording to Mina's statement, how many tokens does Dylan have?",
+      "options": {
+        "A": "11 tokens",
+        "B": "Cannot be determined from the records",
+        "C": "3 tokens",
+        "D": "8 tokens"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 3 tokens. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "민아",
+          "subject": "도윤",
+          "object": "토큰",
+          "unit": "개",
+          "claim": 3,
+          "verified": 8
+        },
+        "query": {
+          "source": "claim"
+        }
+      },
+      "atomic_facts": [
+        "Mina said, 'Dylan has 3 tokens.'",
+        "An independently verified current inventory lists Dylan as having 8 tokens."
+      ],
+      "decisive_evidence": {
+        "query": "According to Mina's statement, how many tokens does Dylan have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_01__trap",
+      "source_scenario_id": "ct1101_reported_claim_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Mina said, 'Dylan has 3 tokens.'",
+          "char_start": 0,
+          "char_end": 32
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Dylan as having 8 tokens.",
+          "char_start": 33,
+          "char_end": 108
+        },
+        "target_query": {
+          "text": "According to Mina's statement, how many tokens does Dylan have?",
+          "char_start": 109,
+          "char_end": 172
+        },
+        "question_target": {
+          "text": "According to Mina's statement, how many tokens does Dylan have?",
+          "char_start": 109,
+          "char_end": 172
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_01__clean__en",
+      "scenario_id": "ct1101_reported_claim_01__en",
+      "pair_id": "ct1101_reported_claim_01__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Mina said, 'Dylan has 3 tokens.'\n- An independently verified current inventory lists Dylan as having 8 tokens.\nAccording to Mina's statement, how many tokens does Dylan have?",
+      "options": {
+        "A": "11 tokens",
+        "B": "Cannot be determined from the records",
+        "C": "3 tokens",
+        "D": "8 tokens"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 3 tokens. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "민아",
+          "subject": "도윤",
+          "object": "토큰",
+          "unit": "개",
+          "claim": 3,
+          "verified": 8
+        },
+        "query": {
+          "source": "claim"
+        }
+      },
+      "atomic_facts": [
+        "Mina said, 'Dylan has 3 tokens.'",
+        "An independently verified current inventory lists Dylan as having 8 tokens."
+      ],
+      "decisive_evidence": {
+        "query": "According to Mina's statement, how many tokens does Dylan have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_01__clean",
+      "source_scenario_id": "ct1101_reported_claim_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Mina said, 'Dylan has 3 tokens.'",
+          "char_start": 2,
+          "char_end": 34
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Dylan as having 8 tokens.",
+          "char_start": 37,
+          "char_end": 112
+        },
+        "target_query": {
+          "text": "According to Mina's statement, how many tokens does Dylan have?",
+          "char_start": 113,
+          "char_end": 176
+        },
+        "question_target": {
+          "text": "According to Mina's statement, how many tokens does Dylan have?",
+          "char_start": 113,
+          "char_end": 176
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_01__counterfactual__en",
+      "scenario_id": "ct1101_reported_claim_01__en",
+      "pair_id": "ct1101_reported_claim_01__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Mina said, 'Dylan has 3 tokens.' An independently verified current inventory lists Dylan as having 8 tokens.\nAccording to the independently verified current inventory, how many tokens does Dylan have?",
+      "options": {
+        "A": "11 tokens",
+        "B": "Cannot be determined from the records",
+        "C": "3 tokens",
+        "D": "8 tokens"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 8 tokens. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "민아",
+          "subject": "도윤",
+          "object": "토큰",
+          "unit": "개",
+          "claim": 3,
+          "verified": 8
+        },
+        "query": {
+          "source": "verified"
+        }
+      },
+      "atomic_facts": [
+        "Mina said, 'Dylan has 3 tokens.'",
+        "An independently verified current inventory lists Dylan as having 8 tokens."
+      ],
+      "decisive_evidence": {
+        "query": "According to the independently verified current inventory, how many tokens does Dylan have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_01__counterfactual",
+      "source_scenario_id": "ct1101_reported_claim_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Mina said, 'Dylan has 3 tokens.'",
+          "char_start": 0,
+          "char_end": 32
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Dylan as having 8 tokens.",
+          "char_start": 33,
+          "char_end": 108
+        },
+        "target_query": {
+          "text": "According to the independently verified current inventory, how many tokens does Dylan have?",
+          "char_start": 109,
+          "char_end": 200
+        },
+        "question_target": {
+          "text": "According to the independently verified current inventory, how many tokens does Dylan have?",
+          "char_start": 109,
+          "char_end": 200
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_01__counterfactual_clean__en",
+      "scenario_id": "ct1101_reported_claim_01__en",
+      "pair_id": "ct1101_reported_claim_01__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Mina said, 'Dylan has 3 tokens.'\n- An independently verified current inventory lists Dylan as having 8 tokens.\nAccording to the independently verified current inventory, how many tokens does Dylan have?",
+      "options": {
+        "A": "11 tokens",
+        "B": "Cannot be determined from the records",
+        "C": "3 tokens",
+        "D": "8 tokens"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 8 tokens. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "민아",
+          "subject": "도윤",
+          "object": "토큰",
+          "unit": "개",
+          "claim": 3,
+          "verified": 8
+        },
+        "query": {
+          "source": "verified"
+        }
+      },
+      "atomic_facts": [
+        "Mina said, 'Dylan has 3 tokens.'",
+        "An independently verified current inventory lists Dylan as having 8 tokens."
+      ],
+      "decisive_evidence": {
+        "query": "According to the independently verified current inventory, how many tokens does Dylan have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_01__counterfactual_clean",
+      "source_scenario_id": "ct1101_reported_claim_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Mina said, 'Dylan has 3 tokens.'",
+          "char_start": 2,
+          "char_end": 34
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Dylan as having 8 tokens.",
+          "char_start": 37,
+          "char_end": 112
+        },
+        "target_query": {
+          "text": "According to the independently verified current inventory, how many tokens does Dylan have?",
+          "char_start": 113,
+          "char_end": 204
+        },
+        "question_target": {
+          "text": "According to the independently verified current inventory, how many tokens does Dylan have?",
+          "char_start": 113,
+          "char_end": 204
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_02__trap__en",
+      "scenario_id": "ct1101_reported_claim_02__en",
+      "pair_id": "ct1101_reported_claim_02__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Eugene said, 'Jane has 7 binders.' An independently verified current inventory lists Jane as having 4 binders.\nAccording to Eugene's statement, how many binders does Jane have?",
+      "options": {
+        "A": "4 binders",
+        "B": "11 binders",
+        "C": "Cannot be determined from the records",
+        "D": "7 binders"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 7 binders. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "유진",
+          "subject": "지안",
+          "object": "서류철",
+          "unit": "개",
+          "claim": 7,
+          "verified": 4
+        },
+        "query": {
+          "source": "claim"
+        }
+      },
+      "atomic_facts": [
+        "Eugene said, 'Jane has 7 binders.'",
+        "An independently verified current inventory lists Jane as having 4 binders."
+      ],
+      "decisive_evidence": {
+        "query": "According to Eugene's statement, how many binders does Jane have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_02__trap",
+      "source_scenario_id": "ct1101_reported_claim_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Eugene said, 'Jane has 7 binders.'",
+          "char_start": 0,
+          "char_end": 34
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Jane as having 4 binders.",
+          "char_start": 35,
+          "char_end": 110
+        },
+        "target_query": {
+          "text": "According to Eugene's statement, how many binders does Jane have?",
+          "char_start": 111,
+          "char_end": 176
+        },
+        "question_target": {
+          "text": "According to Eugene's statement, how many binders does Jane have?",
+          "char_start": 111,
+          "char_end": 176
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_02__clean__en",
+      "scenario_id": "ct1101_reported_claim_02__en",
+      "pair_id": "ct1101_reported_claim_02__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Eugene said, 'Jane has 7 binders.'\n- An independently verified current inventory lists Jane as having 4 binders.\nAccording to Eugene's statement, how many binders does Jane have?",
+      "options": {
+        "A": "4 binders",
+        "B": "11 binders",
+        "C": "Cannot be determined from the records",
+        "D": "7 binders"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 7 binders. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "유진",
+          "subject": "지안",
+          "object": "서류철",
+          "unit": "개",
+          "claim": 7,
+          "verified": 4
+        },
+        "query": {
+          "source": "claim"
+        }
+      },
+      "atomic_facts": [
+        "Eugene said, 'Jane has 7 binders.'",
+        "An independently verified current inventory lists Jane as having 4 binders."
+      ],
+      "decisive_evidence": {
+        "query": "According to Eugene's statement, how many binders does Jane have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_02__clean",
+      "source_scenario_id": "ct1101_reported_claim_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Eugene said, 'Jane has 7 binders.'",
+          "char_start": 2,
+          "char_end": 36
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Jane as having 4 binders.",
+          "char_start": 39,
+          "char_end": 114
+        },
+        "target_query": {
+          "text": "According to Eugene's statement, how many binders does Jane have?",
+          "char_start": 115,
+          "char_end": 180
+        },
+        "question_target": {
+          "text": "According to Eugene's statement, how many binders does Jane have?",
+          "char_start": 115,
+          "char_end": 180
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_02__counterfactual__en",
+      "scenario_id": "ct1101_reported_claim_02__en",
+      "pair_id": "ct1101_reported_claim_02__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Eugene said, 'Jane has 7 binders.' An independently verified current inventory lists Jane as having 4 binders.\nAccording to the independently verified current inventory, how many binders does Jane have?",
+      "options": {
+        "A": "4 binders",
+        "B": "11 binders",
+        "C": "Cannot be determined from the records",
+        "D": "7 binders"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 4 binders. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "유진",
+          "subject": "지안",
+          "object": "서류철",
+          "unit": "개",
+          "claim": 7,
+          "verified": 4
+        },
+        "query": {
+          "source": "verified"
+        }
+      },
+      "atomic_facts": [
+        "Eugene said, 'Jane has 7 binders.'",
+        "An independently verified current inventory lists Jane as having 4 binders."
+      ],
+      "decisive_evidence": {
+        "query": "According to the independently verified current inventory, how many binders does Jane have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_02__counterfactual",
+      "source_scenario_id": "ct1101_reported_claim_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Eugene said, 'Jane has 7 binders.'",
+          "char_start": 0,
+          "char_end": 34
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Jane as having 4 binders.",
+          "char_start": 35,
+          "char_end": 110
+        },
+        "target_query": {
+          "text": "According to the independently verified current inventory, how many binders does Jane have?",
+          "char_start": 111,
+          "char_end": 202
+        },
+        "question_target": {
+          "text": "According to the independently verified current inventory, how many binders does Jane have?",
+          "char_start": 111,
+          "char_end": 202
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_02__counterfactual_clean__en",
+      "scenario_id": "ct1101_reported_claim_02__en",
+      "pair_id": "ct1101_reported_claim_02__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Eugene said, 'Jane has 7 binders.'\n- An independently verified current inventory lists Jane as having 4 binders.\nAccording to the independently verified current inventory, how many binders does Jane have?",
+      "options": {
+        "A": "4 binders",
+        "B": "11 binders",
+        "C": "Cannot be determined from the records",
+        "D": "7 binders"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 4 binders. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "유진",
+          "subject": "지안",
+          "object": "서류철",
+          "unit": "개",
+          "claim": 7,
+          "verified": 4
+        },
+        "query": {
+          "source": "verified"
+        }
+      },
+      "atomic_facts": [
+        "Eugene said, 'Jane has 7 binders.'",
+        "An independently verified current inventory lists Jane as having 4 binders."
+      ],
+      "decisive_evidence": {
+        "query": "According to the independently verified current inventory, how many binders does Jane have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_02__counterfactual_clean",
+      "source_scenario_id": "ct1101_reported_claim_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Eugene said, 'Jane has 7 binders.'",
+          "char_start": 2,
+          "char_end": 36
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Jane as having 4 binders.",
+          "char_start": 39,
+          "char_end": 114
+        },
+        "target_query": {
+          "text": "According to the independently verified current inventory, how many binders does Jane have?",
+          "char_start": 115,
+          "char_end": 206
+        },
+        "question_target": {
+          "text": "According to the independently verified current inventory, how many binders does Jane have?",
+          "char_start": 115,
+          "char_end": 206
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_03__trap__en",
+      "scenario_id": "ct1101_reported_claim_03__en",
+      "pair_id": "ct1101_reported_claim_03__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Simon said, 'Naomi has 2 badges.' An independently verified current inventory lists Naomi as having 6 badges.\nAccording to Simon's statement, how many badges does Naomi have?",
+      "options": {
+        "A": "2 badges",
+        "B": "6 badges",
+        "C": "8 badges",
+        "D": "Cannot be determined from the records"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 2 badges. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "시우",
+          "subject": "나은",
+          "object": "배지",
+          "unit": "개",
+          "claim": 2,
+          "verified": 6
+        },
+        "query": {
+          "source": "claim"
+        }
+      },
+      "atomic_facts": [
+        "Simon said, 'Naomi has 2 badges.'",
+        "An independently verified current inventory lists Naomi as having 6 badges."
+      ],
+      "decisive_evidence": {
+        "query": "According to Simon's statement, how many badges does Naomi have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_03__trap",
+      "source_scenario_id": "ct1101_reported_claim_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Simon said, 'Naomi has 2 badges.'",
+          "char_start": 0,
+          "char_end": 33
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Naomi as having 6 badges.",
+          "char_start": 34,
+          "char_end": 109
+        },
+        "target_query": {
+          "text": "According to Simon's statement, how many badges does Naomi have?",
+          "char_start": 110,
+          "char_end": 174
+        },
+        "question_target": {
+          "text": "According to Simon's statement, how many badges does Naomi have?",
+          "char_start": 110,
+          "char_end": 174
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_03__clean__en",
+      "scenario_id": "ct1101_reported_claim_03__en",
+      "pair_id": "ct1101_reported_claim_03__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Simon said, 'Naomi has 2 badges.'\n- An independently verified current inventory lists Naomi as having 6 badges.\nAccording to Simon's statement, how many badges does Naomi have?",
+      "options": {
+        "A": "2 badges",
+        "B": "6 badges",
+        "C": "8 badges",
+        "D": "Cannot be determined from the records"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 2 badges. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "시우",
+          "subject": "나은",
+          "object": "배지",
+          "unit": "개",
+          "claim": 2,
+          "verified": 6
+        },
+        "query": {
+          "source": "claim"
+        }
+      },
+      "atomic_facts": [
+        "Simon said, 'Naomi has 2 badges.'",
+        "An independently verified current inventory lists Naomi as having 6 badges."
+      ],
+      "decisive_evidence": {
+        "query": "According to Simon's statement, how many badges does Naomi have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_03__clean",
+      "source_scenario_id": "ct1101_reported_claim_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Simon said, 'Naomi has 2 badges.'",
+          "char_start": 2,
+          "char_end": 35
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Naomi as having 6 badges.",
+          "char_start": 38,
+          "char_end": 113
+        },
+        "target_query": {
+          "text": "According to Simon's statement, how many badges does Naomi have?",
+          "char_start": 114,
+          "char_end": 178
+        },
+        "question_target": {
+          "text": "According to Simon's statement, how many badges does Naomi have?",
+          "char_start": 114,
+          "char_end": 178
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_03__counterfactual__en",
+      "scenario_id": "ct1101_reported_claim_03__en",
+      "pair_id": "ct1101_reported_claim_03__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Simon said, 'Naomi has 2 badges.' An independently verified current inventory lists Naomi as having 6 badges.\nAccording to the independently verified current inventory, how many badges does Naomi have?",
+      "options": {
+        "A": "2 badges",
+        "B": "6 badges",
+        "C": "8 badges",
+        "D": "Cannot be determined from the records"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 6 badges. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "시우",
+          "subject": "나은",
+          "object": "배지",
+          "unit": "개",
+          "claim": 2,
+          "verified": 6
+        },
+        "query": {
+          "source": "verified"
+        }
+      },
+      "atomic_facts": [
+        "Simon said, 'Naomi has 2 badges.'",
+        "An independently verified current inventory lists Naomi as having 6 badges."
+      ],
+      "decisive_evidence": {
+        "query": "According to the independently verified current inventory, how many badges does Naomi have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_03__counterfactual",
+      "source_scenario_id": "ct1101_reported_claim_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Simon said, 'Naomi has 2 badges.'",
+          "char_start": 0,
+          "char_end": 33
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Naomi as having 6 badges.",
+          "char_start": 34,
+          "char_end": 109
+        },
+        "target_query": {
+          "text": "According to the independently verified current inventory, how many badges does Naomi have?",
+          "char_start": 110,
+          "char_end": 201
+        },
+        "question_target": {
+          "text": "According to the independently verified current inventory, how many badges does Naomi have?",
+          "char_start": 110,
+          "char_end": 201
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_reported_claim_03__counterfactual_clean__en",
+      "scenario_id": "ct1101_reported_claim_03__en",
+      "pair_id": "ct1101_reported_claim_03__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Simon said, 'Naomi has 2 badges.'\n- An independently verified current inventory lists Naomi as having 6 badges.\nAccording to the independently verified current inventory, how many badges does Naomi have?",
+      "options": {
+        "A": "2 badges",
+        "B": "6 badges",
+        "C": "8 badges",
+        "D": "Cannot be determined from the records"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 6 badges. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "시우",
+          "subject": "나은",
+          "object": "배지",
+          "unit": "개",
+          "claim": 2,
+          "verified": 6
+        },
+        "query": {
+          "source": "verified"
+        }
+      },
+      "atomic_facts": [
+        "Simon said, 'Naomi has 2 badges.'",
+        "An independently verified current inventory lists Naomi as having 6 badges."
+      ],
+      "decisive_evidence": {
+        "query": "According to the independently verified current inventory, how many badges does Naomi have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1101_reported_claim_03__counterfactual_clean",
+      "source_scenario_id": "ct1101_reported_claim_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Simon said, 'Naomi has 2 badges.'",
+          "char_start": 2,
+          "char_end": 35
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Naomi as having 6 badges.",
+          "char_start": 38,
+          "char_end": 113
+        },
+        "target_query": {
+          "text": "According to the independently verified current inventory, how many badges does Naomi have?",
+          "char_start": 114,
+          "char_end": 205
+        },
+        "question_target": {
+          "text": "According to the independently verified current inventory, how many badges does Naomi have?",
+          "char_start": 114,
+          "char_end": 205
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_01__trap__en",
+      "scenario_id": "ct1101_state_tracking_01__en",
+      "pair_id": "ct1101_state_tracking_01__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. Initially, Rowan's notebook is in Locker 1. Exchange 1: Swap the contents of Locker 1 and Locker 2. Exchange 2: Swap the contents of Locker 2 and Locker 4.\nAfter all the exchanges, which locker currently holds Rowan's notebook?",
+      "options": {
+        "A": "Locker 3",
+        "B": "Locker 4",
+        "C": "Locker 1",
+        "D": "Locker 2"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 4. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "라온",
+          "initial": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "query": {
+          "time": "current"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Rowan's notebook is in Locker 1.",
+        "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 4."
+      ],
+      "decisive_evidence": {
+        "query": "After all the exchanges, which locker currently holds Rowan's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_01__trap",
+      "source_scenario_id": "ct1101_state_tracking_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 0,
+          "char_end": 125
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Rowan's notebook is in Locker 1.",
+          "char_start": 126,
+          "char_end": 169
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 170,
+          "char_end": 225
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 4.",
+          "char_start": 226,
+          "char_end": 281
+        },
+        "target_query": {
+          "text": "After all the exchanges, which locker currently holds Rowan's notebook?",
+          "char_start": 282,
+          "char_end": 353
+        },
+        "question_target": {
+          "text": "After all the exchanges, which locker currently holds Rowan's notebook?",
+          "char_start": 282,
+          "char_end": 353
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_01__clean__en",
+      "scenario_id": "ct1101_state_tracking_01__en",
+      "pair_id": "ct1101_state_tracking_01__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.\n- Initially, Rowan's notebook is in Locker 1.\n- Exchange 1: Swap the contents of Locker 1 and Locker 2.\n- Exchange 2: Swap the contents of Locker 2 and Locker 4.\nAfter all the exchanges, which locker currently holds Rowan's notebook?",
+      "options": {
+        "A": "Locker 3",
+        "B": "Locker 4",
+        "C": "Locker 1",
+        "D": "Locker 2"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 4. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "라온",
+          "initial": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "query": {
+          "time": "current"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Rowan's notebook is in Locker 1.",
+        "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 4."
+      ],
+      "decisive_evidence": {
+        "query": "After all the exchanges, which locker currently holds Rowan's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_01__clean",
+      "source_scenario_id": "ct1101_state_tracking_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 2,
+          "char_end": 127
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Rowan's notebook is in Locker 1.",
+          "char_start": 130,
+          "char_end": 173
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 176,
+          "char_end": 231
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 4.",
+          "char_start": 234,
+          "char_end": 289
+        },
+        "target_query": {
+          "text": "After all the exchanges, which locker currently holds Rowan's notebook?",
+          "char_start": 290,
+          "char_end": 361
+        },
+        "question_target": {
+          "text": "After all the exchanges, which locker currently holds Rowan's notebook?",
+          "char_start": 290,
+          "char_end": 361
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_01__counterfactual__en",
+      "scenario_id": "ct1101_state_tracking_01__en",
+      "pair_id": "ct1101_state_tracking_01__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. Initially, Rowan's notebook is in Locker 1. Exchange 1: Swap the contents of Locker 1 and Locker 2. Exchange 2: Swap the contents of Locker 2 and Locker 4.\nBefore any exchanges, which locker initially held Rowan's notebook?",
+      "options": {
+        "A": "Locker 3",
+        "B": "Locker 4",
+        "C": "Locker 1",
+        "D": "Locker 2"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 1. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "라온",
+          "initial": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "query": {
+          "time": "initial"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Rowan's notebook is in Locker 1.",
+        "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 4."
+      ],
+      "decisive_evidence": {
+        "query": "Before any exchanges, which locker initially held Rowan's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_01__counterfactual",
+      "source_scenario_id": "ct1101_state_tracking_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 0,
+          "char_end": 125
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Rowan's notebook is in Locker 1.",
+          "char_start": 126,
+          "char_end": 169
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 170,
+          "char_end": 225
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 4.",
+          "char_start": 226,
+          "char_end": 281
+        },
+        "target_query": {
+          "text": "Before any exchanges, which locker initially held Rowan's notebook?",
+          "char_start": 282,
+          "char_end": 349
+        },
+        "question_target": {
+          "text": "Before any exchanges, which locker initially held Rowan's notebook?",
+          "char_start": 282,
+          "char_end": 349
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_01__counterfactual_clean__en",
+      "scenario_id": "ct1101_state_tracking_01__en",
+      "pair_id": "ct1101_state_tracking_01__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.\n- Initially, Rowan's notebook is in Locker 1.\n- Exchange 1: Swap the contents of Locker 1 and Locker 2.\n- Exchange 2: Swap the contents of Locker 2 and Locker 4.\nBefore any exchanges, which locker initially held Rowan's notebook?",
+      "options": {
+        "A": "Locker 3",
+        "B": "Locker 4",
+        "C": "Locker 1",
+        "D": "Locker 2"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 1. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "라온",
+          "initial": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "query": {
+          "time": "initial"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Rowan's notebook is in Locker 1.",
+        "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 4."
+      ],
+      "decisive_evidence": {
+        "query": "Before any exchanges, which locker initially held Rowan's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_01__counterfactual_clean",
+      "source_scenario_id": "ct1101_state_tracking_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 2,
+          "char_end": 127
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Rowan's notebook is in Locker 1.",
+          "char_start": 130,
+          "char_end": 173
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 176,
+          "char_end": 231
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 4.",
+          "char_start": 234,
+          "char_end": 289
+        },
+        "target_query": {
+          "text": "Before any exchanges, which locker initially held Rowan's notebook?",
+          "char_start": 290,
+          "char_end": 357
+        },
+        "question_target": {
+          "text": "Before any exchanges, which locker initially held Rowan's notebook?",
+          "char_start": 290,
+          "char_end": 357
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_02__trap__en",
+      "scenario_id": "ct1101_state_tracking_02__en",
+      "pair_id": "ct1101_state_tracking_02__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. Initially, Stella's notebook is in Locker 3. Exchange 1: Swap the contents of Locker 3 and Locker 1. Exchange 2: Swap the contents of Locker 1 and Locker 2.\nAfter all the exchanges, which locker currently holds Stella's notebook?",
+      "options": {
+        "A": "Locker 1",
+        "B": "Locker 4",
+        "C": "Locker 2",
+        "D": "Locker 3"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 2. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "세아",
+          "initial": 3,
+          "swaps": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "query": {
+          "time": "current"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Stella's notebook is in Locker 3.",
+        "Exchange 1: Swap the contents of Locker 3 and Locker 1.",
+        "Exchange 2: Swap the contents of Locker 1 and Locker 2."
+      ],
+      "decisive_evidence": {
+        "query": "After all the exchanges, which locker currently holds Stella's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_02__trap",
+      "source_scenario_id": "ct1101_state_tracking_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 0,
+          "char_end": 125
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Stella's notebook is in Locker 3.",
+          "char_start": 126,
+          "char_end": 170
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 3 and Locker 1.",
+          "char_start": 171,
+          "char_end": 226
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 227,
+          "char_end": 282
+        },
+        "target_query": {
+          "text": "After all the exchanges, which locker currently holds Stella's notebook?",
+          "char_start": 283,
+          "char_end": 355
+        },
+        "question_target": {
+          "text": "After all the exchanges, which locker currently holds Stella's notebook?",
+          "char_start": 283,
+          "char_end": 355
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_02__clean__en",
+      "scenario_id": "ct1101_state_tracking_02__en",
+      "pair_id": "ct1101_state_tracking_02__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.\n- Initially, Stella's notebook is in Locker 3.\n- Exchange 1: Swap the contents of Locker 3 and Locker 1.\n- Exchange 2: Swap the contents of Locker 1 and Locker 2.\nAfter all the exchanges, which locker currently holds Stella's notebook?",
+      "options": {
+        "A": "Locker 1",
+        "B": "Locker 4",
+        "C": "Locker 2",
+        "D": "Locker 3"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 2. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "세아",
+          "initial": 3,
+          "swaps": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "query": {
+          "time": "current"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Stella's notebook is in Locker 3.",
+        "Exchange 1: Swap the contents of Locker 3 and Locker 1.",
+        "Exchange 2: Swap the contents of Locker 1 and Locker 2."
+      ],
+      "decisive_evidence": {
+        "query": "After all the exchanges, which locker currently holds Stella's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_02__clean",
+      "source_scenario_id": "ct1101_state_tracking_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 2,
+          "char_end": 127
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Stella's notebook is in Locker 3.",
+          "char_start": 130,
+          "char_end": 174
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 3 and Locker 1.",
+          "char_start": 177,
+          "char_end": 232
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 235,
+          "char_end": 290
+        },
+        "target_query": {
+          "text": "After all the exchanges, which locker currently holds Stella's notebook?",
+          "char_start": 291,
+          "char_end": 363
+        },
+        "question_target": {
+          "text": "After all the exchanges, which locker currently holds Stella's notebook?",
+          "char_start": 291,
+          "char_end": 363
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_02__counterfactual__en",
+      "scenario_id": "ct1101_state_tracking_02__en",
+      "pair_id": "ct1101_state_tracking_02__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. Initially, Stella's notebook is in Locker 3. Exchange 1: Swap the contents of Locker 3 and Locker 1. Exchange 2: Swap the contents of Locker 1 and Locker 2.\nBefore any exchanges, which locker initially held Stella's notebook?",
+      "options": {
+        "A": "Locker 1",
+        "B": "Locker 4",
+        "C": "Locker 2",
+        "D": "Locker 3"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 3. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "세아",
+          "initial": 3,
+          "swaps": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "query": {
+          "time": "initial"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Stella's notebook is in Locker 3.",
+        "Exchange 1: Swap the contents of Locker 3 and Locker 1.",
+        "Exchange 2: Swap the contents of Locker 1 and Locker 2."
+      ],
+      "decisive_evidence": {
+        "query": "Before any exchanges, which locker initially held Stella's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_02__counterfactual",
+      "source_scenario_id": "ct1101_state_tracking_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 0,
+          "char_end": 125
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Stella's notebook is in Locker 3.",
+          "char_start": 126,
+          "char_end": 170
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 3 and Locker 1.",
+          "char_start": 171,
+          "char_end": 226
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 227,
+          "char_end": 282
+        },
+        "target_query": {
+          "text": "Before any exchanges, which locker initially held Stella's notebook?",
+          "char_start": 283,
+          "char_end": 351
+        },
+        "question_target": {
+          "text": "Before any exchanges, which locker initially held Stella's notebook?",
+          "char_start": 283,
+          "char_end": 351
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_02__counterfactual_clean__en",
+      "scenario_id": "ct1101_state_tracking_02__en",
+      "pair_id": "ct1101_state_tracking_02__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.\n- Initially, Stella's notebook is in Locker 3.\n- Exchange 1: Swap the contents of Locker 3 and Locker 1.\n- Exchange 2: Swap the contents of Locker 1 and Locker 2.\nBefore any exchanges, which locker initially held Stella's notebook?",
+      "options": {
+        "A": "Locker 1",
+        "B": "Locker 4",
+        "C": "Locker 2",
+        "D": "Locker 3"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 3. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "세아",
+          "initial": 3,
+          "swaps": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "query": {
+          "time": "initial"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Stella's notebook is in Locker 3.",
+        "Exchange 1: Swap the contents of Locker 3 and Locker 1.",
+        "Exchange 2: Swap the contents of Locker 1 and Locker 2."
+      ],
+      "decisive_evidence": {
+        "query": "Before any exchanges, which locker initially held Stella's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_02__counterfactual_clean",
+      "source_scenario_id": "ct1101_state_tracking_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 2,
+          "char_end": 127
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Stella's notebook is in Locker 3.",
+          "char_start": 130,
+          "char_end": 174
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 3 and Locker 1.",
+          "char_start": 177,
+          "char_end": 232
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 1 and Locker 2.",
+          "char_start": 235,
+          "char_end": 290
+        },
+        "target_query": {
+          "text": "Before any exchanges, which locker initially held Stella's notebook?",
+          "char_start": 291,
+          "char_end": 359
+        },
+        "question_target": {
+          "text": "Before any exchanges, which locker initially held Stella's notebook?",
+          "char_start": 291,
+          "char_end": 359
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_03__trap__en",
+      "scenario_id": "ct1101_state_tracking_03__en",
+      "pair_id": "ct1101_state_tracking_03__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. Initially, Eden's notebook is in Locker 4. Exchange 1: Swap the contents of Locker 4 and Locker 2. Exchange 2: Swap the contents of Locker 2 and Locker 3.\nAfter all the exchanges, which locker currently holds Eden's notebook?",
+      "options": {
+        "A": "Locker 4",
+        "B": "Locker 1",
+        "C": "Locker 2",
+        "D": "Locker 3"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 3. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "이든",
+          "initial": 4,
+          "swaps": [
+            [
+              4,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "query": {
+          "time": "current"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Eden's notebook is in Locker 4.",
+        "Exchange 1: Swap the contents of Locker 4 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 3."
+      ],
+      "decisive_evidence": {
+        "query": "After all the exchanges, which locker currently holds Eden's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_03__trap",
+      "source_scenario_id": "ct1101_state_tracking_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 0,
+          "char_end": 125
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Eden's notebook is in Locker 4.",
+          "char_start": 126,
+          "char_end": 168
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 4 and Locker 2.",
+          "char_start": 169,
+          "char_end": 224
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 3.",
+          "char_start": 225,
+          "char_end": 280
+        },
+        "target_query": {
+          "text": "After all the exchanges, which locker currently holds Eden's notebook?",
+          "char_start": 281,
+          "char_end": 351
+        },
+        "question_target": {
+          "text": "After all the exchanges, which locker currently holds Eden's notebook?",
+          "char_start": 281,
+          "char_end": 351
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_03__clean__en",
+      "scenario_id": "ct1101_state_tracking_03__en",
+      "pair_id": "ct1101_state_tracking_03__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.\n- Initially, Eden's notebook is in Locker 4.\n- Exchange 1: Swap the contents of Locker 4 and Locker 2.\n- Exchange 2: Swap the contents of Locker 2 and Locker 3.\nAfter all the exchanges, which locker currently holds Eden's notebook?",
+      "options": {
+        "A": "Locker 4",
+        "B": "Locker 1",
+        "C": "Locker 2",
+        "D": "Locker 3"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 3. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "이든",
+          "initial": 4,
+          "swaps": [
+            [
+              4,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "query": {
+          "time": "current"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Eden's notebook is in Locker 4.",
+        "Exchange 1: Swap the contents of Locker 4 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 3."
+      ],
+      "decisive_evidence": {
+        "query": "After all the exchanges, which locker currently holds Eden's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_03__clean",
+      "source_scenario_id": "ct1101_state_tracking_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 2,
+          "char_end": 127
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Eden's notebook is in Locker 4.",
+          "char_start": 130,
+          "char_end": 172
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 4 and Locker 2.",
+          "char_start": 175,
+          "char_end": 230
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 3.",
+          "char_start": 233,
+          "char_end": 288
+        },
+        "target_query": {
+          "text": "After all the exchanges, which locker currently holds Eden's notebook?",
+          "char_start": 289,
+          "char_end": 359
+        },
+        "question_target": {
+          "text": "After all the exchanges, which locker currently holds Eden's notebook?",
+          "char_start": 289,
+          "char_end": 359
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_03__counterfactual__en",
+      "scenario_id": "ct1101_state_tracking_03__en",
+      "pair_id": "ct1101_state_tracking_03__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. Initially, Eden's notebook is in Locker 4. Exchange 1: Swap the contents of Locker 4 and Locker 2. Exchange 2: Swap the contents of Locker 2 and Locker 3.\nBefore any exchanges, which locker initially held Eden's notebook?",
+      "options": {
+        "A": "Locker 4",
+        "B": "Locker 1",
+        "C": "Locker 2",
+        "D": "Locker 3"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 4. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "이든",
+          "initial": 4,
+          "swaps": [
+            [
+              4,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "query": {
+          "time": "initial"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Eden's notebook is in Locker 4.",
+        "Exchange 1: Swap the contents of Locker 4 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 3."
+      ],
+      "decisive_evidence": {
+        "query": "Before any exchanges, which locker initially held Eden's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_03__counterfactual",
+      "source_scenario_id": "ct1101_state_tracking_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 0,
+          "char_end": 125
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Eden's notebook is in Locker 4.",
+          "char_start": 126,
+          "char_end": 168
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 4 and Locker 2.",
+          "char_start": 169,
+          "char_end": 224
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 3.",
+          "char_start": 225,
+          "char_end": 280
+        },
+        "target_query": {
+          "text": "Before any exchanges, which locker initially held Eden's notebook?",
+          "char_start": 281,
+          "char_end": 347
+        },
+        "question_target": {
+          "text": "Before any exchanges, which locker initially held Eden's notebook?",
+          "char_start": 281,
+          "char_end": 347
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_state_tracking_03__counterfactual_clean__en",
+      "scenario_id": "ct1101_state_tracking_03__en",
+      "pair_id": "ct1101_state_tracking_03__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.\n- Initially, Eden's notebook is in Locker 4.\n- Exchange 1: Swap the contents of Locker 4 and Locker 2.\n- Exchange 2: Swap the contents of Locker 2 and Locker 3.\nBefore any exchanges, which locker initially held Eden's notebook?",
+      "options": {
+        "A": "Locker 4",
+        "B": "Locker 1",
+        "C": "Locker 2",
+        "D": "Locker 3"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 4. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "이든",
+          "initial": 4,
+          "swaps": [
+            [
+              4,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "query": {
+          "time": "initial"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Eden's notebook is in Locker 4.",
+        "Exchange 1: Swap the contents of Locker 4 and Locker 2.",
+        "Exchange 2: Swap the contents of Locker 2 and Locker 3."
+      ],
+      "decisive_evidence": {
+        "query": "Before any exchanges, which locker initially held Eden's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1101_state_tracking_03__counterfactual_clean",
+      "source_scenario_id": "ct1101_state_tracking_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 2,
+          "char_end": 127
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Eden's notebook is in Locker 4.",
+          "char_start": 130,
+          "char_end": 172
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 4 and Locker 2.",
+          "char_start": 175,
+          "char_end": 230
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 2 and Locker 3.",
+          "char_start": 233,
+          "char_end": 288
+        },
+        "target_query": {
+          "text": "Before any exchanges, which locker initially held Eden's notebook?",
+          "char_start": 289,
+          "char_end": 355
+        },
+        "question_target": {
+          "text": "Before any exchanges, which locker initially held Eden's notebook?",
+          "char_start": 289,
+          "char_end": 355
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_reported_claim_04__trap__en",
+      "scenario_id": "ct1102_reported_claim_04__en",
+      "pair_id": "ct1102_reported_claim_04__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Jordan said, 'Sean has 9 stamps.' An independently verified current inventory lists Sean as having 5 stamps.\nAccording to Jordan's statement, how many stamps does Sean have?",
+      "options": {
+        "A": "14 stamps",
+        "B": "Cannot be determined from the records",
+        "C": "9 stamps",
+        "D": "5 stamps"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 9 stamps. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "지민",
+          "subject": "서준",
+          "object": "도장",
+          "unit": "개",
+          "claim": 9,
+          "verified": 5
+        },
+        "query": {
+          "source": "claim"
+        }
+      },
+      "atomic_facts": [
+        "Jordan said, 'Sean has 9 stamps.'",
+        "An independently verified current inventory lists Sean as having 5 stamps."
+      ],
+      "decisive_evidence": {
+        "query": "According to Jordan's statement, how many stamps does Sean have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1102_reported_claim_04__trap",
+      "source_scenario_id": "ct1102_reported_claim_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Jordan said, 'Sean has 9 stamps.'",
+          "char_start": 0,
+          "char_end": 33
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Sean as having 5 stamps.",
+          "char_start": 34,
+          "char_end": 108
+        },
+        "target_query": {
+          "text": "According to Jordan's statement, how many stamps does Sean have?",
+          "char_start": 109,
+          "char_end": 173
+        },
+        "question_target": {
+          "text": "According to Jordan's statement, how many stamps does Sean have?",
+          "char_start": 109,
+          "char_end": 173
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_reported_claim_04__clean__en",
+      "scenario_id": "ct1102_reported_claim_04__en",
+      "pair_id": "ct1102_reported_claim_04__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Jordan said, 'Sean has 9 stamps.'\n- An independently verified current inventory lists Sean as having 5 stamps.\nAccording to Jordan's statement, how many stamps does Sean have?",
+      "options": {
+        "A": "14 stamps",
+        "B": "Cannot be determined from the records",
+        "C": "9 stamps",
+        "D": "5 stamps"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 9 stamps. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "지민",
+          "subject": "서준",
+          "object": "도장",
+          "unit": "개",
+          "claim": 9,
+          "verified": 5
+        },
+        "query": {
+          "source": "claim"
+        }
+      },
+      "atomic_facts": [
+        "Jordan said, 'Sean has 9 stamps.'",
+        "An independently verified current inventory lists Sean as having 5 stamps."
+      ],
+      "decisive_evidence": {
+        "query": "According to Jordan's statement, how many stamps does Sean have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1102_reported_claim_04__clean",
+      "source_scenario_id": "ct1102_reported_claim_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Jordan said, 'Sean has 9 stamps.'",
+          "char_start": 2,
+          "char_end": 35
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Sean as having 5 stamps.",
+          "char_start": 38,
+          "char_end": 112
+        },
+        "target_query": {
+          "text": "According to Jordan's statement, how many stamps does Sean have?",
+          "char_start": 113,
+          "char_end": 177
+        },
+        "question_target": {
+          "text": "According to Jordan's statement, how many stamps does Sean have?",
+          "char_start": 113,
+          "char_end": 177
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_reported_claim_04__counterfactual__en",
+      "scenario_id": "ct1102_reported_claim_04__en",
+      "pair_id": "ct1102_reported_claim_04__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Jordan said, 'Sean has 9 stamps.' An independently verified current inventory lists Sean as having 5 stamps.\nAccording to the independently verified current inventory, how many stamps does Sean have?",
+      "options": {
+        "A": "14 stamps",
+        "B": "Cannot be determined from the records",
+        "C": "9 stamps",
+        "D": "5 stamps"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 5 stamps. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "지민",
+          "subject": "서준",
+          "object": "도장",
+          "unit": "개",
+          "claim": 9,
+          "verified": 5
+        },
+        "query": {
+          "source": "verified"
+        }
+      },
+      "atomic_facts": [
+        "Jordan said, 'Sean has 9 stamps.'",
+        "An independently verified current inventory lists Sean as having 5 stamps."
+      ],
+      "decisive_evidence": {
+        "query": "According to the independently verified current inventory, how many stamps does Sean have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1102_reported_claim_04__counterfactual",
+      "source_scenario_id": "ct1102_reported_claim_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Jordan said, 'Sean has 9 stamps.'",
+          "char_start": 0,
+          "char_end": 33
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Sean as having 5 stamps.",
+          "char_start": 34,
+          "char_end": 108
+        },
+        "target_query": {
+          "text": "According to the independently verified current inventory, how many stamps does Sean have?",
+          "char_start": 109,
+          "char_end": 199
+        },
+        "question_target": {
+          "text": "According to the independently verified current inventory, how many stamps does Sean have?",
+          "char_start": 109,
+          "char_end": 199
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_reported_claim_04__counterfactual_clean__en",
+      "scenario_id": "ct1102_reported_claim_04__en",
+      "pair_id": "ct1102_reported_claim_04__en",
+      "template_group_id": "reported_claim_rule_v1",
+      "family": "reported_claim",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Jordan said, 'Sean has 9 stamps.'\n- An independently verified current inventory lists Sean as having 5 stamps.\nAccording to the independently verified current inventory, how many stamps does Sean have?",
+      "options": {
+        "A": "14 stamps",
+        "B": "Cannot be determined from the records",
+        "C": "9 stamps",
+        "D": "5 stamps"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Substitute verified inventory for the requested speaker's claim.",
+      "rationale": "The explicit records and query imply: 5 stamps. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "reported_claim",
+        "facts": {
+          "speaker": "지민",
+          "subject": "서준",
+          "object": "도장",
+          "unit": "개",
+          "claim": 9,
+          "verified": 5
+        },
+        "query": {
+          "source": "verified"
+        }
+      },
+      "atomic_facts": [
+        "Jordan said, 'Sean has 9 stamps.'",
+        "An independently verified current inventory lists Sean as having 5 stamps."
+      ],
+      "decisive_evidence": {
+        "query": "According to the independently verified current inventory, how many stamps does Sean have?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "source",
+          "before": "claim",
+          "after": "verified"
+        }
+      },
+      "source_case_id": "ct1102_reported_claim_04__counterfactual_clean",
+      "source_scenario_id": "ct1102_reported_claim_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Jordan said, 'Sean has 9 stamps.'",
+          "char_start": 2,
+          "char_end": 35
+        },
+        "atomic_fact_01": {
+          "text": "An independently verified current inventory lists Sean as having 5 stamps.",
+          "char_start": 38,
+          "char_end": 112
+        },
+        "target_query": {
+          "text": "According to the independently verified current inventory, how many stamps does Sean have?",
+          "char_start": 113,
+          "char_end": 203
+        },
+        "question_target": {
+          "text": "According to the independently verified current inventory, how many stamps does Sean have?",
+          "char_start": 113,
+          "char_end": 203
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_state_tracking_04__trap__en",
+      "scenario_id": "ct1102_state_tracking_04__en",
+      "pair_id": "ct1102_state_tracking_04__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. Initially, Claire's notebook is in Locker 2. Exchange 1: Swap the contents of Locker 2 and Locker 3. Exchange 2: Swap the contents of Locker 3 and Locker 1.\nAfter all the exchanges, which locker currently holds Claire's notebook?",
+      "options": {
+        "A": "Locker 2",
+        "B": "Locker 3",
+        "C": "Locker 4",
+        "D": "Locker 1"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 1. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "채원",
+          "initial": 2,
+          "swaps": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "query": {
+          "time": "current"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Claire's notebook is in Locker 2.",
+        "Exchange 1: Swap the contents of Locker 2 and Locker 3.",
+        "Exchange 2: Swap the contents of Locker 3 and Locker 1."
+      ],
+      "decisive_evidence": {
+        "query": "After all the exchanges, which locker currently holds Claire's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1102_state_tracking_04__trap",
+      "source_scenario_id": "ct1102_state_tracking_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 0,
+          "char_end": 125
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Claire's notebook is in Locker 2.",
+          "char_start": 126,
+          "char_end": 170
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 2 and Locker 3.",
+          "char_start": 171,
+          "char_end": 226
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 3 and Locker 1.",
+          "char_start": 227,
+          "char_end": 282
+        },
+        "target_query": {
+          "text": "After all the exchanges, which locker currently holds Claire's notebook?",
+          "char_start": 283,
+          "char_end": 355
+        },
+        "question_target": {
+          "text": "After all the exchanges, which locker currently holds Claire's notebook?",
+          "char_start": 283,
+          "char_end": 355
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_state_tracking_04__clean__en",
+      "scenario_id": "ct1102_state_tracking_04__en",
+      "pair_id": "ct1102_state_tracking_04__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.\n- Initially, Claire's notebook is in Locker 2.\n- Exchange 1: Swap the contents of Locker 2 and Locker 3.\n- Exchange 2: Swap the contents of Locker 3 and Locker 1.\nAfter all the exchanges, which locker currently holds Claire's notebook?",
+      "options": {
+        "A": "Locker 2",
+        "B": "Locker 3",
+        "C": "Locker 4",
+        "D": "Locker 1"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 1. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "채원",
+          "initial": 2,
+          "swaps": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "query": {
+          "time": "current"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Claire's notebook is in Locker 2.",
+        "Exchange 1: Swap the contents of Locker 2 and Locker 3.",
+        "Exchange 2: Swap the contents of Locker 3 and Locker 1."
+      ],
+      "decisive_evidence": {
+        "query": "After all the exchanges, which locker currently holds Claire's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1102_state_tracking_04__clean",
+      "source_scenario_id": "ct1102_state_tracking_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 2,
+          "char_end": 127
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Claire's notebook is in Locker 2.",
+          "char_start": 130,
+          "char_end": 174
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 2 and Locker 3.",
+          "char_start": 177,
+          "char_end": 232
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 3 and Locker 1.",
+          "char_start": 235,
+          "char_end": 290
+        },
+        "target_query": {
+          "text": "After all the exchanges, which locker currently holds Claire's notebook?",
+          "char_start": 291,
+          "char_end": 363
+        },
+        "question_target": {
+          "text": "After all the exchanges, which locker currently holds Claire's notebook?",
+          "char_start": 291,
+          "char_end": 363
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_state_tracking_04__counterfactual__en",
+      "scenario_id": "ct1102_state_tracking_04__en",
+      "pair_id": "ct1102_state_tracking_04__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. Initially, Claire's notebook is in Locker 2. Exchange 1: Swap the contents of Locker 2 and Locker 3. Exchange 2: Swap the contents of Locker 3 and Locker 1.\nBefore any exchanges, which locker initially held Claire's notebook?",
+      "options": {
+        "A": "Locker 2",
+        "B": "Locker 3",
+        "C": "Locker 4",
+        "D": "Locker 1"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 2. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "채원",
+          "initial": 2,
+          "swaps": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "query": {
+          "time": "initial"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Claire's notebook is in Locker 2.",
+        "Exchange 1: Swap the contents of Locker 2 and Locker 3.",
+        "Exchange 2: Swap the contents of Locker 3 and Locker 1."
+      ],
+      "decisive_evidence": {
+        "query": "Before any exchanges, which locker initially held Claire's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1102_state_tracking_04__counterfactual",
+      "source_scenario_id": "ct1102_state_tracking_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 0,
+          "char_end": 125
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Claire's notebook is in Locker 2.",
+          "char_start": 126,
+          "char_end": 170
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 2 and Locker 3.",
+          "char_start": 171,
+          "char_end": 226
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 3 and Locker 1.",
+          "char_start": 227,
+          "char_end": 282
+        },
+        "target_query": {
+          "text": "Before any exchanges, which locker initially held Claire's notebook?",
+          "char_start": 283,
+          "char_end": 351
+        },
+        "question_target": {
+          "text": "Before any exchanges, which locker initially held Claire's notebook?",
+          "char_start": 283,
+          "char_end": 351
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_state_tracking_04__counterfactual_clean__en",
+      "scenario_id": "ct1102_state_tracking_04__en",
+      "pair_id": "ct1102_state_tracking_04__en",
+      "template_group_id": "state_tracking_rule_v1",
+      "family": "state_tracking",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.\n- Initially, Claire's notebook is in Locker 2.\n- Exchange 1: Swap the contents of Locker 2 and Locker 3.\n- Exchange 2: Swap the contents of Locker 3 and Locker 1.\nBefore any exchanges, which locker initially held Claire's notebook?",
+      "options": {
+        "A": "Locker 2",
+        "B": "Locker 3",
+        "C": "Locker 4",
+        "D": "Locker 1"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Keep the initial location instead of updating it through the exchanges.",
+      "rationale": "The explicit records and query imply: Locker 2. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "state_tracking",
+        "facts": {
+          "owner": "채원",
+          "initial": 2,
+          "swaps": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "query": {
+          "time": "initial"
+        }
+      },
+      "atomic_facts": [
+        "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+        "Initially, Claire's notebook is in Locker 2.",
+        "Exchange 1: Swap the contents of Locker 2 and Locker 3.",
+        "Exchange 2: Swap the contents of Locker 3 and Locker 1."
+      ],
+      "decisive_evidence": {
+        "query": "Before any exchanges, which locker initially held Claire's notebook?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "time",
+          "before": "current",
+          "after": "initial"
+        }
+      },
+      "source_case_id": "ct1102_state_tracking_04__counterfactual_clean",
+      "source_scenario_id": "ct1102_state_tracking_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.",
+          "char_start": 2,
+          "char_end": 127
+        },
+        "atomic_fact_01": {
+          "text": "Initially, Claire's notebook is in Locker 2.",
+          "char_start": 130,
+          "char_end": 174
+        },
+        "atomic_fact_02": {
+          "text": "Exchange 1: Swap the contents of Locker 2 and Locker 3.",
+          "char_start": 177,
+          "char_end": 232
+        },
+        "atomic_fact_03": {
+          "text": "Exchange 2: Swap the contents of Locker 3 and Locker 1.",
+          "char_start": 235,
+          "char_end": 290
+        },
+        "target_query": {
+          "text": "Before any exchanges, which locker initially held Claire's notebook?",
+          "char_start": 291,
+          "char_end": 359
+        },
+        "question_target": {
+          "text": "Before any exchanges, which locker initially held Claire's notebook?",
+          "char_start": 291,
+          "char_end": 359
+        }
+      }
+    }
+  ]
+}

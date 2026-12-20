@@ -1,0 +1,43 @@
+# Independent 9B follow-up. The pilot's L15/-6 and L23/-12 sign-accuracy
+# candidates are frozen before this 35-fit/15-eval split, using all remaining
+# items in each family for evaluation. Both readouts are compared with an
+# untransported logit lens on the same held-out cases.
+[run]
+name = "hagendorff_j_lens_confirm_9b_105fit"
+job = "jacobian_lens_crt"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[dataset]
+id = "hagendorff_crt"
+families = ["crt_difference", "crt_rate", "crt_growth"]
+fit_per_family = 35
+eval_per_family = 15
+split_seed = 42
+
+[prompt]
+enable_thinking = false
+
+[lens]
+source_layers = [15, 23]
+target_layer = 30
+positions = [-12, -6]
+fit_max_seq_len = 128
+fit_prompt_format = "plain_control"
+skip_first = 16
+dim_batch = 8
+checkpoint_every = 5
+top_k = 8
+keep_fit_checkpoint = false
+keep_lens_artifact = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

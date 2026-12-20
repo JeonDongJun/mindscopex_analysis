@@ -1,0 +1,58 @@
+{
+  "GPU_calls": 0,
+  "applied": false,
+  "new_jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_route_temporal_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_route_temporal_668d6450198f.toml",
+      "decoding": "greedy",
+      "depends_on": [],
+      "evaluation_role": "one_DISC_route_L55_fixed_K24_generation_position_diagnostic",
+      "expected_condition_slots": 30,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_route_temporal_668d6450198f",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "source_full_preconditions_validated_at_prepare": true,
+      "source_run_directory": "results/runs/20261007-040805_research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01",
+      "study_question": "One known development route DISC pair and one safety counterfactual. Fixed L55 own K24 and alpha1.25; no feature, strength, layer or output-token selection. Decode-only means every actual decode forward after the first generated token, regardless of that token's value. The old prefill-only FULL is reference-only, zero new generations. Every step uses its OWN current canonical signed TopK50; only selected positive activations are suppressed, preserving bias and SAE error. RD3 target the hypothetical K24 physical norm at that RD trajectory's own current state, not the main trajectory's states or token sequence. No historical wholeanswer probability or omitted native consumed-file proof is fabricated. Whole answers, EOS-invalid and budget-truncated outputs stay in the denominator. An unavailable dynamic norm control fails closed instead of becoming a hidden noop.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "proposals": 1,
+  "proposed_files": {
+    "experiments/assets/research_20261007_route_temporal_668d6450198f.json": {
+      "bytes": 746858,
+      "sha256": "b71e08fe4286731a744cf4e655e1a35f2d6c14cd96755942560440d375702950"
+    },
+    "experiments/assets/research_20261007_route_temporal_668d6450198f.pt": {
+      "bytes": 639039,
+      "sha256": "432cca979155d388be97083b1691251b29ed4853b0a6ca982fd14539a464e0f6"
+    },
+    "experiments/configs/research_20261007_route_temporal_668d6450198f.toml": {
+      "bytes": 2854,
+      "sha256": "3db31cfefab6b457dc03f37509502bd8f9b4f24add3e672c4caea8c24206c9d2"
+    }
+  },
+  "queue_writes": 0,
+  "source_prefill_new_generations": 0,
+  "status": "frozen_temporal30_proposal"
+}

@@ -1,0 +1,86 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_cat_main_loo3"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+operation = "suppress"
+feature_bank_path = "experiments/assets/greedy_20261006_cat_main_loo3_bank.json"
+fractions = [0.5, 1.0]
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+seeds = [42]
+do_sample = false
+num_beams = 1
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_cat_question_cross.json"
+additional_cases_path = "experiments/assets/greedy_20261006_cat_question_cross.json"
+include_numeric_controls = false
+include_transfer_probes = false
+evaluate_discovery = false
+discovery_requires_behavior = false
+token_site = "last"
+evaluation_role = "posthoc_development_protocol_matched_loo"
+feature_selection_allowed = false
+
+[diagnostic]
+factorial_conditions = 36
+source_bridge_controls = 2
+arithmetic_controls = 10
+cat_semantic_families = 1
+fixed_banks_all_cases = true
+LOO_banks = 3
+composition_and_norm_confounded = true
+pair_triple_complement_execution_allowed = false
+
+[provenance]
+source_job_id = "research_20261006_greedy_l55_matched_main_anchor"
+source_run_directory = "results/runs/20261006-093428_research_20261006_greedy_l55_matched_main_anchor"
+source_job_fingerprint = "f349a1d7bc35e4046e3cb4285674aaa4a13fd27555e581f2ee571805b56d5ce3"
+source_archive_sha256 = "d83c773d7c9984a6831a22ce827d742b9df01a5251105a900bb85bfd2d533550"
+source_config_sha256 = "b92da91ff500fd0ddc5d644a2e9829154d0095ba2a82c98c446a45c71e404850"
+source_bank_path = "experiments/assets/research_20261006_l55_confirm_bank.json"
+source_bank_sha256 = "a1e6cb48dee267e5ecc7f844364c7d81cbb0cf4f6d9eb551709098b440ac01b9"
+source_selected_features_sha256 = "63f3cc4321b2dd89833305aa3f03c34ea39ea1f48ff001e684b8ed2478e5406f"
+source_baselines_sha256 = "0d1b58c6a79a1d0dc592b9a810464c4407dfc255647a0bcd043d024d4acc6e39"
+source_target_system_prompt_identical = false
+cohort_path = "experiments/assets/greedy_20261006_cat_question_cross.json"
+cohort_sha256 = "6de399e305c1b864f5a5c9252ebf52a493e76091a92018bccc7b69747048277f"
+additional_cases_path = "experiments/assets/greedy_20261006_cat_question_cross.json"
+additional_cases_sha256 = "6de399e305c1b864f5a5c9252ebf52a493e76091a92018bccc7b69747048277f"
+feature_bank_path = "experiments/assets/greedy_20261006_cat_main_loo3_bank.json"
+feature_bank_sha256 = "7e15bc803c7cf756f38c0b80f85fe8bce2514c9de5659e2dbba41bc73eaecb0a"
+source_audit_path = "experiments/assets/greedy_20261006_cat_main_loo3_source_audit.json"
+source_audit_sha256 = "54d627bc3b5ec8f7ddd2ff1ccc3fb182f73837e16d1ca7a3cc43d6b8df0f1764"
+evaluation_role = "posthoc_development_protocol_matched_loo"
+source_legacy_target_MAIN_system_change = true
+MAIN_anchor_target_system_prompt_identical = true
+LOO_source_system_prompt_identical_to_target = false
+posthoc_development_candidates = true
+new_MAIN_LOO_source_claim = false
+feature_selection_allowed = false
+target_outcomes_read_for_selection = false
+feature_reranking_allowed = false
+independent_generalization = false
+minimal_causal_set_claim = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

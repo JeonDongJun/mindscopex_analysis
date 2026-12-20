@@ -1,0 +1,8 @@
+[suite]
+name = "qwen_9b_validation_recovery_20261003"
+configs = [
+  "../configs/frontier_race_trap_9b_replication.toml",
+  "../configs/frontier_clean_9b_replication.toml",
+  "../configs/frontier_matched_freegen_9b_dead_seed42.toml",
+  "../configs/hagendorff_lure_recovery_9b_seed42.toml",
+]

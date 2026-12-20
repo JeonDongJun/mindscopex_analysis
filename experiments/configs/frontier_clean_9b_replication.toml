@@ -1,0 +1,32 @@
+# No-thinking clean controls for both 9B families on three new sample seeds.
+[run]
+name = "frontier_clean_9b_replication"
+job = "crt_text_responses"
+
+[dataset]
+preset = "frontier_qwen_matched_candidates_v1"
+case_ids = [
+  "frontier_synth_fathers_openai_gpt_5_6_sol_disjoint_role_anglers_04__clean",
+  "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06__clean",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [43, 44, 45]
+thinking_modes = [false]
+output_mode = "free"
+max_new_tokens = 64
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

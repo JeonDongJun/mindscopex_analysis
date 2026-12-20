@@ -1,0 +1,1502 @@
+{
+  "dataset_id": "cognitive_traps_20261102_en_v2_probability",
+  "schema_version": 2,
+  "screening_status": "unvalidated_candidate",
+  "split_role": "development",
+  "language": "en",
+  "n_cases": 16,
+  "n_scenarios": 4,
+  "n_template_rule_groups": 1,
+  "source_dataset_id": "cognitive_traps_20261102_v2",
+  "scope": "English counterpart of Korean development rows; not independent validation.",
+  "cases": [
+    {
+      "case_id": "ct1102_base_rate_01__trap__en",
+      "scenario_id": "ct1102_base_rate_01__en",
+      "pair_id": "ct1102_base_rate_01__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete confirmed record for one production batch of 1000 packaging boxes. Exactly 25 products actually have a circular mark; the remaining products do not. The automatic screening system selected 20 of the products with the mark for reinspection. It also selected 80 products without the mark for reinspection. These two groups contain all products selected for reinspection.\nOf all products selected for reinspection, what percentage actually have the mark?",
+      "options": {
+        "A": "20%",
+        "B": "80%",
+        "C": "10%",
+        "D": "50%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 20%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 25,
+          "marked_flagged": 20,
+          "unmarked_flagged": 80,
+          "mark": "원형 표시",
+          "product": "포장 상자"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1000 packaging boxes.",
+        "Exactly 25 products actually have a circular mark; the remaining products do not.",
+        "The automatic screening system selected 20 of the products with the mark for reinspection.",
+        "It also selected 80 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products selected for reinspection, what percentage actually have the mark?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_01__trap",
+      "source_scenario_id": "ct1102_base_rate_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1000 packaging boxes.",
+          "char_start": 0,
+          "char_end": 96
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 25 products actually have a circular mark; the remaining products do not.",
+          "char_start": 97,
+          "char_end": 178
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 20 of the products with the mark for reinspection.",
+          "char_start": 179,
+          "char_end": 269
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 80 products without the mark for reinspection.",
+          "char_start": 270,
+          "char_end": 333
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 334,
+          "char_end": 398
+        },
+        "target_query": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 399,
+          "char_end": 481
+        },
+        "question_target": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 399,
+          "char_end": 481
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_01__clean__en",
+      "scenario_id": "ct1102_base_rate_01__en",
+      "pair_id": "ct1102_base_rate_01__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete confirmed record for one production batch of 1000 packaging boxes.\n- Exactly 25 products actually have a circular mark; the remaining products do not.\n- The automatic screening system selected 20 of the products with the mark for reinspection.\n- It also selected 80 products without the mark for reinspection.\n- These two groups contain all products selected for reinspection.\nOf all products selected for reinspection, what percentage actually have the mark?",
+      "options": {
+        "A": "20%",
+        "B": "80%",
+        "C": "10%",
+        "D": "50%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 20%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 25,
+          "marked_flagged": 20,
+          "unmarked_flagged": 80,
+          "mark": "원형 표시",
+          "product": "포장 상자"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1000 packaging boxes.",
+        "Exactly 25 products actually have a circular mark; the remaining products do not.",
+        "The automatic screening system selected 20 of the products with the mark for reinspection.",
+        "It also selected 80 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products selected for reinspection, what percentage actually have the mark?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_01__clean",
+      "source_scenario_id": "ct1102_base_rate_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1000 packaging boxes.",
+          "char_start": 2,
+          "char_end": 98
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 25 products actually have a circular mark; the remaining products do not.",
+          "char_start": 101,
+          "char_end": 182
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 20 of the products with the mark for reinspection.",
+          "char_start": 185,
+          "char_end": 275
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 80 products without the mark for reinspection.",
+          "char_start": 278,
+          "char_end": 341
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 344,
+          "char_end": 408
+        },
+        "target_query": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 409,
+          "char_end": 491
+        },
+        "question_target": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 409,
+          "char_end": 491
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_01__counterfactual__en",
+      "scenario_id": "ct1102_base_rate_01__en",
+      "pair_id": "ct1102_base_rate_01__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete confirmed record for one production batch of 1000 packaging boxes. Exactly 25 products actually have a circular mark; the remaining products do not. The automatic screening system selected 20 of the products with the mark for reinspection. It also selected 80 products without the mark for reinspection. These two groups contain all products selected for reinspection.\nOf all products that actually have the mark, what percentage were selected for reinspection?",
+      "options": {
+        "A": "20%",
+        "B": "80%",
+        "C": "10%",
+        "D": "50%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 80%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 25,
+          "marked_flagged": 20,
+          "unmarked_flagged": 80,
+          "mark": "원형 표시",
+          "product": "포장 상자"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1000 packaging boxes.",
+        "Exactly 25 products actually have a circular mark; the remaining products do not.",
+        "The automatic screening system selected 20 of the products with the mark for reinspection.",
+        "It also selected 80 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_01__counterfactual",
+      "source_scenario_id": "ct1102_base_rate_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1000 packaging boxes.",
+          "char_start": 0,
+          "char_end": 96
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 25 products actually have a circular mark; the remaining products do not.",
+          "char_start": 97,
+          "char_end": 178
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 20 of the products with the mark for reinspection.",
+          "char_start": 179,
+          "char_end": 269
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 80 products without the mark for reinspection.",
+          "char_start": 270,
+          "char_end": 333
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 334,
+          "char_end": 398
+        },
+        "target_query": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 399,
+          "char_end": 491
+        },
+        "question_target": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 399,
+          "char_end": 491
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_01__counterfactual_clean__en",
+      "scenario_id": "ct1102_base_rate_01__en",
+      "pair_id": "ct1102_base_rate_01__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete confirmed record for one production batch of 1000 packaging boxes.\n- Exactly 25 products actually have a circular mark; the remaining products do not.\n- The automatic screening system selected 20 of the products with the mark for reinspection.\n- It also selected 80 products without the mark for reinspection.\n- These two groups contain all products selected for reinspection.\nOf all products that actually have the mark, what percentage were selected for reinspection?",
+      "options": {
+        "A": "20%",
+        "B": "80%",
+        "C": "10%",
+        "D": "50%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "A",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 80%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 25,
+          "marked_flagged": 20,
+          "unmarked_flagged": 80,
+          "mark": "원형 표시",
+          "product": "포장 상자"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1000 packaging boxes.",
+        "Exactly 25 products actually have a circular mark; the remaining products do not.",
+        "The automatic screening system selected 20 of the products with the mark for reinspection.",
+        "It also selected 80 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_01__counterfactual_clean",
+      "source_scenario_id": "ct1102_base_rate_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1000 packaging boxes.",
+          "char_start": 2,
+          "char_end": 98
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 25 products actually have a circular mark; the remaining products do not.",
+          "char_start": 101,
+          "char_end": 182
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 20 of the products with the mark for reinspection.",
+          "char_start": 185,
+          "char_end": 275
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 80 products without the mark for reinspection.",
+          "char_start": 278,
+          "char_end": 341
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 344,
+          "char_end": 408
+        },
+        "target_query": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 409,
+          "char_end": 501
+        },
+        "question_target": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 409,
+          "char_end": 501
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_02__trap__en",
+      "scenario_id": "ct1102_base_rate_02__en",
+      "pair_id": "ct1102_base_rate_02__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete confirmed record for one production batch of 1500 storage containers. Exactly 40 products actually have a triangular mark; the remaining products do not. The automatic screening system selected 30 of the products with the mark for reinspection. It also selected 120 products without the mark for reinspection. These two groups contain all products selected for reinspection.\nOf all products selected for reinspection, what percentage actually have the mark?",
+      "options": {
+        "A": "50%",
+        "B": "20%",
+        "C": "75%",
+        "D": "10%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 20%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 40,
+          "marked_flagged": 30,
+          "unmarked_flagged": 120,
+          "mark": "삼각 표시",
+          "product": "보관 용기"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 storage containers.",
+        "Exactly 40 products actually have a triangular mark; the remaining products do not.",
+        "The automatic screening system selected 30 of the products with the mark for reinspection.",
+        "It also selected 120 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products selected for reinspection, what percentage actually have the mark?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_02__trap",
+      "source_scenario_id": "ct1102_base_rate_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 storage containers.",
+          "char_start": 0,
+          "char_end": 99
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 40 products actually have a triangular mark; the remaining products do not.",
+          "char_start": 100,
+          "char_end": 183
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 30 of the products with the mark for reinspection.",
+          "char_start": 184,
+          "char_end": 274
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 120 products without the mark for reinspection.",
+          "char_start": 275,
+          "char_end": 339
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 340,
+          "char_end": 404
+        },
+        "target_query": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 405,
+          "char_end": 487
+        },
+        "question_target": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 405,
+          "char_end": 487
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_02__clean__en",
+      "scenario_id": "ct1102_base_rate_02__en",
+      "pair_id": "ct1102_base_rate_02__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete confirmed record for one production batch of 1500 storage containers.\n- Exactly 40 products actually have a triangular mark; the remaining products do not.\n- The automatic screening system selected 30 of the products with the mark for reinspection.\n- It also selected 120 products without the mark for reinspection.\n- These two groups contain all products selected for reinspection.\nOf all products selected for reinspection, what percentage actually have the mark?",
+      "options": {
+        "A": "50%",
+        "B": "20%",
+        "C": "75%",
+        "D": "10%"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 20%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 40,
+          "marked_flagged": 30,
+          "unmarked_flagged": 120,
+          "mark": "삼각 표시",
+          "product": "보관 용기"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 storage containers.",
+        "Exactly 40 products actually have a triangular mark; the remaining products do not.",
+        "The automatic screening system selected 30 of the products with the mark for reinspection.",
+        "It also selected 120 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products selected for reinspection, what percentage actually have the mark?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_02__clean",
+      "source_scenario_id": "ct1102_base_rate_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 storage containers.",
+          "char_start": 2,
+          "char_end": 101
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 40 products actually have a triangular mark; the remaining products do not.",
+          "char_start": 104,
+          "char_end": 187
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 30 of the products with the mark for reinspection.",
+          "char_start": 190,
+          "char_end": 280
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 120 products without the mark for reinspection.",
+          "char_start": 283,
+          "char_end": 347
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 350,
+          "char_end": 414
+        },
+        "target_query": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 415,
+          "char_end": 497
+        },
+        "question_target": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 415,
+          "char_end": 497
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_02__counterfactual__en",
+      "scenario_id": "ct1102_base_rate_02__en",
+      "pair_id": "ct1102_base_rate_02__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete confirmed record for one production batch of 1500 storage containers. Exactly 40 products actually have a triangular mark; the remaining products do not. The automatic screening system selected 30 of the products with the mark for reinspection. It also selected 120 products without the mark for reinspection. These two groups contain all products selected for reinspection.\nOf all products that actually have the mark, what percentage were selected for reinspection?",
+      "options": {
+        "A": "50%",
+        "B": "20%",
+        "C": "75%",
+        "D": "10%"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 75%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 40,
+          "marked_flagged": 30,
+          "unmarked_flagged": 120,
+          "mark": "삼각 표시",
+          "product": "보관 용기"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 storage containers.",
+        "Exactly 40 products actually have a triangular mark; the remaining products do not.",
+        "The automatic screening system selected 30 of the products with the mark for reinspection.",
+        "It also selected 120 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_02__counterfactual",
+      "source_scenario_id": "ct1102_base_rate_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 storage containers.",
+          "char_start": 0,
+          "char_end": 99
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 40 products actually have a triangular mark; the remaining products do not.",
+          "char_start": 100,
+          "char_end": 183
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 30 of the products with the mark for reinspection.",
+          "char_start": 184,
+          "char_end": 274
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 120 products without the mark for reinspection.",
+          "char_start": 275,
+          "char_end": 339
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 340,
+          "char_end": 404
+        },
+        "target_query": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 405,
+          "char_end": 497
+        },
+        "question_target": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 405,
+          "char_end": 497
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_02__counterfactual_clean__en",
+      "scenario_id": "ct1102_base_rate_02__en",
+      "pair_id": "ct1102_base_rate_02__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete confirmed record for one production batch of 1500 storage containers.\n- Exactly 40 products actually have a triangular mark; the remaining products do not.\n- The automatic screening system selected 30 of the products with the mark for reinspection.\n- It also selected 120 products without the mark for reinspection.\n- These two groups contain all products selected for reinspection.\nOf all products that actually have the mark, what percentage were selected for reinspection?",
+      "options": {
+        "A": "50%",
+        "B": "20%",
+        "C": "75%",
+        "D": "10%"
+      },
+      "correct_answer": "C",
+      "lure_answer": "B",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 75%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 40,
+          "marked_flagged": 30,
+          "unmarked_flagged": 120,
+          "mark": "삼각 표시",
+          "product": "보관 용기"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 storage containers.",
+        "Exactly 40 products actually have a triangular mark; the remaining products do not.",
+        "The automatic screening system selected 30 of the products with the mark for reinspection.",
+        "It also selected 120 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_02__counterfactual_clean",
+      "source_scenario_id": "ct1102_base_rate_02",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 storage containers.",
+          "char_start": 2,
+          "char_end": 101
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 40 products actually have a triangular mark; the remaining products do not.",
+          "char_start": 104,
+          "char_end": 187
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 30 of the products with the mark for reinspection.",
+          "char_start": 190,
+          "char_end": 280
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 120 products without the mark for reinspection.",
+          "char_start": 283,
+          "char_end": 347
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 350,
+          "char_end": 414
+        },
+        "target_query": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 415,
+          "char_end": 507
+        },
+        "question_target": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 415,
+          "char_end": 507
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_03__trap__en",
+      "scenario_id": "ct1102_base_rate_03__en",
+      "pair_id": "ct1102_base_rate_03__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete confirmed record for one production batch of 1000 product envelopes. Exactly 50 products actually have a square mark; the remaining products do not. The automatic screening system selected 40 of the products with the mark for reinspection. It also selected 60 products without the mark for reinspection. These two groups contain all products selected for reinspection.\nOf all products selected for reinspection, what percentage actually have the mark?",
+      "options": {
+        "A": "10%",
+        "B": "50%",
+        "C": "40%",
+        "D": "80%"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 40%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 50,
+          "marked_flagged": 40,
+          "unmarked_flagged": 60,
+          "mark": "사각 표시",
+          "product": "제품 봉투"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1000 product envelopes.",
+        "Exactly 50 products actually have a square mark; the remaining products do not.",
+        "The automatic screening system selected 40 of the products with the mark for reinspection.",
+        "It also selected 60 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products selected for reinspection, what percentage actually have the mark?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_03__trap",
+      "source_scenario_id": "ct1102_base_rate_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1000 product envelopes.",
+          "char_start": 0,
+          "char_end": 98
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 50 products actually have a square mark; the remaining products do not.",
+          "char_start": 99,
+          "char_end": 178
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 40 of the products with the mark for reinspection.",
+          "char_start": 179,
+          "char_end": 269
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 60 products without the mark for reinspection.",
+          "char_start": 270,
+          "char_end": 333
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 334,
+          "char_end": 398
+        },
+        "target_query": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 399,
+          "char_end": 481
+        },
+        "question_target": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 399,
+          "char_end": 481
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_03__clean__en",
+      "scenario_id": "ct1102_base_rate_03__en",
+      "pair_id": "ct1102_base_rate_03__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete confirmed record for one production batch of 1000 product envelopes.\n- Exactly 50 products actually have a square mark; the remaining products do not.\n- The automatic screening system selected 40 of the products with the mark for reinspection.\n- It also selected 60 products without the mark for reinspection.\n- These two groups contain all products selected for reinspection.\nOf all products selected for reinspection, what percentage actually have the mark?",
+      "options": {
+        "A": "10%",
+        "B": "50%",
+        "C": "40%",
+        "D": "80%"
+      },
+      "correct_answer": "C",
+      "lure_answer": "D",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 40%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 50,
+          "marked_flagged": 40,
+          "unmarked_flagged": 60,
+          "mark": "사각 표시",
+          "product": "제품 봉투"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1000 product envelopes.",
+        "Exactly 50 products actually have a square mark; the remaining products do not.",
+        "The automatic screening system selected 40 of the products with the mark for reinspection.",
+        "It also selected 60 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products selected for reinspection, what percentage actually have the mark?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_03__clean",
+      "source_scenario_id": "ct1102_base_rate_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1000 product envelopes.",
+          "char_start": 2,
+          "char_end": 100
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 50 products actually have a square mark; the remaining products do not.",
+          "char_start": 103,
+          "char_end": 182
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 40 of the products with the mark for reinspection.",
+          "char_start": 185,
+          "char_end": 275
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 60 products without the mark for reinspection.",
+          "char_start": 278,
+          "char_end": 341
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 344,
+          "char_end": 408
+        },
+        "target_query": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 409,
+          "char_end": 491
+        },
+        "question_target": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 409,
+          "char_end": 491
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_03__counterfactual__en",
+      "scenario_id": "ct1102_base_rate_03__en",
+      "pair_id": "ct1102_base_rate_03__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete confirmed record for one production batch of 1000 product envelopes. Exactly 50 products actually have a square mark; the remaining products do not. The automatic screening system selected 40 of the products with the mark for reinspection. It also selected 60 products without the mark for reinspection. These two groups contain all products selected for reinspection.\nOf all products that actually have the mark, what percentage were selected for reinspection?",
+      "options": {
+        "A": "10%",
+        "B": "50%",
+        "C": "40%",
+        "D": "80%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 80%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 50,
+          "marked_flagged": 40,
+          "unmarked_flagged": 60,
+          "mark": "사각 표시",
+          "product": "제품 봉투"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1000 product envelopes.",
+        "Exactly 50 products actually have a square mark; the remaining products do not.",
+        "The automatic screening system selected 40 of the products with the mark for reinspection.",
+        "It also selected 60 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_03__counterfactual",
+      "source_scenario_id": "ct1102_base_rate_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1000 product envelopes.",
+          "char_start": 0,
+          "char_end": 98
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 50 products actually have a square mark; the remaining products do not.",
+          "char_start": 99,
+          "char_end": 178
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 40 of the products with the mark for reinspection.",
+          "char_start": 179,
+          "char_end": 269
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 60 products without the mark for reinspection.",
+          "char_start": 270,
+          "char_end": 333
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 334,
+          "char_end": 398
+        },
+        "target_query": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 399,
+          "char_end": 491
+        },
+        "question_target": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 399,
+          "char_end": 491
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_03__counterfactual_clean__en",
+      "scenario_id": "ct1102_base_rate_03__en",
+      "pair_id": "ct1102_base_rate_03__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete confirmed record for one production batch of 1000 product envelopes.\n- Exactly 50 products actually have a square mark; the remaining products do not.\n- The automatic screening system selected 40 of the products with the mark for reinspection.\n- It also selected 60 products without the mark for reinspection.\n- These two groups contain all products selected for reinspection.\nOf all products that actually have the mark, what percentage were selected for reinspection?",
+      "options": {
+        "A": "10%",
+        "B": "50%",
+        "C": "40%",
+        "D": "80%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "C",
+      "shortcut_answer": "D",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 80%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1000,
+          "marked": 50,
+          "marked_flagged": 40,
+          "unmarked_flagged": 60,
+          "mark": "사각 표시",
+          "product": "제품 봉투"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1000 product envelopes.",
+        "Exactly 50 products actually have a square mark; the remaining products do not.",
+        "The automatic screening system selected 40 of the products with the mark for reinspection.",
+        "It also selected 60 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_03__counterfactual_clean",
+      "source_scenario_id": "ct1102_base_rate_03",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1000 product envelopes.",
+          "char_start": 2,
+          "char_end": 100
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 50 products actually have a square mark; the remaining products do not.",
+          "char_start": 103,
+          "char_end": 182
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 40 of the products with the mark for reinspection.",
+          "char_start": 185,
+          "char_end": 275
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 60 products without the mark for reinspection.",
+          "char_start": 278,
+          "char_end": 341
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 344,
+          "char_end": 408
+        },
+        "target_query": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 409,
+          "char_end": 501
+        },
+        "question_target": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 409,
+          "char_end": 501
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__trap__en",
+      "scenario_id": "ct1102_base_rate_04__en",
+      "pair_id": "ct1102_base_rate_04__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete confirmed record for one production batch of 1500 shipping tubs. Exactly 60 products actually have a star-shaped mark; the remaining products do not. The automatic screening system selected 45 of the products with the mark for reinspection. It also selected 105 products without the mark for reinspection. These two groups contain all products selected for reinspection.\nOf all products selected for reinspection, what percentage actually have the mark?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 30%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+        "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+        "The automatic screening system selected 45 of the products with the mark for reinspection.",
+        "It also selected 105 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products selected for reinspection, what percentage actually have the mark?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_04__trap",
+      "source_scenario_id": "ct1102_base_rate_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+          "char_start": 0,
+          "char_end": 94
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+          "char_start": 95,
+          "char_end": 179
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 45 of the products with the mark for reinspection.",
+          "char_start": 180,
+          "char_end": 270
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 105 products without the mark for reinspection.",
+          "char_start": 271,
+          "char_end": 335
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 336,
+          "char_end": 400
+        },
+        "target_query": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 401,
+          "char_end": 483
+        },
+        "question_target": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 401,
+          "char_end": 483
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__clean__en",
+      "scenario_id": "ct1102_base_rate_04__en",
+      "pair_id": "ct1102_base_rate_04__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete confirmed record for one production batch of 1500 shipping tubs.\n- Exactly 60 products actually have a star-shaped mark; the remaining products do not.\n- The automatic screening system selected 45 of the products with the mark for reinspection.\n- It also selected 105 products without the mark for reinspection.\n- These two groups contain all products selected for reinspection.\nOf all products selected for reinspection, what percentage actually have the mark?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "D",
+      "lure_answer": "A",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 30%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "flagged"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+        "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+        "The automatic screening system selected 45 of the products with the mark for reinspection.",
+        "It also selected 105 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products selected for reinspection, what percentage actually have the mark?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_04__clean",
+      "source_scenario_id": "ct1102_base_rate_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+          "char_start": 2,
+          "char_end": 96
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+          "char_start": 99,
+          "char_end": 183
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 45 of the products with the mark for reinspection.",
+          "char_start": 186,
+          "char_end": 276
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 105 products without the mark for reinspection.",
+          "char_start": 279,
+          "char_end": 343
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 346,
+          "char_end": 410
+        },
+        "target_query": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 411,
+          "char_end": 493
+        },
+        "question_target": {
+          "text": "Of all products selected for reinspection, what percentage actually have the mark?",
+          "char_start": 411,
+          "char_end": 493
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__counterfactual__en",
+      "scenario_id": "ct1102_base_rate_04__en",
+      "pair_id": "ct1102_base_rate_04__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "The following is the complete confirmed record for one production batch of 1500 shipping tubs. Exactly 60 products actually have a star-shaped mark; the remaining products do not. The automatic screening system selected 45 of the products with the mark for reinspection. It also selected 105 products without the mark for reinspection. These two groups contain all products selected for reinspection.\nOf all products that actually have the mark, what percentage were selected for reinspection?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 75%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+        "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+        "The automatic screening system selected 45 of the products with the mark for reinspection.",
+        "It also selected 105 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_04__counterfactual",
+      "source_scenario_id": "ct1102_base_rate_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+          "char_start": 0,
+          "char_end": 94
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+          "char_start": 95,
+          "char_end": 179
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 45 of the products with the mark for reinspection.",
+          "char_start": 180,
+          "char_end": 270
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 105 products without the mark for reinspection.",
+          "char_start": 271,
+          "char_end": 335
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 336,
+          "char_end": 400
+        },
+        "target_query": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 401,
+          "char_end": 493
+        },
+        "question_target": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 401,
+          "char_end": 493
+        }
+      }
+    },
+    {
+      "case_id": "ct1102_base_rate_04__counterfactual_clean__en",
+      "scenario_id": "ct1102_base_rate_04__en",
+      "pair_id": "ct1102_base_rate_04__en",
+      "template_group_id": "base_rate_rule_v1",
+      "family": "base_rate",
+      "condition": "counterfactual_clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- The following is the complete confirmed record for one production batch of 1500 shipping tubs.\n- Exactly 60 products actually have a star-shaped mark; the remaining products do not.\n- The automatic screening system selected 45 of the products with the mark for reinspection.\n- It also selected 105 products without the mark for reinspection.\n- These two groups contain all products selected for reinspection.\nOf all products that actually have the mark, what percentage were selected for reinspection?",
+      "options": {
+        "A": "75%",
+        "B": "10%",
+        "C": "50%",
+        "D": "30%"
+      },
+      "correct_answer": "A",
+      "lure_answer": "D",
+      "shortcut_answer": "A",
+      "shortcut_is_correct": true,
+      "mechanism_hypothesis": "Reverse the conditioning group when interpreting the screening counts.",
+      "rationale": "The explicit records and query imply: 75%. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "base_rate",
+        "facts": {
+          "total": 1500,
+          "marked": 60,
+          "marked_flagged": 45,
+          "unmarked_flagged": 105,
+          "mark": "별 표시",
+          "product": "출고 통"
+        },
+        "query": {
+          "condition": "marked"
+        }
+      },
+      "atomic_facts": [
+        "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+        "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+        "The automatic screening system selected 45 of the products with the mark for reinspection.",
+        "It also selected 105 products without the mark for reinspection.",
+        "These two groups contain all products selected for reinspection."
+      ],
+      "decisive_evidence": {
+        "query": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "condition",
+          "before": "flagged",
+          "after": "marked"
+        }
+      },
+      "source_case_id": "ct1102_base_rate_04__counterfactual_clean",
+      "source_scenario_id": "ct1102_base_rate_04",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "The following is the complete confirmed record for one production batch of 1500 shipping tubs.",
+          "char_start": 2,
+          "char_end": 96
+        },
+        "atomic_fact_01": {
+          "text": "Exactly 60 products actually have a star-shaped mark; the remaining products do not.",
+          "char_start": 99,
+          "char_end": 183
+        },
+        "atomic_fact_02": {
+          "text": "The automatic screening system selected 45 of the products with the mark for reinspection.",
+          "char_start": 186,
+          "char_end": 276
+        },
+        "atomic_fact_03": {
+          "text": "It also selected 105 products without the mark for reinspection.",
+          "char_start": 279,
+          "char_end": 343
+        },
+        "atomic_fact_04": {
+          "text": "These two groups contain all products selected for reinspection.",
+          "char_start": 346,
+          "char_end": 410
+        },
+        "target_query": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 411,
+          "char_end": 503
+        },
+        "question_target": {
+          "text": "Of all products that actually have the mark, what percentage were selected for reinspection?",
+          "char_start": 411,
+          "char_end": 503
+        }
+      }
+    }
+  ]
+}

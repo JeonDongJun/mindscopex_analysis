@@ -1,0 +1,61 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_greedy_cat_bank_generalization_v4_new_premise"
+job = "greedy_cat_bank_generalization_v4"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "bfloat16"
+device_map = "auto"
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+seeds = [42]
+do_sample = false
+num_beams = 1
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261007_cat_bank_generalization_cases_v4.json"
+evaluation_role = "prespecified_FP64_canonical_own_encoding_cat_bank_development_validation"
+feature_selection_allowed = false
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+revision = "13d4221569f7ca5d3c1e605e3e3dc95117e4807c"
+file_sha256 = "4ae6b9621e8cb28b3a4f3c0f7849c40d936026f083604370fc7de1d22565c427"
+
+[generalization]
+part = "new_premise"
+anchor_path = "experiments/assets/greedy_20261007_cat_bank_generalization_anchors_v4.pt"
+anchor_sha256 = "8541bf0de10768b821d4f3a03ef5b46a18c42e2a718f730f41bfe0f2d2ab659c"
+ordered_feature_ids = [74064, 80014, 638, 24971, 32872, 67640, 25264, 24433, 3995, 56136, 31746, 35159, 31867, 19492, 14554, 22431, 33137, 33852, 18738, 63168, 27275, 10174, 52589, 53200]
+amplitude = 1.25
+random_seeds = [19101, 19102, 19103]
+phases = ["bf16_initial", "fp32_head", "bf16_restored"]
+job_sha256 = "590d7b20f53db269569c9c47e87f6e22b99195af7d720c34f6c909cd6afdd796"
+script_sha256 = "4a029f5c0070a996909eb2407636f5cfa88b0b74b8cd9412d5309dea5f9d4f0d"
+recipient_own_positive_coefficients = true
+automatic_feature_selection = false
+automatic_amplitude_selection = false
+canonical_encoder_accumulation_dtype = "torch.float64"
+canonical_coefficient_dtype = "torch.float32"
+canonical_decoder_accumulation_dtype = "torch.float64"
+new_algorithm_not_old_FP32_exact_reproduction = true
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261007_cat_bank_generalization_cases_v4.json"
+cohort_sha256 = "f2841294df33f9a6d911e0d20e8ca2fc0523ad5e8a370450fc255f73a51ceece"
+evaluation_role = "prespecified_FP64_canonical_own_encoding_cat_bank_development_validation"
+feature_selection_allowed = false
+independent_generalization = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

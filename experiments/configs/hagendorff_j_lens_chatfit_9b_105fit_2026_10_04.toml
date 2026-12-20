@@ -1,0 +1,42 @@
+# Diagnostic refit: identical Hagendorff split/layers as the plain-control
+# confirmation run, but the Jacobian is averaged over the thinking-OFF chat
+# format used by behavioral scoring. This does not create a broad corpus lens.
+[run]
+name = "hagendorff_j_lens_chatfit_9b_105fit_2026_10_04"
+job = "jacobian_lens_crt"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[dataset]
+id = "hagendorff_crt"
+families = ["crt_difference", "crt_rate", "crt_growth"]
+fit_per_family = 35
+eval_per_family = 15
+split_seed = 42
+
+[prompt]
+enable_thinking = false
+
+[lens]
+source_layers = [15, 23]
+target_layer = 30
+positions = [-12, -6]
+fit_max_seq_len = 256
+fit_prompt_format = "chat_control"
+skip_first = 16
+dim_batch = 8
+checkpoint_every = 5
+top_k = 8
+keep_fit_checkpoint = false
+keep_lens_artifact = true
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

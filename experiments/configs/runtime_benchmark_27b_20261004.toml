@@ -1,0 +1,24 @@
+[run]
+name = "runtime_benchmark_27b_20261004"
+job = "inference_runtime_benchmark"
+
+[dataset]
+id = "frontier_qwen_matched_candidates_v1"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[benchmark]
+seed = 42
+reasoning_case_id = "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06__trap"
+reasoning_caps = [16, 128, 512, 2048]
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

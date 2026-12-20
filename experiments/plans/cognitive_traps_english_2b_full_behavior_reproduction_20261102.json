@@ -1,0 +1,17 @@
+{
+  "purpose": "Portable replay example; not the source configuration of the completed pilot/additional Colab runs",
+  "dataset_path": "experiments/assets/cognitive_traps_20261102_en_v2/all.json",
+  "output_dir": "results/cognitive_traps_2b_full_behavior_reproduction_20261102",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "model_dtype": "float16",
+  "device": "cuda:0",
+  "attn_implementation": "sdpa",
+  "modes": [false, true],
+  "max_new_tokens_off": 64,
+  "max_new_tokens_on": 2048,
+  "seed": 42,
+  "token_stride": 1,
+  "sae_token_chunk": 32,
+  "sae_entries": []
+}

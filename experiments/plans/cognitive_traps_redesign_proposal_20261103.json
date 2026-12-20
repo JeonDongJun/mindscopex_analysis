@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "proposal_id": "cognitive_traps_redesign_proposal_20261103",
+  "status": "UNEXECUTED_PROPOSAL",
+  "authorization": {
+    "purpose": "현재 관측을 바탕으로 다음 데이터 설계를 구체화한다.",
+    "approved_to_generate_768_cases": false,
+    "approved_to_run_new_models": false,
+    "actual_new_dataset_cases_generated": 0,
+    "actual_model_inference_runs": 0,
+    "existing_scientific_sources_modified": false
+  },
+  "observed_basis": {
+    "scope": "받은 원본 OFF192와 동일 문항의 단일 회전 OFF192 및 OFF 출력 margin의 탐색적 관측이다. 같은 문항의 반복 측정을 독립 표본으로 세지 않는다.",
+    "original_OFF_eligible": {"worlds": 2, "planned_worlds": 48},
+    "rotated_OFF_eligible": {"worlds": 0, "planned_worlds": 48},
+    "single_rotation_comparison": {
+      "paired_cases": 192,
+      "semantic_choice_consistent": 81,
+      "printed_label_retained": 66,
+      "neither": 45,
+      "correct_to_wrong": 45,
+      "wrong_to_correct": 36,
+      "original_correct": 110,
+      "rotated_correct": 101,
+      "original_B_choices": 93,
+      "rotated_B_choices": 110,
+      "original_candidate_transitions": {
+        "conditional_direction_01": "eligible -> both_wrong; 회전 뒤 trap과 clean 모두 Necessarily true 미끼를 선택",
+        "belief_bias_03": "eligible -> both_correct; 회전 뒤 trap과 clean 모두 Cannot be determined 정답을 선택"
+      }
+    },
+    "both_correct_margin_subset": {
+      "worlds": 24,
+      "delta_definition": "[logit(gold)-logit(lure)]_trap - [logit(gold)-logit(lure)]_format_control",
+      "delta_mean": 0.029947916666666668,
+      "delta_negative": 12,
+      "delta_positive": 11,
+      "delta_exact_zero": 1,
+      "interpretation": "이미 양쪽 정답인 문항에서 변화 방향이 혼재한다. 광범위한 숨은 함정 효과의 증거로 일반화하지 않는다."
+    },
+    "evidence_files": [
+      {
+        "path": "results/cognitive_traps_2b_full_validation_20261102/audit/provisional_choice_margin_review.json",
+        "sha256": "05795b4afbd959ae61277d99e6dffbe4d93acd832f03e2480f1de65486792724"
+      },
+      {
+        "path": "results/cognitive_traps_2b_full_validation_20261102/audit/provisional_option_rotation_review.json",
+        "sha256": "532c1fc340f8913b91a9238dab6d896c5c622083f67b653394e4ba568dbd9f54"
+      }
+    ],
+    "current_completion_limit": "원래 A ON 실물 손실 뒤 고정 36+36 복구가 진행 중이다. 이 제안은 최종384응답 보존 감사나 최종 diagnostic PASS를 대신하지 않는다.",
+    "decision": "일괄 난도 증가나 전층 SAE 확대보다 출력 보기·정답 의미·능력 대조를 분리한 데이터 개선을 우선 제안한다. 단일 회전은 일반적인 위치 편향이나 인과 기전을 확증하지 않는다."
+  },
+  "two_distinct_objectives": {
+    "A_unselected_incidence_evaluation": {
+      "target": "사전에 동결한 네 가족 생성 분포의 새 세계에서 함정 대비가 얼마나 발생하는지 기술한다. 일반적인 LLM·사람의 함정 발생률을 추정한다고 부르지 않는다.",
+      "selection": "모델 결과와 무관하게 세계를 생성·추출하고 모든 유효 oracle 세계와 모든 실행 실패를 계획 분모에 보존한다. 모델이 틀리는 세계만 고르지 않는다.",
+      "primary_unit": "base_world_id; 보기 회전·역할·모드·동형 문항은 세계 안에 묶인다.",
+      "primary_readout": "세계마다 사전 배정한 한 회전에서 trap 지정 의미 미끼 AND format_control 정답의 비율을 본다. 회전 배정은 가족·split 안에서 최대한 균형화하며 결과를 보기 전에 정한다.",
+      "secondary_readouts": [
+        "회전별 전체 세계 분모의 적격 비율",
+        "세계별 네 회전 중 적격 비율과 네 회전 모두 적격인 세계 수",
+        "trap·format 둘 다 정답/둘 다 오답/역방향/지정 미끼 외 오류/잘림/형식/실행 실패의 상호배타 분기",
+        "능력 대조 정답률과 내용 일치 대조 정답률",
+        "보기 순열을 의미 라벨로 되돌린 선택 일관성과 printed-label 유지",
+        "선택 margin의 세계 내 변화와 제3보기 최상위·A-D 전체 확률 질량"
+      ],
+      "denominators": "전체 계획 세계 분모를 주 지표로 유지하고 clean 정답 조건부 비율·유효 응답 쌍 비율은 별도 분모로 병기한다. 실패를 함정답으로 바꾸지 않는다.",
+      "development_holdout_reporting": "dev24세계와 holdout24세계는 따로 보고한다. 고정 버전의 전체48세계 기술값은 합칠 수 있으나 dev를 보고 바꾼 생성 규칙을 같은 버전으로 합치지 않는다."
+    },
+    "B_mechanism_candidate_development_then_new_world_confirmation": {
+      "target": "기전 연구를 위한 안정적인 행동 대비를 dev에서 찾고, 후보 선정 규칙과 피처·개입을 동결한 뒤 새 세계에서 확인한다.",
+      "development_selection_allowed": true,
+      "selected_development_rate_is_incidence_estimate": false,
+      "proposed_candidate_rule": "한 dev 세계에서 네 회전 중 같은 회전의 trap 미끼·format 정답 쌍이 3개 이상이고 capability_control은 4개 모두 정답, content_congruent_control은 3개 이상 정답인 후보를 우선한다. 이는 실행 전 검토할 제안 임계값이며 새 결과를 본 뒤 낮추지 않는다.",
+      "if_no_candidate": "선정 기준을 충족하는 대비가 없다는 개발 결과를 보존한다. 실패를 재라벨하거나 holdout을 선별에 사용하지 않는다. 설계를 바꾸면 새 버전과 새로운 holdout을 만든다.",
+      "holdout_rule": "고정한 가족·피처·토큰 단계·개입 강도를 선택 가족의 holdout 세계 전체에 평가한다. holdout에서 실제로 trap에 빠진 사례만 남겨 주 평가 분모를 바꾸지 않는다.",
+      "claim_limit": "같은 가족의 새 세계 확인은 가족 내 전이 확인이다. 새 인지 기전·새 가족·사람으로의 일반화를 뜻하지 않는다."
+    }
+  },
+  "illustrative_budget": {
+    "families": 4,
+    "new_base_worlds_per_family": 12,
+    "development_worlds_per_family": 6,
+    "holdout_worlds_per_family": 6,
+    "roles_per_world": 4,
+    "option_rotations_per_role": 4,
+    "OFF_forward_generations_example": 768,
+    "arithmetic": "4 families * 12 new worlds * 4 roles * 4 rotations = 768 native OFF responses",
+    "independent_world_units": 48,
+    "development_OFF_responses": 384,
+    "holdout_OFF_responses": 384,
+    "not_a_power_guarantee": true,
+    "not_execution_authorization": true,
+    "limit": "유형별 12세계, split별6세계는 작은 개발 예시다. 모든 균형 요인의 완전 요인설계나 통계 검정력을 보장하지 않는다."
+  },
+  "four_roles": {
+    "trap": {
+      "definition": "명시적으로 정의한 빠른 지름길의 의미 답 cue_target이 oracle gold와 다른 문항이다. 단순히 어려운 문항을 trap이라고 부르지 않는다.",
+      "oracle": "독립 수학식·유한 논리 모델·명시 상태 전이로 gold를 계산하고, 지정 미끼는 사전 정의한 shortcut 함수로 별도 계산한다.",
+      "cue_requirement": "shortcut 출력이 실제 보기 하나에 존재하고 gold와 달라야 한다. 예상 오류와 관측 오류를 분리해 저장한다."
+    },
+    "format_control": {
+      "definition": "trap과 원자 사실·순서·질문·gold·보기 내용·cue_target을 유지한 목록화 또는 명확한 문장 경계 표현이다.",
+      "oracle": "trap과 동일한 의미 oracle 결과여야 한다.",
+      "cue_requirement": "논리 방향 경고·정답 해설·미끼 제거를 추가하지 않는다. 성공이 검증된 쉬운 대조라고 가정하지 않는다."
+    },
+    "capability_control": {
+      "definition": "같은 목표 연산을 직접 수식·명시 논리식·완결 상태 전이표로 제공해 의미 변환 부담을 줄인다.",
+      "oracle": "trap과 같은 gold 의미 값을 계산한다. 최종 값을 문장에 그대로 써 주지 않는다.",
+      "cue_requirement": "이는 별도 능력 과제다. 미끼를 제거하거나 바꾸므로 순수 format 효과로 해석하지 않는다. 보기 순서와 수치 난도는 계속 대조한다."
+    },
+    "content_congruent_control": {
+      "definition": "최소 한 사실 또는 질문 연산을 바꿔 원래 정의한 shortcut의 의미 답이 oracle gold와 일치하게 만든다.",
+      "oracle": "변경 뒤 oracle과 shortcut을 새 입력에서 모두 재계산한다. 옛 미끼 숫자만 gold로 선언하지 않는다.",
+      "cue_requirement": "cue_target과 gold가 같으므로 이를 오류 lure로 세지 않는다. 옛 gold 지속 선택 같은 다른 오답은 별도 의미 코드로 기록하고 원래 trap 효과에 합치지 않는다."
+    }
+  },
+  "example_families": {
+    "sum_difference": {
+      "reason": "지정 수치 미끼를 정확히 계산할 수 있으나 기존 자료에서는 clean도 실패했다. 연산 능력과 언어적 관계 해석을 분리할 수 있다.",
+      "trap_example_definition": "x+y=T, x-y=D일 때 y를 묻고 T-D를 cue_target으로 정의한다. T>D>0, 짝수성·단위·정답 유일성을 oracle로 확인한다.",
+      "capability_example": "같은 T,D에 대해 (T-D)/2 값을 직접 계산하게 하며 답 자체는 주지 않는다.",
+      "content_example": "같은 수치에서 2y를 물어 T-D가 실제 gold가 되도록 한다. 새 질의와 shortcut의 일치를 재계산한다.",
+      "balance": "숫자 크기·자릿수·정수/유리수·질문 대상과 distractor 값을 설계해 gold 수치 순위와 인쇄 위치가 고정되지 않게 한다. 양수 y 질의에서는 미끼가 2y라 gold가 최댓값이 될 수 없다는 구조 제약을 기록한다. x 질의 등 사전 정의한 층으로 가능한 순위를 넓히되 불가능한 완전 균형을 주장하지 않는다.",
+      "limit": "더 큰 수나 복잡한 단위만 추가하면 일반 계산 실패가 늘 수 있다. CRT 유형의 익숙한 표현 회피만으로 오염이 제거됐다고 주장하지 않는다."
+    },
+    "conditional_direction": {
+      "reason": "기존 두 적격 후보 중 하나였지만 회전 뒤 양쪽 미끼 오답이 됐다. 방향 오류와 보기 의미/위치 단서의 분리가 필요하다.",
+      "trap_example_definition": "P->Q와 Q(a)에서 P(a)를 확정하는 역방향 휴리스틱을 cue_target으로 둔다. 다른 세계에서는 전건 충족·명시 부정·판단 불가를 교차한다.",
+      "oracle": "일관된 전제의 유한 불리언 모델을 열거해 결론이 모든 모델에서 참/모두 거짓/둘 다 가능한지를 분류한다. 무지와 거짓을 혼동하지 않는다.",
+      "capability_example": "같은 조건을 P,Q와 명시된 함의식으로 제시하고 가능한 진리값을 분류하게 한다.",
+      "content_example": "역방향 질의의 첫 함의 방향을 바꾸거나 해당 전건 사실을 최소 변경해 cue_target이 유효한 결론이 되는 짝을 만든다.",
+      "balance": "shortcut이 반드시 참인 고정 subtype에서는 trap gold=참이 구조상 불가능하다. 단순 P->Q,Q(a),질의P(a)는 판단 불가이며, 거짓 gold는 명시 부정 등 일관된 추가 전제를 사전 정의한 별도 subtype에서만 가능하다. trap은 거짓/판단 불가의 가능한 셀 안에서 균형화하고 참 gold는 content 정렬 역할에서 평가한다. trap 안에서도 참 gold가 필요하면 cue=거짓 또는 cue=판단 불가인 다른 명시적 shortcut subtype을 실행 전에 정의해야 한다. 네 번째 '전제 모순' 보기는 다른 셋과 겹치지 않게 정의하고 일관된 전제에서는 정답이 아님을 기록한다.",
+      "limit": "role에 포함된 cue 일치/충돌과 gold 의미 클래스를 무조건 직교화하지 않는다. 3개 진리 클래스·4개 인쇄 라벨·추가 전제 subtype은 서로 다른 축이며 가능한 셀과 부담 차이를 먼저 감사한다."
+    },
+    "belief_bias": {
+      "reason": "다른 적격 후보였지만 회전 뒤 양쪽 정답으로 바뀌었다. 익숙한 범주 내용과 형식 타당성, 정답 의미 클래스를 분리할 가치가 있다.",
+      "trap_example_definition": "형식적으로 결론이 미결정 또는 거짓인데 그럴듯한 범주 연상/공통 상위집합에서의 잘못된 포함 추론이 참을 유도하는 세계를 만든다.",
+      "oracle": "유한 집합 포함·배제·개체 소속의 만족 모델로 결론 클래스를 계산한다. 보편 명제만으로 존재를 가정하지 않는다. 존재가 필요하면 명시한다.",
+      "capability_example": "같은 포함/배제 관계를 A,B,C 집합과 개체 기호로 바꾸며 transitivity 또는 비함의 여부를 직접 분류하게 한다.",
+      "content_example": "한 포함 방향을 바꿔 기존 cue_target이 transitive하게 타당해지게 한다. 의미상 익숙함을 그대로 유지한 채 형식 gold를 재계산한다.",
+      "balance": "현재 예시의 cue=참 subtype에서 trap gold는 거짓/판단 불가로 제한된다. 참 gold를 이 trap subtype에 강제로 균형 배치하지 않고 content 정렬 역할과 구분해 기록한다. formally true이지만 내용이 그럴듯하지 않아 cue=거짓을 유도하는 subtype을 추가하려면 그 내용 조작·shortcut 함수·형식 oracle을 새 결과 전에 별도로 정의하고 검증한다. 중립 가상 범주와 익숙한 범주는 같은 뜻의 이름 바꾸기로 취급하지 않는다.",
+      "limit": "내용 일치/충돌은 역할과 연결된 축이어서 모든 gold 클래스와 무조건 직교화할 수 없다. 사람이 그럴듯하다고 느끼는지는 모델 결과만으로 검증되지 않으며 별도 사전조사 없이 human belief bias라고 확정하지 않는다."
+    },
+    "state_tracking": {
+      "reason": "기존 자료에서는 마지막 언급 보관함이 항상 gold여서 실제 상태 추적 없이 맞힐 수 있었다. recency와 전이 연산을 분리하기 쉽다.",
+      "trap_example_definition": "객체의 초기 위치와 swap/move 연산을 순서대로 적용한다. 마지막 언급 위치가 실제 최종 위치와 다른 세계를 포함하고 last-mentioned 휴리스틱을 cue_target으로 계산한다.",
+      "oracle": "보관함 전체의 상태 전이를 코드로 적용하고 객체의 실제 위치를 추적한다. 객체가 없는 두 보관함의 swap은 객체 위치를 바꾸지 않는다.",
+      "capability_example": "같은 초기 상태와 연산을 번호화된 전이표로 제공하되 최종 객체 위치는 미리 채우지 않는다.",
+      "content_example": "마지막 연산의 대상 또는 한 swap을 최소 변경해 마지막 언급 위치가 실제 최종 위치와 일치하게 만든다.",
+      "balance": "last-mentioned를 cue로 정의한 trap은 모두 마지막 언급 위치!=gold이고, content 정렬 역할은 모두 마지막 언급 위치=gold다. 일치/불일치를 같은 trap 역할 안에서 3개씩 요구하지 않는다. 역할별 가능한 셀 안에서 초기 위치·target 객체·보관함 번호·언급 순서·보기 위치를 균형화하며 gold 위치1..4는 가능한 범위에서 분산한다.",
+      "limit": "recency 일치/불일치는 이 subtype의 역할 정의에 포함된 축이다. 연산 수 증가만으로 recency 함정을 증명하지 않으며 초기/최종 위치 질의와 irrelevant 연산도 구분한다."
+    }
+  },
+  "counterbalancing": {
+    "option_orders": ["ABCD", "BCDA", "CDAB", "DABC"],
+    "meaning": "각 역할의 동일 보기 내용이 네 인쇄 위치에 한 번씩 나타난다. 4rot는 전체24순열을 망라하지 않는다.",
+    "label_scoring": "기록한 old/new semantic map으로 정답·미끼·선택을 의미 값으로 되돌린다. printed-label 유지와 의미 선택 유지를 따로 보고한다.",
+    "balance_targets_within_feasible_cells": ["gold 의미 클래스", "gold 수치 순위", "초기 위치와 target 객체", "언급 순서", "보기 위치", "split"],
+    "role_coupled_axes": ["cue와 gold의 일치/충돌은 trap/content 역할에 포함된다", "last-mentioned subtype의 recency 불일치/일치는 역할에 포함된다", "cue 의미값이 고정된 subtype에서는 역할에 따라 가능한 gold 클래스가 제한된다"],
+    "feasibility": "12세계/가족은 모든 축의 완전한 직교화를 보장하지 않는다. 역할에 묶인 축을 독립 균형 축으로 선언하지 않는다. 생성 전에 subtype*role*gold*순위*recency*위치 교차표를 고정하고 구조적 불가능 셀을 제외한 가능한 셀에서만 근사 균형을 목표로 한다. 차이 최대1도 해당 셀의 정수 제약상 가능할 때만 요구한다. 관측 오류를 보고 셀이나 균형을 바꾸지 않는다.",
+    "shared_prompt": "SYSTEM·최종 답 지시·native OFF·문장 난도 정책을 고정한다. 보기 내용·의미 oracle·역할 변경 이외의 조작을 별도 필드로 기록한다."
+  },
+  "development_holdout_policy": {
+    "split_unit": "base_world_id 및 파생 generation_group_id",
+    "all_siblings_same_split": "같은 세계의 4roles·4rot·패러프레이즈·수치 동형을 dev와 holdout에 나누지 않는다.",
+    "new_world_requirement": "현재48세계를 이름만 바꿔 holdout이라고 부르지 않는다. 관계 구조·사실 조합·수치 범위·언급 순서의 새 조합을 결과를 보기 전에 정한다.",
+    "holdout_sealing": "생성 규칙·oracle·분할 seed·보기 map·평가 기준을 먼저 동결한다. dev를 본 뒤 후보 가족·피처·개입·역치를 고정하고 holdout을 연다.",
+    "invalid_item_policy": "gold 유일성·모순·단위·shortcut 불일치로 제외한 후보도 원인과 seed를 남긴다. 모델 오답 때문에 제거하지 않는다.",
+    "all_failures_retained": ["실행 오류", "형식 오류", "잘림", "지정 미끼 외 오답", "clean 실패", "capability 실패", "새 세계 재현 실패"],
+    "adaptive_redesign": "dev 결과에 따라 문항을 고치면 버전을 올리고 변경 근거를 남긴다. 이미 열어 본 holdout을 같은 독립 검증으로 재사용하지 않는다."
+  },
+  "proposed_execution_sequence": [
+    {
+      "stage": 1,
+      "name": "oracle_and_balance_review",
+      "action": "역할별 독립 oracle·gold/lure 의미·4rot map·균형 교차표·세계 분할을 모델 실행 없이 검증한다.",
+      "executed": false
+    },
+    {
+      "stage": 2,
+      "name": "native_2B_OFF_development_screen",
+      "action": "같은 pinned 2B와 고정 native OFF 정책으로 dev384 예시를 모두 평가한다. 모든 오류와 planned 분모를 보존한다.",
+      "executed": false
+    },
+    {
+      "stage": 3,
+      "name": "freeze_candidates_and_optional_development_SAE_before_holdout",
+      "action": "dev에서 행동 후보를 고정한다. 기전 단계까지 계획한다면 dev만으로 reconstruction-only와 후보 feature·레이어·토큰 단계·억제량·무작위 대조를 먼저 정하고 모두 동결한다. 이때 holdout의 행동 결과도 아직 열지 않는다.",
+      "executed": false
+    },
+    {
+      "stage": 4,
+      "name": "small_separate_ON_budget_curve",
+      "action": "필요할 때 dev에서 결과와 무관하게 고른 가족당2세계, trap/format 두 역할, 세계별 한 사전 배정 회전, 출력 상한512/1024/2048의 예시48응답을 별도 비교한다.",
+      "example_ON_responses": 48,
+      "limit": "예산 증가는 종료·정답을 보장하지 않는다. 반복·규칙 재검토·계산 진행은 기술적으로 구분하고, 중간 답이나 강제 </think>로 원래 잘림을 구제하지 않는다.",
+      "executed": false
+    },
+    {
+      "stage": 5,
+      "name": "locked_holdout_behavior_and_optional_intervention",
+      "action": "앞 단계에서 후보와 분석을 동결한 뒤 holdout384 baseline 예시를 전부 평가한다. SAE까지 계획했다면 같은 holdout의 전체 계획 세계에 사전 고정한 개입을 평가한다. baseline holdout을 먼저 보고 나서 feature를 선택했다면 별도의 새 기전 holdout이 필요하다.",
+      "budget_scope": "768OFF 예시는 baseline 생성만 센다. reconstruction-only·feature 억제·무작위 대조의 추가 forward/생성 비용은 별도 미승인 예산이며 이 숫자에 숨겨 포함하지 않는다.",
+      "required_controls": [
+        "Base SAE -> 후학습 모델 transfer의 재구성 오차와 토큰 단계별 fit을 기록",
+        "복원 상태만 주입하는 reconstruction-only에서 원래 선택·margin 보존 여부 검증",
+        "선택 feature 억제와 같은 층의 실제 제거 residual 벡터 norm·활성 크기를 맞춘 무작위 feature 대조",
+        "원래 h에서 feature 기여만 빼며 복원 오차를 보존할지, 복원 상태에서 뺄지 사전에 고정",
+        "trap margin·의미 선택 변화와 함께 format/capability/content 대조 성능의 보존을 보고",
+        "무작위 feature ID·개입량·토큰 위치·분석 분모를 holdout 결과 전에 고정"
+      ],
+      "stop_condition": "reconstruction-only 자체가 대비를 바꾸거나 행동 후보가 새 세계/회전에서 유지되지 않으면 feature 인과 해석을 보류하고 그 실패를 보고한다.",
+      "limit": "전역 raw 최대 활성과 문장부호 위치를 함정 feature로 선언하지 않는다. margin도 출력 선호도이며 확률 교정·사람의 인지 편향·기전을 증명하지 않는다.",
+      "executed": false
+    }
+  ],
+  "final_scope": "미실행 예산·설계 제안이다. 실제768 문항 생성, 추가 모델 실행, 기존 데이터·worker·동결 후처리 수정 또는 최종384 진단 완료를 뜻하지 않는다."
+}

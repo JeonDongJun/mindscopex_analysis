@@ -1,0 +1,34 @@
+{
+  "plan_id": "cognitive_traps_adaptive_dev_screen_20261103",
+  "status": "FIXED_BEFORE_VARIANT_INFERENCE",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "model_receipt_sha256": "ffd02a43ab970885667152033d669dfc455153cf6bb4ef0658129cf8f7cb08bd",
+  "worker_sha256": "7bba9dc3fc5686fdfb693b411908213b859679e576a46a78cdee8e8708a5188e",
+  "generation_policy": "native enable_thinking=False; greedy; final64; FP16; SDPA; seed42",
+  "screen_dataset_sha256": "38223f070a4055ae476a3f2cf69a17ec924d97da7dcda69eddde6fa480ac4133",
+  "source_pool_sha256": "472cf9aedd7cee906ab860ef9d8b9752aa23432634a4664d4577a892b0ae3bce",
+  "n_source_pool_worlds": 26,
+  "n_source_pool_items": 130,
+  "n_worlds": 24,
+  "n_base_items": 120,
+  "n_planned_responses": 480,
+  "pre_inference_exclusions": {
+    "source_world_ids": [
+      "ct1102_work_rate_01__en",
+      "ct1102_work_rate_02__en"
+    ],
+    "n_base_items": 10,
+    "reason": "Work-rate source lacks an explicit full-utilization premise; intended gold is conditional rather than uniquely entailed.",
+    "preserved_in_source_pool": true,
+    "model_variant_outputs_seen": false
+  },
+  "selection": "All3 prospective structural variants for24 strict-gold source-clean-correct worlds, plus exact clean and matched framing controls; no new outcome filtering.",
+  "primary_variant_eligibility": "Same rotation: exact clean recheck correct AND matched scope/grammar control correct AND variant designated lure.",
+  "secondary_contrast": "Matched scope control correct AND variant lure, with exact recheck outcome retained; other mistakes are not designated-lure successes.",
+  "rotation_robust_candidate": "A specific world+variant qualifies in at least3 of4 rotations, and both controls are correct in all4. This development threshold is operational, not a universal law.",
+  "units": "72 world+variant candidates,24 shared base worlds,288 candidate responses; 192 control responses are not candidate trials.",
+  "failure_policy": "Retain every attempt/error/format failure/truncation in the planned denominator. Do not overwrite frozen inputs with observed outcomes.",
+  "holdout": "No unseen holdout is in this selected development pool. Freeze subsequent model/SAE feature/token/intervention choices before testing a fresh lineage.",
+  "scope": "Exploratory development screening; neither incidence estimate nor human data."
+}

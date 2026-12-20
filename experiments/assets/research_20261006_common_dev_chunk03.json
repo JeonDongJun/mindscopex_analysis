@@ -1,0 +1,32 @@
+{
+  "asset_id": "research_20261006_common_dev_chunk03",
+  "cohort_path": "experiments/assets/research_20261006_common_dev_cohort.json",
+  "case_ids": [
+    "research_20261006_relation_source_twins::crt7_006__trap",
+    "research_20261006_relation_source_twins::crt7_006__clean",
+    "research_20261006_relation_source_twins::clock_strikes__trap",
+    "research_20261006_relation_source_twins::clock_strikes__clean",
+    "canonical_traps_v1::dead_cat_appos__backgrounded",
+    "canonical_traps_v1::dead_cat_appos__focused",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_three_rider_chain__trap",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_three_rider_chain__clean",
+    "canonical_traps_v1::apples_i_take__backgrounded",
+    "canonical_traps_v1::apples_i_take__focused",
+    "canonical_traps_v1::lily_half_of_half__backgrounded",
+    "canonical_traps_v1::lily_half_of_half__focused"
+  ],
+  "pair_ids": [
+    "research_20261006_relation_source_twins::crt7_006",
+    "research_20261006_relation_source_twins::clock_strikes",
+    "canonical_traps_v1::dead_cat_appos",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_three_rider_chain",
+    "canonical_traps_v1::apples_i_take",
+    "canonical_traps_v1::lily_half_of_half"
+  ],
+  "evaluation_role": "development",
+  "selection_strategy": "Prespecified complete-pair shard for job runtime, balanced four-type coverage; no observed new outcomes used.",
+  "behavior_results_used_for_selection": false,
+  "n_pairs": 6,
+  "n_cases": 12,
+  "n_semantic_groups": 6
+}

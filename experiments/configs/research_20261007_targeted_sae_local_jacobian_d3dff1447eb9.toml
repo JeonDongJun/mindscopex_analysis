@@ -1,0 +1,54 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_targeted_sae_local_jacobian_d3dff1447eb9"
+job = "targeted_sae_local_jacobian"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_targeted_sae_local_jacobian_d3dff1447eb9.json"
+anchor_path = "experiments/assets/research_20261007_targeted_sae_local_jacobian_d3dff1447eb9.pt"
+layer_zero_based = 55
+n_cases = 2
+endpoint = "observed_OFF_wrong_minus_gold_first_token_raw_logit_gap"
+finite_steps = [0.01, 0.03]
+max_unique_inputs = 2
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_targeted_sae_local_jacobian_d3dff1447eb9.json"
+cohort_sha256 = "c23ff161725b34b45a365b3ce52fce4c3dd69427d6260184f7fac179d829004d"
+anchor_path = "experiments/assets/research_20261007_targeted_sae_local_jacobian_d3dff1447eb9.pt"
+anchor_sha256 = "4d583bb2baa9d4caa9b4929944e4f005a3c5b462ec4a9dd5bd161fca46559e0d"
+job_source_path = "experiments/jobs/targeted_sae_local_jacobian.py"
+job_source_sha256 = "c59f8cce0659cc9b37ba092f2c6e6d15b02540f20a14e6afa09db647b9e27aeb"
+builder_source_path = "scripts/prepare_targeted_sae_local_jacobian_20261007.py"
+builder_source_sha256 = "c1af94f647ea968203f638ee0de820a361c15f0f4be8fefaaa297dc450bed3a2"
+kernel_source_path = "src/mindscopex_analysis/native_local_jacobian.py"
+kernel_source_sha256 = "093126f1a2b486a4e46d01807ee625fb838b22b5ffe34ec516b78fba6135d8a7"
+feature_selection_allowed = false
+trained_JLens_evaluated = false
+historical_head_metadata_invented = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

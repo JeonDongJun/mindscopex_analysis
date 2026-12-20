@@ -1,0 +1,32 @@
+{
+  "asset_id": "research_20261006_common_dev_chunk01",
+  "cohort_path": "experiments/assets/research_20261006_common_dev_cohort.json",
+  "case_ids": [
+    "trap_clean_rescue_dev_v1::clean_twin_confirmation_dead_cat_appos_rescue_v1__trap",
+    "trap_clean_rescue_dev_v1::clean_twin_confirmation_dead_cat_appos_rescue_v1__clean",
+    "canonical_traps_v1::race_third__backgrounded",
+    "canonical_traps_v1::race_third__focused",
+    "hagendorff_same_answer_clean_dev_v1::hagclean_hagendorff_crt_difference_003__trap",
+    "hagendorff_same_answer_clean_dev_v1::hagclean_hagendorff_crt_difference_003__clean",
+    "research_20261006_relation_source_twins::crt7_004__trap",
+    "research_20261006_relation_source_twins::crt7_004__clean",
+    "canonical_traps_v1::months_atmost28_leap__backgrounded",
+    "canonical_traps_v1::months_atmost28_leap__focused",
+    "role_target_extension_dev_20261004::recipient_tokens__trap",
+    "role_target_extension_dev_20261004::recipient_tokens__clean"
+  ],
+  "pair_ids": [
+    "trap_clean_rescue_dev_v1::clean_twin_confirmation_dead_cat_appos_rescue_v1",
+    "canonical_traps_v1::race_third",
+    "hagendorff_same_answer_clean_dev_v1::hagclean_hagendorff_crt_difference_003",
+    "research_20261006_relation_source_twins::crt7_004",
+    "canonical_traps_v1::months_atmost28_leap",
+    "role_target_extension_dev_20261004::recipient_tokens"
+  ],
+  "evaluation_role": "development",
+  "selection_strategy": "Prespecified complete-pair shard for job runtime, balanced four-type coverage; no observed new outcomes used.",
+  "behavior_results_used_for_selection": false,
+  "n_pairs": 6,
+  "n_cases": 12,
+  "n_semantic_groups": 6
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "current_native_run_must_revalidate": true,
+    "model_id": "Qwen/Qwen3.5-27B",
+    "past_clean_is_not_identical_to_new_clean_styles": true,
+    "rows": [
+      {
+        "answer": "4",
+        "behavior_label": "other",
+        "case_id": "warranty_exclusion_precedence__p01__trap",
+        "condition": "trap",
+        "raw_text": "4<|im_end|>"
+      },
+      {
+        "answer": "7",
+        "behavior_label": "correct",
+        "case_id": "warranty_exclusion_precedence__p01__clean",
+        "condition": "clean",
+        "raw_text": "7<|im_end|>"
+      }
+    ],
+    "source_path": "results/runs/20261007-225956_research_20261007_layer_data_27b_00f6f7a7240d/artifacts/baselines.json",
+    "source_sha256": "9b0882fc3d8a1ff5d8a085396fb0e05e304257da6297e31c2a2ce01b2960c999",
+    "status": "read_only_archived_observation"
+  },
+  {
+    "current_native_run_must_revalidate": true,
+    "model_id": "Qwen/Qwen3.5-35B-A3B",
+    "past_clean_is_not_identical_to_new_clean_styles": true,
+    "rows": [
+      {
+        "answer": "4",
+        "behavior_label": "other",
+        "case_id": "warranty_exclusion_precedence__p01__trap",
+        "condition": "trap",
+        "raw_text": "4<|im_end|>"
+      },
+      {
+        "answer": "7",
+        "behavior_label": "correct",
+        "case_id": "warranty_exclusion_precedence__p01__clean",
+        "condition": "clean",
+        "raw_text": "7<|im_end|>"
+      }
+    ],
+    "source_path": "results/runs/20261007-230345_research_20261007_layer_data_35ba3b_393f315c0e09/artifacts/baselines.json",
+    "source_sha256": "4d5948c7d63930f0b82f7d2800fe3f7eb241158a888cfb71c58308207a7180f0",
+    "status": "read_only_archived_observation"
+  }
+]

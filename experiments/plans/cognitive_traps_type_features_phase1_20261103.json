@@ -1,0 +1,265 @@
+{
+  "experiment_id": "cognitive_traps_type_features_20261103",
+  "phase": "1_behavior_and_block_residual_capture",
+  "freeze_timing": "before_new_model_generation",
+  "models": {
+    "9b": {
+      "id": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "config_sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "model_type": "qwen3_5",
+      "hidden_size": 4096,
+      "num_hidden_layers": 32,
+      "shards": [
+        {
+          "path": "model.safetensors-00001-of-00004.safetensors",
+          "size": 5276436216,
+          "sha256": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e"
+        },
+        {
+          "path": "model.safetensors-00002-of-00004.safetensors",
+          "size": 5335161512,
+          "sha256": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330"
+        },
+        {
+          "path": "model.safetensors-00003-of-00004.safetensors",
+          "size": 5368717440,
+          "sha256": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec"
+        },
+        {
+          "path": "model.safetensors-00004-of-00004.safetensors",
+          "size": 3325995712,
+          "sha256": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+        }
+      ],
+      "primary_source": "https://huggingface.co/api/models/Qwen/Qwen3.5-9B?blobs=true"
+    },
+    "27b": {
+      "id": "Qwen/Qwen3.5-27B",
+      "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+      "config_sha256": "f8d190c5b89c1521220f935d2567a587d6e291ed69066a45a106560b05a2174c",
+      "model_type": "qwen3_5",
+      "hidden_size": 5120,
+      "num_hidden_layers": 64,
+      "shards": [
+        {
+          "path": "model.safetensors-00001-of-00011.safetensors",
+          "size": 5263851872,
+          "sha256": "9019228d172c87d5603266c2d56672d119e838facffa164de803a1ebf0d716d2"
+        },
+        {
+          "path": "model.safetensors-00002-of-00011.safetensors",
+          "size": 5347741440,
+          "sha256": "890ef00c920b01c1c02755088c8d8ca5cdd6a1faa2a9a729eecd00857648b411"
+        },
+        {
+          "path": "model.safetensors-00003-of-00011.safetensors",
+          "size": 5347741504,
+          "sha256": "8aca03689ad0717fb91455809a6670eecca818bea8c0b6bd3a591a8807cc3223"
+        },
+        {
+          "path": "model.safetensors-00004-of-00011.safetensors",
+          "size": 5347741504,
+          "sha256": "20f539430c60fa611b3522b8408749a080b63f1fe034e551a6539ef864ca079a"
+        },
+        {
+          "path": "model.safetensors-00005-of-00011.safetensors",
+          "size": 5347741504,
+          "sha256": "57a0c074c654f05fc2d6b5112eeec387ac04986e928e42f502993e69aa03a49d"
+        },
+        {
+          "path": "model.safetensors-00006-of-00011.safetensors",
+          "size": 5347741504,
+          "sha256": "cfa4e6fbfc600854ef6c8e5465d0a1e43832a64b5e539f1e880333e3b1086703"
+        },
+        {
+          "path": "model.safetensors-00007-of-00011.safetensors",
+          "size": 5347741496,
+          "sha256": "d426963325b2319cb9e1442bc8b89b9a7748a8f7a907aa4041c11531cda6b014"
+        },
+        {
+          "path": "model.safetensors-00008-of-00011.safetensors",
+          "size": 5368714128,
+          "sha256": "fe60dbb9d25354c4eb2a9a59d9b1afd07741c8bebab5870f5eea6eadb4cf9a06"
+        },
+        {
+          "path": "model.safetensors-00009-of-00011.safetensors",
+          "size": 5347745520,
+          "sha256": "71a153d882242734a1fc7e000734727f00f6ec8ca70b044f5e44fcf97736ef8f"
+        },
+        {
+          "path": "model.safetensors-00010-of-00011.safetensors",
+          "size": 5347749200,
+          "sha256": "146745698b9f21940e2982beb1816a0eef3b80d77ab9cd884695b9a08c2697eb"
+        },
+        {
+          "path": "model.safetensors-00011-of-00011.safetensors",
+          "size": 2148512760,
+          "sha256": "d947ce7483c4109b55039f1359f4494d22390cf123568100abd89816802f097d"
+        }
+      ],
+      "primary_source": "https://huggingface.co/api/models/Qwen/Qwen3.5-27B?blobs=true"
+    }
+  },
+  "model_order": [
+    "9b",
+    "27b"
+  ],
+  "n_cases_per_model": 1440,
+  "n_base_situations": 360,
+  "families": 12,
+  "situations_per_family": 30,
+  "conditions_per_situation": 4,
+  "dataset_sha256": "a9786f04a1d55dfc0a8524e52e0b76c736d3640931eeacc5de35e6aa910f2027",
+  "public_inputs_sha256": "e13899948b892262977dfbb5f9345f7fafb7a9070ebff0efe99fdd10a7193298",
+  "source_sha256": {
+    "native_parent.py": "21a1f6d17b95440e5f868e7d828f08a2de021c9c44ab272d3ad9e2d98604121c",
+    "behavior_capture.py": "b303ed6f2b67c80ed1ce436fe4284f50fe2e9ea8a28c59648fbd3964c14082fd",
+    "type_capture.py": "df9393350d96ef560ad83eb7afe48e65f2d88055edbff9515b363e4a8e11f720",
+    "scorer.py": "5cf0327aea7baabe47d3934cec273c86b7de60bfb416c24b2e13298895b2abdd",
+    "driver.py": "0a6d6a4c65e77c581fd7b3e7097080f49f1a85dd530291f81dcab5c1acfb38eb",
+    "dataset.json": "a9786f04a1d55dfc0a8524e52e0b76c736d3640931eeacc5de35e6aa910f2027",
+    "inputs.jsonl": "e13899948b892262977dfbb5f9345f7fafb7a9070ebff0efe99fdd10a7193298",
+    "official_sae_catalog.json": "65f504b5cebfe8b9c822ce8962424c46f4cb72086e0019b7421bdbb7de3f5559",
+    "config_9b.json": "803b0a4a4eb4738c4ae7050935cd40482af27afc82d74ffb74a0559628ff2bf4",
+    "config_27b.json": "ce6bd148e2231f027ed0fc5d1a25730b81116ae97ad7f28b3d7f80566c26978b"
+  },
+  "token_panel_case_ids": [
+    "ctor1_164e5721dc74c355",
+    "ctor1_afcecdcd36d8db9b",
+    "ctor1_271e22e0bef30282",
+    "ctor1_3511a4575f031806",
+    "ctor2_c14c6cd99cab5ffe",
+    "ctor2_30548c0c82e03575",
+    "ctor2_9d5d0d5f038035c9",
+    "ctor2_21395ebed5aaa8d9",
+    "ctor1_5c9ccd6a92d2aaa6",
+    "ctor1_06ab51cecff0f5fa",
+    "ctor1_56911cb2579cd703",
+    "ctor1_c6fea193b468805c",
+    "ctor2_3e4b458a0a24655b",
+    "ctor2_b65068e81b7674a0",
+    "ctor2_38e77899772ce4c3",
+    "ctor2_da4a268f4de12d5f",
+    "ctor1_5208d1855b1a8ff8",
+    "ctor1_e5bb4728d8945049",
+    "ctor1_bac5cc4b4e97e08b",
+    "ctor1_3579c9332c565f52",
+    "ctor2_0e4551c0a1a59406",
+    "ctor2_2f2215036c67c075",
+    "ctor2_a98c034fd1c7986a",
+    "ctor2_cee0de7828fefb9b",
+    "ctor1_15c8a02caa546f12",
+    "ctor1_b3f187ff1b6a6afa",
+    "ctor1_2b351da57d5558c9",
+    "ctor1_bacf0bcb63bf5a04",
+    "ctor2_f9207532b1caa4e1",
+    "ctor2_fad124fbbc76fc89",
+    "ctor2_e5c1ff18377cacd7",
+    "ctor2_92930773a210475f",
+    "ctor1_071b35404db66f13",
+    "ctor1_b199627ca185c591",
+    "ctor1_cb12b818f51b3af4",
+    "ctor1_39d5e654ee02ef47",
+    "ctor2_0230d15c7eb40778",
+    "ctor2_69277646c908fc62",
+    "ctor2_4c63ede0747076d5",
+    "ctor2_3aee3a6cf4dcb40f",
+    "ctor1_d30dcd71cf809133",
+    "ctor1_93ac4a702e23e75a",
+    "ctor1_b3850eb5e8e3e1cb",
+    "ctor1_07b9e7de8d2bf8f1",
+    "ctor2_44806122247ca9bc",
+    "ctor2_e4db625d7d42bd65",
+    "ctor2_b84e5a0e0c8422bb",
+    "ctor2_2805e6d81cb52a41",
+    "ctor1_43fd3ddeb5867bc3",
+    "ctor1_84c7ce614369a721",
+    "ctor1_3833922452ecdef2",
+    "ctor1_df2d6e83bfb83707",
+    "ctor2_80d2fdc1f217770e",
+    "ctor2_4e54c0966b18da50",
+    "ctor2_b1993e36085e814a",
+    "ctor2_d4c41ac8b6e09d22",
+    "ctor1_3dc2556eda591a90",
+    "ctor1_0eb88b143202b4a1",
+    "ctor1_77706d63263be6e2",
+    "ctor1_b664e12bea51e96c",
+    "ctor2_f8b59674f4e18d51",
+    "ctor2_ebb9395ef1a59b1c",
+    "ctor2_9af72aa1d30ca6f6",
+    "ctor2_0b9a0a8f0ac0b87d",
+    "ctor1_70e62695354e2e12",
+    "ctor1_2e3a48fd7965dbec",
+    "ctor1_c84f4394f00124e5",
+    "ctor1_6dc987a1865b1a1b",
+    "ctor2_e0f4dfbd477d75d8",
+    "ctor2_21abd64a7d52b10e",
+    "ctor2_fe1d8c3296d4d8d1",
+    "ctor2_93ea5beaf08513cc",
+    "ctor1_4a04780fbaacbadd",
+    "ctor1_4adc68de16188cf9",
+    "ctor1_7950808d800864ec",
+    "ctor1_740a7a045e3288f3",
+    "ctor2_6320a296efbb46cd",
+    "ctor2_9c1cce02f41b6a34",
+    "ctor2_a14b5e0552f3dba1",
+    "ctor2_2e37db221084b8b9",
+    "ctor1_2884c314cf794e87",
+    "ctor1_395bbadd734ecb58",
+    "ctor1_39e46b0dee9d6fbe",
+    "ctor1_fc3201ef2d74d58d",
+    "ctor2_89e8f05138cf3a71",
+    "ctor2_a09c900ff6f3adcc",
+    "ctor2_e628bf6148262b7e",
+    "ctor2_8a66fe4782714e6f",
+    "ctor1_32cf177178dc09fa",
+    "ctor1_9f8b23a0dc848adb",
+    "ctor1_c3d14ed63a8f064e",
+    "ctor1_0c0f166e2abb809e",
+    "ctor2_29e1a05f1355362c",
+    "ctor2_facfc69a6b8aa38c",
+    "ctor2_9ec4e1c819603822",
+    "ctor2_17b758ea4f0e405c"
+  ],
+  "token_panel_worlds": [
+    "ct1101_belief_bias_01",
+    "ct1101_conditional_direction_01",
+    "ct1101_denominator_switch_01",
+    "ct1101_false_premise_01",
+    "ct1101_irrelevant_number_01",
+    "ct1101_reported_claim_01",
+    "ct1101_state_tracking_01",
+    "ct1101_sum_difference_01",
+    "ct1102_base_rate_01",
+    "ct1102_quantifier_scope_01",
+    "ct1102_sequential_percentage_01",
+    "ct1102_work_rate_01",
+    "ctor2_base_rate_18",
+    "ctor2_belief_bias_18",
+    "ctor2_conditional_direction_18",
+    "ctor2_denominator_switch_18",
+    "ctor2_false_premise_18",
+    "ctor2_irrelevant_number_18",
+    "ctor2_quantifier_scope_18",
+    "ctor2_reported_claim_18",
+    "ctor2_sequential_percentage_18",
+    "ctor2_state_tracking_18",
+    "ctor2_sum_difference_18",
+    "ctor2_work_rate_18"
+  ],
+  "token_panel_selection": "Discovery world indices0 and17 per family, all4conditions; no outputs.",
+  "all_layer_anchor_capture": [
+    "prompt_end",
+    "user_end",
+    "last_generated_non_eos"
+  ],
+  "primary_anchor": "prompt_end",
+  "token_panel_capture": "All consumed prompt/generated tokens, stride1.",
+  "generation": "Frozen native OFF greedy BF16 SDPA batch1 seed42 max64, independent one-question chats.",
+  "native_parent_extension": "Only add pinned27B model tuple and retain exact loaded model for later replay.",
+  "state_scope": "Every post-decoder-block; no embedding/final-global-RMSNorm substitute.",
+  "selection_policy": "No behavior outcome or correctness filters; preserve original situation splits.",
+  "feature_number_scope": "Feature IDs belong only to their exact model/SAE revision/layer.",
+  "scope_limit": "Observational type/template association, no causal reasoning-feature claim."
+}

@@ -1,0 +1,28 @@
+[run]
+name = "research_20261010_jgen_bridge_final_9b"
+job = "jlens_generalization_final_20261010"
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+[probe]
+phase = "FINAL_TEST"
+global_freeze_path = "experiments/assets/jlens_generalization_20261010_final_bridge_frozen/global_freeze.json"
+global_freeze_sha256 = "65d7cbac0fbd66b8cd99a44412b42e8f66f0c0273e657f509ad98836d3861e5f"
+dataset_path = "experiments/assets/jlens_generalization_20261010_final_bridge_frozen/final_test.json"
+dataset_sha256 = "96247388d7963055fc355252889b282bb5182f22a926b4a6cbebd60b41f3dd30"
+model_manifest_path = "experiments/assets/targeted_qwen35_model_manifest_20261007.json"
+model_manifest_sha256 = "03b22aa4c5d1cc1c6c41d7cab9c215d911568566456a45c416189dce06e013f0"
+[provenance]
+cohort_path = "experiments/assets/jlens_generalization_20261010_final_bridge_frozen/final_test.json"
+cohort_sha256 = "96247388d7963055fc355252889b282bb5182f22a926b4a6cbebd60b41f3dd30"
+job_source_sha256 = "88e10ed9f829daf97018a23eb7fc7f9e38fdf8d7c6d477e94be53297759ed0c1"
+development_job_source_sha256 = "6a4e4f48c93efbfa3aecff063456c3843acb0b8bd2b5d38ead57efee7906c224"
+model_manifest_sha256 = "03b22aa4c5d1cc1c6c41d7cab9c215d911568566456a45c416189dce06e013f0"
+[colab]
+gpu = "G4"
+[remote]
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

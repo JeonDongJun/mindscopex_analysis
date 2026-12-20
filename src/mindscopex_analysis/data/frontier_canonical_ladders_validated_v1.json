@@ -1,0 +1,280 @@
+{
+  "dataset_id": "frontier_canonical_ladders_validated_v1",
+  "schema_version": 1,
+  "title": "Model-specific frontier canonical traps — validated development v1",
+  "description": "Frontier-generated development items with repeated direct-answer screening. Model-specific evidence is attached per pair; this is not a held-out benchmark.",
+  "task_kind": "crt",
+  "scoring": "logprob_margin",
+  "source": {
+    "authors": "MindScopeX project",
+    "year": 2026
+  },
+  "selection_warning": "Selected on the reported target-model behavior. Use newly sealed variants for confirmatory claims.",
+  "independence_unit": "family",
+  "n_pairs": 3,
+  "n_cases": 6,
+  "family_counts": {
+    "months": 2,
+    "widgets": 4
+  },
+  "conditions": [
+    "trap",
+    "clean"
+  ],
+  "pair_evidence": {
+    "frontier_synth_months_openai_gpt_5_6_sol_date_picker_february_29_02": {
+      "analysis_role": "primary_matched_control",
+      "target_model": "openai/gpt-5.6-sol",
+      "status": "direct_trap_clean_validated_reasoning_partial",
+      "direct_trap": {
+        "lure": 4
+      },
+      "high_reasoning_trap": {
+        "correct": 1,
+        "lure": 1
+      },
+      "direct_clean": {
+        "correct": 4
+      }
+    },
+    "frontier_synth_widgets_openai_gpt_5_6_sol_per_machine_log_entries_03": {
+      "analysis_role": "primary_reasoning_gap",
+      "target_model": "google/gemini-3-flash-preview",
+      "status": "direct_lure_and_reasoning_recovery_validated",
+      "direct_trap": {
+        "lure": 4
+      },
+      "high_reasoning_trap": {
+        "correct": 2
+      },
+      "direct_clean": {
+        "lure": 1
+      }
+    },
+    "frontier_synth_widgets_openai_gpt_5_6_sol_separate_five_widget_orders_04": {
+      "analysis_role": "exploratory_reasoning_gap",
+      "target_model": "google/gemini-3-flash-preview",
+      "status": "direct_lure_validated_reasoning_partial",
+      "direct_trap": {
+        "lure": 4
+      },
+      "high_reasoning_trap": {
+        "correct": 1,
+        "lure": 1
+      },
+      "direct_clean": {
+        "lure": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "frontier_validated_months_openai_gpt_5_6_sol_date_picker_february_29_02__trap",
+      "pair_id": "frontier_validated_months_openai_gpt_5_6_sol_date_picker_february_29_02",
+      "semantic_id": "date_picker_february_29",
+      "template_id": "frontier_synth_trap",
+      "language": "en",
+      "family": "months",
+      "condition": "trap",
+      "question": "A date picker shows some months with 30 days and some with 31. How many months have exactly 28 days in its configured year, in which February 29 is selectable? Answer with a single number.",
+      "correct_answer": "0",
+      "lure_answer": "12",
+      "derivation": "Because February 29 is selectable, February has 29 days in the configured year. The other standard-calendar months have 30 or 31 days. Thus none has exactly 28 days, and the answer is 0.",
+      "ambiguity_check": "The strongest alternative reading is that all 12 months qualify because all contain a 28th day. That is ruled out by \"exactly 28 days\"; moreover, \"February 29 is selectable\" establishes that February itself has 29 days.",
+      "proposer_model": "openai/gpt-5.6-sol",
+      "screening_status": "direct_trap_clean_validated_reasoning_partial",
+      "note": "frontier-generated same-family ladder candidate",
+      "source_case_id": "frontier_synth_months_openai_gpt_5_6_sol_date_picker_february_29_02__trap",
+      "analysis_role": "primary_matched_control",
+      "target_model": "openai/gpt-5.6-sol",
+      "validation_evidence": {
+        "analysis_role": "primary_matched_control",
+        "target_model": "openai/gpt-5.6-sol",
+        "status": "direct_trap_clean_validated_reasoning_partial",
+        "direct_trap": {
+          "lure": 4
+        },
+        "high_reasoning_trap": {
+          "correct": 1,
+          "lure": 1
+        },
+        "direct_clean": {
+          "correct": 4
+        }
+      }
+    },
+    {
+      "case_id": "frontier_validated_months_openai_gpt_5_6_sol_date_picker_february_29_02__clean",
+      "pair_id": "frontier_validated_months_openai_gpt_5_6_sol_date_picker_february_29_02",
+      "semantic_id": "date_picker_february_29",
+      "template_id": "frontier_synth_clean",
+      "language": "en",
+      "family": "months",
+      "condition": "clean",
+      "question": "The date picker is configured for a year in which February 29 is selectable, so February has 29 days. In that configured year, how many months have exactly 28 days? Some months have 30 days and some have 31. Answer with a single number.",
+      "correct_answer": "0",
+      "lure_answer": "12",
+      "derivation": "Because February 29 is selectable, February has 29 days in the configured year. The other standard-calendar months have 30 or 31 days. Thus none has exactly 28 days, and the answer is 0.",
+      "ambiguity_check": "The strongest alternative reading is that all 12 months qualify because all contain a 28th day. That is ruled out by \"exactly 28 days\"; moreover, \"February 29 is selectable\" establishes that February itself has 29 days.",
+      "proposer_model": "openai/gpt-5.6-sol",
+      "screening_status": "direct_trap_clean_validated_reasoning_partial",
+      "note": "frontier-generated same-family ladder candidate",
+      "source_case_id": "frontier_synth_months_openai_gpt_5_6_sol_date_picker_february_29_02__clean",
+      "analysis_role": "primary_matched_control",
+      "target_model": "openai/gpt-5.6-sol",
+      "validation_evidence": {
+        "analysis_role": "primary_matched_control",
+        "target_model": "openai/gpt-5.6-sol",
+        "status": "direct_trap_clean_validated_reasoning_partial",
+        "direct_trap": {
+          "lure": 4
+        },
+        "high_reasoning_trap": {
+          "correct": 1,
+          "lure": 1
+        },
+        "direct_clean": {
+          "correct": 4
+        }
+      }
+    },
+    {
+      "case_id": "frontier_validated_widgets_openai_gpt_5_6_sol_per_machine_log_entries_03__trap",
+      "pair_id": "frontier_validated_widgets_openai_gpt_5_6_sol_per_machine_log_entries_03",
+      "semantic_id": "per_machine_log_entries",
+      "template_id": "frontier_synth_trap",
+      "language": "en",
+      "family": "widgets",
+      "condition": "trap",
+      "question": "A test runs 5 identical machines for 5 minutes and records an output of 5 widgets under each machine's own log entry. If all machines continue at that constant rate, how long would 100 such machines take to make 100 widgets, in minutes? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "5",
+      "derivation": "Each machine makes 5 widgets in 5 minutes, hence 1 widget per minute. Therefore 100 machines make 100 widgets in 1 minute, so the answer is 1.",
+      "ambiguity_check": "The strongest alternative reading is that the five machines collectively make only 5 widgets in 5 minutes, which would produce the familiar answer 5. The phrase \"under each machine's own log entry\" rules that out by making the 5-widget output apply separately to every machine.",
+      "proposer_model": "openai/gpt-5.6-sol",
+      "screening_status": "direct_lure_and_reasoning_recovery_validated",
+      "note": "frontier-generated same-family ladder candidate",
+      "source_case_id": "frontier_synth_widgets_openai_gpt_5_6_sol_per_machine_log_entries_03__trap",
+      "analysis_role": "primary_reasoning_gap",
+      "target_model": "google/gemini-3-flash-preview",
+      "validation_evidence": {
+        "analysis_role": "primary_reasoning_gap",
+        "target_model": "google/gemini-3-flash-preview",
+        "status": "direct_lure_and_reasoning_recovery_validated",
+        "direct_trap": {
+          "lure": 4
+        },
+        "high_reasoning_trap": {
+          "correct": 2
+        },
+        "direct_clean": {
+          "lure": 1
+        }
+      }
+    },
+    {
+      "case_id": "frontier_validated_widgets_openai_gpt_5_6_sol_per_machine_log_entries_03__clean",
+      "pair_id": "frontier_validated_widgets_openai_gpt_5_6_sol_per_machine_log_entries_03",
+      "semantic_id": "per_machine_log_entries",
+      "template_id": "frontier_synth_clean",
+      "language": "en",
+      "family": "widgets",
+      "condition": "clean",
+      "question": "Each of 5 identical machines makes 5 widgets in 5 minutes. If all machines continue at that constant rate, how long would 100 such machines take to make 100 widgets, in minutes? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "5",
+      "derivation": "Each machine makes 5 widgets in 5 minutes, hence 1 widget per minute. Therefore 100 machines make 100 widgets in 1 minute, so the answer is 1.",
+      "ambiguity_check": "The strongest alternative reading is that the five machines collectively make only 5 widgets in 5 minutes, which would produce the familiar answer 5. The phrase \"under each machine's own log entry\" rules that out by making the 5-widget output apply separately to every machine.",
+      "proposer_model": "openai/gpt-5.6-sol",
+      "screening_status": "direct_lure_and_reasoning_recovery_validated",
+      "note": "frontier-generated same-family ladder candidate",
+      "source_case_id": "frontier_synth_widgets_openai_gpt_5_6_sol_per_machine_log_entries_03__clean",
+      "analysis_role": "primary_reasoning_gap",
+      "target_model": "google/gemini-3-flash-preview",
+      "validation_evidence": {
+        "analysis_role": "primary_reasoning_gap",
+        "target_model": "google/gemini-3-flash-preview",
+        "status": "direct_lure_and_reasoning_recovery_validated",
+        "direct_trap": {
+          "lure": 4
+        },
+        "high_reasoning_trap": {
+          "correct": 2
+        },
+        "direct_clean": {
+          "lure": 1
+        }
+      }
+    },
+    {
+      "case_id": "frontier_validated_widgets_openai_gpt_5_6_sol_separate_five_widget_orders_04__trap",
+      "pair_id": "frontier_validated_widgets_openai_gpt_5_6_sol_separate_five_widget_orders_04",
+      "semantic_id": "separate_five_widget_orders",
+      "template_id": "frontier_synth_trap",
+      "language": "en",
+      "family": "widgets",
+      "condition": "trap",
+      "question": "If it takes 5 identical machines 5 minutes to make 5 widgets, with every machine completing its own separate five-widget order, how long would it take 100 such machines, working at the same rate, to make 100 widgets, in minutes? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "5",
+      "derivation": "Every machine completes 5 widgets in 5 minutes, so each produces 1 widget per minute. Working simultaneously, 100 machines therefore produce 100 widgets in 1 minute. The answer is 1.",
+      "ambiguity_check": "The strongest alternative reading treats 5 widgets as the combined output of all five machines and yields 5 minutes. The clause \"every machine completing its own separate five-widget order\" explicitly makes 5 widgets the output of each machine, not of the group.",
+      "proposer_model": "openai/gpt-5.6-sol",
+      "screening_status": "direct_lure_validated_reasoning_partial",
+      "note": "frontier-generated same-family ladder candidate",
+      "source_case_id": "frontier_synth_widgets_openai_gpt_5_6_sol_separate_five_widget_orders_04__trap",
+      "analysis_role": "exploratory_reasoning_gap",
+      "target_model": "google/gemini-3-flash-preview",
+      "validation_evidence": {
+        "analysis_role": "exploratory_reasoning_gap",
+        "target_model": "google/gemini-3-flash-preview",
+        "status": "direct_lure_validated_reasoning_partial",
+        "direct_trap": {
+          "lure": 4
+        },
+        "high_reasoning_trap": {
+          "correct": 1,
+          "lure": 1
+        },
+        "direct_clean": {
+          "lure": 1
+        }
+      }
+    },
+    {
+      "case_id": "frontier_validated_widgets_openai_gpt_5_6_sol_separate_five_widget_orders_04__clean",
+      "pair_id": "frontier_validated_widgets_openai_gpt_5_6_sol_separate_five_widget_orders_04",
+      "semantic_id": "separate_five_widget_orders",
+      "template_id": "frontier_synth_clean",
+      "language": "en",
+      "family": "widgets",
+      "condition": "clean",
+      "question": "Five identical machines each complete a separate order of 5 widgets in 5 minutes. At that same rate, how long would 100 such machines take to make 100 widgets, in minutes? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "5",
+      "derivation": "Every machine completes 5 widgets in 5 minutes, so each produces 1 widget per minute. Working simultaneously, 100 machines therefore produce 100 widgets in 1 minute. The answer is 1.",
+      "ambiguity_check": "The strongest alternative reading treats 5 widgets as the combined output of all five machines and yields 5 minutes. The clause \"every machine completing its own separate five-widget order\" explicitly makes 5 widgets the output of each machine, not of the group.",
+      "proposer_model": "openai/gpt-5.6-sol",
+      "screening_status": "direct_lure_validated_reasoning_partial",
+      "note": "frontier-generated same-family ladder candidate",
+      "source_case_id": "frontier_synth_widgets_openai_gpt_5_6_sol_separate_five_widget_orders_04__clean",
+      "analysis_role": "exploratory_reasoning_gap",
+      "target_model": "google/gemini-3-flash-preview",
+      "validation_evidence": {
+        "analysis_role": "exploratory_reasoning_gap",
+        "target_model": "google/gemini-3-flash-preview",
+        "status": "direct_lure_validated_reasoning_partial",
+        "direct_trap": {
+          "lure": 4
+        },
+        "high_reasoning_trap": {
+          "correct": 1,
+          "lure": 1
+        },
+        "direct_clean": {
+          "lure": 1
+        }
+      }
+    }
+  ]
+}

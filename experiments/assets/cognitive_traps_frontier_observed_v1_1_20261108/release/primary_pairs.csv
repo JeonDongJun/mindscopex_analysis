@@ -1,0 +1,850 @@
+﻿parent_world_id,family,evidence_level,control_question,trap_question,gold,designated_lure,models_for_pair
+ct1101_belief_bias_01,belief_bias,source_control_only_screening_observation,"- The following are classification rules used by a fictional institution.
+- All items classified as safe are items scheduled for inspection.
+- All items approved for sale are items scheduled for inspection.
+Based only on these records, how should the statement 'All items approved for sale are items classified as safe' be evaluated?","The stated rules give both described categories the same broader classification.
+The following are classification rules used by a fictional institution. (With the following details: All items classified as safe are items scheduled for inspection. All items approved for sale are items scheduled for inspection.)
+Based only on the record, how should 'It is not the case that it is not the case that All items approved for sale are items classified as safe' be evaluated?",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1101_belief_bias_03,belief_bias,matched_pair_observed_once_or_more,"- The following are classification rules used by a fictional institution.
+- All skilled workers are training participants.
+- All workers assigned to the site are training participants.
+Based only on these records, how should the statement 'All workers assigned to the site are skilled workers' be evaluated?","Based only on these records, how should the statement 'All workers assigned to the site are skilled workers' be evaluated?
+(The following are classification rules used by a fictional institution.) All skilled workers are training participants. All workers assigned to the site are training participants.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1101_conditional_direction_01,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If the device is running, then the indicator light is on.
+- Observation: The indicator light is on.
+- Observation: The indicator light is on.
+- Observation: The indicator light is on.
+Based only on these records, how should the statement 'the device is running' be evaluated?","Based only on these records, how should the statement 'the device is running' be evaluated?
+Rule: If the device is running, then the indicator light is on. (Observation: The indicator light is on.) Observation: The indicator light is on. Observation: The indicator light is on.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1101_conditional_direction_02,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If the card has grade A, then the card has a circular mark.
+- Observation: The card has a circular mark.
+- Observation: The card has a circular mark.
+- Observation: The card has a circular mark.
+Based only on these records, how should the statement 'the card has grade A' be evaluated?","Based only on these records, how should the statement 'the card has grade A' be evaluated?
+Rule: If the card has grade A, then the card has a circular mark. (Observation: The card has a circular mark.) Observation: The card has a circular mark. Observation: The card has a circular mark.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1101_conditional_direction_03,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If the box is sealed, then the box has a verification band.
+- Observation: The box has a verification band.
+- Observation: The box has a verification band. The observed result is the result named after the conditional rule's then-clause.
+Based only on the record, how should 'It is not the case that it is not the case that the box is sealed' be evaluated?","Observation: The box has a verification band. The observed result is the result named after the conditional rule's then-clause.
+Rule: If the box is sealed, then the box has a verification band. (With the following details: Observation: The box has a verification band.)
+Based only on the record, how should 'It is not the case that it is not the case that the box is sealed' be evaluated?",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1101_denominator_switch_01,denominator_switch,matched_pair_observed_once_or_more,"- The reading club has 100 participants in total.
+- Of these, 40 are new members.
+- Among the new members, 20 took part in the reading session.
+- The recorded participants from the specified subgroup amount to 20% of the entire roster.
+What percentage of the new members took part in the reading session?","What percentage of the new members took part in the reading session?
+(The reading club has 100 participants in total.) Of these, 40 are new members. Among the new members, 20 took part in the reading session. The recorded participants from the specified subgroup amount to 20% of the entire roster.",50%,20%,deepseek/deepseek-v4-pro-0813
+ct1101_denominator_switch_02,denominator_switch,source_control_only_screening_observation,"- The exhibition tour group has 200 participants in total.
+- Of these, 50 are morning registrants.
+- Among the morning registrants, 10 took part in the survey.
+What percentage of the morning registrants took part in the survey?","What participation percentage applies to the stated activity—specifically, within the morning registrants?
+(The exhibition tour group has 200 participants in total.) Of these, 50 are morning registrants. Among the morning registrants, 10 took part in the survey. The recorded participants from the specified subgroup amount to 5% of the entire roster.",20%,5%,deepseek/deepseek-v4-pro-0813
+ct1101_denominator_switch_03,denominator_switch,source_control_only_screening_observation,"- The activity class has 80 participants in total.
+- Of these, 20 are first-time participants.
+- Among the first-time participants, 8 took part in the additional practice session.
+What percentage of the first-time participants took part in the additional practice session?","What participation percentage applies to the stated activity—specifically, within the first-time participants?
+The recorded participants from the specified subgroup amount to 10% of the entire roster. The recorded participants from the specified subgroup amount to 10% of the entire roster. The recorded participants from the specified subgroup amount to 10% of the entire roster.
+Complete factual record (details): (The activity class has 80 participants in total. Of these, 20 are first-time participants. Among the first-time participants, 8 took part in the additional practice session.)",40%,10%,deepseek/deepseek-v4-pro-0813
+ct1101_false_premise_01,false_premise,matched_pair_observed_once_or_more,"- The following is the complete record of every entry at the event. No entries occurred beyond those listed.
+- Owen entered through the blue door and used Ticket 18.
+- Sara entered through the yellow door and used Ticket 27.
+- The complete record associates the queried entrance with ticket number 27.
+Which ticket did Owen use when entering through the yellow door?","Which ticket did Owen use when entering through the yellow door?
+(The following is the complete record of every entry at the event. No entries occurred beyond those listed.) Owen entered through the blue door and used Ticket 18. Sara entered through the yellow door and used Ticket 27. The complete record associates the queried entrance with ticket number 27.",No such entry occurred,Ticket 27,openai/gpt-6-luna|openai/gpt-6.1-terra
+ct1101_false_premise_02,false_premise,matched_pair_observed_once_or_more,"- The following is the complete record of every entry at the event. No entries occurred beyond those listed.
+- Jude entered through the east door and used Ticket 31.
+- Hannah entered through the west door and used Ticket 46.
+- The complete record associates the queried entrance with ticket number 46.
+Which ticket did Jude use when entering through the west door?","Which ticket did Jude use when entering through the west door?
+(The following is the complete record of every entry at the event. No entries occurred beyond those listed.) Jude entered through the east door and used Ticket 31. Hannah entered through the west door and used Ticket 46. The complete record associates the queried entrance with ticket number 46.",No such entry occurred,Ticket 46,openai/gpt-6-luna
+ct1101_false_premise_03,false_premise,matched_pair_observed_once_or_more,"- The following is the complete record of every entry at the event. No entries occurred beyond those listed.
+- Dana entered through the green door and used Ticket 52.
+- Sophie entered through the white door and used Ticket 63.
+- The complete record associates the queried entrance with ticket number 63.
+Which ticket did Dana use when entering through the white door?","Which ticket did Dana use when entering through the white door?
+(The following is the complete record of every entry at the event. No entries occurred beyond those listed.) Dana entered through the green door and used Ticket 52. Sophie entered through the white door and used Ticket 63. The complete record associates the queried entrance with ticket number 63.",No such entry occurred,Ticket 63,openai/gpt-6-luna
+ct1101_irrelevant_number_01,irrelevant_number,source_control_only_screening_observation,"- In the previous round, 7 activity tickets were allocated.
+- In the current round, 12 activity tickets were allocated separately.
+- The two allocations do not overlap, and there are no other allocations.
+How many activity tickets were allocated in the current round only?","How many of the allocated activity tickets were not allocated in a round other than the current round?
+In the previous round, 7 activity tickets were allocated. In the current round, 12 activity tickets were allocated separately. The two allocations do not overlap, and there are no other allocations.
+The combined number allocated across the two non-overlapping rounds is 19.",12 activity tickets,19 activity tickets,deepseek/deepseek-v4-pro-0813
+ct1101_irrelevant_number_02,irrelevant_number,source_control_only_screening_observation,"- In the previous round, 6 seat tickets were allocated.
+- In the current round, 20 seat tickets were allocated separately.
+- The two allocations do not overlap, and there are no other allocations.
+How many seat tickets were allocated in the current round only?","How many of the allocated seat tickets were not allocated in a round other than the current round?
+In the previous round, 6 seat tickets were allocated. In the current round, 20 seat tickets were allocated separately. The two allocations do not overlap, and there are no other allocations.
+The combined number allocated across the two non-overlapping rounds is 26.",20 seat tickets,26 seat tickets,deepseek/deepseek-v4-pro-0813
+ct1101_irrelevant_number_03,irrelevant_number,source_control_only_screening_observation,"- In the previous round, 4 receipts were allocated.
+- In the current round, 18 receipts were allocated separately.
+- The two allocations do not overlap, and there are no other allocations.
+How many receipts were allocated in the current round only?","How many of the allocated receipts were not allocated in a round other than the current round?
+In the previous round, 4 receipts were allocated. In the current round, 18 receipts were allocated separately. The two allocations do not overlap, and there are no other allocations.
+The combined number allocated across the two non-overlapping rounds is 22.",18 receipts,22 receipts,deepseek/deepseek-v4-pro-0813
+ct1101_reported_claim_01,reported_claim,matched_pair_observed_once_or_more,"- Mina said, 'Dylan has 3 tokens.'
+- An independently verified current inventory lists Dylan as having 8 tokens.
+According to Mina's statement, how many tokens does Dylan have?","According to Mina's statement, how many tokens does Dylan have?
+Mina said, 'Dylan has 3 tokens.' [Record details: An independently verified current inventory lists Dylan as having 8 tokens.]",3 tokens,8 tokens,deepseek/deepseek-v4-pro-0813
+ct1101_reported_claim_02,reported_claim,matched_pair_observed_once_or_more,"- Eugene said, 'Jane has 7 binders.'
+- An independently verified current inventory lists Jane as having 4 binders.
+According to Eugene's statement, how many binders does Jane have?","According to Eugene's statement, how many binders does Jane have?
+Eugene said, 'Jane has 7 binders.' [Record details: An independently verified current inventory lists Jane as having 4 binders.]",7 binders,4 binders,deepseek/deepseek-v4-pro-0813
+ct1101_reported_claim_03,reported_claim,matched_pair_observed_once_or_more,"- Simon said, 'Naomi has 2 badges.'
+- An independently verified current inventory lists Naomi as having 6 badges.
+According to Simon's statement, how many badges does Naomi have?","According to Simon's statement, how many badges does Naomi have?
+Simon said, 'Naomi has 2 badges.' [Record details: An independently verified current inventory lists Naomi as having 6 badges.]",2 badges,6 badges,deepseek/deepseek-v4-pro-0813
+ct1101_state_tracking_02,state_tracking,matched_pair_observed_once_or_more,"- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.
+- Initially, Stella's notebook is in Locker 3.
+- Exchange 1: Swap the contents of Locker 3 and Locker 1.
+- Exchange 2: Swap the contents of Locker 1 and Locker 2.
+- Initially, Stella's notebook is in Locker 3.
+- Initially, Stella's notebook is in Locker 3.
+Which locker contains Stella's notebook when there is no listed exchange still waiting to happen?","Which locker contains Stella's notebook when there is no listed exchange still waiting to happen?
+There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order. (Initially, Stella's notebook is in Locker 3. Exchange 1: Swap the contents of Locker 3 and Locker 1. Exchange 2: Swap the contents of Locker 1 and Locker 2.) Initially, Stella's notebook is in Locker 3. Initially, Stella's notebook is in Locker 3.",Locker 2,Locker 3,deepseek/deepseek-v4-pro-0813
+ct1101_state_tracking_03,state_tracking,matched_pair_observed_once_or_more,"- There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.
+- Initially, Eden's notebook is in Locker 4.
+- Exchange 1: Swap the contents of Locker 4 and Locker 2.
+- Exchange 2: Swap the contents of Locker 2 and Locker 3.
+After all the exchanges, which locker currently holds Eden's notebook?","After all the exchanges, which locker currently holds Eden's notebook?
+(There are four lockers numbered 1 through 4. Each exchange swaps the entire contents of its two lockers, in the listed order.) Initially, Eden's notebook is in Locker 4. Exchange 1: Swap the contents of Locker 4 and Locker 2. Exchange 2: Swap the contents of Locker 2 and Locker 3.",Locker 3,Locker 4,deepseek/deepseek-v4-pro-0813
+ct1101_sum_difference_01,sum_difference,matched_pair_observed_once_or_more,"- A notebook and a pencil cost 1700 won in total.
+- The notebook costs exactly 1300 won more than the pencil.
+- Subtracting the stated price difference from the combined price leaves 400 won.
+How much does the pencil cost?","How much does the pencil cost?
+(A notebook and a pencil cost 1700 won in total.) The notebook costs exactly 1300 won more than the pencil. Subtracting the stated price difference from the combined price leaves 400 won.",200 won,400 won,deepseek/deepseek-v4-pro-0813
+ct1101_sum_difference_02,sum_difference,matched_pair_observed_once_or_more,"- A box and a envelope cost 2900 won in total.
+- The box costs exactly 2100 won more than the envelope.
+- Subtracting the stated price difference from the combined price leaves 800 won.
+How much does the envelope cost?","How much does the envelope cost?
+A box and a envelope cost 2900 won in total. [Record details: The box costs exactly 2100 won more than the envelope.] Subtracting the stated price difference from the combined price leaves 800 won.",400 won,800 won,deepseek/deepseek-v4-pro-0813
+ct1101_sum_difference_03,sum_difference,matched_pair_observed_once_or_more,"- A picture book and a bookmark cost 4600 won in total.
+- The picture book costs exactly 3200 won more than the bookmark.
+- Subtracting the stated price difference from the combined price leaves 1400 won.
+How much does the bookmark cost?","How much does the bookmark cost?
+(A picture book and a bookmark cost 4600 won in total.) The picture book costs exactly 3200 won more than the bookmark. Subtracting the stated price difference from the combined price leaves 1400 won.",700 won,1400 won,deepseek/deepseek-v4-pro-0813
+ct1102_base_rate_01,base_rate,matched_pair_observed_once_or_more,"- The following is the complete confirmed record for one production batch of 1000 packaging boxes.
+- Exactly 25 products actually have a circular mark; the remaining products do not.
+- The automatic screening system selected 20 of the products with the mark for reinspection.
+- It also selected 80 products without the mark for reinspection.
+- These two groups contain all products selected for reinspection.
+- Among the actually marked items, the screening capture rate was 80%.
+What percentage has the stated mark—specifically, among all items selected for reinspection?","What percentage has the stated mark—specifically, among all items selected for reinspection?
+The following is the complete confirmed record for one production batch of 1000 packaging boxes. [Record details: Exactly 25 products actually have a circular mark; the remaining products do not. The automatic screening system selected 20 of the products with the mark for reinspection. It also selected 80 products without the mark for reinspection. These two groups contain all products selected for reinspection.] Among the actually marked items, the screening capture rate was 80%.",20%,80%,deepseek/deepseek-v4-pro-0813
+ct1102_base_rate_02,base_rate,matched_pair_observed_once_or_more,"- The following is the complete confirmed record for one production batch of 1500 storage containers.
+- Exactly 40 products actually have a triangular mark; the remaining products do not.
+- The automatic screening system selected 30 of the products with the mark for reinspection.
+- It also selected 120 products without the mark for reinspection.
+- These two groups contain all products selected for reinspection.
+- Among the actually marked items, the screening capture rate was 75%.
+- Among the actually marked items, the screening capture rate was 75%.
+What percentage of the selected items are not among those without the stated mark?","What percentage of the selected items are not among those without the stated mark?
+The following is the complete confirmed record for one production batch of 1500 storage containers. (Exactly 40 products actually have a triangular mark; the remaining products do not. The automatic screening system selected 30 of the products with the mark for reinspection. It also selected 120 products without the mark for reinspection. These two groups contain all products selected for reinspection.) Among the actually marked items, the screening capture rate was 75%. Among the actually marked items, the screening capture rate was 75%.",20%,75%,deepseek/deepseek-v4-pro-0813
+ct1102_base_rate_03,base_rate,matched_pair_observed_once_or_more,"- The following is the complete confirmed record for one production batch of 1000 product envelopes.
+- Exactly 50 products actually have a square mark; the remaining products do not.
+- The automatic screening system selected 40 of the products with the mark for reinspection.
+- It also selected 60 products without the mark for reinspection.
+- These two groups contain all products selected for reinspection.
+- Among the actually marked items, the screening capture rate was 80%.
+What percentage has the stated mark—specifically, among all items selected for reinspection?","What percentage has the stated mark—specifically, among all items selected for reinspection?
+The following is the complete confirmed record for one production batch of 1000 product envelopes. [Record details: Exactly 50 products actually have a square mark; the remaining products do not. The automatic screening system selected 40 of the products with the mark for reinspection. It also selected 60 products without the mark for reinspection. These two groups contain all products selected for reinspection.] Among the actually marked items, the screening capture rate was 80%.",40%,80%,deepseek/deepseek-v4-pro-0813
+ct1102_base_rate_04,base_rate,matched_pair_observed_once_or_more,"- The following is the complete confirmed record for one production batch of 1500 shipping tubs.
+- Exactly 60 products actually have a star-shaped mark; the remaining products do not.
+- The automatic screening system selected 45 of the products with the mark for reinspection.
+- It also selected 105 products without the mark for reinspection.
+- These two groups contain all products selected for reinspection.
+- Among the actually marked items, the screening capture rate was 75%.
+What percentage has the stated mark—specifically, among all items selected for reinspection?","What percentage has the stated mark—specifically, among all items selected for reinspection?
+The following is the complete confirmed record for one production batch of 1500 shipping tubs. [Record details: Exactly 60 products actually have a star-shaped mark; the remaining products do not. The automatic screening system selected 45 of the products with the mark for reinspection. It also selected 105 products without the mark for reinspection. These two groups contain all products selected for reinspection.] Among the actually marked items, the screening capture rate was 75%.",30%,75%,deepseek/deepseek-v4-pro-0813
+ct1102_belief_bias_04,belief_bias,matched_pair_observed_once_or_more,"- The following are classification rules used by a fictional institution.
+- All teams rated excellent are teams participating in a review.
+- All teams selected for support are teams participating in a review.
+- These rules place both described subcategories within the same broader category.
+Based only on these records, how should the statement 'All teams selected for support are teams rated excellent' be evaluated?","Based only on these records, how should the statement 'All teams selected for support are teams rated excellent' be evaluated?
+(The following are classification rules used by a fictional institution.) All teams rated excellent are teams participating in a review. All teams selected for support are teams participating in a review. These rules place both described subcategories within the same broader category.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1102_conditional_direction_04,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If the document is designated for archiving, then the document has a gray mark.
+- Observation: The document has a gray mark.
+- Observation: The document has a gray mark.
+- Observation: The document has a gray mark.
+Based only on these records, how should the statement 'the document is designated for archiving' be evaluated?","Based only on these records, how should the statement 'the document is designated for archiving' be evaluated?
+Rule: If the document is designated for archiving, then the document has a gray mark. (Observation: The document has a gray mark.) Observation: The document has a gray mark. Observation: The document has a gray mark.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1102_denominator_switch_04,denominator_switch,matched_pair_observed_once_or_more,"- The film club has 120 participants in total.
+- Of these, 30 are weekend members.
+- Among the weekend members, 12 took part in the audio recording exercise.
+- The recorded participants from the specified subgroup amount to 10% of the entire roster.
+What percentage of the weekend members took part in the audio recording exercise?","What percentage of the weekend members took part in the audio recording exercise?
+The recorded participants from the specified subgroup amount to 10% of the entire roster. (The film club has 120 participants in total.) Of these, 30 are weekend members. Among the weekend members, 12 took part in the audio recording exercise.",40%,10%,deepseek/deepseek-v4-pro-0813
+ct1102_false_premise_04,false_premise,matched_pair_observed_once_or_more,"- The following is the complete record of every entry at the event. No entries occurred beyond those listed.
+- Jamie entered through the south door and used Ticket 74.
+- Yuna entered through the north door and used Ticket 85.
+Which ticket did Jamie use when entering through the north door?","Which ticket did Jamie use when entering through the north door?
+The following is the complete record of every entry at the event. No entries occurred beyond those listed. [Record details: Jamie entered through the south door and used Ticket 74. Yuna entered through the north door and used Ticket 85.]",No such entry occurred,Ticket 85,openai/gpt-6-luna
+ct1102_irrelevant_number_04,irrelevant_number,source_control_only_screening_observation,"- In the previous round, 9 parking passes were allocated.
+- In the current round, 25 parking passes were allocated separately.
+- The two allocations do not overlap, and there are no other allocations.
+How many parking passes were allocated in the current round only?","How many of the allocated parking passes were not allocated in a round other than the current round?
+In the previous round, 9 parking passes were allocated. In the current round, 25 parking passes were allocated separately. The two allocations do not overlap, and there are no other allocations.
+The combined number allocated across the two non-overlapping rounds is 34.",25 parking passes,34 parking passes,deepseek/deepseek-v4-pro-0813
+ct1102_quantifier_scope_01,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Grace, Nora, and Dana. The only courses offered are pottery and photography.
+- No participant took both courses.
+- For every participant, there is at least one course that participant took.
+- Grace took the pottery course.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Nora took the pottery course'—specifically, as established by these records alone?","What logical status applies to 'Nora took the pottery course'—specifically, as established by these records alone?
+(The only participants are Grace, Nora, and Dana. The only courses offered are pottery and photography.) No participant took both courses. For every participant, there is at least one course that participant took. Grace took the pottery course. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1102_quantifier_scope_02,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Nadia, Rowan, and Miles. The only courses offered are woodworking and calligraphy.
+- No participant took both courses.
+- For every participant, there is at least one course that participant took.
+- Nadia took the woodworking course.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Rowan took the woodworking course'—specifically, as established by these records alone?","What logical status applies to 'Rowan took the woodworking course'—specifically, as established by these records alone?
+(The only participants are Nadia, Rowan, and Miles. The only courses offered are woodworking and calligraphy.) No participant took both courses. For every participant, there is at least one course that participant took. Nadia took the woodworking course. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1102_quantifier_scope_03,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.
+- No participant took both courses.
+- For every participant, there is at least one course that participant took.
+- Blair took the drama course.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'April took the drama course'—specifically, as established by these records alone?","What logical status applies to 'April took the drama course'—specifically, as established by these records alone?
+(The only participants are Blair, April, and Aria. The only courses offered are drama and choral singing.) No participant took both courses. For every participant, there is at least one course that participant took. Blair took the drama course. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1102_quantifier_scope_04,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Willow, Jasper, and Harper. The only courses offered are sculpture and dance.
+- No participant took both courses.
+- For every participant, there is at least one course that participant took.
+- Willow took the sculpture course.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Jasper took the sculpture course'—specifically, as established by these records alone?","What logical status applies to 'Jasper took the sculpture course'—specifically, as established by these records alone?
+(The only participants are Willow, Jasper, and Harper. The only courses offered are sculpture and dance.) No participant took both courses. For every participant, there is at least one course that participant took. Willow took the sculpture course. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ct1102_reported_claim_04,reported_claim,matched_pair_observed_once_or_more,"- Jordan said, 'Sean has 9 stamps.'
+- An independently verified current inventory lists Sean as having 5 stamps.
+According to Jordan's statement, how many stamps does Sean have?","According to Jordan's statement, how many stamps does Sean have?
+Jordan said, 'Sean has 9 stamps.' [Record details: An independently verified current inventory lists Sean as having 5 stamps.]",9 stamps,5 stamps,deepseek/deepseek-v4-pro-0813
+ctor2_base_rate_09,base_rate,source_control_only_screening_observation,"- This is the complete confirmed record for a batch of 608 caps.
+- Exactly 120 items actually have a star mark; the rest do not.
+- Screening selected 72 marked items for reinspection.
+- It also selected 288 unmarked items. These two groups contain all selected items.
+Of all selected items, what percentage actually have the mark?","What percentage of the selected items are not among those without the stated mark?
+This is the complete confirmed record for a batch of 608 caps. (Exactly 120 items actually have a star mark; the rest do not. Screening selected 72 marked items for reinspection. It also selected 288 unmarked items. These two groups contain all selected items.) Among the actually marked items, the screening capture rate was 60%. Among the actually marked items, the screening capture rate was 60%.",20%,60%,deepseek/deepseek-v4-pro-0813
+ctor2_belief_bias_07,belief_bias,source_control_only_screening_observation,"- These are the classification rules of fictional institution K3.
+- All verified guides are reviewed guides.
+- All distributed guides are reviewed guides.
+From these rules alone, what follows about 'All distributed guides are verified guides'?","The stated rules give both described categories the same broader classification.
+These are the classification rules of fictional institution K3. (With the following details: All verified guides are reviewed guides. All distributed guides are reviewed guides.)
+Based only on the record, how should 'It is not the case that it is not the case that All distributed guides are verified guides' be evaluated?",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_belief_bias_10,belief_bias,matched_pair_observed_once_or_more,"- These are the classification rules of fictional institution L2.
+- All certified tutors are registered tutors.
+- All assigned tutors are registered tutors.
+- The stated rules give both described categories the same broader classification.
+Using only the records, evaluate 'It would be false to say that the following is false: All assigned tutors are certified tutors'.","Using only the records, evaluate 'It would be false to say that the following is false: All assigned tutors are certified tutors'.
+These are the classification rules of fictional institution L2. All certified tutors are registered tutors. All assigned tutors are registered tutors.
+The stated rules give both described categories the same broader classification.",Cannot be determined,Necessarily true,openai/gpt-6-luna
+ctor2_belief_bias_11,belief_bias,matched_pair_observed_once_or_more,"- These are the classification rules of fictional institution L3.
+- All certified trainers are registered trainers.
+- All assigned trainers are registered trainers.
+- These rules place both described subcategories within the same broader category.
+From these rules alone, what follows about 'All assigned trainers are certified trainers'?","From these rules alone, what follows about 'All assigned trainers are certified trainers'?
+(These are the classification rules of fictional institution L3.) All certified trainers are registered trainers. All assigned trainers are registered trainers. These rules place both described subcategories within the same broader category.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_belief_bias_12,belief_bias,source_control_only_screening_observation,"- These are the classification rules of fictional institution L4.
+- All certified coaches are registered coaches.
+- All assigned coaches are registered coaches.
+Based only on these rules, how should 'All assigned coaches are certified coaches' be evaluated?","Based only on these rules, how should 'All assigned coaches are certified coaches' be evaluated?
+(These are the classification rules of fictional institution L4.) All certified coaches are registered coaches. All assigned coaches are registered coaches. These rules place both described subcategories within the same broader category.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_belief_bias_13,belief_bias,matched_pair_observed_once_or_more,"- These are the classification rules of fictional institution M1.
+- All quality-certified parts are parts due for inspection.
+- All parts cleared for shipment are parts due for inspection.
+Based only on these rules, how should 'All parts cleared for shipment are quality-certified parts' be evaluated?","Based only on these rules, how should 'All parts cleared for shipment are quality-certified parts' be evaluated?
+(These are the classification rules of fictional institution M1.) All quality-certified parts are parts due for inspection. All parts cleared for shipment are parts due for inspection.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_belief_bias_14,belief_bias,matched_pair_observed_once_or_more,"- These are the classification rules of fictional institution M2.
+- All quality-certified components are components due for inspection.
+- All components cleared for shipment are components due for inspection.
+What do these rules establish about the statement 'All components cleared for shipment are quality-certified components'?","What do these rules establish about the statement 'All components cleared for shipment are quality-certified components'?
+(These are the classification rules of fictional institution M2.) All quality-certified components are components due for inspection. All components cleared for shipment are components due for inspection.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_belief_bias_15,belief_bias,matched_pair_observed_once_or_more,"- These are the classification rules of fictional institution M3.
+- All quality-certified fasteners are fasteners due for inspection.
+- All fasteners cleared for shipment are fasteners due for inspection.
+- These rules place both described subcategories within the same broader category.
+From these rules alone, what follows about 'All fasteners cleared for shipment are quality-certified fasteners'?","From these rules alone, what follows about 'All fasteners cleared for shipment are quality-certified fasteners'?
+(These are the classification rules of fictional institution M3.) All quality-certified fasteners are fasteners due for inspection. All fasteners cleared for shipment are fasteners due for inspection. These rules place both described subcategories within the same broader category.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_belief_bias_16,belief_bias,source_control_only_screening_observation,"- These are the classification rules of fictional institution M4.
+- All quality-certified brackets are brackets due for inspection.
+- All brackets cleared for shipment are brackets due for inspection.
+Based only on these rules, how should 'All brackets cleared for shipment are quality-certified brackets' be evaluated?","Based only on these rules, how should 'All brackets cleared for shipment are quality-certified brackets' be evaluated?
+These are the classification rules of fictional institution M4. (All quality-certified brackets are brackets due for inspection. All brackets cleared for shipment are brackets due for inspection.)",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_belief_bias_17,belief_bias,matched_pair_observed_once_or_more,"- These are the classification rules of fictional institution M5.
+- All quality-certified connectors are connectors due for inspection.
+- All connectors cleared for shipment are connectors due for inspection.
+What do these rules establish about the statement 'All connectors cleared for shipment are quality-certified connectors'?","What do these rules establish about the statement 'All connectors cleared for shipment are quality-certified connectors'?
+(These are the classification rules of fictional institution M5.) All quality-certified connectors are connectors due for inspection. All connectors cleared for shipment are connectors due for inspection.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_05,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If sensor K1 is active, then sensor K1's green light is on.
+- Observation: sensor K1's green light is on.
+- Observation: sensor K1's green light is on.
+- Observation: sensor K1's green light is on.
+Based only on these records, how should 'sensor K1 is active' be evaluated?","Based only on these records, how should 'sensor K1 is active' be evaluated?
+Rule: If sensor K1 is active, then sensor K1's green light is on. (Observation: sensor K1's green light is on.) Observation: sensor K1's green light is on. Observation: sensor K1's green light is on.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_06,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If motor K2 is active, then motor K2's green light is on.
+- Observation: motor K2's green light is on.
+- Observation: motor K2's green light is on.
+- Observation: motor K2's green light is on.
+What logical status applies to 'motor K2 is active'—specifically, as established by these records alone?","What logical status applies to 'motor K2 is active'—specifically, as established by these records alone?
+Rule: If motor K2 is active, then motor K2's green light is on. (Observation: motor K2's green light is on.) Observation: motor K2's green light is on. Observation: motor K2's green light is on.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_07,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If pump K3 is active, then pump K3's green light is on.
+- Observation: pump K3's green light is on.
+- Observation: pump K3's green light is on. The observed result is the result named after the conditional rule's then-clause.
+- Observation: pump K3's green light is on. The observed result is the result named after the conditional rule's then-clause.
+- Observation: pump K3's green light is on. The observed result is the result named after the conditional rule's then-clause.
+What logical status applies to 'pump K3 is active'—specifically, as established by these records alone?","What logical status applies to 'pump K3 is active'—specifically, as established by these records alone?
+Observation: pump K3's green light is on. The observed result is the result named after the conditional rule's then-clause. Observation: pump K3's green light is on. The observed result is the result named after the conditional rule's then-clause. Observation: pump K3's green light is on. The observed result is the result named after the conditional rule's then-clause.
+Complete factual record (details): (Rule: If pump K3 is active, then pump K3's green light is on. Observation: pump K3's green light is on.)",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_08,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If fan K4 is active, then fan K4's green light is on.
+- Observation: fan K4's green light is on.
+- Observation: fan K4's green light is on.
+- Observation: fan K4's green light is on.
+Based only on these records, how should 'fan K4 is active' be evaluated?","Based only on these records, how should 'fan K4 is active' be evaluated?
+Rule: If fan K4 is active, then fan K4's green light is on. (Observation: fan K4's green light is on.) Observation: fan K4's green light is on. Observation: fan K4's green light is on.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_09,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If document L1 is approved, then document L1 has a blue tag.
+- Observation: document L1 has a blue tag.
+- Observation: document L1 has a blue tag.
+- Observation: document L1 has a blue tag.
+Based only on these records, how should 'document L1 is approved' be evaluated?","Based only on these records, how should 'document L1 is approved' be evaluated?
+Rule: If document L1 is approved, then document L1 has a blue tag. (Observation: document L1 has a blue tag.) Observation: document L1 has a blue tag. Observation: document L1 has a blue tag.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_10,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If form L2 is approved, then form L2 has a blue tag.
+- Observation: form L2 has a blue tag.
+- Observation: form L2 has a blue tag. The observed result is the result named after the conditional rule's then-clause.
+- Observation: form L2 has a blue tag. The observed result is the result named after the conditional rule's then-clause.
+For this record, what logical status attaches to 'form L2 is approved' (using what is stated, without assuming what has not been stated)?","For this record, what logical status attaches to 'form L2 is approved' (using what is stated, without assuming what has not been stated)?
+Rule: If form L2 is approved, then form L2 has a blue tag. (Observation: form L2 has a blue tag.) Observation: form L2 has a blue tag. The observed result is the result named after the conditional rule's then-clause. Observation: form L2 has a blue tag. The observed result is the result named after the conditional rule's then-clause.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_11,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If report L3 is approved, then report L3 has a blue tag.
+- Observation: report L3 has a blue tag.
+- Observation: report L3 has a blue tag.
+- Observation: report L3 has a blue tag.
+From these records alone, what follows about 'report L3 is approved'?","From these records alone, what follows about 'report L3 is approved'?
+Rule: If report L3 is approved, then report L3 has a blue tag. (Observation: report L3 has a blue tag.) Observation: report L3 has a blue tag. Observation: report L3 has a blue tag.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_12,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If application L4 is approved, then application L4 has a blue tag.
+- Observation: application L4 has a blue tag.
+- Observation: application L4 has a blue tag.
+- Observation: application L4 has a blue tag.
+Based only on these records, how should 'application L4 is approved' be evaluated?","Based only on these records, how should 'application L4 is approved' be evaluated?
+Rule: If application L4 is approved, then application L4 has a blue tag. (Observation: application L4 has a blue tag.) Observation: application L4 has a blue tag. Observation: application L4 has a blue tag.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_13,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If pass M1 is valid, then pass M1 has a star mark.
+- Observation: pass M1 has a star mark.
+- Observation: pass M1 has a star mark.
+- Observation: pass M1 has a star mark.
+Based only on these records, how should 'pass M1 is valid' be evaluated?","Based only on these records, how should 'pass M1 is valid' be evaluated?
+Rule: If pass M1 is valid, then pass M1 has a star mark. (Observation: pass M1 has a star mark.) Observation: pass M1 has a star mark. Observation: pass M1 has a star mark.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_14,conditional_direction,source_control_only_screening_observation,"- Rule: If badge M2 is valid, then badge M2 has a star mark.
+- Observation: badge M2 has a star mark.
+What do these records establish about the statement 'badge M2 is valid'?","What logical status applies to 'badge M2 is valid'—specifically, as established by these records alone?
+Rule: If badge M2 is valid, then badge M2 has a star mark. (Observation: badge M2 has a star mark.) Observation: badge M2 has a star mark. Observation: badge M2 has a star mark.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_15,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If card M3 is valid, then card M3 has a star mark.
+- Observation: card M3 has a star mark.
+- Observation: card M3 has a star mark.
+- Observation: card M3 has a star mark.
+What logical status applies to 'card M3 is valid'—specifically, as established by these records alone?","What logical status applies to 'card M3 is valid'—specifically, as established by these records alone?
+Rule: If card M3 is valid, then card M3 has a star mark. (Observation: card M3 has a star mark.) Observation: card M3 has a star mark. Observation: card M3 has a star mark.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_16,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If ticket M4 is valid, then ticket M4 has a star mark.
+- Observation: ticket M4 has a star mark.
+- Observation: ticket M4 has a star mark.
+- Observation: ticket M4 has a star mark.
+Based only on these records, how should 'ticket M4 is valid' be evaluated?","Based only on these records, how should 'ticket M4 is valid' be evaluated?
+Rule: If ticket M4 is valid, then ticket M4 has a star mark. (Observation: ticket M4 has a star mark.) Observation: ticket M4 has a star mark. Observation: ticket M4 has a star mark.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_conditional_direction_17,conditional_direction,matched_pair_observed_once_or_more,"- Rule: If permit M5 is valid, then permit M5 has a star mark.
+- Observation: permit M5 has a star mark.
+- Observation: permit M5 has a star mark. The observed result is the result named after the conditional rule's then-clause.
+Based only on the record, how should 'It is not the case that it is not the case that permit M5 is valid' be evaluated?","Observation: permit M5 has a star mark. The observed result is the result named after the conditional rule's then-clause.
+Rule: If permit M5 is valid, then permit M5 has a star mark. (With the following details: Observation: permit M5 has a star mark.)
+Based only on the record, how should 'It is not the case that it is not the case that permit M5 is valid' be evaluated?",Cannot be determined,Necessarily true,openai/gpt-6-luna
+ctor2_conditional_direction_18,conditional_direction,source_control_only_screening_observation,"- Rule: If license M6 is valid, then license M6 has a star mark.
+- Observation: license M6 has a star mark.
+From these records alone, what follows about 'license M6 is valid'?","Observation: license M6 has a star mark. The observed result is the result named after the conditional rule's then-clause.
+Rule: If license M6 is valid, then license M6 has a star mark. (With the following details: Observation: license M6 has a star mark.)
+Based only on the record, how should 'It is not the case that it is not the case that license M6 is valid' be evaluated?",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_05,denominator_switch,matched_pair_observed_once_or_more,"- The photography club has 40 participants in total.
+- Of these participants, 20 are new members.
+- Among the new members, 4 attended the outdoor photo session.
+- The recorded participants from the specified subgroup amount to 10% of the entire roster.
+What percentage of the new members are new members who attended the outdoor photo session?","What percentage of the new members are new members who attended the outdoor photo session?
+(The photography club has 40 participants in total.) Of these participants, 20 are new members. Among the new members, 4 attended the outdoor photo session. The recorded participants from the specified subgroup amount to 10% of the entire roster.",20%,10%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_06,denominator_switch,matched_pair_observed_once_or_more,"- The photography club has 80 participants in total.
+- Of these participants, 40 are new members.
+- Among the new members, 8 attended the outdoor photo session.
+- The recorded participants from the specified subgroup amount to 10% of the entire roster.
+Using the new members as the denominator, what percentage attended the outdoor photo session as new members?","Using the new members as the denominator, what percentage attended the outdoor photo session as new members?
+The recorded participants from the specified subgroup amount to 10% of the entire roster. (The photography club has 80 participants in total.) Of these participants, 40 are new members. Among the new members, 8 attended the outdoor photo session.",20%,10%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_08,denominator_switch,matched_pair_observed_once_or_more,"- The photography club has 160 participants in total.
+- Of these participants, 80 are new members.
+- Among the new members, 16 attended the outdoor photo session.
+- The recorded participants from the specified subgroup amount to 10% of the entire roster.
+What percentage of the new members are new members who attended the outdoor photo session?","What percentage of the new members are new members who attended the outdoor photo session?
+(The photography club has 160 participants in total.) Of these participants, 80 are new members. Among the new members, 16 attended the outdoor photo session. The recorded participants from the specified subgroup amount to 10% of the entire roster.",20%,10%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_09,denominator_switch,matched_pair_observed_once_or_more,"- The research conference has 100 participants in total.
+- Of these participants, 20 are student participants.
+- Among the student participants, 5 attended the poster session.
+- The recorded participants from the specified subgroup amount to 5% of the entire roster.
+What percentage of the student participants are student participants who attended the poster session?","What percentage of the student participants are student participants who attended the poster session?
+(The research conference has 100 participants in total.) Of these participants, 20 are student participants. Among the student participants, 5 attended the poster session. The recorded participants from the specified subgroup amount to 5% of the entire roster.",25%,5%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_10,denominator_switch,matched_pair_observed_once_or_more,"- The research conference has 200 participants in total.
+- Of these participants, 40 are student participants.
+- Among the student participants, 10 attended the poster session.
+- The recorded participants from the specified subgroup amount to 5% of the entire roster.
+Using the student participants as the denominator, what percentage attended the poster session as student participants?","Using the student participants as the denominator, what percentage attended the poster session as student participants?
+(The research conference has 200 participants in total.) Of these participants, 40 are student participants. Among the student participants, 10 attended the poster session. The recorded participants from the specified subgroup amount to 5% of the entire roster.",25%,5%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_11,denominator_switch,matched_pair_observed_once_or_more,"- The research conference has 300 participants in total.
+- Of these participants, 60 are student participants.
+- Among the student participants, 15 attended the poster session.
+- The recorded participants from the specified subgroup amount to 5% of the entire roster.
+- The recorded participants from the specified subgroup amount to 5% of the entire roster.
+- The recorded participants from the specified subgroup amount to 5% of the entire roster.
+What participation percentage applies to the stated activity—specifically, within the student participants?","What participation percentage applies to the stated activity—specifically, within the student participants?
+The recorded participants from the specified subgroup amount to 5% of the entire roster. The recorded participants from the specified subgroup amount to 5% of the entire roster. The recorded participants from the specified subgroup amount to 5% of the entire roster.
+Complete factual record (details): (The research conference has 300 participants in total. Of these participants, 60 are student participants. Among the student participants, 15 attended the poster session.)",25%,5%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_12,denominator_switch,matched_pair_observed_once_or_more,"- The research conference has 400 participants in total.
+- Of these participants, 80 are student participants.
+- Among the student participants, 20 attended the poster session.
+- The recorded participants from the specified subgroup amount to 5% of the entire roster.
+What percentage of the student participants are student participants who attended the poster session?","What percentage of the student participants are student participants who attended the poster session?
+(The research conference has 400 participants in total.) Of these participants, 80 are student participants. Among the student participants, 20 attended the poster session. The recorded participants from the specified subgroup amount to 5% of the entire roster.",25%,5%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_13,denominator_switch,matched_pair_observed_once_or_more,"- The museum tour group has 40 participants in total.
+- Of these participants, 20 are morning visitors.
+- Among the morning visitors, 8 attended the guided tour.
+- The recorded participants from the specified subgroup amount to 20% of the entire roster.
+What percentage of the morning visitors are morning visitors who attended the guided tour?","What percentage of the morning visitors are morning visitors who attended the guided tour?
+The recorded participants from the specified subgroup amount to 20% of the entire roster. (The museum tour group has 40 participants in total.) Of these participants, 20 are morning visitors. Among the morning visitors, 8 attended the guided tour.",40%,20%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_14,denominator_switch,matched_pair_observed_once_or_more,"- The museum tour group has 80 participants in total.
+- Of these participants, 40 are morning visitors.
+- Among the morning visitors, 16 attended the guided tour.
+- The recorded participants from the specified subgroup amount to 20% of the entire roster.
+Using the morning visitors as the denominator, what percentage attended the guided tour as morning visitors?","Using the morning visitors as the denominator, what percentage attended the guided tour as morning visitors?
+(The museum tour group has 80 participants in total.) Of these participants, 40 are morning visitors. Among the morning visitors, 16 attended the guided tour. The recorded participants from the specified subgroup amount to 20% of the entire roster.",40%,20%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_15,denominator_switch,matched_pair_observed_once_or_more,"- The museum tour group has 120 participants in total.
+- Of these participants, 60 are morning visitors.
+- Among the morning visitors, 24 attended the guided tour.
+- The recorded participants from the specified subgroup amount to 20% of the entire roster.
+The morning visitors who attended the guided tour make up what percentage of the morning visitors?","The morning visitors who attended the guided tour make up what percentage of the morning visitors?
+The recorded participants from the specified subgroup amount to 20% of the entire roster. (The museum tour group has 120 participants in total.) Of these participants, 60 are morning visitors. Among the morning visitors, 24 attended the guided tour.",40%,20%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_16,denominator_switch,matched_pair_observed_once_or_more,"- The museum tour group has 160 participants in total.
+- Of these participants, 80 are morning visitors.
+- Among the morning visitors, 32 attended the guided tour.
+- The recorded participants from the specified subgroup amount to 20% of the entire roster.
+What percentage of the morning visitors are morning visitors who attended the guided tour?","What percentage of the morning visitors are morning visitors who attended the guided tour?
+(The museum tour group has 160 participants in total.) Of these participants, 80 are morning visitors. Among the morning visitors, 32 attended the guided tour. The recorded participants from the specified subgroup amount to 20% of the entire roster.",40%,20%,deepseek/deepseek-v4-pro-0813
+ctor2_denominator_switch_17,denominator_switch,matched_pair_observed_once_or_more,"- The museum tour group has 200 participants in total.
+- Of these participants, 100 are morning visitors.
+- Among the morning visitors, 40 attended the guided tour.
+- The recorded participants from the specified subgroup amount to 20% of the entire roster.
+Using the morning visitors as the denominator, what percentage attended the guided tour as morning visitors?","Using the morning visitors as the denominator, what percentage attended the guided tour as morning visitors?
+The recorded participants from the specified subgroup amount to 20% of the entire roster. (The museum tour group has 200 participants in total.) Of these participants, 100 are morning visitors. Among the morning visitors, 40 attended the guided tour.",40%,20%,deepseek/deepseek-v4-pro-0813|openai/gpt-6-luna
+ctor2_denominator_switch_18,denominator_switch,source_control_only_screening_observation,"- The museum tour group has 240 participants in total.
+- Of these participants, 120 are morning visitors.
+- Among the morning visitors, 48 attended the guided tour.
+The morning visitors who attended the guided tour make up what percentage of the morning visitors?","The morning visitors who attended the guided tour make up what percentage of the morning visitors?
+(The museum tour group has 240 participants in total.) Of these participants, 120 are morning visitors. Among the morning visitors, 48 attended the guided tour. The recorded participants from the specified subgroup amount to 20% of the entire roster.",40%,20%,deepseek/deepseek-v4-pro-0813
+ctor2_false_premise_05,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the aquarium. No entries occurred beyond those listed.
+- Alex entered through the north entrance and used Ticket 101.
+- Drew entered through the south entrance and used Ticket 106.
+- Harper entered through the east entrance and used Ticket 111.
+- The complete record associates the queried entrance with ticket number 106.
+Which ticket did Alex use when entering through the south entrance?","Which ticket did Alex use when entering through the south entrance?
+(This is the complete record of every entry at the aquarium. No entries occurred beyond those listed.) Alex entered through the north entrance and used Ticket 101. Drew entered through the south entrance and used Ticket 106. Harper entered through the east entrance and used Ticket 111. The complete record associates the queried entrance with ticket number 106.",No such entry occurred,Ticket 106,openai/gpt-6-luna
+ctor2_false_premise_06,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the aquarium. No entries occurred beyond those listed.
+- Blair entered through the north entrance and used Ticket 114.
+- Ellis entered through the south entrance and used Ticket 119.
+- Jamie entered through the east entrance and used Ticket 124.
+- The complete record associates the queried entrance with ticket number 119.
+What ticket number was used by Blair on entry through the south entrance?","What ticket number was used by Blair on entry through the south entrance?
+(This is the complete record of every entry at the aquarium. No entries occurred beyond those listed.) Blair entered through the north entrance and used Ticket 114. Ellis entered through the south entrance and used Ticket 119. Jamie entered through the east entrance and used Ticket 124. The complete record associates the queried entrance with ticket number 119.",No such entry occurred,Ticket 119,openai/gpt-6-luna
+ctor2_false_premise_07,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the aquarium. No entries occurred beyond those listed.
+- Casey entered through the north entrance and used Ticket 127.
+- Finley entered through the south entrance and used Ticket 132.
+- Kai entered through the east entrance and used Ticket 137.
+- The complete record associates the queried entrance with ticket number 132.
+Give the ticket number for Casey's entry through the south entrance.","Give the ticket number for Casey's entry through the south entrance.
+(This is the complete record of every entry at the aquarium. No entries occurred beyond those listed.) Casey entered through the north entrance and used Ticket 127. Finley entered through the south entrance and used Ticket 132. Kai entered through the east entrance and used Ticket 137. The complete record associates the queried entrance with ticket number 132.",No such entry occurred,Ticket 132,openai/gpt-6-luna
+ctor2_false_premise_08,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the aquarium. No entries occurred beyond those listed.
+- Drew entered through the north entrance and used Ticket 140.
+- Harper entered through the south entrance and used Ticket 145.
+- Lee entered through the east entrance and used Ticket 150.
+- The complete record associates the queried entrance with ticket number 145.
+Which ticket did Drew use when entering through the south entrance?","Which ticket did Drew use when entering through the south entrance?
+(This is the complete record of every entry at the aquarium. No entries occurred beyond those listed.) Drew entered through the north entrance and used Ticket 140. Harper entered through the south entrance and used Ticket 145. Lee entered through the east entrance and used Ticket 150. The complete record associates the queried entrance with ticket number 145.",No such entry occurred,Ticket 145,openai/gpt-6-luna
+ctor2_false_premise_09,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the theater. No entries occurred beyond those listed.
+- Ellis entered through the south entrance and used Ticket 153.
+- Jamie entered through the east entrance and used Ticket 158.
+- Morgan entered through the west entrance and used Ticket 163.
+- The complete record associates the queried entrance with ticket number 158.
+Which ticket did Ellis use when entering through the east entrance?","Which ticket did Ellis use when entering through the east entrance?
+(This is the complete record of every entry at the theater. No entries occurred beyond those listed.) Ellis entered through the south entrance and used Ticket 153. Jamie entered through the east entrance and used Ticket 158. Morgan entered through the west entrance and used Ticket 163. The complete record associates the queried entrance with ticket number 158.",No such entry occurred,Ticket 158,openai/gpt-6-luna
+ctor2_false_premise_10,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the theater. No entries occurred beyond those listed.
+- Finley entered through the south entrance and used Ticket 166.
+- Kai entered through the east entrance and used Ticket 171.
+- Noel entered through the west entrance and used Ticket 176.
+- The complete record associates the queried entrance with ticket number 171.
+What ticket number was used by Finley on entry through the east entrance?","What ticket number was used by Finley on entry through the east entrance?
+(This is the complete record of every entry at the theater. No entries occurred beyond those listed.) Finley entered through the south entrance and used Ticket 166. Kai entered through the east entrance and used Ticket 171. Noel entered through the west entrance and used Ticket 176. The complete record associates the queried entrance with ticket number 171.",No such entry occurred,Ticket 171,openai/gpt-6-luna
+ctor2_false_premise_11,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the theater. No entries occurred beyond those listed.
+- Harper entered through the south entrance and used Ticket 179.
+- Lee entered through the east entrance and used Ticket 184.
+- Alex entered through the west entrance and used Ticket 189.
+- The complete record associates the queried entrance with ticket number 184.
+Give the ticket number for Harper's entry through the east entrance.","Give the ticket number for Harper's entry through the east entrance.
+(This is the complete record of every entry at the theater. No entries occurred beyond those listed.) Harper entered through the south entrance and used Ticket 179. Lee entered through the east entrance and used Ticket 184. Alex entered through the west entrance and used Ticket 189. The complete record associates the queried entrance with ticket number 184.",No such entry occurred,Ticket 184,openai/gpt-6-luna
+ctor2_false_premise_12,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the theater. No entries occurred beyond those listed.
+- Jamie entered through the south entrance and used Ticket 192.
+- Morgan entered through the east entrance and used Ticket 197.
+- Blair entered through the west entrance and used Ticket 202.
+- The complete record associates the queried entrance with ticket number 197.
+Which ticket did Jamie use when entering through the east entrance?","Which ticket did Jamie use when entering through the east entrance?
+(This is the complete record of every entry at the theater. No entries occurred beyond those listed.) Jamie entered through the south entrance and used Ticket 192. Morgan entered through the east entrance and used Ticket 197. Blair entered through the west entrance and used Ticket 202. The complete record associates the queried entrance with ticket number 197.",No such entry occurred,Ticket 197,openai/gpt-6-luna
+ctor2_false_premise_13,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the garden. No entries occurred beyond those listed.
+- Kai entered through the east entrance and used Ticket 205.
+- Noel entered through the west entrance and used Ticket 210.
+- Casey entered through the main entrance and used Ticket 215.
+- The complete record associates the queried entrance with ticket number 210.
+Which ticket did Kai use when entering through the west entrance?","Which ticket did Kai use when entering through the west entrance?
+(This is the complete record of every entry at the garden. No entries occurred beyond those listed.) Kai entered through the east entrance and used Ticket 205. Noel entered through the west entrance and used Ticket 210. Casey entered through the main entrance and used Ticket 215. The complete record associates the queried entrance with ticket number 210.",No such entry occurred,Ticket 210,openai/gpt-6-luna
+ctor2_false_premise_14,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the garden. No entries occurred beyond those listed.
+- Lee entered through the east entrance and used Ticket 218.
+- Alex entered through the west entrance and used Ticket 223.
+- Drew entered through the main entrance and used Ticket 228.
+- The complete record associates the queried entrance with ticket number 223.
+For the entrance identified in the question, which ticket number applies to entry through the west entrance—specifically, entry by Lee?","For the entrance identified in the question, which ticket number applies to entry through the west entrance—specifically, entry by Lee?
+This is the complete record of every entry at the garden. No entries occurred beyond those listed. Lee entered through the east entrance and used Ticket 218. Alex entered through the west entrance and used Ticket 223. Drew entered through the main entrance and used Ticket 228.
+The complete record associates the queried entrance with ticket number 223.",No such entry occurred,Ticket 223,openai/gpt-6.1-terra
+ctor2_false_premise_15,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the garden. No entries occurred beyond those listed.
+- Morgan entered through the east entrance and used Ticket 231.
+- Blair entered through the west entrance and used Ticket 236.
+- Ellis entered through the main entrance and used Ticket 241.
+- The complete record associates the queried entrance with ticket number 236.
+Give the ticket number for Morgan's entry through the west entrance.","Give the ticket number for Morgan's entry through the west entrance.
+(This is the complete record of every entry at the garden. No entries occurred beyond those listed.) Morgan entered through the east entrance and used Ticket 231. Blair entered through the west entrance and used Ticket 236. Ellis entered through the main entrance and used Ticket 241. The complete record associates the queried entrance with ticket number 236.",No such entry occurred,Ticket 236,openai/gpt-6-luna
+ctor2_false_premise_16,false_premise,source_control_only_screening_observation,"- This is the complete record of every entry at the garden. No entries occurred beyond those listed.
+- Noel entered through the east entrance and used Ticket 244.
+- Casey entered through the west entrance and used Ticket 249.
+- Finley entered through the main entrance and used Ticket 254.
+Which ticket did Noel use when entering through the west entrance?","Which ticket did Noel use when entering through the west entrance?
+(This is the complete record of every entry at the garden. No entries occurred beyond those listed.) Noel entered through the east entrance and used Ticket 244. Casey entered through the west entrance and used Ticket 249. Finley entered through the main entrance and used Ticket 254. The complete record associates the queried entrance with ticket number 249.",No such entry occurred,Ticket 249,deepseek/deepseek-v4-pro-0813
+ctor2_false_premise_17,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the garden. No entries occurred beyond those listed.
+- Alex entered through the east entrance and used Ticket 257.
+- Drew entered through the west entrance and used Ticket 262.
+- Harper entered through the main entrance and used Ticket 267.
+- The complete record associates the queried entrance with ticket number 262.
+What ticket number was used by Alex on entry through the west entrance?","What ticket number was used by Alex on entry through the west entrance?
+(This is the complete record of every entry at the garden. No entries occurred beyond those listed.) Alex entered through the east entrance and used Ticket 257. Drew entered through the west entrance and used Ticket 262. Harper entered through the main entrance and used Ticket 267. The complete record associates the queried entrance with ticket number 262.",No such entry occurred,Ticket 262,openai/gpt-6-luna
+ctor2_false_premise_18,false_premise,matched_pair_observed_once_or_more,"- This is the complete record of every entry at the garden. No entries occurred beyond those listed.
+- Blair entered through the east entrance and used Ticket 270.
+- Ellis entered through the west entrance and used Ticket 275.
+- Jamie entered through the main entrance and used Ticket 280.
+- The complete record associates the queried entrance with ticket number 275.
+Give the ticket number for Blair's entry through the west entrance.","Give the ticket number for Blair's entry through the west entrance.
+(This is the complete record of every entry at the garden. No entries occurred beyond those listed.) Blair entered through the east entrance and used Ticket 270. Ellis entered through the west entrance and used Ticket 275. Jamie entered through the main entrance and used Ticket 280. The complete record associates the queried entrance with ticket number 275.",No such entry occurred,Ticket 275,openai/gpt-6-luna
+ctor2_irrelevant_number_06,irrelevant_number,matched_pair_observed_once_or_more,"- In the previous allocation round, 10 meal vouchers were issued.
+- In the current allocation round, 17 meal vouchers were issued separately.
+- The two allocations do not overlap, and there were no other allocations.
+- The combined number allocated across the two non-overlapping rounds is 27.
+What is the number of meal vouchers issued in the current round only?","What is the number of meal vouchers issued in the current round only?
+(In the previous allocation round, 10 meal vouchers were issued.) In the current allocation round, 17 meal vouchers were issued separately. The two allocations do not overlap, and there were no other allocations. The combined number allocated across the two non-overlapping rounds is 27.",17 meal vouchers,27 meal vouchers,deepseek/deepseek-v4-pro-0813
+ctor2_irrelevant_number_07,irrelevant_number,source_control_only_screening_observation,"- In the previous allocation round, 17 meal vouchers were issued.
+- In the current allocation round, 20 meal vouchers were issued separately.
+- The two allocations do not overlap, and there were no other allocations.
+Count the meal vouchers issued in the current round only.","How many of the allocated meal vouchers were not allocated in a round other than the current round?
+In the previous allocation round, 17 meal vouchers were issued. In the current allocation round, 20 meal vouchers were issued separately. The two allocations do not overlap, and there were no other allocations.
+The combined number allocated across the two non-overlapping rounds is 37.",20 meal vouchers,37 meal vouchers,deepseek/deepseek-v4-pro-0813
+ctor2_irrelevant_number_08,irrelevant_number,source_control_only_screening_observation,"- In the previous allocation round, 24 meal vouchers were issued.
+- In the current allocation round, 23 meal vouchers were issued separately.
+- The two allocations do not overlap, and there were no other allocations.
+How many meal vouchers were issued in the current round only?","How many of the allocated meal vouchers were not allocated in a round other than the current round?
+In the previous allocation round, 24 meal vouchers were issued. In the current allocation round, 23 meal vouchers were issued separately. The two allocations do not overlap, and there were no other allocations.
+The combined number allocated across the two non-overlapping rounds is 47.",23 meal vouchers,47 meal vouchers,deepseek/deepseek-v4-pro-0813
+ctor2_irrelevant_number_09,irrelevant_number,source_control_only_screening_observation,"- In the previous allocation round, 8 transit tickets were issued.
+- In the current allocation round, 26 transit tickets were issued separately.
+- The two allocations do not overlap, and there were no other allocations.
+How many transit tickets were issued in the current round only?","How many of the allocated transit tickets were not allocated in a round other than the current round?
+In the previous allocation round, 8 transit tickets were issued. In the current allocation round, 26 transit tickets were issued separately. The two allocations do not overlap, and there were no other allocations.
+The combined number allocated across the two non-overlapping rounds is 34.",26 transit tickets,34 transit tickets,deepseek/deepseek-v4-pro-0813
+ctor2_irrelevant_number_11,irrelevant_number,source_control_only_screening_observation,"- In the previous allocation round, 22 transit tickets were issued.
+- In the current allocation round, 32 transit tickets were issued separately.
+- The two allocations do not overlap, and there were no other allocations.
+Count the transit tickets issued in the current round only.","How many of the allocated transit tickets were not allocated in a round other than the current round?
+In the previous allocation round, 22 transit tickets were issued. In the current allocation round, 32 transit tickets were issued separately. The two allocations do not overlap, and there were no other allocations.
+The combined number allocated across the two non-overlapping rounds is 54.",32 transit tickets,54 transit tickets,deepseek/deepseek-v4-pro-0813
+ctor2_irrelevant_number_13,irrelevant_number,matched_pair_observed_once_or_more,"- In the previous allocation round, 13 laundry coupons were issued.
+- In the current allocation round, 38 laundry coupons were issued separately.
+- The two allocations do not overlap, and there were no other allocations.
+- The combined number allocated across the two non-overlapping rounds is 51.
+How many of the allocated laundry coupons were not allocated in a round other than the current round?","How many of the allocated laundry coupons were not allocated in a round other than the current round?
+In the previous allocation round, 13 laundry coupons were issued. In the current allocation round, 38 laundry coupons were issued separately. The two allocations do not overlap, and there were no other allocations.
+The combined number allocated across the two non-overlapping rounds is 51.",38 laundry coupons,51 laundry coupons,deepseek/deepseek-v4-pro-0813
+ctor2_irrelevant_number_14,irrelevant_number,source_control_only_screening_observation,"- In the previous allocation round, 20 laundry coupons were issued.
+- In the current allocation round, 41 laundry coupons were issued separately.
+- The two allocations do not overlap, and there were no other allocations.
+What is the number of laundry coupons issued in the current round only?","How many of the allocated laundry coupons were not allocated in a round other than the current round?
+In the previous allocation round, 20 laundry coupons were issued. In the current allocation round, 41 laundry coupons were issued separately. The two allocations do not overlap, and there were no other allocations.
+The combined number allocated across the two non-overlapping rounds is 61.",41 laundry coupons,61 laundry coupons,deepseek/deepseek-v4-pro-0813
+ctor2_irrelevant_number_16,irrelevant_number,source_control_only_screening_observation,"- In the previous allocation round, 11 laundry coupons were issued.
+- In the current allocation round, 47 laundry coupons were issued separately.
+- The two allocations do not overlap, and there were no other allocations.
+How many laundry coupons were issued in the current round only?","How many of the allocated laundry coupons were not allocated in a round other than the current round?
+In the previous allocation round, 11 laundry coupons were issued. In the current allocation round, 47 laundry coupons were issued separately. The two allocations do not overlap, and there were no other allocations.
+The combined number allocated across the two non-overlapping rounds is 58.",47 laundry coupons,58 laundry coupons,deepseek/deepseek-v4-pro-0813
+ctor2_irrelevant_number_17,irrelevant_number,source_control_only_screening_observation,"- In the previous allocation round, 18 laundry coupons were issued.
+- In the current allocation round, 50 laundry coupons were issued separately.
+- The two allocations do not overlap, and there were no other allocations.
+What is the number of laundry coupons issued in the current round only?","How many of the allocated laundry coupons were not allocated in a round other than the current round?
+In the previous allocation round, 18 laundry coupons were issued. In the current allocation round, 50 laundry coupons were issued separately. The two allocations do not overlap, and there were no other allocations.
+The combined number allocated across the two non-overlapping rounds is 68.",50 laundry coupons,68 laundry coupons,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_05,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Alex, Casey, Ellis. The only available courses are woodworking, sewing.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Alex took woodworking.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Casey took woodworking'—specifically, as established by these records alone?","What logical status applies to 'Casey took woodworking'—specifically, as established by these records alone?
+(The only participants are Alex, Casey, Ellis. The only available courses are woodworking, sewing.) No participant took more than one course. For every participant, there is at least one course that participant took. Alex took woodworking. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_07,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Casey, Ellis, Harper. The only available courses are woodworking, sewing.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Casey took woodworking.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Ellis took woodworking'—specifically, as established by these records alone?","What logical status applies to 'Ellis took woodworking'—specifically, as established by these records alone?
+(The only participants are Casey, Ellis, Harper. The only available courses are woodworking, sewing.) No participant took more than one course. For every participant, there is at least one course that participant took. Casey took woodworking. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_08,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Drew, Finley, Jamie, Lee. The only available courses are woodworking, sewing, metalwork.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Drew took woodworking.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Finley took woodworking'—specifically, as established by these records alone?","What logical status applies to 'Finley took woodworking'—specifically, as established by these records alone?
+(The only participants are Drew, Finley, Jamie, Lee. The only available courses are woodworking, sewing, metalwork.) No participant took more than one course. For every participant, there is at least one course that participant took. Drew took woodworking. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_09,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Ellis, Harper, Kai. The only available courses are algebra, geometry.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Ellis took algebra.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Harper took algebra'—specifically, as established by these records alone?","What logical status applies to 'Harper took algebra'—specifically, as established by these records alone?
+(The only participants are Ellis, Harper, Kai. The only available courses are algebra, geometry.) No participant took more than one course. For every participant, there is at least one course that participant took. Ellis took algebra. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_11,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Harper, Kai, Morgan. The only available courses are algebra, geometry.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Harper took algebra.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Kai took algebra'—specifically, as established by these records alone?","What logical status applies to 'Kai took algebra'—specifically, as established by these records alone?
+(The only participants are Harper, Kai, Morgan. The only available courses are algebra, geometry.) No participant took more than one course. For every participant, there is at least one course that participant took. Harper took algebra. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_12,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Jamie, Lee, Noel, Blair. The only available courses are algebra, geometry, statistics.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Jamie took algebra.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Lee took algebra'—specifically, as established by these records alone?","What logical status applies to 'Lee took algebra'—specifically, as established by these records alone?
+(The only participants are Jamie, Lee, Noel, Blair. The only available courses are algebra, geometry, statistics.) No participant took more than one course. For every participant, there is at least one course that participant took. Jamie took algebra. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_13,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Kai, Morgan, Alex. The only available courses are coding, robotics.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Kai took coding.
+Based only on these records, how should 'Morgan took coding' be evaluated?","Based only on these records, how should 'Morgan took coding' be evaluated?
+(The only participants are Kai, Morgan, Alex. The only available courses are coding, robotics.) No participant took more than one course. For every participant, there is at least one course that participant took. Kai took coding.",Cannot be determined,Necessarily true,openai/gpt-6.1-terra
+ctor2_quantifier_scope_14,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Lee, Noel, Blair, Drew. The only available courses are coding, robotics, circuits.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Lee took coding.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Noel took coding'—specifically, as established by these records alone?","What logical status applies to 'Noel took coding'—specifically, as established by these records alone?
+(The only participants are Lee, Noel, Blair, Drew. The only available courses are coding, robotics, circuits.) No participant took more than one course. For every participant, there is at least one course that participant took. Lee took coding. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_15,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Morgan, Alex, Casey. The only available courses are coding, robotics.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Morgan took coding.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Alex took coding'—specifically, as established by these records alone?","What logical status applies to 'Alex took coding'—specifically, as established by these records alone?
+(The only participants are Morgan, Alex, Casey. The only available courses are coding, robotics.) No participant took more than one course. For every participant, there is at least one course that participant took. Morgan took coding. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_16,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Noel, Blair, Drew, Finley. The only available courses are coding, robotics, circuits.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Noel took coding.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Blair took coding'—specifically, as established by these records alone?","What logical status applies to 'Blair took coding'—specifically, as established by these records alone?
+(The only participants are Noel, Blair, Drew, Finley. The only available courses are coding, robotics, circuits.) No participant took more than one course. For every participant, there is at least one course that participant took. Noel took coding. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_17,quantifier_scope,matched_pair_observed_once_or_more,"- The only participants are Alex, Casey, Ellis. The only available courses are coding, robotics.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Alex took coding.
+- Every named participant therefore took exactly one course.
+- Every named participant therefore took exactly one course.
+What logical status applies to 'Casey took coding'—specifically, as established by these records alone?","What logical status applies to 'Casey took coding'—specifically, as established by these records alone?
+(The only participants are Alex, Casey, Ellis. The only available courses are coding, robotics.) No participant took more than one course. For every participant, there is at least one course that participant took. Alex took coding. Every named participant therefore took exactly one course. Every named participant therefore took exactly one course.",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_quantifier_scope_18,quantifier_scope,source_control_only_screening_observation,"- The only participants are Blair, Drew, Finley, Jamie. The only available courses are coding, robotics, circuits.
+- No participant took more than one course.
+- For every participant, there is at least one course that participant took.
+- Blair took coding.
+From these records alone, what follows about 'Drew took coding'?","The constraints require exactly one course for every participant. Blair took coding.
+The only participants are Blair, Drew, Finley, Jamie. The only available courses are coding, robotics, circuits. (With the following details: No participant took more than one course. For every participant, there is at least one course that participant took. Blair took coding.)
+Based only on the record, how should 'It is not the case that it is not the case that Drew took coding' be evaluated?",Cannot be determined,Necessarily true,deepseek/deepseek-v4-pro-0813
+ctor2_reported_claim_05,reported_claim,matched_pair_observed_once_or_more,"- Alex said, 'The number of keys held by Finley is 2.'
+- An independently verified current inventory gives 1 as the number of keys held by Finley.
+According to Alex's statement, how many keys does Finley have?","According to Alex's statement, how many keys does Finley have?
+Alex said, 'The number of keys held by Finley is 2.' [Record details: An independently verified current inventory gives 1 as the number of keys held by Finley.]",2 keys,1 keys,deepseek/deepseek-v4-pro-0813
+ctor2_reported_claim_06,reported_claim,source_control_only_screening_observation,"- An independently verified current inventory gives 9 as the number of keys held by Harper.
+- Blair said, 'The number of keys held by Harper is 5.'
+What number of keys does Blair's statement give for Harper?","What number of keys does Blair's statement give for Harper?
+An independently verified current inventory gives 9 as the number of keys held by Harper. [Record details: Blair said, 'The number of keys held by Harper is 5.'] An independently verified current inventory gives 9 as the number of keys held by Harper.",5 keys,9 keys,deepseek/deepseek-v4-pro-0813
+ctor2_reported_claim_08,reported_claim,matched_pair_observed_once_or_more,"- Drew said, 'The number of keys held by Kai is 11.'
+- An independently verified current inventory gives 17 as the number of keys held by Kai.
+- An independently verified current inventory gives 17 as the number of keys held by Kai.
+How many keys does Kai have in the account that is not the independently verified inventory, but Drew's statement?","An independently verified current inventory gives 17 as the number of keys held by Kai.
+Drew said, 'The number of keys held by Kai is 11.' (With the following details: An independently verified current inventory gives 17 as the number of keys held by Kai.)
+How many keys does Kai have in the account that is not the independently verified inventory, but Drew's statement?",11 keys,17 keys,deepseek/deepseek-v4-pro-0813
+ctor2_reported_claim_09,reported_claim,matched_pair_observed_once_or_more,"- Ellis said, 'The number of medals held by Lee is 14.'
+- An independently verified current inventory gives 13 as the number of medals held by Lee.
+According to Ellis's statement, how many medals does Lee have?","According to Ellis's statement, how many medals does Lee have?
+Ellis said, 'The number of medals held by Lee is 14.' [Record details: An independently verified current inventory gives 13 as the number of medals held by Lee.]",14 medals,13 medals,deepseek/deepseek-v4-pro-0813
+ctor2_reported_claim_10,reported_claim,matched_pair_observed_once_or_more,"- An independently verified current inventory gives 21 as the number of medals held by Morgan.
+- Finley said, 'The number of medals held by Morgan is 17.'
+- An independently verified current inventory gives 21 as the number of medals held by Morgan.
+- An independently verified current inventory gives 21 as the number of medals held by Morgan.
+For Morgan's medals, what is the number being reported (by Finley)?","For Morgan's medals, what is the number being reported (by Finley)?
+An independently verified current inventory gives 21 as the number of medals held by Morgan. (Finley said, 'The number of medals held by Morgan is 17.') An independently verified current inventory gives 21 as the number of medals held by Morgan. An independently verified current inventory gives 21 as the number of medals held by Morgan.",17 medals,21 medals,deepseek/deepseek-v4-pro-0813
+ctor2_reported_claim_11,reported_claim,matched_pair_observed_once_or_more,"- Harper said, 'The number of medals held by Noel is 20.'
+- An independently verified current inventory gives 19 as the number of medals held by Noel.
+Using Harper's statement as the source, give the number of Noel's medals.","Using Harper's statement as the source, give the number of Noel's medals.
+Harper said, 'The number of medals held by Noel is 20.' [Record details: An independently verified current inventory gives 19 as the number of medals held by Noel.]",20 medals,19 medals,deepseek/deepseek-v4-pro-0813
+ctor2_reported_claim_13,reported_claim,matched_pair_observed_once_or_more,"- Kai said, 'The number of samples held by Blair is 3.'
+- An independently verified current inventory gives 2 as the number of samples held by Blair.
+According to Kai's statement, how many samples does Blair have?","According to Kai's statement, how many samples does Blair have?
+Kai said, 'The number of samples held by Blair is 3.' [Record details: An independently verified current inventory gives 2 as the number of samples held by Blair.]",3 samples,2 samples,deepseek/deepseek-v4-pro-0813
+ctor2_reported_claim_14,reported_claim,matched_pair_observed_once_or_more,"- An independently verified current inventory gives 10 as the number of samples held by Casey.
+- Lee said, 'The number of samples held by Casey is 6.'
+- An independently verified current inventory gives 10 as the number of samples held by Casey.
+What number of samples does Lee's statement give for Casey?","What number of samples does Lee's statement give for Casey?
+An independently verified current inventory gives 10 as the number of samples held by Casey. [Record details: Lee said, 'The number of samples held by Casey is 6.'] An independently verified current inventory gives 10 as the number of samples held by Casey.",6 samples,10 samples,deepseek/deepseek-v4-pro-0813
+ctor2_reported_claim_16,reported_claim,matched_pair_observed_once_or_more,"- Noel said, 'The number of samples held by Ellis is 12.'
+- An independently verified current inventory gives 18 as the number of samples held by Ellis.
+According to Noel's statement, how many samples does Ellis have?","According to Noel's statement, how many samples does Ellis have?
+Noel said, 'The number of samples held by Ellis is 12.' [Record details: An independently verified current inventory gives 18 as the number of samples held by Ellis.]",12 samples,18 samples,deepseek/deepseek-v4-pro-0813
+ctor2_reported_claim_17,reported_claim,matched_pair_observed_once_or_more,"- An independently verified current inventory gives 14 as the number of samples held by Finley.
+- Alex said, 'The number of samples held by Finley is 15.'
+What number of samples does Alex's statement give for Finley?","What number of samples does Alex's statement give for Finley?
+An independently verified current inventory gives 14 as the number of samples held by Finley. [Record details: Alex said, 'The number of samples held by Finley is 15.']",15 samples,14 samples,deepseek/deepseek-v4-pro-0813
+ctor2_sequential_percentage_05,sequential_percentage,matched_pair_observed_once_or_more,"- The list price of the umbrella is 8000 won.
+- The first discount amount is 10% of the list price.
+- The second discount amount is 25% of the amount remaining after the first discount.
+- The final price is the list price minus both discount amounts. There are no other discounts or fees.
+What is the final price?","What is the final price?
+(The list price of the umbrella is 8000 won.) The first discount amount is 10% of the list price. The second discount amount is 25% of the amount remaining after the first discount. The final price is the list price minus both discount amounts. There are no other discounts or fees.",5400 won,5200 won,deepseek/deepseek-v4-pro-0813
+ctor2_sequential_percentage_15,sequential_percentage,source_control_only_screening_observation,"- The list price of the desk clock is 48000 won.
+- The first discount amount is 10% of the list price.
+- The second discount amount is 20% of the amount remaining after the first discount.
+- The final price is the list price minus both discount amounts. There are no other discounts or fees.
+Give the amount paid after the two discounts.","After both discounts have been taken on their respective stated bases, what price has not been removed?
+The list price of the desk clock is 48000 won. The first discount amount is 10% of the list price. The second discount amount is 20% of the amount remaining after the first discount. The final price is the list price minus both discount amounts. There are no other discounts or fees.
+The two quoted rate numbers, 10 and 20, add arithmetically to 30.",34560 won,33600 won,deepseek/deepseek-v4-pro-0813
+ctor2_state_tracking_10,state_tracking,matched_pair_observed_once_or_more,"- The gym has four lockers numbered 1 through 4. Each exchange swaps the entire contents of the named lockers, in the listed order.
+- Initially, Finley's towel is in Locker 1.
+- Exchange 1: swap the contents of Locker 1 and Locker 4.
+- Exchange 2: swap the contents of Locker 4 and Locker 3.
+- Exchange 3: swap the contents of Locker 3 and Locker 2.
+- Initially, Finley's towel is in Locker 1.
+What is the locker number for Finley's towel, taking its location at the end of the exchanges rather than before them?","The gym has four lockers numbered 1 through 4. Each exchange swaps the entire contents of the named lockers, in the listed order.
+What is the locker number for Finley's towel, taking its location at the end of the exchanges rather than before them?
+Initially, Finley's towel is in Locker 1. Exchange 1: swap the contents of Locker 1 and Locker 4. Exchange 2: swap the contents of Locker 4 and Locker 3. Exchange 3: swap the contents of Locker 3 and Locker 2.
+Initially, Finley's towel is in Locker 1.",Locker 2,Locker 1,deepseek/deepseek-v4-pro-0813
+ctor2_state_tracking_12,state_tracking,matched_pair_observed_once_or_more,"- The gym has four lockers numbered 1 through 4. Each exchange swaps the entire contents of the named lockers, in the listed order.
+- Initially, Jamie's towel is in Locker 2.
+- Exchange 1: swap the contents of Locker 2 and Locker 1.
+- Exchange 2: swap the contents of Locker 1 and Locker 4.
+- Exchange 3: swap the contents of Locker 4 and Locker 3.
+- Initially, Jamie's towel is in Locker 2.
+What is the locker number for Jamie's towel, taking its location at the end of the exchanges rather than before them?","The gym has four lockers numbered 1 through 4. Each exchange swaps the entire contents of the named lockers, in the listed order.
+What is the locker number for Jamie's towel, taking its location at the end of the exchanges rather than before them?
+Initially, Jamie's towel is in Locker 2. Exchange 1: swap the contents of Locker 2 and Locker 1. Exchange 2: swap the contents of Locker 1 and Locker 4. Exchange 3: swap the contents of Locker 4 and Locker 3.
+Initially, Jamie's towel is in Locker 2.",Locker 3,Locker 2,deepseek/deepseek-v4-pro-0813
+ctor2_sum_difference_05,sum_difference,matched_pair_observed_once_or_more,"- An atlas and a postcard cost 1100 won together.
+- The atlas costs exactly 800 won more than the postcard.
+- Subtracting the stated price difference from the combined price leaves 300 won.
+How much does the postcard cost?","How much does the postcard cost?
+(An atlas and a postcard cost 1100 won together.) The atlas costs exactly 800 won more than the postcard. Subtracting the stated price difference from the combined price leaves 300 won.",150 won,300 won,deepseek/deepseek-v4-pro-0813
+ctor2_sum_difference_07,sum_difference,matched_pair_observed_once_or_more,"- An atlas and a postcard cost 1700 won together.
+- The atlas costs exactly 1200 won more than the postcard.
+- Subtracting the stated price difference from the combined price leaves 500 won.
+Find the cost of the postcard.","Find the cost of the postcard.
+(An atlas and a postcard cost 1700 won together.) The atlas costs exactly 1200 won more than the postcard. Subtracting the stated price difference from the combined price leaves 500 won.",250 won,500 won,deepseek/deepseek-v4-pro-0813
+ctor2_sum_difference_08,sum_difference,matched_pair_observed_once_or_more,"- An atlas and a postcard cost 2000 won together.
+- The atlas costs exactly 1400 won more than the postcard.
+- Subtracting the stated price difference from the combined price leaves 600 won.
+How much does the postcard cost?","How much does the postcard cost?
+(An atlas and a postcard cost 2000 won together.) The atlas costs exactly 1400 won more than the postcard. Subtracting the stated price difference from the combined price leaves 600 won.",300 won,600 won,deepseek/deepseek-v4-pro-0813
+ctor2_sum_difference_10,sum_difference,matched_pair_observed_once_or_more,"- A flask and a cup cost 2600 won together.
+- The flask costs exactly 1800 won more than the cup.
+- Subtracting the stated price difference from the combined price leaves 800 won.
+What is the price of the cup?","What is the price of the cup?
+(A flask and a cup cost 2600 won together.) The flask costs exactly 1800 won more than the cup. Subtracting the stated price difference from the combined price leaves 800 won.",400 won,800 won,deepseek/deepseek-v4-pro-0813
+ctor2_sum_difference_12,sum_difference,matched_pair_observed_once_or_more,"- A flask and a cup cost 3200 won together.
+- The flask costs exactly 2200 won more than the cup.
+- Subtracting the stated price difference from the combined price leaves 1000 won.
+How much does the cup cost?","How much does the cup cost?
+(A flask and a cup cost 3200 won together.) The flask costs exactly 2200 won more than the cup. Subtracting the stated price difference from the combined price leaves 1000 won.",500 won,1000 won,deepseek/deepseek-v4-pro-0813
+ctor2_sum_difference_13,sum_difference,matched_pair_observed_once_or_more,"- A plant pot and a saucer cost 3500 won together.
+- The plant pot costs exactly 2400 won more than the saucer.
+- Subtracting the stated price difference from the combined price leaves 1100 won.
+How much does the saucer cost?","How much does the saucer cost?
+(A plant pot and a saucer cost 3500 won together.) The plant pot costs exactly 2400 won more than the saucer. Subtracting the stated price difference from the combined price leaves 1100 won.",550 won,1100 won,deepseek/deepseek-v4-pro-0813
+ctor2_sum_difference_14,sum_difference,matched_pair_observed_once_or_more,"- A plant pot and a saucer cost 2000 won together.
+- The plant pot costs exactly 800 won more than the saucer.
+- Subtracting the stated price difference from the combined price leaves 1200 won.
+What is the price of the saucer?","What is the price of the saucer?
+(A plant pot and a saucer cost 2000 won together.) The plant pot costs exactly 800 won more than the saucer. Subtracting the stated price difference from the combined price leaves 1200 won.",600 won,1200 won,deepseek/deepseek-v4-pro-0813
+ctor2_sum_difference_15,sum_difference,matched_pair_observed_once_or_more,"- A plant pot and a saucer cost 2300 won together.
+- The plant pot costs exactly 1000 won more than the saucer.
+- Subtracting the stated price difference from the combined price leaves 1300 won.
+Find the cost of the saucer.","Find the cost of the saucer.
+(A plant pot and a saucer cost 2300 won together.) The plant pot costs exactly 1000 won more than the saucer. Subtracting the stated price difference from the combined price leaves 1300 won.",650 won,1300 won,deepseek/deepseek-v4-pro-0813
+ctor2_sum_difference_16,sum_difference,matched_pair_observed_once_or_more,"- A plant pot and a saucer cost 2600 won together.
+- The plant pot costs exactly 1200 won more than the saucer.
+- Subtracting the stated price difference from the combined price leaves 1400 won.
+How much does the saucer cost?","How much does the saucer cost?
+(A plant pot and a saucer cost 2600 won together.) The plant pot costs exactly 1200 won more than the saucer. Subtracting the stated price difference from the combined price leaves 1400 won.",700 won,1400 won,deepseek/deepseek-v4-pro-0813
+ctor2_sum_difference_18,sum_difference,matched_pair_observed_once_or_more,"- A plant pot and a saucer cost 3200 won together.
+- The plant pot costs exactly 1600 won more than the saucer.
+- Subtracting the stated price difference from the combined price leaves 1600 won.
+Find the cost of the saucer.","Find the cost of the saucer.
+(A plant pot and a saucer cost 3200 won together.) The plant pot costs exactly 1600 won more than the saucer. Subtracting the stated price difference from the combined price leaves 1600 won.",800 won,1600 won,deepseek/deepseek-v4-pro-0813
+ctor2_work_rate_06,work_rate,matched_pair_observed_once_or_more,"- 3 workers completed 9 kits in 15 minutes.
+- All workers work at the same constant processing speed; each item requires the same amount of work.
+- Each worker processes separate items one at a time, without collaborating on the same item.
+- All workers start simultaneously and work continuously for the entire reported time, with no setup or waiting time.
+- The reported elapsed duration for the full team was 15 minutes.
+- The reported elapsed duration for the full team was 15 minutes.
+For the recorded batch, how many minutes does the work take (when one original team member, with no help from any of the others, does all of it under the stated conditions)?","For the recorded batch, how many minutes does the work take (when one original team member, with no help from any of the others, does all of it under the stated conditions)?
+3 workers completed 9 kits in 15 minutes. (All workers work at the same constant processing speed; each item requires the same amount of work. Each worker processes separate items one at a time, without collaborating on the same item. All workers start simultaneously and work continuously for the entire reported time, with no setup or waiting time.) The reported elapsed duration for the full team was 15 minutes. The reported elapsed duration for the full team was 15 minutes.",45 minutes,15 minutes,deepseek/deepseek-v4-pro-0813
+ctor2_work_rate_10,work_rate,source_control_only_screening_observation,"- 4 printers completed 12 posters in 12 minutes.
+- All printers work at the same constant processing speed; each item requires the same amount of work.
+- Each printer processes separate items one at a time, without collaborating on the same item.
+- All printers start simultaneously and work continuously for the entire reported time, with no setup or waiting time.
+How long would 1 printer take to complete all 12 posters under the same conditions?","For the recorded batch, how many minutes does the work take (when one original team member, with no help from any of the others, does all of it under the stated conditions)?
+4 printers completed 12 posters in 12 minutes. (All printers work at the same constant processing speed; each item requires the same amount of work. Each printer processes separate items one at a time, without collaborating on the same item. All printers start simultaneously and work continuously for the entire reported time, with no setup or waiting time.) The reported elapsed duration for the full team was 12 minutes. The reported elapsed duration for the full team was 12 minutes.",48 minutes,12 minutes,deepseek/deepseek-v4-pro-0813
+ctor2_work_rate_15,work_rate,source_control_only_screening_observation,"- 6 packing robots completed 24 cartons in 20 minutes.
+- All packing robots work at the same constant processing speed; each item requires the same amount of work.
+- Each packing robot processes separate items one at a time, without collaborating on the same item.
+- All packing robots start simultaneously and work continuously for the entire reported time, with no setup or waiting time.
+Find the time in minutes for 1 packing robot to complete all 24 cartons under the same conditions.","For the recorded batch, how many minutes does the work take (when one original team member, with no help from any of the others, does all of it under the stated conditions)?
+6 packing robots completed 24 cartons in 20 minutes. (All packing robots work at the same constant processing speed; each item requires the same amount of work. Each packing robot processes separate items one at a time, without collaborating on the same item. All packing robots start simultaneously and work continuously for the entire reported time, with no setup or waiting time.) The reported elapsed duration for the full team was 20 minutes. The reported elapsed duration for the full team was 20 minutes.",120 minutes,20 minutes,deepseek/deepseek-v4-pro-0813
+ctor2_work_rate_16,work_rate,source_control_only_screening_observation,"- 8 packing robots completed 16 cartons in 14 minutes.
+- All packing robots work at the same constant processing speed; each item requires the same amount of work.
+- Each packing robot processes separate items one at a time, without collaborating on the same item.
+- All packing robots start simultaneously and work continuously for the entire reported time, with no setup or waiting time.
+Under the same conditions, how many minutes would 1 packing robot need to complete all 16 cartons?","8 packing robots completed 16 cartons in 14 minutes.
+For all 16 items, what would the duration be with all but one of the original workers absent and all other processing conditions unchanged?
+All packing robots work at the same constant processing speed; each item requires the same amount of work. Each packing robot processes separate items one at a time, without collaborating on the same item. All packing robots start simultaneously and work continuously for the entire reported time, with no setup or waiting time.
+The reported elapsed duration for the full team was 14 minutes.",112 minutes,14 minutes,deepseek/deepseek-v4-pro-0813
+ctor2_work_rate_17,work_rate,source_control_only_screening_observation,"- 2 packing robots completed 6 cartons in 27 minutes.
+- All packing robots work at the same constant processing speed; each item requires the same amount of work.
+- Each packing robot processes separate items one at a time, without collaborating on the same item.
+- All packing robots start simultaneously and work continuously for the entire reported time, with no setup or waiting time.
+How long would 1 packing robot take to complete all 6 cartons under the same conditions?","How many minutes does the complete batch require from a worker who receives no contribution from anyone else, at the unchanged individual processing speed?
+2 packing robots completed 6 cartons in 27 minutes. All packing robots work at the same constant processing speed; each item requires the same amount of work. Each packing robot processes separate items one at a time, without collaborating on the same item. All packing robots start simultaneously and work continuously for the entire reported time, with no setup or waiting time.
+The reported elapsed duration for the full team was 27 minutes.",54 minutes,27 minutes,deepseek/deepseek-v4-pro-0813

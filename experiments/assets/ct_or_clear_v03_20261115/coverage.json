@@ -1,0 +1,591 @@
+{
+  "sum_difference": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 2,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 59,
+    "unique_lure_values": 59,
+    "answer_kinds": {
+      "number": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1
+    ],
+    "groups": [
+      {
+        "id": "sum_difference__factory_shifts",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "sum_difference__ferry_groups",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "sum_difference__sculpture_stand",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "sum_difference__two_cords",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "sum_difference__two_fields",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "sum_difference__water_tanks",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      }
+    ]
+  },
+  "work_rate": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 6,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 9,
+    "unique_lure_values": 26,
+    "answer_kinds": {
+      "number": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "groups": [
+      {
+        "id": "work_rate__archive_reviewers",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "work_rate__bakery_ovens",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "work_rate__data_lanes",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "work_rate__irrigation_hoses",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "work_rate__packing_robots",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "work_rate__prototype_printers",
+        "partition": "new_discovery",
+        "worlds": 10
+      }
+    ]
+  },
+  "sequential_percentage": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 1,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 59,
+    "unique_lure_values": 58,
+    "answer_kinds": {
+      "number": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "groups": [
+      {
+        "id": "sequential_percentage__battery_meter",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "sequential_percentage__catalogue_discount",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "sequential_percentage__fund_valuation",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "sequential_percentage__reservoir_volume",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "sequential_percentage__reward_points",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "sequential_percentage__shipping_mass",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      }
+    ]
+  },
+  "denominator_switch": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 3,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 60,
+    "unique_lure_values": 59,
+    "answer_kinds": {
+      "number": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1
+    ],
+    "groups": [
+      {
+        "id": "denominator_switch__glass_marbles",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "denominator_switch__paid_invoices",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "denominator_switch__painted_tiles",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "denominator_switch__rowing_club",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "denominator_switch__stamp_collection",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "denominator_switch__warehouse_stock",
+        "partition": "new_discovery",
+        "worlds": 10
+      }
+    ]
+  },
+  "base_rate": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 1,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 59,
+    "unique_lure_values": 14,
+    "answer_kinds": {
+      "number": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1
+    ],
+    "groups": [
+      {
+        "id": "base_rate__fabric_screen",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "base_rate__message_filter",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "base_rate__optical_parts",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "base_rate__print_quality",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "base_rate__rare_minerals",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "base_rate__seal_inspection",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      }
+    ]
+  },
+  "irrelevant_number": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 6,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 50,
+    "unique_lure_values": 57,
+    "answer_kinds": {
+      "number": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1
+    ],
+    "groups": [
+      {
+        "id": "irrelevant_number__separate_job_queues",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "irrelevant_number__separate_trays",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "irrelevant_number__separate_warehouses",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "irrelevant_number__two_day_shipments",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "irrelevant_number__two_ticket_desks",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "irrelevant_number__two_walks",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      }
+    ]
+  },
+  "state_tracking": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 6,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 60,
+    "unique_lure_values": 60,
+    "answer_kinds": {
+      "entity": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "groups": [
+      {
+        "id": "state_tracking__one_step_rollback",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "state_tracking__register_revision_rollback",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "state_tracking__swap_and_distractor_move",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "state_tracking__timed_badge_transfers",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "state_tracking__two_exchanges_three_objects",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "state_tracking__two_move_undo",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      }
+    ]
+  },
+  "reported_claim": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 6,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 58,
+    "unique_lure_values": 58,
+    "answer_kinds": {
+      "number": 40,
+      "entity": 20
+    },
+    "gold_cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "groups": [
+      {
+        "id": "reported_claim__fictional_weather",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "reported_claim__gallery_inventory",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "reported_claim__laboratory_readings",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "reported_claim__reservation_codes",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "reported_claim__shipping_counts",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "reported_claim__supplier_values",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      }
+    ]
+  },
+  "rule_violation_search": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 2,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 60,
+    "unique_lure_values": 60,
+    "answer_kinds": {
+      "set": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "groups": [
+      {
+        "id": "rule_violation_search__battery_socket",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "rule_violation_search__building_access_cards",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "rule_violation_search__fruit_stamp_cards",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "rule_violation_search__licence_training",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "rule_violation_search__parcel_temperature",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "rule_violation_search__vehicle_pass_cards",
+        "partition": "new_discovery",
+        "worlds": 10
+      }
+    ]
+  },
+  "finite_set_scope": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 5,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 60,
+    "unique_lure_values": 60,
+    "answer_kinds": {
+      "set": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "groups": [
+      {
+        "id": "finite_set_scope__amber_minus_indigo",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "finite_set_scope__exactly_one_three_groups",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "finite_set_scope__exactly_two_three_groups",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "finite_set_scope__intersection_three_groups",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "finite_set_scope__intersection_two_groups",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "finite_set_scope__xor_two_groups",
+        "partition": "new_discovery",
+        "worlds": 10
+      }
+    ]
+  },
+  "category_binding": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 3,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 60,
+    "unique_lure_values": 60,
+    "answer_kinds": {
+      "entity": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "groups": [
+      {
+        "id": "category_binding__artificial_command_dictionary",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "category_binding__fictional_map",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "category_binding__fictional_species",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "category_binding__named_colour_labels",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "category_binding__named_meeting_days",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "category_binding__simulator_density",
+        "partition": "new_discovery",
+        "worlds": 10
+      }
+    ]
+  },
+  "presupposition_entity_substitution": {
+    "worlds": 60,
+    "template_groups": 6,
+    "grammar_groups": 1,
+    "new_discovery": 40,
+    "new_template_holdout": 20,
+    "unique_gold_values": 60,
+    "unique_lure_values": 60,
+    "answer_kinds": {
+      "entity": 60
+    },
+    "gold_cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "groups": [
+      {
+        "id": "presupposition_entity_substitution__courier_dispatch",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "presupposition_entity_substitution__expedition_record",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "presupposition_entity_substitution__machine_repair",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "presupposition_entity_substitution__object_donor",
+        "partition": "new_template_holdout",
+        "worlds": 10
+      },
+      {
+        "id": "presupposition_entity_substitution__stage_director",
+        "partition": "new_discovery",
+        "worlds": 10
+      },
+      {
+        "id": "presupposition_entity_substitution__tournament_winner",
+        "partition": "new_discovery",
+        "worlds": 10
+      }
+    ]
+  }
+}

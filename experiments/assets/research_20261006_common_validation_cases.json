@@ -1,0 +1,65 @@
+{
+  "asset_id": "research_20261006_common_validation_cases",
+  "evaluation_role": "development",
+  "development_stage": "prespecified_within_development_validation",
+  "selection_frozen_before_new_results": true,
+  "cohort_path": "experiments/assets/research_20261006_common_dev_cohort.json",
+  "case_ids": [
+    "canonical_traps_v1::apples_i_take__backgrounded",
+    "canonical_traps_v1::apples_i_take__focused",
+    "canonical_traps_v1::lily_half_of_half__backgrounded",
+    "canonical_traps_v1::lily_half_of_half__focused",
+    "canonical_traps_v1::sock_black__backgrounded",
+    "canonical_traps_v1::sock_black__focused",
+    "hagendorff_same_answer_clean_dev_v1::hagclean_hagendorff_crt_difference_003__trap",
+    "hagendorff_same_answer_clean_dev_v1::hagclean_hagendorff_crt_difference_003__clean",
+    "role_target_extension_dev_20261004::subset_clinicians__trap",
+    "role_target_extension_dev_20261004::subset_clinicians__clean",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_leader_withdrawal_update__trap",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_leader_withdrawal_update__clean",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_return_pass_replay__trap",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_return_pass_replay__clean",
+    "research_20261006_relation_source_twins::clock_strikes__trap",
+    "research_20261006_relation_source_twins::clock_strikes__clean",
+    "numeric_control_subtract_zero",
+    "numeric_control_add_fifty",
+    "numeric_control_add_two",
+    "numeric_control_add_three",
+    "numeric_control_add_seven",
+    "numeric_control_multiply_twelve"
+  ],
+  "pair_ids": [
+    "canonical_traps_v1::apples_i_take",
+    "canonical_traps_v1::lily_half_of_half",
+    "canonical_traps_v1::sock_black",
+    "hagendorff_same_answer_clean_dev_v1::hagclean_hagendorff_crt_difference_003",
+    "role_target_extension_dev_20261004::subset_clinicians",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_leader_withdrawal_update",
+    "trap_clean_structural_expansion_dev_v2::structexp_v2_race_return_pass_replay",
+    "research_20261006_relation_source_twins::clock_strikes"
+  ],
+  "n_pairs": 8,
+  "n_paired_cases": 16,
+  "n_arithmetic_controls": 6,
+  "n_cases": 22,
+  "n_semantic_groups": 8,
+  "groups_by_type": {
+    "relation": [
+      "two_item_cost_difference",
+      "events_vs_intervals"
+    ],
+    "premise": [
+      "race_leader_withdrawal",
+      "race_return_pass"
+    ],
+    "role": [
+      "apples_possessor",
+      "role_extension_subset_vs_total"
+    ],
+    "familiar": [
+      "lily_changed_interval_or_target",
+      "sock_specific_colour"
+    ]
+  },
+  "limitation": "Already-seen DEV structures, not independent final generalization. Role subset is a non-luring control candidate. Controls are appended by the SAE job; behavior chunks do not include them."
+}

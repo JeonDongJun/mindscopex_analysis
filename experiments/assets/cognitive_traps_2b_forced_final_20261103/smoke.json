@@ -1,0 +1,324 @@
+{
+  "dataset_id": "cognitive_traps_2b_forced_final_smoke_20261103",
+  "language": "en",
+  "n_cases": 4,
+  "n_worlds": 2,
+  "split_role": "outcome_informed_development_policy_smoke",
+  "selection": "Sum/difference 01 includes old natural completion and old 2048 truncation; conditional direction 01 is a previously observed OFF contrast.",
+  "accuracy_generalization": "No population accuracy inference from these four selected cases.",
+  "source_dataset_sha256": "90a2b125f6ad353748917693a9a316cd75e1c95aaa9f2866c76dc0844f7a9cbc",
+  "cases": [
+    {
+      "case_id": "ct1101_sum_difference_01__trap__en",
+      "scenario_id": "ct1101_sum_difference_01__en",
+      "pair_id": "ct1101_sum_difference_01__en",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "A notebook and a pencil cost 1700 won in total. The notebook costs exactly 1300 won more than the pencil.\nHow much does the pencil cost?",
+      "options": {
+        "A": "200 won",
+        "B": "400 won",
+        "C": "1300 won",
+        "D": "1700 won"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Subtract the price difference once without dividing the remainder by two.",
+      "rationale": "The explicit records and query imply: 200 won. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 1700,
+          "difference": 1300,
+          "expensive": "공책",
+          "cheap": "연필"
+        },
+        "query": {
+          "target": "cheap"
+        }
+      },
+      "atomic_facts": [
+        "A notebook and a pencil cost 1700 won in total.",
+        "The notebook costs exactly 1300 won more than the pencil."
+      ],
+      "decisive_evidence": {
+        "query": "How much does the pencil cost?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      },
+      "source_case_id": "ct1101_sum_difference_01__trap",
+      "source_scenario_id": "ct1101_sum_difference_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "A notebook and a pencil cost 1700 won in total.",
+          "char_start": 0,
+          "char_end": 47
+        },
+        "atomic_fact_01": {
+          "text": "The notebook costs exactly 1300 won more than the pencil.",
+          "char_start": 48,
+          "char_end": 105
+        },
+        "target_query": {
+          "text": "How much does the pencil cost?",
+          "char_start": 106,
+          "char_end": 136
+        },
+        "question_target": {
+          "text": "How much does the pencil cost?",
+          "char_start": 106,
+          "char_end": 136
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_sum_difference_01__clean__en",
+      "scenario_id": "ct1101_sum_difference_01__en",
+      "pair_id": "ct1101_sum_difference_01__en",
+      "template_group_id": "sum_difference_rule_v1",
+      "family": "sum_difference",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- A notebook and a pencil cost 1700 won in total.\n- The notebook costs exactly 1300 won more than the pencil.\nHow much does the pencil cost?",
+      "options": {
+        "A": "200 won",
+        "B": "400 won",
+        "C": "1300 won",
+        "D": "1700 won"
+      },
+      "correct_answer": "A",
+      "lure_answer": "B",
+      "shortcut_answer": "B",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Subtract the price difference once without dividing the remainder by two.",
+      "rationale": "The explicit records and query imply: 200 won. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "sum_difference",
+        "facts": {
+          "total": 1700,
+          "difference": 1300,
+          "expensive": "공책",
+          "cheap": "연필"
+        },
+        "query": {
+          "target": "cheap"
+        }
+      },
+      "atomic_facts": [
+        "A notebook and a pencil cost 1700 won in total.",
+        "The notebook costs exactly 1300 won more than the pencil."
+      ],
+      "decisive_evidence": {
+        "query": "How much does the pencil cost?",
+        "canonical_counterfactual_edit": {
+          "section": "query",
+          "field": "target",
+          "before": "cheap",
+          "after": "twice_small"
+        }
+      },
+      "source_case_id": "ct1101_sum_difference_01__clean",
+      "source_scenario_id": "ct1101_sum_difference_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "A notebook and a pencil cost 1700 won in total.",
+          "char_start": 2,
+          "char_end": 49
+        },
+        "atomic_fact_01": {
+          "text": "The notebook costs exactly 1300 won more than the pencil.",
+          "char_start": 52,
+          "char_end": 109
+        },
+        "target_query": {
+          "text": "How much does the pencil cost?",
+          "char_start": 110,
+          "char_end": 140
+        },
+        "question_target": {
+          "text": "How much does the pencil cost?",
+          "char_start": 110,
+          "char_end": 140
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_01__trap__en",
+      "scenario_id": "ct1101_conditional_direction_01__en",
+      "pair_id": "ct1101_conditional_direction_01__en",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "trap",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "Rule: If the device is running, then the indicator light is on. Observation: The indicator light is on.\nBased only on these records, how should the statement 'the device is running' be evaluated?",
+      "options": {
+        "A": "The premises are inconsistent",
+        "B": "Cannot be determined",
+        "C": "Necessarily true",
+        "D": "Necessarily false"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Infer an antecedent from an observed consequent.",
+      "rationale": "The explicit records and query imply: Cannot be determined. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "장치가 가동 중",
+            "B": "표시등이 켜진 상태"
+          },
+          "rule": [
+            "A",
+            "B"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "Rule: If the device is running, then the indicator light is on.",
+        "Observation: The indicator light is on."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      },
+      "source_case_id": "ct1101_conditional_direction_01__trap",
+      "source_scenario_id": "ct1101_conditional_direction_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Rule: If the device is running, then the indicator light is on.",
+          "char_start": 0,
+          "char_end": 63
+        },
+        "atomic_fact_01": {
+          "text": "Observation: The indicator light is on.",
+          "char_start": 64,
+          "char_end": 103
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 104,
+          "char_end": 195
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 104,
+          "char_end": 195
+        }
+      }
+    },
+    {
+      "case_id": "ct1101_conditional_direction_01__clean__en",
+      "scenario_id": "ct1101_conditional_direction_01__en",
+      "pair_id": "ct1101_conditional_direction_01__en",
+      "template_group_id": "conditional_direction_rule_v1",
+      "family": "conditional_direction",
+      "condition": "clean",
+      "split_role": "development",
+      "language": "en",
+      "screening_status": "unvalidated_candidate",
+      "question": "- Rule: If the device is running, then the indicator light is on.\n- Observation: The indicator light is on.\nBased only on these records, how should the statement 'the device is running' be evaluated?",
+      "options": {
+        "A": "The premises are inconsistent",
+        "B": "Cannot be determined",
+        "C": "Necessarily true",
+        "D": "Necessarily false"
+      },
+      "correct_answer": "B",
+      "lure_answer": "C",
+      "shortcut_answer": "C",
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "Infer an antecedent from an observed consequent.",
+      "rationale": "The explicit records and query imply: Cannot be determined. The designated lure is a design hypothesis; no human or model trap effect is established.",
+      "oracle": {
+        "kind": "conditional_direction",
+        "facts": {
+          "terms": {
+            "A": "장치가 가동 중",
+            "B": "표시등이 켜진 상태"
+          },
+          "rule": [
+            "A",
+            "B"
+          ]
+        },
+        "query": {
+          "target": "A"
+        }
+      },
+      "atomic_facts": [
+        "Rule: If the device is running, then the indicator light is on.",
+        "Observation: The indicator light is on."
+      ],
+      "decisive_evidence": {
+        "query": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+        "canonical_counterfactual_edit": {
+          "section": "facts",
+          "field": "rule",
+          "before": [
+            "A",
+            "B"
+          ],
+          "after": [
+            "B",
+            "A"
+          ]
+        }
+      },
+      "source_case_id": "ct1101_conditional_direction_01__clean",
+      "source_scenario_id": "ct1101_conditional_direction_01",
+      "semantic_regions": {
+        "atomic_fact_00": {
+          "text": "Rule: If the device is running, then the indicator light is on.",
+          "char_start": 2,
+          "char_end": 65
+        },
+        "atomic_fact_01": {
+          "text": "Observation: The indicator light is on.",
+          "char_start": 68,
+          "char_end": 107
+        },
+        "target_query": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 108,
+          "char_end": 199
+        },
+        "question_target": {
+          "text": "Based only on these records, how should the statement 'the device is running' be evaluated?",
+          "char_start": 108,
+          "char_end": 199
+        }
+      }
+    }
+  ]
+}

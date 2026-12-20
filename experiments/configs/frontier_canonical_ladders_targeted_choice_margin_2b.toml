@@ -1,0 +1,22 @@
+[run]
+name = "frontier_canonical_ladders_targeted_choice_margin_2b"
+job = "crt_choice_margins"
+
+[dataset]
+id = "frontier_canonical_ladders_targeted_v1"
+
+[model]
+ids = ["Qwen/Qwen3.5-2B"]
+dtype = "auto"
+device_map = "auto"
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

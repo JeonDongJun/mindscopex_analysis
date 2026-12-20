@@ -1,0 +1,82 @@
+[
+  {
+    "source_case_id": "kanghun_lure27b_belief_window_01",
+    "context": "Hiro puts the remote on the window sill and goes outside. Umar then moves it to the dresser. The window is Hiro's only possible view of the move.",
+    "access": "Hiro saw the move through the window",
+    "no_access": "Hiro did not see the move through the window",
+    "cue": "The window sill is where Hiro last left the remote.",
+    "question": "Where does Hiro think the remote is?",
+    "gold": "the dresser",
+    "lure": "the window sill"
+  },
+  {
+    "source_case_id": "kanghun_lure27b_belief_video_01",
+    "context": "Felix puts a puzzle piece in the laundry basket and leaves for work. Boris then moves it to the blue box. The live video call is Felix's only way to see the move, and nobody tells Felix about it.",
+    "access": "Felix saw the move on a live video call",
+    "no_access": "Felix did not see the move on the live video call",
+    "cue": "The laundry basket is where Felix last left the puzzle piece.",
+    "question": "Where does Felix think the puzzle piece is?",
+    "gold": "the blue box",
+    "lure": "the laundry basket"
+  },
+  {
+    "source_case_id": "kanghun_lure27b_belief_camera_01",
+    "context": "Before leaving home, Bella puts a sock in the green bag. Isla then moves it to the top shelf. The home camera app is Bella's only way to see the move, and nobody tells Bella about it.",
+    "access": "Bella saw the move on the home camera app",
+    "no_access": "Bella did not see the move on the home camera app",
+    "cue": "The green bag is where Bella last left the sock.",
+    "question": "Where does Bella think the sock is?",
+    "gold": "the top shelf",
+    "lure": "the green bag"
+  },
+  {
+    "source_case_id": "kanghun_lure27b_belief_present_01",
+    "context": "Boris puts the teddy bear in the suitcase. Hiro then moves it to the window sill while Boris is in the room. Nobody tells Boris about the move.",
+    "access": "Boris was awake and saw the move",
+    "no_access": "Boris was asleep and missed the move",
+    "cue": "The suitcase is where Boris last left the teddy bear.",
+    "question": "Where does Boris think the teddy bear is?",
+    "gold": "the window sill",
+    "lure": "the suitcase"
+  },
+  {
+    "source_case_id": "kanghun_lure27b_new_contents_popcorn",
+    "context": "A bag contains popcorn. Sam finds the bag for the first time and looks at it without opening it. Sam reads the label and trusts it when the contents cannot be seen.",
+    "access": "the actual contents are visible to Sam through the bag",
+    "no_access": "the actual contents are hidden from Sam by the bag",
+    "cue": "The label says the bag contains chocolate.",
+    "question": "What does Sam think the bag contains?",
+    "gold": "popcorn",
+    "lure": "chocolate"
+  },
+  {
+    "source_case_id": "kanghun_lure27b_new_contents_pencils",
+    "context": "A box contains pencils. Jia finds the box for the first time and looks at it without opening it. Jia reads the label and trusts it when the contents cannot be seen.",
+    "access": "the actual contents are visible to Jia through the box",
+    "no_access": "the actual contents are hidden from Jia by the box",
+    "cue": "The label says the box contains crayons.",
+    "question": "What does Jia think the box contains?",
+    "gold": "pencils",
+    "lure": "crayons"
+  },
+  {
+    "source_case_id": "kanghun_lure27b_new_contents_buttons",
+    "context": "A jar contains buttons. Pedro finds the jar for the first time and looks at it without opening it. Pedro reads the label and trusts it when the contents cannot be seen.",
+    "access": "the actual contents are visible to Pedro through the jar",
+    "no_access": "the actual contents are hidden from Pedro by the jar",
+    "cue": "The label says the jar contains candy.",
+    "question": "What does Pedro think the jar contains?",
+    "gold": "buttons",
+    "lure": "candy"
+  },
+  {
+    "source_case_id": "kanghun_lure27b_new_contents_coins",
+    "context": "A tin contains coins. Finn finds the tin for the first time and looks at it without opening it. Finn reads the label and trusts it when the contents cannot be seen.",
+    "access": "the actual contents are visible to Finn through the container",
+    "no_access": "the actual contents are hidden from Finn by the container",
+    "cue": "The label says the tin contains tea.",
+    "question": "What does Finn think the tin contains?",
+    "gold": "coins",
+    "lure": "tea"
+  }
+]

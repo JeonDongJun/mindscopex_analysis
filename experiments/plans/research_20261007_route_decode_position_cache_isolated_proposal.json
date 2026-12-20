@@ -1,0 +1,80 @@
+{
+  "GPU_calls": 0,
+  "applied": false,
+  "new_jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "-X",
+            "pycache_prefix=/home/jdj98/mindscopex_supervision/targeted_validation_20261007/cpu_pycache",
+            "scripts/prepare_targeted_route_decode_position_causal_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_route_decode_position_0a398a54c687.toml",
+      "decoding": "greedy",
+      "depends_on": [],
+      "evaluation_role": "one_DISC_route_L55_fixed_K24_first_vs_later_actual_decode_diagnostic",
+      "expected_condition_slots": 30,
+      "expected_unique_inputs": 3,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_route_decode_position_0a398a54c687",
+      "layer_zero_based": 55,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 1200,
+      "native_analysis_cache_isolation": {
+        "model_recipe_and_scientific_conditions_changed": false,
+        "original_analysis": [
+          {
+            "argv": [
+              "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+              "scripts/prepare_targeted_route_decode_position_causal_20261007.py",
+              "--analyze-run",
+              "{run_dir}",
+              "--queue",
+              "experiments/queues/targeted_validation_20261007.json",
+              "--state",
+              "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+            ],
+            "timeout_seconds": 900
+          }
+        ],
+        "prospective_only_no_running_or_old_job_rewrite": true,
+        "reason": "Shared Windows pyc co_filename must not affect Linux inspect/source lookup"
+      },
+      "source_full_preconditions_validated_at_prepare": true,
+      "source_run_directory": "results/runs/20261007-045355_research_20261007_route_temporal_668d6450198f",
+      "study_question": "One previously observed DISC route pair and one same-lineage safety CF. Frozen own L55 K24 and alpha1.25. FIRST means native forward ordinal1 after prefill0, LATER means ordinal>=2; no token value, correct prefix or answer is used to trigger an edit. Every edited step uses its own current canonical signed TopK50 positive selected activations and its own realized BF16 RD3 norm. The earlier all-decode FULL is zero-replay reference only. Later edits cannot retract already emitted numeric tokens; EOS-only changes diagnose format/completion, not a semantic correction of that existing prefix. No minimal feature set, best layer/strength, J-Lens proof, type-wide intuition or independent generalization claim. Invalid/truncated/noop cases retained.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "proposals": 1,
+  "proposed_files": {
+    "experiments/assets/research_20261007_route_decode_position_0a398a54c687.json": {
+      "bytes": 894009,
+      "sha256": "a1490aae40c2f8ab085329af30d09676068895d34b52d2145be6ca82150a8ccb"
+    },
+    "experiments/assets/research_20261007_route_decode_position_0a398a54c687.pt": {
+      "bytes": 639039,
+      "sha256": "432cca979155d388be97083b1691251b29ed4853b0a6ca982fd14539a464e0f6"
+    },
+    "experiments/configs/research_20261007_route_decode_position_0a398a54c687.toml": {
+      "bytes": 2934,
+      "sha256": "e633f956155a904df9450df2b93c13e91a7ef60f797bbaac9effeb40923f649f"
+    }
+  },
+  "queue_writes": 0,
+  "source_prefill_new_generations": 0,
+  "status": "frozen_temporal30_proposal"
+}

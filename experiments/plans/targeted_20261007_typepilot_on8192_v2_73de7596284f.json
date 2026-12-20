@@ -1,0 +1,87 @@
+{
+  "GPU_calls": 0,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_targeted_reasoning_budget_followup_v2_20261007.py",
+            "--analyze-run",
+            "{run_dir}",
+            "--queue",
+            "experiments/queues/targeted_validation_20261007.json",
+            "--state",
+            "/home/jdj98/mindscopex_supervision/targeted_validation_20261007/state.json"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "combine_with_full96_accuracy_allowed": false,
+      "config": "experiments/configs/targeted_20261007_typepilot_on8192_v2_9b_7dbd7d043698.toml",
+      "decoding": "greedy",
+      "evaluation_role": "recovered_typepilot_DISC_truncation_conditioned_ON8192_followup",
+      "expected_generations": 1,
+      "followup_budget": 8192,
+      "id": "targeted_20261007_typepilot_on8192_v2_9b_7dbd7d043698",
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 600,
+      "outcome_conditioned_followup": true,
+      "source_budget": 4096,
+      "source_dependencies_not_controller_success_gated": true,
+      "source_original_failures_preserved": true,
+      "source_results_modified": false,
+      "study_question": "Outcome-conditioned candidate follow-up, not a common all-model evaluation. ON4096 raw results remain unchanged; ON8192 is a separate condition. Only discovery trap OFF=foil/OTHER, clean OFF=correct, trap ON4096=truncated is eligible. Original native messages/input IDs/EOS and all first4096 generated IDs must match exactly. A mismatch is non-comparable, never a recovery. No SAE, intervention, hidden repeated attempts or inference from reasoning text. Models may have different selected subsets; do not add these to full96 accuracy. Exact typepilot96v2 semantic family metadata remains authoritative; the native numeric scorer uses primary_type as family. The source workflow's family-metadata audit failure is preserved separately from fresh scientific FULL recovery. At most eight prospectively eligible DISC inputs per model are selected in lexicographic case-ID order; no CF/heldout or completed-correct ON is extended. The new ON8192 first-head input and logits must match actual ON4096 evidence. This V2 only covers complete trap/clean pairs within each supplied FULL source chunk. Cross-chunk pairs are not assessed; this is not exhaustive whole96 eligibility, even if three source chunks are supplied.",
+      "timeout_seconds": 2400
+    }
+  ],
+  "proposals": 1,
+  "queue_writes": 0,
+  "selected_subsets_are_not_common4model_accuracy": true,
+  "source_reports": [
+    {
+      "cases": [
+        {
+          "OFF_actual_answer": "16",
+          "OFF_actual_label": "other",
+          "OFF_actual_raw_text": "16<|im_end|>\n<|endoftext|>",
+          "ON4096_actual_generated_tokens": 4096,
+          "ON4096_actual_label": "truncated",
+          "ON4096_elapsed_seconds": 78.97196908100068,
+          "ON8192_restart_generation_seconds_linear_estimate": 157.94393816200136,
+          "case_id": "key_bound_shortest_route__p02__trap",
+          "clean_OFF_actual_answer": "11",
+          "clean_OFF_actual_label": "correct",
+          "designated_foil": "5",
+          "designated_foil_observed": false,
+          "estimate_not_runtime_guarantee": true,
+          "gold": "11",
+          "model_loading_seconds_included_in_estimate": false,
+          "pair_id": "key_bound_shortest_route__p02",
+          "primary_type": "premise",
+          "semantic_group": "resource_constrained_path",
+          "source_archive_sha256": "245a6e9006cc492c2ec6ebadb58944182cdb31b643b2be314d7e0b6706a94e32",
+          "split": "discovery"
+        }
+      ],
+      "eligibility_coverage": "source_local_complete_DISC_pairs_only",
+      "eligible_DISC_truncations": 1,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "original_workflow": {
+        "controller_success_inferred": false,
+        "error": "analysis returned 1",
+        "failed_original_requires_fresh_scientific_recovery": true,
+        "fingerprint": "34b4e6d9f78e01d38a3d730bbbc30fff0ac2b008a6a390e0114284ec0586f777",
+        "original_state_modified": false,
+        "status": "failed"
+      },
+      "run_directory": "results/runs/20261007-020550_targeted_20261007_typepilot96v2_9b_c01",
+      "source_archive_sha256": "245a6e9006cc492c2ec6ebadb58944182cdb31b643b2be314d7e0b6706a94e32"
+    }
+  ],
+  "source_workflow_state_modified": false,
+  "status": "pure_recovered_source_ON8192_proposals",
+  "version": 1
+}

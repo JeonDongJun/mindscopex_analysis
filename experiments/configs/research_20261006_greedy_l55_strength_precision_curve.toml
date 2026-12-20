@@ -1,0 +1,50 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_l55_strength_precision_curve"
+job = "sae_strength_precision_curve"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "bfloat16"
+device_map = "auto"
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+seeds = [42]
+do_sample = false
+num_beams = 1
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_strength_precision_curve_cases.json"
+evaluation_role = "development_fixed_physical_strength_precision_curve"
+feature_selection_allowed = false
+
+[strength_precision]
+anchor_path = "experiments/assets/greedy_20261006_strength_precision_curve_anchors.pt"
+anchor_sha256 = "ac7f21abef863a84c07feb4d47a0922f5171c6bf7cc6c0d042f284a3938de03e"
+amplitudes = [0.5, 0.75, 0.9, 0.95, 1.0, 1.05, 1.1, 1.25, 1.5]
+phases = ["bf16_initial", "fp32_head", "bf16_restored"]
+head_only = true
+same_saved_physical_replacement = true
+SAE_reencoding = false
+automatic_amplitude_selection = false
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_strength_precision_curve_cases.json"
+cohort_sha256 = "66f13e7c97e3f5746d7ae26733b63c274555698024473bb05ae0588929b7bec7"
+evaluation_role = "development_fixed_physical_strength_precision_curve"
+source_run_directory = "results/runs/20261006-144706_research_20261006_greedy_l55_precision_bridge"
+source_archive_sha256 = "91b72c84643d9d861282fddebcf022cd6b530cdfd1ae9ecd99fc5a8094221022"
+feature_selection_allowed = false
+independent_generalization = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

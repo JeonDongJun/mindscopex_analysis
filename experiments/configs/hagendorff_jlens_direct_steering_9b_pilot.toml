@@ -1,0 +1,50 @@
+# Exploratory direct J-Lens answer-contrast intervention, not feature discovery.
+# These 11 cases were selected because lure answers recurred in >=3/4 OFF seeds.
+[run]
+name = "hagendorff_jlens_direct_steering_9b_pilot"
+job = "jlens_direct_steering"
+
+[dataset]
+id = "hagendorff_crt"
+case_ids = [
+  "hagendorff_crt_difference_003",
+  "hagendorff_crt_difference_008",
+  "hagendorff_crt_difference_012",
+  "hagendorff_crt_difference_014",
+  "hagendorff_crt_difference_028",
+  "hagendorff_crt_difference_030",
+  "hagendorff_crt_difference_032",
+  "hagendorff_crt_difference_040",
+  "hagendorff_crt_difference_048",
+  "hagendorff_crt_rate_004",
+  "hagendorff_crt_growth_035",
+]
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+dtype = "auto"
+device_map = "auto"
+
+[lens]
+artifact_path = "/content/jacobian_lens_9b.pt"
+
+[localization]
+layer = 23
+position = -12
+
+[intervention]
+choice_alphas = [0.01, 0.05, 0.1]
+generation_alpha = 0.05
+random_seed = 20261003
+
+[generation]
+seeds = [42, 43]
+max_new_tokens = 64
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

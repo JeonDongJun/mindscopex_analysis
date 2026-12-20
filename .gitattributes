@@ -53,3 +53,20 @@ src/mindscopex_analysis/native_local_jacobian.py -text
 src/mindscopex_analysis/qwen_scope_official.py -text
 # This older helper was pinned with CRLF bytes; its Git blob stays normalized.
 src/mindscopex_analysis/qwen_scope.py text eol=crlf
+
+# Preserve dataset bytes used by the CT-OR release digests
+experiments/assets/ct_or_*/** -text
+experiments/assets/cognitive_traps_*/** -text
+experiments/assets/qwen9b_tsp_*/** -text
+experiments/jobs/ct_or_*.py text eol=lf
+experiments/jobs/cognitive_traps_budget_close_20261103.py text eol=lf
+
+# Published input provenance uses byte hashes across OS checkouts.
+experiments/assets/*.json -text
+experiments/assets/jlens_followup_20261010/*.json -text
+src/mindscopex_analysis/data/crt7_classic.json text eol=crlf
+src/mindscopex_analysis/data/canonical_clean_twins_calibration_v1.json text eol=crlf
+src/mindscopex_analysis/data/hagendorff_crt.json text eol=crlf
+src/mindscopex_analysis/data/crt_pilot.json -text
+scripts/prepare_jlens_followup_dataset_20261010.py -text
+scripts/prepare_jlens_overlap_followup_20261010.py -text

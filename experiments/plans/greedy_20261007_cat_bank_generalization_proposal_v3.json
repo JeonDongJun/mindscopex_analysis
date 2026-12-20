@@ -1,0 +1,97 @@
+{
+  "GPU_execution": false,
+  "jobs": [
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_cat_bank_generalization_v3_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_greedy_cat_bank_generalization_v3_smoke.toml",
+      "decoding": "greedy",
+      "evaluation_role": "prespecified_FP64_canonical_own_encoding_cat_bank_development_validation",
+      "expected_condition_slots": 72,
+      "expected_unique_inputs": 4,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_greedy_cat_bank_generalization_v3_smoke",
+      "independent_generalization": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "study_question": "Prespecified DEVELOPMENT: four new trap/clean pairs from three semantic families, including two probability variants of the previously observed cat family; two new irreversible-state families are separate. Hypothesized wrong answers are not behaviorally validated lures. Current input's positive TopK50 SAE coefficients, fixed24 IDs and alpha1.25. Alpha scales each bank's REALIZED BF16 alpha1 delta, not raw alpha*a*d and not a donor delta. Same-norm full does not match active count. RD3 seeds are controls, not independent cases. Unavailable and no-op conditions retained. Native and FP32 head results reported separately. No minimum bank, synergy, universal intuition feature or final heldout claim. Old SAE encoder bytes were not attested: pinned new checkpoint, original source baseline/state and decoder column identities are gates, not a retrospective encoder SHA proof.  SAE encoding uses the original fourteen-row geometry with only the recipient row replaced: rows are independently encoded, not donor activation mixing. New inputs always use row0, original bridges retain their original row solely for numeric protocol continuity. NEW numerical algorithm: FP64 encoder accumulation, FP32 preactivation then TopK50; decoder contributions are summed in fixed ascending-feature order in FP64 before BF16 unit rounding. This is NOT exact reproduction of the earlier FP32 encoding experiment. Old source coefficients/deltas are old-proof controls only; ALL new MAIN edits, including source bridge inputs, use the current input's own canonical encoding. No tolerance is relaxed.",
+      "timeout_seconds": 3600
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_cat_bank_generalization_v3_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_greedy_cat_bank_generalization_v3_cat.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261007_greedy_cat_bank_generalization_v3_smoke"
+      ],
+      "evaluation_role": "prespecified_FP64_canonical_own_encoding_cat_bank_development_validation",
+      "expected_condition_slots": 270,
+      "expected_unique_inputs": 15,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_greedy_cat_bank_generalization_v3_cat",
+      "independent_generalization": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "study_question": "Prespecified DEVELOPMENT: four new trap/clean pairs from three semantic families, including two probability variants of the previously observed cat family; two new irreversible-state families are separate. Hypothesized wrong answers are not behaviorally validated lures. Current input's positive TopK50 SAE coefficients, fixed24 IDs and alpha1.25. Alpha scales each bank's REALIZED BF16 alpha1 delta, not raw alpha*a*d and not a donor delta. Same-norm full does not match active count. RD3 seeds are controls, not independent cases. Unavailable and no-op conditions retained. Native and FP32 head results reported separately. No minimum bank, synergy, universal intuition feature or final heldout claim. Old SAE encoder bytes were not attested: pinned new checkpoint, original source baseline/state and decoder column identities are gates, not a retrospective encoder SHA proof.  SAE encoding uses the original fourteen-row geometry with only the recipient row replaced: rows are independently encoded, not donor activation mixing. New inputs always use row0, original bridges retain their original row solely for numeric protocol continuity. NEW numerical algorithm: FP64 encoder accumulation, FP32 preactivation then TopK50; decoder contributions are summed in fixed ascending-feature order in FP64 before BF16 unit rounding. This is NOT exact reproduction of the earlier FP32 encoding experiment. Old source coefficients/deltas are old-proof controls only; ALL new MAIN edits, including source bridge inputs, use the current input's own canonical encoding. No tolerance is relaxed.",
+      "timeout_seconds": 3600
+    },
+    {
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/mindscopex_supervision/greedy_20261006/linux_cpu_audit/bin/python",
+            "scripts/prepare_cat_bank_generalization_v3_20261007.py",
+            "--analyze-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 900
+        }
+      ],
+      "collection_timeout_seconds": 600,
+      "config": "experiments/configs/research_20261007_greedy_cat_bank_generalization_v3_new_premise.toml",
+      "decoding": "greedy",
+      "depends_on": [
+        "research_20261007_greedy_cat_bank_generalization_v3_smoke"
+      ],
+      "evaluation_role": "prespecified_FP64_canonical_own_encoding_cat_bank_development_validation",
+      "expected_condition_slots": 270,
+      "expected_unique_inputs": 15,
+      "feature_selection_allowed": false,
+      "id": "research_20261007_greedy_cat_bank_generalization_v3_new_premise",
+      "independent_generalization": false,
+      "max_attempts": 1,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "study_question": "Prespecified DEVELOPMENT: four new trap/clean pairs from three semantic families, including two probability variants of the previously observed cat family; two new irreversible-state families are separate. Hypothesized wrong answers are not behaviorally validated lures. Current input's positive TopK50 SAE coefficients, fixed24 IDs and alpha1.25. Alpha scales each bank's REALIZED BF16 alpha1 delta, not raw alpha*a*d and not a donor delta. Same-norm full does not match active count. RD3 seeds are controls, not independent cases. Unavailable and no-op conditions retained. Native and FP32 head results reported separately. No minimum bank, synergy, universal intuition feature or final heldout claim. Old SAE encoder bytes were not attested: pinned new checkpoint, original source baseline/state and decoder column identities are gates, not a retrospective encoder SHA proof.  SAE encoding uses the original fourteen-row geometry with only the recipient row replaced: rows are independently encoded, not donor activation mixing. New inputs always use row0, original bridges retain their original row solely for numeric protocol continuity. NEW numerical algorithm: FP64 encoder accumulation, FP32 preactivation then TopK50; decoder contributions are summed in fixed ascending-feature order in FP64 before BF16 unit rounding. This is NOT exact reproduction of the earlier FP32 encoding experiment. Old source coefficients/deltas are old-proof controls only; ALL new MAIN edits, including source bridge inputs, use the current input's own canonical encoding. No tolerance is relaxed.",
+      "timeout_seconds": 3600
+    }
+  ],
+  "new_context_unique_inputs": 12,
+  "queue_writes": false,
+  "repeated_source_bridge_and_arithmetic_not_independent_cases": true,
+  "scientific_role": "prespecified_FP64_canonical_own_encoding_cat_bank_development_validation",
+  "version": 1
+}

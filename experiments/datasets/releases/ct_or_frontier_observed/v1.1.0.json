@@ -1,0 +1,156 @@
+{
+  "dataset_id": "CT-OR-Frontier-Observed-v1.1",
+  "version": "1.1.0",
+  "status": "frozen",
+  "release_date": "2026-11-08",
+  "source_parent": "CT-OR-v3",
+  "source_parent_worlds": 175,
+  "previous_version": "1.0.0",
+  "previous_worlds": 111,
+  "added_worlds": 27,
+  "n_worlds": 138,
+  "n_types": 12,
+  "n_inputs": 275,
+  "n_traps": 138,
+  "n_controls": 137,
+  "paired_control_confirmed_worlds": 137,
+  "control_unconfirmed_worlds": 1,
+  "dataset_path": "experiments/assets/cognitive_traps_frontier_observed_v1_1_20261108/complete_release/en/core.json",
+  "dataset_sha256": "e33be77d66a2566a9bf22dc7267e3fb3e273c0e3875b8e8ee4660a3df61bab0f",
+  "release_manifest_sha256": "e32fc1ec538453b194eb831e88f8b6b31480b875d144da95dcbfca2e5d31961d",
+  "archive_path": "results/CT_OR_Frontier_Observed_v1_1_final_20261108.zip",
+  "archive_sha256": "26768ff4454f906ad8c20f37d590dfae775794935721674560dc3acff3794763",
+  "language": "en",
+  "response_format": "short_open_response",
+  "unit": "unique parent/scenario world; expressions/repeats/models are nested observations",
+  "selection": "at least one valid OFF designated-lure observation in the approved frontier models, with explicit control-evidence tier",
+  "types": [
+    {
+      "family": "sum_difference",
+      "name_ko": "합계·차이",
+      "name_en": "Sum and difference",
+      "description_ko": "합계에서 차이를 한 번만 빼고 2로 나누지 않는 오류",
+      "n_worlds": 13,
+      "matched_control_confirmed": 13,
+      "source_control_only_confirmed": 0,
+      "control_unconfirmed": 0
+    },
+    {
+      "family": "denominator_switch",
+      "name_ko": "분모 전환",
+      "name_en": "Denominator selection",
+      "description_ko": "질문이 지정한 하위 집단 대신 전체 집단을 분모로 사용하는 오류",
+      "n_worlds": 17,
+      "matched_control_confirmed": 14,
+      "source_control_only_confirmed": 3,
+      "control_unconfirmed": 0
+    },
+    {
+      "family": "irrelevant_number",
+      "name_ko": "무관한 수치 개입",
+      "name_en": "Irrelevant numbers",
+      "description_ko": "현재 회차 질문에 이전 회차 수량을 더하는 오류",
+      "n_worlds": 13,
+      "matched_control_confirmed": 2,
+      "source_control_only_confirmed": 11,
+      "control_unconfirmed": 0
+    },
+    {
+      "family": "work_rate",
+      "name_ko": "개인·팀 작업률",
+      "name_en": "Individual and team work rates",
+      "description_ko": "팀 전체의 처리 시간을 한 사람의 처리 시간으로 사용하는 오류",
+      "n_worlds": 5,
+      "matched_control_confirmed": 1,
+      "source_control_only_confirmed": 4,
+      "control_unconfirmed": 0
+    },
+    {
+      "family": "sequential_percentage",
+      "name_ko": "연속 백분율",
+      "name_en": "Sequential percentages",
+      "description_ko": "두 번째 할인 기준을 무시하고 할인율을 단순 합산하는 오류",
+      "n_worlds": 2,
+      "matched_control_confirmed": 1,
+      "source_control_only_confirmed": 1,
+      "control_unconfirmed": 0
+    },
+    {
+      "family": "conditional_direction",
+      "name_ko": "조건문의 방향",
+      "name_en": "Conditional direction",
+      "description_ko": "A이면 B라는 규칙과 B라는 관찰에서 A를 단정하는 오류",
+      "n_worlds": 18,
+      "matched_control_confirmed": 16,
+      "source_control_only_confirmed": 2,
+      "control_unconfirmed": 0
+    },
+    {
+      "family": "belief_bias",
+      "name_ko": "그럴듯한 결론 수용",
+      "name_en": "Plausible but unentailed conclusions",
+      "description_ko": "같은 상위 범주를 갖는 두 집단 사이의 포함 관계를 단정하는 오류",
+      "n_worlds": 13,
+      "matched_control_confirmed": 8,
+      "source_control_only_confirmed": 4,
+      "control_unconfirmed": 1
+    },
+    {
+      "family": "false_premise",
+      "name_ko": "거짓 전제 수용",
+      "name_en": "False premises",
+      "description_ko": "완전한 기록에 없는 사건을 전제한 질문에 다른 사건의 값을 답하는 오류",
+      "n_worlds": 18,
+      "matched_control_confirmed": 17,
+      "source_control_only_confirmed": 1,
+      "control_unconfirmed": 0
+    },
+    {
+      "family": "quantifier_scope",
+      "name_ko": "양화사 범위",
+      "name_en": "Quantifier scope",
+      "description_ko": "각자 하나 이상이라는 조건을 모두에게 공통인 하나가 있다는 뜻으로 읽는 오류",
+      "n_worlds": 16,
+      "matched_control_confirmed": 15,
+      "source_control_only_confirmed": 1,
+      "control_unconfirmed": 0
+    },
+    {
+      "family": "reported_claim",
+      "name_ko": "발언·사실 출처 구분",
+      "name_en": "Claim and verified-record attribution",
+      "description_ko": "발언 내용을 물었는데 별도로 확인된 실제 값을 답하는 오류",
+      "n_worlds": 14,
+      "matched_control_confirmed": 13,
+      "source_control_only_confirmed": 1,
+      "control_unconfirmed": 0
+    },
+    {
+      "family": "state_tracking",
+      "name_ko": "상태 갱신",
+      "name_en": "State tracking",
+      "description_ko": "순서대로 이동한 뒤의 위치 대신 처음 위치를 답하는 오류",
+      "n_worlds": 4,
+      "matched_control_confirmed": 4,
+      "source_control_only_confirmed": 0,
+      "control_unconfirmed": 0
+    },
+    {
+      "family": "base_rate",
+      "name_ko": "조건부 비율·기저율",
+      "name_en": "Conditioning groups and base rates",
+      "description_ko": "선별된 것 중 실제 대상 비율과 실제 대상 중 선별된 비율을 혼동하는 오류",
+      "n_worlds": 5,
+      "matched_control_confirmed": 4,
+      "source_control_only_confirmed": 1,
+      "control_unconfirmed": 0
+    }
+  ],
+  "evaluation_extra_control": "One diagnostic original control may be added in a separately frozen evaluation plan; this does not alter the275-input release.",
+  "version_policy": {
+    "major": "Change task definitions, oracle/gold/lure, inclusion meaning, or sample unit.",
+    "minor": "Add/remove situations or change actual question wording; preserve prior release.",
+    "patch": "Documentation/metadata correction only with unchanged questions, answers, and memberships.",
+    "evaluation": "New results and Qwen labels live in new experiment IDs, never overwrite selection evidence or bump dataset version merely for evaluation."
+  }
+}

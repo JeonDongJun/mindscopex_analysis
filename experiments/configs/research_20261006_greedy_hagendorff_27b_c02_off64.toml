@@ -1,0 +1,65 @@
+# Original published CRT150 diagnostic; never claim an unseen final test.
+[run]
+name = "research_20261006_greedy_hagendorff_27b_c02_off64"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+case_ids = ["hagendorff_crt_difference_026", "hagendorff_crt_difference_027", "hagendorff_crt_difference_028", "hagendorff_crt_difference_029", "hagendorff_crt_difference_030", "hagendorff_crt_difference_031", "hagendorff_crt_difference_032", "hagendorff_crt_difference_033", "hagendorff_crt_difference_034", "hagendorff_crt_difference_035", "hagendorff_crt_difference_036", "hagendorff_crt_difference_037", "hagendorff_crt_difference_038", "hagendorff_crt_difference_039", "hagendorff_crt_difference_040", "hagendorff_crt_difference_041", "hagendorff_crt_difference_042", "hagendorff_crt_difference_043", "hagendorff_crt_difference_044", "hagendorff_crt_difference_045", "hagendorff_crt_difference_046", "hagendorff_crt_difference_047", "hagendorff_crt_difference_048", "hagendorff_crt_difference_049", "hagendorff_crt_difference_050"]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [false]
+output_mode = "free"
+max_new_tokens = 64
+max_retries = 0
+retry_protocol_issues = false
+retry_both = false
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "src/mindscopex_analysis/data/hagendorff_crt.json"
+evaluation_role = "external_source_behavior_diagnostic"
+case_selection_path = "experiments/assets/greedy_20261006_hagendorff27b_shard02.json"
+
+[provenance]
+cohort_path = "src/mindscopex_analysis/data/hagendorff_crt.json"
+cohort_sha256 = "3a9fd594ef7e8efccd3211553b1110dcb0ae0d2fed09111b25b96e2842b938c5"
+case_selection_path = "experiments/assets/greedy_20261006_hagendorff27b_shard02.json"
+case_selection_sha256 = "ca9b3e8441d84622d7c0df0c32eed7eafba33ef992ec55f963eb2b6b7b022529"
+
+[diagnostic]
+original_dataset_total_cases = 150
+original_semantic_families = 3
+original_dataset_families = ["crt_difference", "crt_growth", "crt_rate"]
+shard_index = 2
+fixed_shard_case_count = 25
+fixed_shard_path = "experiments/assets/greedy_20261006_hagendorff27b_shard02.json"
+fixed_shard_sha256 = "ca9b3e8441d84622d7c0df0c32eed7eafba33ef992ec55f963eb2b6b7b022529"
+known_development_overlap = true
+independent_generalization = false
+feature_selection_allowed = false
+original_published_source = true
+conditional_budget_followup = false
+pool_retry_as_new_cases = false
+preserve_original_denominator = true
+primary_off_max_new_tokens = 64
+primary_on_max_new_tokens = 4096
+raw_corpus_checksum_guard_only = true
+interpretation_limit = "Original published CRT150: 150 items in three template families, not 150 independent families and not an unseen final test. Known development overlap and possible training exposure remain. Keep all 150 items in the original denominator; do not select cases by correctness. OFF64/ON4096 are primary; exact truncated ON8192 follow-ups are conditional and reported separately. Format/protocol/length failures are not completed answers."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

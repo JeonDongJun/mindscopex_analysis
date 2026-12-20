@@ -1,0 +1,13 @@
+﻿family,name_ko,original_worlds,initial_observed,final_observed,new_observed,matched_control_observed,source_control_only_observed,remaining
+sum_difference,합계·차이,15,12,13,1,13,0,2
+denominator_switch,분모 전환,18,9,17,8,14,3,1
+irrelevant_number,무관한 수치 개입,18,0,1,1,1,0,17
+work_rate,개인·팀 작업률,14,0,3,3,1,2,11
+sequential_percentage,연속 백분율,2,0,1,1,1,0,1
+conditional_direction,조건문의 방향,18,11,15,4,14,1,3
+belief_bias,그럴듯한 결론 수용,15,3,9,6,7,2,6
+false_premise,거짓 전제 수용,18,14,17,3,16,1,1
+quantifier_scope,양화사 범위,16,14,15,1,15,0,1
+reported_claim,발언·사실 출처 구분,18,10,13,3,12,1,5
+state_tracking,상태 갱신,16,0,2,2,2,0,14
+base_rate,조건부 비율·기저율,7,3,5,2,4,1,2

@@ -21,3 +21,10 @@ build/
 *.npy
 !**/fixtures/**/*.npy
 docs/literature/*
+
+# Machine-local runs, downloaded weights and slide drafts
+/_workspace/
+/_qa16/
+/_r19/
+/projects/
+/.venv-ct-or/

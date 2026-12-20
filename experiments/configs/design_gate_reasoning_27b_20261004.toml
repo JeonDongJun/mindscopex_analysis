@@ -1,0 +1,35 @@
+# Step-1 behavioral recheck for the two least-ambiguous 27B development pairs.
+# These are previously selected examples, not held-out independent items.
+[run]
+name = "design_gate_reasoning_27b_20261004"
+job = "crt_text_responses"
+
+[dataset]
+preset = "trap_clean_rescue_dev_v1"
+case_ids = [
+  "clean_twin_confirmation_dead_cat_appos_rescue_v1__trap",
+  "clean_twin_confirmation_dead_cat_appos_rescue_v1__clean",
+  "frontier_synth_months_openai_gpt_5_6_sol_months_payroll_calendar_11_rescue_v1__trap",
+  "frontier_synth_months_openai_gpt_5_6_sol_months_payroll_calendar_11_rescue_v1__clean",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [76, 77, 78, 79]
+thinking_modes = [false, true]
+output_mode = "free"
+max_new_tokens = 1024
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

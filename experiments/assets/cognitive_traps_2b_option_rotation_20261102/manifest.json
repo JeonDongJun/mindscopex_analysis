@@ -1,0 +1,44 @@
+{
+  "dataset_id": "cognitive_traps_2b_option_rotation_20261102",
+  "language": "en",
+  "split_role": "development",
+  "screening_status": "unvalidated_candidate",
+  "source_dataset_sha256": "90a2b125f6ad353748917693a9a316cd75e1c95aaa9f2866c76dc0844f7a9cbc",
+  "selection_rule": "All 192 source cases; no behavioral outcome filtering.",
+  "option_rotation_map": {
+    "A": "D",
+    "B": "A",
+    "C": "B",
+    "D": "C"
+  },
+  "rotation_rule": "new A/B/C/D display the former B/C/D/A values",
+  "analysis_scope": "Post-outcome exploratory single-order control, not a causal position-bias claim or independent holdout.",
+  "n_cases": 192,
+  "n_worlds": 48,
+  "n_template_rule_groups": 12,
+  "condition_counts": {
+    "trap": 48,
+    "clean": 48,
+    "counterfactual": 48,
+    "counterfactual_clean": 48
+  },
+  "gold_label_counts": {
+    "D": 48,
+    "A": 48,
+    "B": 48,
+    "C": 48
+  },
+  "pilot_cases": 48,
+  "source_pilot_sha256": "fb3b30b8dbadfd2977ccbe41a3a8bcc2a02367031523a4a4b56df62055cf0f45",
+  "original_case_dictionaries_modified": false,
+  "files": {
+    "all_rot1.json": {
+      "sha256": "81d01a61e7513d229c6037191081abb0fcccb3b86c9f919e1e20cb1c179215c4",
+      "bytes": 700740
+    },
+    "pilot_rot1.json": {
+      "sha256": "df95beddcdf061151172768457e8859b53c86f326d33eeff461e483fbe0bd0ce",
+      "bytes": 175373
+    }
+  }
+}

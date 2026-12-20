@@ -1,0 +1,52 @@
+# One frozen DEV rewrite per original DISCOVERY clean item.
+[run]
+name = "research_20261006_greedy_9b_clean_clarification_screen"
+job = "greedy_clean_clarification"
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [false, true]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+non_thinking_max_new_tokens = 64
+thinking_max_new_tokens = 4096
+max_retries = 0
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/research_20261006_greedy_9b_clean_clarification_screen_inventory.json"
+source_states_path = "experiments/assets/research_20261006_greedy_9b_clean_clarification_screen_source_states.pt"
+layers = [15, 23, 27, 31]
+
+[diagnostic]
+evaluation_role = "posthoc_development_clean_clarification_screen"
+feature_selection_allowed = false
+automatic_sae_discovery_gate_allowed = false
+causal_interpretation_allowed = false
+independent_final_test = false
+
+[provenance]
+cohort_path = "experiments/assets/research_20261006_greedy_9b_clean_clarification_screen_inventory.json"
+cohort_sha256 = "bb5c1336f916625cc5d9b7921d25381b1090bcc97eb8c5f7f58d5fc039e50260"
+source_states_sha256 = "8fabf4b094c22fa4117e9879ca5f0c45c9514391804ed8a3143517661ae6c58d"
+model_config_sha256 = "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+job_source_sha256 = "d137d9545c60ff7f510c8e019eae89b475e29af71ec4903c9a10c296a68de0ef"
+model_loader_source_sha256 = "064b0ffc6c88c3bc508579feeedee31552d9bfedcf2fa73d6b4dfe60cc040a54"
+evaluation_role = "posthoc_development_clean_clarification_screen"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

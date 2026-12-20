@@ -1,0 +1,48 @@
+# New greedy experiment. Earlier sampled runs are preserved.
+# Prespecified DEVELOPMENT experiment. No final-test or human-System1 claim.
+# All arms remove each recipient's own currently active positive SAE coefficient.
+[run]
+name = "research_20261006_greedy_l47_anchor"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 47
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+feature_bank_path = "experiments/assets/research_20261006_l47_group_bank.json"
+fractions = [0.25, 0.5, 1.0]
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+
+[generation]
+seeds = [42]
+do_sample = false
+num_beams = 1
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+max_new_tokens = 64
+
+[probe]
+split_seed = 20261004
+include_role_extension = true
+case_selection_path = "experiments/assets/research_20261006_race_cases.json"
+include_numeric_controls = true
+include_transfer_probes = true
+evaluate_discovery = true
+discovery_requires_behavior = true
+min_trap_lure = 1
+min_clean_correct = 1
+token_site = "last"
+evaluation_role = "development"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

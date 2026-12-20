@@ -41,6 +41,23 @@ class LayerPatchResult:
         return dict(self.__dict__)
 
 
+@dataclass(frozen=True)
+class TokenAnchor:
+    """One tokenizer-aligned anchor for a requested piece of prompt text."""
+
+    target_text: str
+    occurrence: int
+    matched_text: str
+    span_start: int
+    span_end: int
+    token_index: int
+    token_id: int
+    token_text: str
+
+    def as_row(self) -> dict[str, Any]:
+        return dict(self.__dict__)
+
+
 def _input_device(model: Any) -> torch.device:
     try:
         return model.get_input_embeddings().weight.device
@@ -54,6 +71,88 @@ def _hidden_from_output(output: Any) -> torch.Tensor:
     if isinstance(output, (tuple, list)) and output and isinstance(output[0], torch.Tensor):
         return output[0]
     raise TypeError(f"decoder block output has no leading hidden tensor: {type(output).__name__}")
+
+
+def _subsequence_starts(sequence: Sequence[int], needle: Sequence[int]) -> list[int]:
+    if not needle or len(needle) > len(sequence):
+        return []
+    width = len(needle)
+    return [
+        index
+        for index in range(len(sequence) - width + 1)
+        if list(sequence[index : index + width]) == list(needle)
+    ]
+
+
+def find_text_token_anchor(
+    tokenizer: Any,
+    input_ids: torch.Tensor | Sequence[int],
+    target_text: str,
+    *,
+    occurrence: int = 0,
+) -> TokenAnchor:
+    """Locate the last subtoken of one text occurrence in an encoded prompt.
+
+    Chat tokenizers normally merge the leading space into a word token.  The
+    leading-space spelling is therefore tried first, followed by the bare text
+    for sentence-initial or punctuation-adjacent occurrences.
+    """
+
+    text = str(target_text).strip()
+    if not text:
+        raise ValueError("target_text must be non-empty")
+    if occurrence < 0:
+        raise ValueError("occurrence must be non-negative")
+
+    if isinstance(input_ids, torch.Tensor):
+        ids = input_ids.detach().cpu()
+        if ids.ndim == 2:
+            if ids.shape[0] != 1:
+                raise ValueError(f"expected one input sequence, got shape {tuple(ids.shape)}")
+            ids = ids[0]
+        if ids.ndim != 1:
+            raise ValueError(f"expected one-dimensional input_ids, got shape {tuple(ids.shape)}")
+        sequence = [int(token_id) for token_id in ids.tolist()]
+    else:
+        sequence = [int(token_id) for token_id in input_ids]
+
+    backend = getattr(tokenizer, "tokenizer", tokenizer)
+    for matched_text in (f" {text}", text):
+        needle = [
+            int(token_id)
+            for token_id in backend.encode(matched_text, add_special_tokens=False)
+        ]
+        starts = _subsequence_starts(sequence, needle)
+        if occurrence >= len(starts):
+            continue
+        start = starts[occurrence]
+        end = start + len(needle)
+        token_index = end - 1
+        token_id = sequence[token_index]
+        try:
+            token_text = str(
+                backend.decode(
+                    [token_id],
+                    skip_special_tokens=False,
+                    clean_up_tokenization_spaces=False,
+                )
+            )
+        except TypeError:
+            token_text = str(backend.decode([token_id], skip_special_tokens=False))
+        return TokenAnchor(
+            target_text=text,
+            occurrence=occurrence,
+            matched_text=matched_text,
+            span_start=start,
+            span_end=end,
+            token_index=token_index,
+            token_id=token_id,
+            token_text=token_text,
+        )
+
+    raise ValueError(
+        f"could not find occurrence {occurrence} of {text!r} in {len(sequence)} prompt tokens"
+    )
 
 
 def _replace_hidden(output: Any, token_index: int, replacement: torch.Tensor) -> Any:
@@ -478,8 +577,10 @@ def residual_choice_direction_transfer(
 
 __all__ = [
     "LayerPatchResult",
+    "TokenAnchor",
     "bidirectional_choice_layer_patch",
     "capture_layer_vectors",
+    "find_text_token_anchor",
     "logits_with_layer_patch",
     "residual_choice_direction_transfer",
 ]

@@ -1,0 +1,74 @@
+# Frozen whole-family split; all theoretical foils are unvalidated.
+[run]
+name = "research_20261006_greedy_9b_structural_numeric_screen_v2_c03"
+job = "greedy_structural_numeric_screen_v2"
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+thinking_modes = [false, true]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+non_thinking_max_new_tokens = 64
+thinking_max_new_tokens = 4096
+max_retries = 0
+use_cache = true
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_structural_numeric_screen_v1.json"
+chunk = 3
+templates = ["role_versions", "familiar_bridge_capacity", "familiar_square_scope", "familiar_lockers"]
+layers = [15, 23, 27, 31]
+split_recipe = { unit = "whole_semantic_template_group_including_both_parameter_rows", heldout_templates = ["equal_distance_speed", "goal_print_compatibility", "role_versions", "familiar_lockers"], counterfactual_split = "safety_only", candidate_selection_split = "discovery", internal_heldout_is_external_final_test = false, parameter_variants_are_independent_families = false, heldout_and_safety_feature_selection_allowed = false }
+
+[startup]
+revision_scope = "startup_directory_only"
+allowed_preexisting_regular_files = ["job.log"]
+allowed_preexisting_files = [{ name = "job.log", size_bytes = 0, sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" }]
+empty_directory_allowed = true
+existing_scientific_checkpoint_reuse_allowed = false
+original_scientific_definitions_reused_exactly = true
+scientific_recipe_changed = false
+source_bootstrap_sha256 = "5b47e00ab7459ce3022e73d77ae97546a98ff4ea83ec24426d139b1cbaa14f12"
+
+[diagnostic]
+feature_selection_allowed = false
+automatic_sae_discovery_gate_allowed = false
+causal_interpretation_allowed = false
+independent_final_test = false
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_structural_numeric_screen_v1.json"
+cohort_sha256 = "4d35ccc1266538711d3593b655425abd5b679c09ba4093e0dce55c772dcd519c"
+model_config_sha256 = "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+job_source_sha256 = "aa1534429bc7253dfdeeec9e0b7b6b3ca9fe0b6808b0b5399105cef0ba11577c"
+builder_source_sha256 = "c91ee0589bd9a879f68d7ca360c60355f640e76889c57d95f80f600a033962f2"
+native_behavior_helper_source_sha256 = "98c25106d45a01a86e78f0395b0fb20b204ee7b775852ee8782af057700d72eb"
+model_loader_source_sha256 = "064b0ffc6c88c3bc508579feeedee31552d9bfedcf2fa73d6b4dfe60cc040a54"
+original_scientific_job_source_sha256 = "a9899ddd27b44edf5f511c13f86427770588b63762b7c133292a7310dd8c886c"
+original_scientific_builder_source_sha256 = "cb1216bf751d847a8e570c0441144b117e3438f73c6412347e31839a406217fd"
+source_bootstrap_sha256 = "5b47e00ab7459ce3022e73d77ae97546a98ff4ea83ec24426d139b1cbaa14f12"
+evaluation_role = "posthoc_development_structural_numeric_behavior_screen"
+posthoc_development = true
+foil_observed_at_freeze = false
+preregistered_split_before_new_model_responses = true
+candidate_selection_split = "discovery"
+all_64_chunk_conditions_evaluated = true
+goal_and_crt_scope_separately_reported = true
+interpretation_limit = "Twelve newly written numeric templates, not twelve independent mechanisms or a published benchmark. Prior CRT, graph/counting and familiar-puzzle structures are known DEVELOPMENT. Goal-affordance numeric adaptations are stratified separately from CRT numeric questions. Foils are theoretical hypotheses until observed; all invalid/truncated outcomes remain. Whole-family internal heldout is not external independent final validation. Clean reorders the same question and givens; ordering effects are not trap-mechanism proof."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

@@ -1,0 +1,24 @@
+{
+  "protocol_id": "CT-OR-remaining-three-attempts-v1",
+  "plan_path": "results/cognitive_traps_remaining_search_20261108/run_plan.json",
+  "plan_sha256": "49b57359eaf3e0ab13703a24fa238bcb074000ab9a3cc5dd6e40a5357578c62e",
+  "amendment_path": "results/cognitive_traps_remaining_search_20261108/pre_trap_amendment.json",
+  "amendment_sha256": "933205b8dea022c85f6f1e287c0ed7651759c6c7d3a324ec5fb1462118936fe5",
+  "active_exact_model_ids": [
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6-luna",
+    "deepseek/deepseek-v4-pro-0813"
+  ],
+  "mode": "reasoning_OFF_only",
+  "primary_metric": "observed_once_designated_lure_with_control_evidence_tiers",
+  "active_dataset_pointer": "experiments/datasets/ct_or_frontier_observed_current.json",
+  "dataset_screening_status": "completed_three_additional_attempts_sealed",
+  "observed_worlds": 138,
+  "original_world_pool": 175,
+  "remaining_unobserved_worlds": 37,
+  "results_summary_path": "results/cognitive_traps_remaining_search_20261108/complete_summary.json",
+  "results_summary_sha256": "414e25a36e9eed56c2abc53780ea180b985a0b7299264e71ec0cf1694d7ee4b4",
+  "original_v3_and_observed_v1_preserved": true,
+  "paired_control_confirmed_worlds": 137,
+  "control_unconfirmed_worlds": 1
+}

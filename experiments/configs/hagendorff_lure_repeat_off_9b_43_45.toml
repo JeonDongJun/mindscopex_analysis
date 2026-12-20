@@ -1,0 +1,34 @@
+# Repeat actual free-generation lure behavior on three externally authored CRT
+# items. These items were selected from a seven-case prior margin screen.
+[run]
+name = "hagendorff_lure_repeat_off_9b_43_45"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+case_ids = [
+  "hagendorff_crt_difference_050",
+  "hagendorff_crt_growth_035",
+  "hagendorff_crt_rate_048",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [43, 44, 45]
+thinking_modes = [false]
+output_mode = "free"
+max_new_tokens = 64
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

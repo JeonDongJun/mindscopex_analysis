@@ -1,0 +1,25 @@
+[run]
+name = "jlens_taxonomy_transfer_9b"
+job = "jlens_taxonomy_transfer"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+
+[lens]
+artifact_path = "/content/jlens_9b_105fit.pt"
+fit_prompts = 105
+source_layers = [15, 23]
+
+[probe]
+seed = 42
+main_per_stratum = 10
+exploratory_per_stratum = 4
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,96 @@
+{
+  "unique_worlds": 759,
+  "inputs": 2564,
+  "views": {
+    "clear": {
+      "world_count": 219,
+      "case_count": 876,
+      "roles": {
+        "control": 219,
+        "trap": 219,
+        "counterfactual": 219,
+        "paraphrase": 219
+      }
+    },
+    "donor_transfer": {
+      "world_count": 96,
+      "case_count": 384,
+      "roles": {
+        "control": 96,
+        "trap": 96,
+        "counterfactual": 96,
+        "arithmetic": 96
+      }
+    },
+    "donor_first_token": {
+      "world_count": 48,
+      "case_count": 192,
+      "roles": {
+        "control": 48,
+        "trap": 48,
+        "counterfactual": 48,
+        "arithmetic": 48
+      }
+    },
+    "workrate_joint": {
+      "world_count": 144,
+      "case_count": 576,
+      "roles": {
+        "control": 144,
+        "trap": 144,
+        "counterfactual": 144,
+        "paraphrase": 144
+      }
+    },
+    "on_recovery_original": {
+      "world_count": 252,
+      "case_count": 504,
+      "roles": {
+        "trap": 252,
+        "counterfactual": 252
+      }
+    },
+    "aligned_pilot": {
+      "world_count": 8,
+      "case_count": 32,
+      "roles": {
+        "control": 8,
+        "trap": 8,
+        "counterfactual": 8,
+        "paraphrase": 8
+      }
+    }
+  },
+  "kanghun_families": {
+    "belief_tracking": 167,
+    "false_premise": 1,
+    "instruction_inversion": 1,
+    "inverse_monty": 8,
+    "memo_override": 54,
+    "nested_relative": 1,
+    "relative_reference": 1,
+    "transparent_contents": 19
+  },
+  "kanghun_source_rows": 256,
+  "kanghun_duplicate_rows_collapsed": [
+    "ball_watched",
+    "coin_present",
+    "milk_phone",
+    "toy_told"
+  ],
+  "kanghun_inverse_monty_review_flags": 8,
+  "normalized_exact_prompt_overlaps_between_sources": 0,
+  "inputs_with_gold_and_lure_accepted_by_ct_or_grader": 2564,
+  "clear_same_prompt_aliases": [
+    [
+      "clear/clear:ctclear03_state_tracking_g4_08/control",
+      "clear/clear:ctclear03_state_tracking_g4_08/paraphrase"
+    ],
+    [
+      "clear/clear:ctclear03_state_tracking_g4_02/control",
+      "clear/clear:ctclear03_state_tracking_g4_02/paraphrase"
+    ]
+  ],
+  "new_model_calls": 0,
+  "dataset_sha256": "3aec5c8948024c9845031845dc261c30289e2a2f3897e8799ec79f903352584c"
+}

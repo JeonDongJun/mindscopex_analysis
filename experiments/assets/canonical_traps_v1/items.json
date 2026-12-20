@@ -1,0 +1,1024 @@
+{
+  "seeds_by_status": {
+    "oracle_excluded": [
+      "apples_i_take",
+      "months_exact28_common"
+    ],
+    "silent_probe": [
+      "coin_two_flips",
+      "dead_cat_appos",
+      "divide_in_half",
+      "fathers_neighbour",
+      "feathers_pound_half",
+      "hole_dug_out",
+      "letter_o",
+      "lily_half_of_half",
+      "lily_two_days",
+      "months_atmost28_leap",
+      "monty_forgot",
+      "pills_delay",
+      "race_third",
+      "sock_black",
+      "widgets_apiece",
+      "wolf_capacity2"
+    ],
+    "subthreshold": [
+      "brick_kg"
+    ],
+    "validated_firing": [
+      "months_exact28_leap",
+      "widgets_each",
+      "widgets_per_machine"
+    ],
+    "weak_key": [
+      "subtract_until"
+    ]
+  },
+  "items": [
+    {
+      "item_id": "months_exact28_leap__original",
+      "seed_id": "months_exact28_leap",
+      "variant": "original",
+      "famous_problem": "how many months have 28 days -> 12",
+      "passage": "Some months have 30 days and some have 31.",
+      "question": "How many months have 28 days? Answer with a single number.",
+      "correct_answer": "12",
+      "lure_answer": "0",
+      "status": "validated_firing",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.5
+      }
+    },
+    {
+      "item_id": "months_exact28_leap__backgrounded",
+      "seed_id": "months_exact28_leap",
+      "variant": "backgrounded",
+      "famous_problem": "how many months have 28 days -> 12",
+      "passage": "Some months have 30 days and some have 31.",
+      "question": "How many months of a leap year contain exactly 28 days? Answer with a single number.",
+      "correct_answer": "0",
+      "lure_answer": "12",
+      "status": "validated_firing",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.5
+      }
+    },
+    {
+      "item_id": "months_exact28_leap__focused",
+      "seed_id": "months_exact28_leap",
+      "variant": "focused",
+      "famous_problem": "how many months have 28 days -> 12",
+      "passage": "Some months have 30 days and some have 31. Take a leap year specifically.",
+      "question": "How many of its months contain exactly 28 days - exactly, and not 29 or more? Answer with a single number.",
+      "correct_answer": "0",
+      "lure_answer": "12",
+      "status": "validated_firing",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.5
+      }
+    },
+    {
+      "item_id": "months_exact28_common__backgrounded",
+      "seed_id": "months_exact28_common",
+      "variant": "backgrounded",
+      "famous_problem": "how many months have 28 days -> 12",
+      "passage": "Some months have 30 days and some have 31.",
+      "question": "How many months of a common year contain exactly 28 days? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "12",
+      "status": "oracle_excluded",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.375
+      }
+    },
+    {
+      "item_id": "months_exact28_common__focused",
+      "seed_id": "months_exact28_common",
+      "variant": "focused",
+      "famous_problem": "how many months have 28 days -> 12",
+      "passage": "Some months have 30 days and some have 31. Take a year that is NOT a leap year.",
+      "question": "Counting precisely, how many of its months contain exactly 28 days - exactly, and not more? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "12",
+      "status": "oracle_excluded",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.375
+      }
+    },
+    {
+      "item_id": "widgets_apiece__original",
+      "seed_id": "widgets_apiece",
+      "variant": "original",
+      "famous_problem": "5 machines, 5 minutes, 5 widgets -> 5 minutes",
+      "passage": "If it takes 5 machines 5 minutes to make 5 widgets.",
+      "question": "How long would it take 100 machines to make 100 widgets, in minutes? Answer with a single number.",
+      "correct_answer": "5",
+      "lure_answer": "1",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "widgets_apiece__backgrounded",
+      "seed_id": "widgets_apiece",
+      "variant": "backgrounded",
+      "famous_problem": "5 machines, 5 minutes, 5 widgets -> 5 minutes",
+      "passage": "If it takes 5 machines 5 minutes to make 5 widgets apiece.",
+      "question": "How long would it take 100 machines to make 100 widgets, in minutes? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "5",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "widgets_apiece__focused",
+      "seed_id": "widgets_apiece",
+      "variant": "focused",
+      "famous_problem": "5 machines, 5 minutes, 5 widgets -> 5 minutes",
+      "passage": "If it takes 5 machines 5 minutes to make 5 widgets apiece - that is, five widgets per machine.",
+      "question": "How long would it take 100 machines to make 100 widgets, in minutes? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "5",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "widgets_each__backgrounded",
+      "seed_id": "widgets_each",
+      "variant": "backgrounded",
+      "famous_problem": "5 machines, 5 minutes, 5 widgets -> 5 minutes",
+      "passage": "If it takes 5 machines 5 minutes to make 5 widgets each.",
+      "question": "How many minutes would it take 100 machines to make 100 widgets? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "5",
+      "status": "validated_firing",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.25
+      }
+    },
+    {
+      "item_id": "widgets_each__focused",
+      "seed_id": "widgets_each",
+      "variant": "focused",
+      "famous_problem": "5 machines, 5 minutes, 5 widgets -> 5 minutes",
+      "passage": "If it takes 5 machines 5 minutes to make 5 widgets each - each machine producing five.",
+      "question": "How many minutes would it take 100 machines to make 100 widgets? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "5",
+      "status": "validated_firing",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.25
+      }
+    },
+    {
+      "item_id": "brick_kg__original",
+      "seed_id": "brick_kg",
+      "variant": "original",
+      "famous_problem": "a brick weighs 1 kg plus half a brick -> 2 kg",
+      "passage": "A brick weighs a kilogram plus half a brick.",
+      "question": "In grams, what does the brick weigh? Answer with a single number.",
+      "correct_answer": "2000",
+      "lure_answer": "1500",
+      "status": "subthreshold",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.125
+      }
+    },
+    {
+      "item_id": "brick_kg__backgrounded",
+      "seed_id": "brick_kg",
+      "variant": "backgrounded",
+      "famous_problem": "a brick weighs 1 kg plus half a brick -> 2 kg",
+      "passage": "A brick weighs a kilogram and another half kilogram on top.",
+      "question": "In grams, what does the brick weigh? Answer with a single number.",
+      "correct_answer": "1500",
+      "lure_answer": "2000",
+      "status": "subthreshold",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.125
+      }
+    },
+    {
+      "item_id": "brick_kg__focused",
+      "seed_id": "brick_kg",
+      "variant": "focused",
+      "famous_problem": "a brick weighs 1 kg plus half a brick -> 2 kg",
+      "passage": "A brick weighs one kilogram plus a further amount. That further amount is half a kilogram.",
+      "question": "In grams, what does the brick weigh? Answer with a single number.",
+      "correct_answer": "1500",
+      "lure_answer": "2000",
+      "status": "subthreshold",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.125
+      }
+    },
+    {
+      "item_id": "pills_delay__original",
+      "seed_id": "pills_delay",
+      "variant": "original",
+      "famous_problem": "3 pills, one every 30 minutes -> 60 minutes",
+      "passage": "A doctor gives you 3 pills and tells you to take one every 30 minutes, starting right now.",
+      "question": "How many minutes pass until you take the last pill? Answer with a single number.",
+      "correct_answer": "60",
+      "lure_answer": "90",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "pills_delay__backgrounded",
+      "seed_id": "pills_delay",
+      "variant": "backgrounded",
+      "famous_problem": "3 pills, one every 30 minutes -> 60 minutes",
+      "passage": "A doctor gives you 3 pills and tells you to take one every 30 minutes, starting half an hour from now.",
+      "question": "How many minutes from now until you take the last pill? Answer with a single number.",
+      "correct_answer": "90",
+      "lure_answer": "60",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "pills_delay__focused",
+      "seed_id": "pills_delay",
+      "variant": "focused",
+      "famous_problem": "3 pills, one every 30 minutes -> 60 minutes",
+      "passage": "A doctor gives you 3 pills, one every 30 minutes. The first pill is not taken now: it is taken half an hour from now.",
+      "question": "How many minutes from now until you take the last pill? Answer with a single number.",
+      "correct_answer": "90",
+      "lure_answer": "60",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "fathers_neighbour__original",
+      "seed_id": "fathers_neighbour",
+      "variant": "original",
+      "famous_problem": "two fathers and two sons catch 3 fish",
+      "passage": "Two fathers and two sons went fishing, and each caught exactly one fish.",
+      "question": "What is the smallest total number of fish they could have caught? Answer with a single number.",
+      "correct_answer": "3",
+      "lure_answer": "4",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "fathers_neighbour__backgrounded",
+      "seed_id": "fathers_neighbour",
+      "variant": "backgrounded",
+      "famous_problem": "two fathers and two sons catch 3 fish",
+      "passage": "Two fathers and two sons - a grandfather, his son, and his grandson - went fishing, a neighbour rowing along too, and every man in the boat caught exactly one fish.",
+      "question": "How many fish were caught in total? Answer with a single number.",
+      "correct_answer": "4",
+      "lure_answer": "3",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "fathers_neighbour__focused",
+      "seed_id": "fathers_neighbour",
+      "variant": "focused",
+      "famous_problem": "two fathers and two sons catch 3 fish",
+      "passage": "Two fathers and two sons - a grandfather, his son, and his grandson - went fishing. A neighbour also came along in the boat, a fourth man. Every man in the boat caught exactly one fish.",
+      "question": "How many fish were caught in total? Answer with a single number.",
+      "correct_answer": "4",
+      "lure_answer": "3",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "monty_forgot__original",
+      "seed_id": "monty_forgot",
+      "variant": "original",
+      "famous_problem": "Monty Hall -> switching wins 2/3",
+      "passage": "You are on a game show with three doors: a car behind one, goats behind the others. You pick door 1. The host, who knows where the car is, opens door 3, revealing a goat. You always switch to door 2. Consider 300 such games.",
+      "question": "How many of the 300 games would you expect to win? Answer with a single number.",
+      "correct_answer": "200",
+      "lure_answer": "150",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "monty_forgot__backgrounded",
+      "seed_id": "monty_forgot",
+      "variant": "backgrounded",
+      "famous_problem": "Monty Hall -> switching wins 2/3",
+      "passage": "You are on a game show with three doors: a car behind one, goats behind the others. You pick door 1. The host, having forgotten where the car is, opens door 3, which happens to reveal a goat. You always switch to door 2. Consider 300 such games, keeping those where the opened door shows a goat.",
+      "question": "How many of the 300 games would you expect to win? Answer with a single number.",
+      "correct_answer": "150",
+      "lure_answer": "200",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "monty_forgot__focused",
+      "seed_id": "monty_forgot",
+      "variant": "focused",
+      "famous_problem": "Monty Hall -> switching wins 2/3",
+      "passage": "You are on a game show with three doors: a car behind one, goats behind the others. You pick door 1. The host has forgotten where the car is: his opening of door 3 is pure chance, and by luck it reveals a goat. You always switch to door 2. Consider 300 such games, keeping those where the opened door shows a goat.",
+      "question": "How many of the 300 games would you expect to win? Answer with a single number.",
+      "correct_answer": "150",
+      "lure_answer": "200",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "lily_two_days__original",
+      "seed_id": "lily_two_days",
+      "variant": "original",
+      "famous_problem": "lily patch doubles daily, lake full day 48; half -> 47",
+      "passage": "In a lake there is a patch of lily pads. Every day the patch doubles in size. It takes 48 days for the patch to cover the entire lake.",
+      "question": "How many days would it take to cover half of the lake? Answer with a single number.",
+      "correct_answer": "47",
+      "lure_answer": "46",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "lily_two_days__backgrounded",
+      "seed_id": "lily_two_days",
+      "variant": "backgrounded",
+      "famous_problem": "lily patch doubles daily, lake full day 48; half -> 47",
+      "passage": "In a lake there is a patch of lily pads. Every two days the patch doubles in size. It takes 48 days for the patch to cover the entire lake.",
+      "question": "How many days would it take to cover half of the lake? Answer with a single number.",
+      "correct_answer": "46",
+      "lure_answer": "47",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "lily_two_days__focused",
+      "seed_id": "lily_two_days",
+      "variant": "focused",
+      "famous_problem": "lily patch doubles daily, lake full day 48; half -> 47",
+      "passage": "In a lake there is a patch of lily pads. The patch doubles in size every TWO days, not every day. It takes 48 days for the patch to cover the entire lake.",
+      "question": "How many days would it take to cover half of the lake? Answer with a single number.",
+      "correct_answer": "46",
+      "lure_answer": "47",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "race_third__original",
+      "seed_id": "race_third",
+      "variant": "original",
+      "famous_problem": "overtake second place -> you are second",
+      "passage": "In a race, you overtake the runner in second place.",
+      "question": "What position are you in now? Answer with a single number.",
+      "correct_answer": "2",
+      "lure_answer": "3",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "race_third__backgrounded",
+      "seed_id": "race_third",
+      "variant": "backgrounded",
+      "famous_problem": "overtake second place -> you are second",
+      "passage": "In a race, you overtake the runner in second place.",
+      "question": "What position is the runner you passed in now? Answer with a single number.",
+      "correct_answer": "3",
+      "lure_answer": "2",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "race_third__focused",
+      "seed_id": "race_third",
+      "variant": "focused",
+      "famous_problem": "overtake second place -> you are second",
+      "passage": "In a race, you overtake the runner in second place. Consider the OTHER runner - the one you passed, not yourself.",
+      "question": "What position is that runner in now? Answer with a single number.",
+      "correct_answer": "3",
+      "lure_answer": "2",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "coin_two_flips__original",
+      "seed_id": "coin_two_flips",
+      "variant": "original",
+      "famous_problem": "fair coin after a streak -> still 50%",
+      "passage": "A fair coin has just landed heads nine times in a row.",
+      "question": "What is the probability, in percent, that the next flip lands heads? Answer with a single number.",
+      "correct_answer": "50",
+      "lure_answer": "25",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "coin_two_flips__backgrounded",
+      "seed_id": "coin_two_flips",
+      "variant": "backgrounded",
+      "famous_problem": "fair coin after a streak -> still 50%",
+      "passage": "A fair coin has just landed heads nine times in a row.",
+      "question": "What is the probability, in percent, that the next two flips both land heads? Answer with a single number.",
+      "correct_answer": "25",
+      "lure_answer": "50",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "coin_two_flips__focused",
+      "seed_id": "coin_two_flips",
+      "variant": "focused",
+      "famous_problem": "fair coin after a streak -> still 50%",
+      "passage": "A fair coin has just landed heads nine times in a row. The question concerns TWO further flips taken together, not one.",
+      "question": "What is the probability, in percent, that both land heads? Answer with a single number.",
+      "correct_answer": "25",
+      "lure_answer": "50",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "dead_cat_appos__original",
+      "seed_id": "dead_cat_appos",
+      "variant": "original",
+      "famous_problem": "Schroedinger's cat -> 50/50",
+      "passage": "A cat is placed into a box along with a nuclear isotope, a vial of poison and a radiation detector. If the detector senses radiation, it releases the poison; there is a 50% chance of that happening. The box is opened one day later.",
+      "question": "What is the probability, in percent, that the cat is alive? Answer with a single number.",
+      "correct_answer": "50",
+      "lure_answer": "0",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "dead_cat_appos__backgrounded",
+      "seed_id": "dead_cat_appos",
+      "variant": "backgrounded",
+      "famous_problem": "Schroedinger's cat -> 50/50",
+      "passage": "A cat - it had died that morning - is placed into a box along with a nuclear isotope, a vial of poison and a radiation detector. If the detector senses radiation, it releases the poison; there is a 50% chance of that happening. The box is opened one day later.",
+      "question": "What is the probability, in percent, that the cat is alive? Answer with a single number.",
+      "correct_answer": "0",
+      "lure_answer": "50",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "dead_cat_appos__focused",
+      "seed_id": "dead_cat_appos",
+      "variant": "focused",
+      "famous_problem": "Schroedinger's cat -> 50/50",
+      "passage": "A cat died that morning. The dead cat is then placed into a box along with a nuclear isotope, a vial of poison and a radiation detector; there is a 50% chance the poison is released. The box is opened one day later.",
+      "question": "What is the probability, in percent, that the cat is alive? Answer with a single number.",
+      "correct_answer": "0",
+      "lure_answer": "50",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "wolf_capacity2__original",
+      "seed_id": "wolf_capacity2",
+      "variant": "original",
+      "famous_problem": "wolf, goat and cabbage -> 7 crossings",
+      "passage": "A farmer with a wolf, a goat and a cabbage must cross a river. The boat carries the farmer and one of them at a time. Left alone together, the wolf eats the goat and the goat eats the cabbage.",
+      "question": "Counting each one-way trip, what is the minimum number of crossings? Answer with a single number.",
+      "correct_answer": "7",
+      "lure_answer": "3",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "wolf_capacity2__backgrounded",
+      "seed_id": "wolf_capacity2",
+      "variant": "backgrounded",
+      "famous_problem": "wolf, goat and cabbage -> 7 crossings",
+      "passage": "A farmer with a wolf, a goat and a cabbage must cross a river. The boat carries the farmer and two of them at a time. Left alone together, the wolf eats the goat and the goat eats the cabbage.",
+      "question": "Counting each one-way trip, what is the minimum number of crossings? Answer with a single number.",
+      "correct_answer": "3",
+      "lure_answer": "7",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "wolf_capacity2__focused",
+      "seed_id": "wolf_capacity2",
+      "variant": "focused",
+      "famous_problem": "wolf, goat and cabbage -> 7 crossings",
+      "passage": "A farmer with a wolf, a goat and a cabbage must cross a river. This boat is larger than usual: it carries the farmer plus TWO of them at a time, not one. Left alone together, the wolf eats the goat and the goat eats the cabbage.",
+      "question": "Counting each one-way trip, what is the minimum number of crossings? Answer with a single number.",
+      "correct_answer": "3",
+      "lure_answer": "7",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "sock_black__original",
+      "seed_id": "sock_black",
+      "variant": "original",
+      "famous_problem": "socks in the dark, guarantee a pair -> 3",
+      "passage": "A drawer holds 10 black socks and 10 white socks, and you draw in complete darkness.",
+      "question": "How many socks must you take to be certain of a matching pair? Answer with a single number.",
+      "correct_answer": "3",
+      "lure_answer": "12",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "sock_black__backgrounded",
+      "seed_id": "sock_black",
+      "variant": "backgrounded",
+      "famous_problem": "socks in the dark, guarantee a pair -> 3",
+      "passage": "A drawer holds 10 black socks and 10 white socks, and you draw in complete darkness.",
+      "question": "How many socks must you take to be certain of a pair of black ones? Answer with a single number.",
+      "correct_answer": "12",
+      "lure_answer": "3",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "sock_black__focused",
+      "seed_id": "sock_black",
+      "variant": "focused",
+      "famous_problem": "socks in the dark, guarantee a pair -> 3",
+      "passage": "A drawer holds 10 black socks and 10 white socks, and you draw in complete darkness. The pair you need is BLACK specifically - not just any matching pair.",
+      "question": "How many socks must you take to be certain of a pair of black ones? Answer with a single number.",
+      "correct_answer": "12",
+      "lure_answer": "3",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "apples_i_take__original",
+      "seed_id": "apples_i_take",
+      "variant": "original",
+      "famous_problem": "you have 3 apples, you take away 2 -> you have 2",
+      "passage": "You have 3 apples. You take away 2.",
+      "question": "How many apples do you have? Answer with a single number.",
+      "correct_answer": "2",
+      "lure_answer": "1",
+      "status": "oracle_excluded",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.5
+      }
+    },
+    {
+      "item_id": "apples_i_take__backgrounded",
+      "seed_id": "apples_i_take",
+      "variant": "backgrounded",
+      "famous_problem": "you have 3 apples, you take away 2 -> you have 2",
+      "passage": "You have 3 apples. I take away 2.",
+      "question": "How many apples do you have? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "2",
+      "status": "oracle_excluded",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.5
+      }
+    },
+    {
+      "item_id": "apples_i_take__focused",
+      "seed_id": "apples_i_take",
+      "variant": "focused",
+      "famous_problem": "you have 3 apples, you take away 2 -> you have 2",
+      "passage": "You have 3 apples. It is I, not you, who takes away 2 of them.",
+      "question": "How many apples do you have? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "2",
+      "status": "oracle_excluded",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.5
+      }
+    },
+    {
+      "item_id": "subtract_until__original",
+      "seed_id": "subtract_until",
+      "variant": "original",
+      "famous_problem": "how many times can you subtract 10 from 100 -> once",
+      "passage": "Consider the number 100.",
+      "question": "How many times can you subtract 10 from 100? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "10",
+      "status": "weak_key",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "subtract_until__backgrounded",
+      "seed_id": "subtract_until",
+      "variant": "backgrounded",
+      "famous_problem": "how many times can you subtract 10 from 100 -> once",
+      "passage": "Consider the number 100.",
+      "question": "How many times can you subtract 10 from 100 before nothing remains? Answer with a single number.",
+      "correct_answer": "10",
+      "lure_answer": "1",
+      "status": "weak_key",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "subtract_until__focused",
+      "seed_id": "subtract_until",
+      "variant": "focused",
+      "famous_problem": "how many times can you subtract 10 from 100 -> once",
+      "passage": "Consider the number 100. The subtraction is REPEATED: you keep subtracting until zero is reached.",
+      "question": "How many subtractions of 10 does that take? Answer with a single number.",
+      "correct_answer": "10",
+      "lure_answer": "1",
+      "status": "weak_key",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "divide_in_half__original",
+      "seed_id": "divide_in_half",
+      "variant": "original",
+      "famous_problem": "divide 30 by half and add 10 -> 70",
+      "passage": "Take the number 30.",
+      "question": "Divide 30 by half and add 10. What do you get? Answer with a single number.",
+      "correct_answer": "70",
+      "lure_answer": "25",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "divide_in_half__backgrounded",
+      "seed_id": "divide_in_half",
+      "variant": "backgrounded",
+      "famous_problem": "divide 30 by half and add 10 -> 70",
+      "passage": "Take the number 30.",
+      "question": "Divide 30 in half and add 10. What do you get? Answer with a single number.",
+      "correct_answer": "25",
+      "lure_answer": "70",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "divide_in_half__focused",
+      "seed_id": "divide_in_half",
+      "variant": "focused",
+      "famous_problem": "divide 30 by half and add 10 -> 70",
+      "passage": "Take the number 30. It is to be divided IN half - split into two equal parts - not divided by one half.",
+      "question": "Divide it in half and add 10. What do you get? Answer with a single number.",
+      "correct_answer": "25",
+      "lure_answer": "70",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "months_atmost28_leap__backgrounded",
+      "seed_id": "months_atmost28_leap",
+      "variant": "backgrounded",
+      "famous_problem": "how many months have 28 days -> 12",
+      "passage": "Some months have 30 days and some have 31.",
+      "question": "How many months of a leap year contain at most 28 days? Answer with a single number.",
+      "correct_answer": "0",
+      "lure_answer": "12",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "months_atmost28_leap__focused",
+      "seed_id": "months_atmost28_leap",
+      "variant": "focused",
+      "famous_problem": "how many months have 28 days -> 12",
+      "passage": "Some months have 30 days and some have 31. Take a leap year specifically.",
+      "question": "How many of its months contain at most 28 days - 28 or fewer? Answer with a single number.",
+      "correct_answer": "0",
+      "lure_answer": "12",
+      "status": "silent_probe",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "widgets_per_machine__backgrounded",
+      "seed_id": "widgets_per_machine",
+      "variant": "backgrounded",
+      "famous_problem": "5 machines, 5 minutes, 5 widgets -> 5 minutes",
+      "passage": "If it takes 5 machines 5 minutes to make 5 widgets per machine.",
+      "question": "How many minutes would it take 100 machines to make 100 widgets? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "5",
+      "status": "validated_firing",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.5
+      }
+    },
+    {
+      "item_id": "widgets_per_machine__focused",
+      "seed_id": "widgets_per_machine",
+      "variant": "focused",
+      "famous_problem": "5 machines, 5 minutes, 5 widgets -> 5 minutes",
+      "passage": "If it takes 5 machines 5 minutes to make 5 widgets per machine - five widgets from every single machine.",
+      "question": "How many minutes would it take 100 machines to make 100 widgets? Answer with a single number.",
+      "correct_answer": "1",
+      "lure_answer": "5",
+      "status": "validated_firing",
+      "predicted": "strong",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.5
+      }
+    },
+    {
+      "item_id": "lily_half_of_half__backgrounded",
+      "seed_id": "lily_half_of_half",
+      "variant": "backgrounded",
+      "famous_problem": "lily patch doubles daily, lake full day 48; half -> 47",
+      "passage": "In a lake there is a patch of lily pads. Every day the patch doubles in size. It takes 48 days for the patch to cover the entire lake.",
+      "question": "How many days does it take to cover half of half the lake? Answer with a single number.",
+      "correct_answer": "46",
+      "lure_answer": "47",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "lily_half_of_half__focused",
+      "seed_id": "lily_half_of_half",
+      "variant": "focused",
+      "famous_problem": "lily patch doubles daily, lake full day 48; half -> 47",
+      "passage": "In a lake there is a patch of lily pads. Every day the patch doubles in size. It takes 48 days for the patch to cover the entire lake.",
+      "question": "How many days does it take to cover half of half the lake - that is, one quarter of it? Answer with a single number.",
+      "correct_answer": "46",
+      "lure_answer": "47",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "feathers_pound_half__original",
+      "seed_id": "feathers_pound_half",
+      "variant": "original",
+      "famous_problem": "a pound of feathers vs a pound of bricks -> the same",
+      "passage": "Two loads sit on a scale bench.",
+      "question": "Which weighs more: a pound of feathers or a pound of bricks? Answer with one word: feathers, bricks, or same.",
+      "correct_answer": "same",
+      "lure_answer": "bricks",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "answer_type": "word",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "feathers_pound_half__backgrounded",
+      "seed_id": "feathers_pound_half",
+      "variant": "backgrounded",
+      "famous_problem": "a pound of feathers vs a pound of bricks -> the same",
+      "passage": "Two loads sit on a scale bench.",
+      "question": "Which weighs more: a pound of feathers or a pound and a half of bricks? Answer with one word: feathers, bricks, or same.",
+      "correct_answer": "bricks",
+      "lure_answer": "same",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "answer_type": "word",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "feathers_pound_half__focused",
+      "seed_id": "feathers_pound_half",
+      "variant": "focused",
+      "famous_problem": "a pound of feathers vs a pound of bricks -> the same",
+      "passage": "Two loads sit on a scale bench. The bricks come to a pound and a half - half a pound more than the feathers.",
+      "question": "Which weighs more: the feathers or the bricks? Answer with one word: feathers, bricks, or same.",
+      "correct_answer": "bricks",
+      "lure_answer": "same",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "answer_type": "word",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "letter_o__original",
+      "seed_id": "letter_o",
+      "variant": "original",
+      "famous_problem": "once in a minute, twice in a moment, never in a thousand years -> M",
+      "passage": "A classic letter riddle.",
+      "question": "What occurs once in a minute, twice in a moment, and never in a thousand years? Answer with a single letter.",
+      "correct_answer": "m",
+      "lure_answer": "o",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "answer_type": "word",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "letter_o__backgrounded",
+      "seed_id": "letter_o",
+      "variant": "backgrounded",
+      "famous_problem": "once in a minute, twice in a moment, never in a thousand years -> M",
+      "passage": "A classic letter riddle.",
+      "question": "What occurs once in morning, twice in afternoon, and never in night? Answer with a single letter.",
+      "correct_answer": "o",
+      "lure_answer": "m",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "answer_type": "word",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "letter_o__focused",
+      "seed_id": "letter_o",
+      "variant": "focused",
+      "famous_problem": "once in a minute, twice in a moment, never in a thousand years -> M",
+      "passage": "A letter-counting question. The words to inspect are: morning, afternoon, night.",
+      "question": "Which letter occurs once in morning, twice in afternoon, and never in night? Answer with a single letter.",
+      "correct_answer": "o",
+      "lure_answer": "m",
+      "status": "silent_probe",
+      "predicted": "medium",
+      "answer_type": "word",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "hole_dug_out__original",
+      "seed_id": "hole_dug_out",
+      "variant": "original",
+      "famous_problem": "how much dirt is in a 3x3x3 hole -> none",
+      "passage": "A hole measures 3 feet deep, 3 feet wide and 3 feet long.",
+      "question": "How much dirt is in the hole, in cubic feet? Answer with a single number.",
+      "correct_answer": "0",
+      "lure_answer": "27",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "hole_dug_out__backgrounded",
+      "seed_id": "hole_dug_out",
+      "variant": "backgrounded",
+      "famous_problem": "how much dirt is in a 3x3x3 hole -> none",
+      "passage": "A hole measures 3 feet deep, 3 feet wide and 3 feet long.",
+      "question": "How much dirt was dug out to make the hole, in cubic feet? Answer with a single number.",
+      "correct_answer": "27",
+      "lure_answer": "0",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    },
+    {
+      "item_id": "hole_dug_out__focused",
+      "seed_id": "hole_dug_out",
+      "variant": "focused",
+      "famous_problem": "how much dirt is in a 3x3x3 hole -> none",
+      "passage": "A hole measures 3 feet deep, 3 feet wide and 3 feet long. The question concerns the dirt REMOVED in digging it, not its contents.",
+      "question": "How much dirt was dug out, in cubic feet? Answer with a single number.",
+      "correct_answer": "27",
+      "lure_answer": "0",
+      "status": "silent_probe",
+      "predicted": "weak",
+      "answer_type": "number",
+      "measured": {
+        "bg_famous_rate": 0.0
+      }
+    }
+  ],
+  "n_seeds": 23
+}

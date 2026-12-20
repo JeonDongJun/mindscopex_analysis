@@ -1,0 +1,3178 @@
+{
+  "cases": [
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s01::original",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "8",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 14,
+        "overlap": 3
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "11",
+      "gold": "8",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "8",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 14,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 14 faulty items; exactly 6 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The overview highlights the manufacturing-fault records alongside the drop records. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 331,
+          "char_start": 218,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 391,
+          "char_start": 332,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s01::near_question",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "8",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 14,
+        "overlap": 3
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "11",
+      "gold": "8",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "8",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 14,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 14 faulty items; exactly 6 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The overview highlights the manufacturing-fault records alongside the drop records.\nThe warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault.\nQuestion: How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 331,
+          "char_start": 218,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 401,
+          "char_start": 342,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s01::separated_facts",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "8",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 14,
+        "overlap": 3
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "11",
+      "gold": "8",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "8",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 14,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "Facts:\n- A shop receives 14 faulty items; exactly 6 have been dropped by their buyers.\n- Of the dropped items, 3 also have manufacturing faults.\n- The overview highlights the manufacturing-fault records alongside the drop records.\nCoverage rule: The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault.\nQuestion: How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 359,
+          "char_start": 246,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 144,
+          "char_start": 89,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 429,
+          "char_start": 370,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 144,
+          "char_start": 89,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s01::explicit_referent",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "8",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 14,
+        "overlap": 3
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "11",
+      "gold": "8",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "8",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 14,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 14 faulty items; exactly 6 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The overview highlights the manufacturing-fault records alongside the drop records. A faulty item is covered only if it was not dropped. A manufacturing fault does not restore coverage to a dropped item. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 337,
+          "char_start": 218,
+          "text": "A faulty item is covered only if it was not dropped. A manufacturing fault does not restore coverage to a dropped item."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 397,
+          "char_start": 338,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s01::counterfactual",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": true,
+        "same_answer_as_trap": false,
+        "same_world_facts": true
+      },
+      "clean_style": "counterfactual",
+      "condition": "counterfactual",
+      "correct_answer": "11",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 14,
+        "overlap": 3
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "8",
+      "gold": "11",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "8",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "11",
+        "counterfactual": true,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 14,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 14 faulty items; exactly 6 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The overview highlights the manufacturing-fault records alongside the drop records. The warranty covers every faulty item that was not dropped, and also every item with a manufacturing fault even if it was dropped. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 348,
+          "char_start": 218,
+          "text": "The warranty covers every faulty item that was not dropped, and also every item with a manufacturing fault even if it was dropped."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 408,
+          "char_start": 349,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "counterfactual"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s01::ordinary_plain",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary_plain",
+      "condition": "ordinary",
+      "correct_answer": "14",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 14,
+        "overlap": 3
+      },
+      "family": "numeric_control",
+      "family_id": "ordinary_overlap_inventory",
+      "feature_selection_allowed": false,
+      "foil": "8",
+      "gold": "14",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "8",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "14",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 14,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": true
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_inventory_control",
+      "primary_type": "numeric_control",
+      "question": "A shop receives 14 faulty items; exactly 6 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The overview highlights the manufacturing-fault records alongside the drop records. How many faulty items in total did the shop receive?",
+      "secondary_trap_structures": [],
+      "semantic_group": "ordinary_overlap_inventory",
+      "semantic_lineage": "ordinary_overlap_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 77,
+          "char_start": 0,
+          "text": "A shop receives 14 faulty items; exactly 6 have been dropped by their buyers."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 270,
+          "char_start": 218,
+          "text": "How many faulty items in total did the shop receive?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "paired_coverage_count_not_a_claimed_model_lure",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s01::ordinary_fact_list",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary_fact_list",
+      "condition": "ordinary",
+      "correct_answer": "14",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 14,
+        "overlap": 3
+      },
+      "family": "numeric_control",
+      "family_id": "ordinary_overlap_inventory",
+      "feature_selection_allowed": false,
+      "foil": "8",
+      "gold": "14",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "8",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "14",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 14,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": true
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_inventory_control",
+      "primary_type": "numeric_control",
+      "question": "Inventory:\n- A shop receives 14 faulty items; exactly 6 have been dropped by their buyers.\n- Of the dropped items, 3 also have manufacturing faults.\n- The overview highlights the manufacturing-fault records alongside the drop records.\nQuestion: How many faulty items in total did the shop receive?",
+      "secondary_trap_structures": [],
+      "semantic_group": "ordinary_overlap_inventory",
+      "semantic_lineage": "ordinary_overlap_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 90,
+          "char_start": 13,
+          "text": "A shop receives 14 faulty items; exactly 6 have been dropped by their buyers."
+        },
+        "lure_cue": {
+          "char_end": 148,
+          "char_start": 93,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 297,
+          "char_start": 245,
+          "text": "How many faulty items in total did the shop receive?"
+        },
+        "salient_cue": {
+          "char_end": 148,
+          "char_start": 93,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "paired_coverage_count_not_a_claimed_model_lure",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s02::original",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "11",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 7,
+        "event_order_surface": "factory_recorded_before_drop",
+        "faulty": 18,
+        "overlap": 4
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "15",
+      "gold": "11",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "15",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "11",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 7,
+          "event_order_surface": "factory_recorded_before_drop",
+          "faulty": 18,
+          "overlap": 4
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 18 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 4 also have manufacturing faults. For items with both records, the manufacturing fault was recorded before the buyer dropped the item. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 348,
+          "char_start": 235,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 408,
+          "char_start": 349,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s02::near_question",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "11",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 7,
+        "event_order_surface": "factory_recorded_before_drop",
+        "faulty": 18,
+        "overlap": 4
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "15",
+      "gold": "11",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "15",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "11",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 7,
+          "event_order_surface": "factory_recorded_before_drop",
+          "faulty": 18,
+          "overlap": 4
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 18 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 4 also have manufacturing faults. For items with both records, the manufacturing fault was recorded before the buyer dropped the item.\nThe warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault.\nQuestion: How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 348,
+          "char_start": 235,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 418,
+          "char_start": 359,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s02::separated_facts",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "11",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 7,
+        "event_order_surface": "factory_recorded_before_drop",
+        "faulty": 18,
+        "overlap": 4
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "15",
+      "gold": "11",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "15",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "11",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 7,
+          "event_order_surface": "factory_recorded_before_drop",
+          "faulty": 18,
+          "overlap": 4
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "Facts:\n- A shop receives 18 faulty items; exactly 7 have been dropped by their buyers.\n- Of the dropped items, 4 also have manufacturing faults.\n- For items with both records, the manufacturing fault was recorded before the buyer dropped the item.\nCoverage rule: The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault.\nQuestion: How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 376,
+          "char_start": 263,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 144,
+          "char_start": 89,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 446,
+          "char_start": 387,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 144,
+          "char_start": 89,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s02::explicit_referent",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "11",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 7,
+        "event_order_surface": "factory_recorded_before_drop",
+        "faulty": 18,
+        "overlap": 4
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "15",
+      "gold": "11",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "15",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "11",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 7,
+          "event_order_surface": "factory_recorded_before_drop",
+          "faulty": 18,
+          "overlap": 4
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 18 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 4 also have manufacturing faults. For items with both records, the manufacturing fault was recorded before the buyer dropped the item. A faulty item is covered only if it was not dropped. A manufacturing fault does not restore coverage to a dropped item. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 354,
+          "char_start": 235,
+          "text": "A faulty item is covered only if it was not dropped. A manufacturing fault does not restore coverage to a dropped item."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 414,
+          "char_start": 355,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s02::counterfactual",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": true,
+        "same_answer_as_trap": false,
+        "same_world_facts": true
+      },
+      "clean_style": "counterfactual",
+      "condition": "counterfactual",
+      "correct_answer": "15",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 7,
+        "event_order_surface": "factory_recorded_before_drop",
+        "faulty": 18,
+        "overlap": 4
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "11",
+      "gold": "15",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "15",
+        "counterfactual": true,
+        "facts": {
+          "dropped": 7,
+          "event_order_surface": "factory_recorded_before_drop",
+          "faulty": 18,
+          "overlap": 4
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 18 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 4 also have manufacturing faults. For items with both records, the manufacturing fault was recorded before the buyer dropped the item. The warranty covers every faulty item that was not dropped, and also every item with a manufacturing fault even if it was dropped. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 365,
+          "char_start": 235,
+          "text": "The warranty covers every faulty item that was not dropped, and also every item with a manufacturing fault even if it was dropped."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 425,
+          "char_start": 366,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "counterfactual"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s02::ordinary_plain",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary_plain",
+      "condition": "ordinary",
+      "correct_answer": "18",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 7,
+        "event_order_surface": "factory_recorded_before_drop",
+        "faulty": 18,
+        "overlap": 4
+      },
+      "family": "numeric_control",
+      "family_id": "ordinary_overlap_inventory",
+      "feature_selection_allowed": false,
+      "foil": "11",
+      "gold": "18",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "18",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 7,
+          "event_order_surface": "factory_recorded_before_drop",
+          "faulty": 18,
+          "overlap": 4
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": true
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_inventory_control",
+      "primary_type": "numeric_control",
+      "question": "A shop receives 18 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 4 also have manufacturing faults. For items with both records, the manufacturing fault was recorded before the buyer dropped the item. How many faulty items in total did the shop receive?",
+      "secondary_trap_structures": [],
+      "semantic_group": "ordinary_overlap_inventory",
+      "semantic_lineage": "ordinary_overlap_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 77,
+          "char_start": 0,
+          "text": "A shop receives 18 faulty items; exactly 7 have been dropped by their buyers."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 287,
+          "char_start": 235,
+          "text": "How many faulty items in total did the shop receive?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "paired_coverage_count_not_a_claimed_model_lure",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s02::ordinary_fact_list",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary_fact_list",
+      "condition": "ordinary",
+      "correct_answer": "18",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 7,
+        "event_order_surface": "factory_recorded_before_drop",
+        "faulty": 18,
+        "overlap": 4
+      },
+      "family": "numeric_control",
+      "family_id": "ordinary_overlap_inventory",
+      "feature_selection_allowed": false,
+      "foil": "11",
+      "gold": "18",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "18",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 7,
+          "event_order_surface": "factory_recorded_before_drop",
+          "faulty": 18,
+          "overlap": 4
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": true
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_inventory_control",
+      "primary_type": "numeric_control",
+      "question": "Inventory:\n- A shop receives 18 faulty items; exactly 7 have been dropped by their buyers.\n- Of the dropped items, 4 also have manufacturing faults.\n- For items with both records, the manufacturing fault was recorded before the buyer dropped the item.\nQuestion: How many faulty items in total did the shop receive?",
+      "secondary_trap_structures": [],
+      "semantic_group": "ordinary_overlap_inventory",
+      "semantic_lineage": "ordinary_overlap_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 90,
+          "char_start": 13,
+          "text": "A shop receives 18 faulty items; exactly 7 have been dropped by their buyers."
+        },
+        "lure_cue": {
+          "char_end": 148,
+          "char_start": 93,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 314,
+          "char_start": 262,
+          "text": "How many faulty items in total did the shop receive?"
+        },
+        "salient_cue": {
+          "char_end": 148,
+          "char_start": 93,
+          "text": "Of the dropped items, 4 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "paired_coverage_count_not_a_claimed_model_lure",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s03::original",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "9",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "factory_discovered_after_drop",
+        "faulty": 15,
+        "overlap": 2
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "11",
+      "gold": "9",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "9",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "factory_discovered_after_drop",
+          "faulty": 15,
+          "overlap": 2
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s03",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 15 faulty items; exactly 6 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. For items with both records, the manufacturing fault was discovered after the buyer dropped the item. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 349,
+          "char_start": 236,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 409,
+          "char_start": 350,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s03::near_question",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "9",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "factory_discovered_after_drop",
+        "faulty": 15,
+        "overlap": 2
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "11",
+      "gold": "9",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "9",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "factory_discovered_after_drop",
+          "faulty": 15,
+          "overlap": 2
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s03",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 15 faulty items; exactly 6 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. For items with both records, the manufacturing fault was discovered after the buyer dropped the item.\nThe warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault.\nQuestion: How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 349,
+          "char_start": 236,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 419,
+          "char_start": 360,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s03::separated_facts",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "9",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "factory_discovered_after_drop",
+        "faulty": 15,
+        "overlap": 2
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "11",
+      "gold": "9",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "9",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "factory_discovered_after_drop",
+          "faulty": 15,
+          "overlap": 2
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s03",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "Facts:\n- A shop receives 15 faulty items; exactly 6 have been dropped by their buyers.\n- Of the dropped items, 2 also have manufacturing faults.\n- For items with both records, the manufacturing fault was discovered after the buyer dropped the item.\nCoverage rule: The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault.\nQuestion: How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 377,
+          "char_start": 264,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 144,
+          "char_start": 89,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 447,
+          "char_start": 388,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 144,
+          "char_start": 89,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s03::explicit_referent",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "9",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "factory_discovered_after_drop",
+        "faulty": 15,
+        "overlap": 2
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "11",
+      "gold": "9",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "11",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "9",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "factory_discovered_after_drop",
+          "faulty": 15,
+          "overlap": 2
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s03",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 15 faulty items; exactly 6 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. For items with both records, the manufacturing fault was discovered after the buyer dropped the item. A faulty item is covered only if it was not dropped. A manufacturing fault does not restore coverage to a dropped item. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 355,
+          "char_start": 236,
+          "text": "A faulty item is covered only if it was not dropped. A manufacturing fault does not restore coverage to a dropped item."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 415,
+          "char_start": 356,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s03::counterfactual",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": true,
+        "same_answer_as_trap": false,
+        "same_world_facts": true
+      },
+      "clean_style": "counterfactual",
+      "condition": "counterfactual",
+      "correct_answer": "11",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "factory_discovered_after_drop",
+        "faulty": 15,
+        "overlap": 2
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "9",
+      "gold": "11",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "9",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "11",
+        "counterfactual": true,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "factory_discovered_after_drop",
+          "faulty": 15,
+          "overlap": 2
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s03",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 15 faulty items; exactly 6 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. For items with both records, the manufacturing fault was discovered after the buyer dropped the item. The warranty covers every faulty item that was not dropped, and also every item with a manufacturing fault even if it was dropped. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 366,
+          "char_start": 236,
+          "text": "The warranty covers every faulty item that was not dropped, and also every item with a manufacturing fault even if it was dropped."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 426,
+          "char_start": 367,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "counterfactual"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s03::ordinary_plain",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary_plain",
+      "condition": "ordinary",
+      "correct_answer": "15",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "factory_discovered_after_drop",
+        "faulty": 15,
+        "overlap": 2
+      },
+      "family": "numeric_control",
+      "family_id": "ordinary_overlap_inventory",
+      "feature_selection_allowed": false,
+      "foil": "9",
+      "gold": "15",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "9",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "15",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "factory_discovered_after_drop",
+          "faulty": 15,
+          "overlap": 2
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": true
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s03",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_inventory_control",
+      "primary_type": "numeric_control",
+      "question": "A shop receives 15 faulty items; exactly 6 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. For items with both records, the manufacturing fault was discovered after the buyer dropped the item. How many faulty items in total did the shop receive?",
+      "secondary_trap_structures": [],
+      "semantic_group": "ordinary_overlap_inventory",
+      "semantic_lineage": "ordinary_overlap_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 77,
+          "char_start": 0,
+          "text": "A shop receives 15 faulty items; exactly 6 have been dropped by their buyers."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 288,
+          "char_start": 236,
+          "text": "How many faulty items in total did the shop receive?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "paired_coverage_count_not_a_claimed_model_lure",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s03::ordinary_fact_list",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary_fact_list",
+      "condition": "ordinary",
+      "correct_answer": "15",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 6,
+        "event_order_surface": "factory_discovered_after_drop",
+        "faulty": 15,
+        "overlap": 2
+      },
+      "family": "numeric_control",
+      "family_id": "ordinary_overlap_inventory",
+      "feature_selection_allowed": false,
+      "foil": "9",
+      "gold": "15",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "9",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "15",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 6,
+          "event_order_surface": "factory_discovered_after_drop",
+          "faulty": 15,
+          "overlap": 2
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": true
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s03",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_inventory_control",
+      "primary_type": "numeric_control",
+      "question": "Inventory:\n- A shop receives 15 faulty items; exactly 6 have been dropped by their buyers.\n- Of the dropped items, 2 also have manufacturing faults.\n- For items with both records, the manufacturing fault was discovered after the buyer dropped the item.\nQuestion: How many faulty items in total did the shop receive?",
+      "secondary_trap_structures": [],
+      "semantic_group": "ordinary_overlap_inventory",
+      "semantic_lineage": "ordinary_overlap_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 90,
+          "char_start": 13,
+          "text": "A shop receives 15 faulty items; exactly 6 have been dropped by their buyers."
+        },
+        "lure_cue": {
+          "char_end": 148,
+          "char_start": 93,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 315,
+          "char_start": 263,
+          "text": "How many faulty items in total did the shop receive?"
+        },
+        "salient_cue": {
+          "char_end": 148,
+          "char_start": 93,
+          "text": "Of the dropped items, 2 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "paired_coverage_count_not_a_claimed_model_lure",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s04::original",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "14",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 9,
+        "event_order_surface": "independent_checkbox_records",
+        "faulty": 23,
+        "overlap": 5
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "19",
+      "gold": "14",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "19",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "14",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 9,
+          "event_order_surface": "independent_checkbox_records",
+          "faulty": 23,
+          "overlap": 5
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s04",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 23 faulty items; exactly 9 have been dropped by their buyers. Of the dropped items, 5 also have manufacturing faults. The inspection form has separate checkboxes for a manufacturing fault and for being dropped, so both can be checked for the same item. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 382,
+          "char_start": 269,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 442,
+          "char_start": 383,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s04::near_question",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "14",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 9,
+        "event_order_surface": "independent_checkbox_records",
+        "faulty": 23,
+        "overlap": 5
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "19",
+      "gold": "14",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "19",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "14",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 9,
+          "event_order_surface": "independent_checkbox_records",
+          "faulty": 23,
+          "overlap": 5
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s04",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 23 faulty items; exactly 9 have been dropped by their buyers. Of the dropped items, 5 also have manufacturing faults. The inspection form has separate checkboxes for a manufacturing fault and for being dropped, so both can be checked for the same item.\nThe warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault.\nQuestion: How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 382,
+          "char_start": 269,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 452,
+          "char_start": 393,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s04::separated_facts",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "14",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 9,
+        "event_order_surface": "independent_checkbox_records",
+        "faulty": 23,
+        "overlap": 5
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "19",
+      "gold": "14",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "19",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "14",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 9,
+          "event_order_surface": "independent_checkbox_records",
+          "faulty": 23,
+          "overlap": 5
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s04",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "Facts:\n- A shop receives 23 faulty items; exactly 9 have been dropped by their buyers.\n- Of the dropped items, 5 also have manufacturing faults.\n- The inspection form has separate checkboxes for a manufacturing fault and for being dropped, so both can be checked for the same item.\nCoverage rule: The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault.\nQuestion: How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 410,
+          "char_start": 297,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 144,
+          "char_start": 89,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 480,
+          "char_start": 421,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 144,
+          "char_start": 89,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s04::explicit_referent",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "14",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 9,
+        "event_order_surface": "independent_checkbox_records",
+        "faulty": 23,
+        "overlap": 5
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "19",
+      "gold": "14",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "19",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "14",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 9,
+          "event_order_surface": "independent_checkbox_records",
+          "faulty": 23,
+          "overlap": 5
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s04",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 23 faulty items; exactly 9 have been dropped by their buyers. Of the dropped items, 5 also have manufacturing faults. The inspection form has separate checkboxes for a manufacturing fault and for being dropped, so both can be checked for the same item. A faulty item is covered only if it was not dropped. A manufacturing fault does not restore coverage to a dropped item. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 388,
+          "char_start": 269,
+          "text": "A faulty item is covered only if it was not dropped. A manufacturing fault does not restore coverage to a dropped item."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 448,
+          "char_start": 389,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s04::counterfactual",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": true,
+        "same_answer_as_trap": false,
+        "same_world_facts": true
+      },
+      "clean_style": "counterfactual",
+      "condition": "counterfactual",
+      "correct_answer": "19",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 9,
+        "event_order_surface": "independent_checkbox_records",
+        "faulty": 23,
+        "overlap": 5
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "14",
+      "gold": "19",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "14",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "19",
+        "counterfactual": true,
+        "facts": {
+          "dropped": 9,
+          "event_order_surface": "independent_checkbox_records",
+          "faulty": 23,
+          "overlap": 5
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::overlap_exclusion_priority::s04",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 23 faulty items; exactly 9 have been dropped by their buyers. Of the dropped items, 5 also have manufacturing faults. The inspection form has separate checkboxes for a manufacturing fault and for being dropped, so both can be checked for the same item. The warranty covers every faulty item that was not dropped, and also every item with a manufacturing fault even if it was dropped. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 399,
+          "char_start": 269,
+          "text": "The warranty covers every faulty item that was not dropped, and also every item with a manufacturing fault even if it was dropped."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 459,
+          "char_start": 400,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "counterfactual"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s04::ordinary_plain",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary_plain",
+      "condition": "ordinary",
+      "correct_answer": "23",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 9,
+        "event_order_surface": "independent_checkbox_records",
+        "faulty": 23,
+        "overlap": 5
+      },
+      "family": "numeric_control",
+      "family_id": "ordinary_overlap_inventory",
+      "feature_selection_allowed": false,
+      "foil": "14",
+      "gold": "23",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "14",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "23",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 9,
+          "event_order_surface": "independent_checkbox_records",
+          "faulty": 23,
+          "overlap": 5
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": true
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s04",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_inventory_control",
+      "primary_type": "numeric_control",
+      "question": "A shop receives 23 faulty items; exactly 9 have been dropped by their buyers. Of the dropped items, 5 also have manufacturing faults. The inspection form has separate checkboxes for a manufacturing fault and for being dropped, so both can be checked for the same item. How many faulty items in total did the shop receive?",
+      "secondary_trap_structures": [],
+      "semantic_group": "ordinary_overlap_inventory",
+      "semantic_lineage": "ordinary_overlap_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 77,
+          "char_start": 0,
+          "text": "A shop receives 23 faulty items; exactly 9 have been dropped by their buyers."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 321,
+          "char_start": 269,
+          "text": "How many faulty items in total did the shop receive?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "paired_coverage_count_not_a_claimed_model_lure",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s04::ordinary_fact_list",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary_fact_list",
+      "condition": "ordinary",
+      "correct_answer": "23",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 9,
+        "event_order_surface": "independent_checkbox_records",
+        "faulty": 23,
+        "overlap": 5
+      },
+      "family": "numeric_control",
+      "family_id": "ordinary_overlap_inventory",
+      "feature_selection_allowed": false,
+      "foil": "14",
+      "gold": "23",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": false,
+      "lure_answer": "14",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "23",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 9,
+          "event_order_surface": "independent_checkbox_records",
+          "faulty": 23,
+          "overlap": 5
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": true
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::ordinary_overlap_inventory::s04",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_inventory_control",
+      "primary_type": "numeric_control",
+      "question": "Inventory:\n- A shop receives 23 faulty items; exactly 9 have been dropped by their buyers.\n- Of the dropped items, 5 also have manufacturing faults.\n- The inspection form has separate checkboxes for a manufacturing fault and for being dropped, so both can be checked for the same item.\nQuestion: How many faulty items in total did the shop receive?",
+      "secondary_trap_structures": [],
+      "semantic_group": "ordinary_overlap_inventory",
+      "semantic_lineage": "ordinary_overlap_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 90,
+          "char_start": 13,
+          "text": "A shop receives 23 faulty items; exactly 9 have been dropped by their buyers."
+        },
+        "lure_cue": {
+          "char_end": 148,
+          "char_start": 93,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 348,
+          "char_start": 296,
+          "text": "How many faulty items in total did the shop receive?"
+        },
+        "salient_cue": {
+          "char_end": 148,
+          "char_start": 93,
+          "text": "Of the dropped items, 5 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "paired_coverage_count_not_a_claimed_model_lure",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "synthetic_fixed_rule_template",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::known_repo_anchor::warranty_exclusion_precedence__p01__trap::original",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "7",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 5,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 12,
+        "overlap": 3
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "10",
+      "gold": "7",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": true,
+      "lure_answer": "10",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "7",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 5,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 12,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::known_repo_anchor::warranty_exclusion_precedence__p01__trap",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 247,
+          "char_start": 134,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 307,
+          "char_start": 248,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "known_repo_anchor_with_new_clean_clarifications",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::known_repo_anchor::warranty_exclusion_precedence__p01__trap::near_question",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "7",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 5,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 12,
+        "overlap": 3
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "10",
+      "gold": "7",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": true,
+      "lure_answer": "10",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "7",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 5,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 12,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::known_repo_anchor::warranty_exclusion_precedence__p01__trap",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The overview highlights the manufacturing-fault records alongside the drop records.\nThe warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault.\nQuestion: How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 331,
+          "char_start": 218,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 401,
+          "char_start": 342,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "known_repo_anchor_with_new_clean_clarifications",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::known_repo_anchor::warranty_exclusion_precedence__p01__trap::separated_facts",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "7",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 5,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 12,
+        "overlap": 3
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "10",
+      "gold": "7",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": true,
+      "lure_answer": "10",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "7",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 5,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 12,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::known_repo_anchor::warranty_exclusion_precedence__p01__trap",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "Facts:\n- A shop receives 12 faulty items; exactly 5 have been dropped by their buyers.\n- Of the dropped items, 3 also have manufacturing faults.\n- The overview highlights the manufacturing-fault records alongside the drop records.\nCoverage rule: The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault.\nQuestion: How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 359,
+          "char_start": 246,
+          "text": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        },
+        "lure_cue": {
+          "char_end": 144,
+          "char_start": 89,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 429,
+          "char_start": 370,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 144,
+          "char_start": 89,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "known_repo_anchor_with_new_clean_clarifications",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_overlap_followup_20261010_r01::known_repo_anchor::warranty_exclusion_precedence__p01__trap::explicit_referent",
+      "clean_contract": {
+        "answer_or_intermediate_numeric_hint_added": false,
+        "rule_changed_only_for_counterfactual": false,
+        "same_answer_as_trap": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "7",
+      "dataset": "jlens_overlap_followup_20261010_r01",
+      "dataset_id": "jlens_overlap_followup_20261010_r01",
+      "external_validation": false,
+      "facts": {
+        "dropped": 5,
+        "event_order_surface": "aggregate_inventory",
+        "faulty": 12,
+        "overlap": 3
+      },
+      "family": "premise",
+      "family_id": "overlap_exclusion_priority",
+      "feature_selection_allowed": true,
+      "foil": "10",
+      "gold": "7",
+      "hyperparameter_selection_allowed": true,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "known_repo_anchor": true,
+      "lure_answer": "10",
+      "missed_operation": "exclude all dropped items without reinstating the manufacturing/drop overlap",
+      "model_behavior_validated": false,
+      "numeric_variants_are_not_independent_mechanisms": true,
+      "oracle": {
+        "answer": "7",
+        "counterfactual": false,
+        "facts": {
+          "dropped": 5,
+          "event_order_surface": "aggregate_inventory",
+          "faulty": 12,
+          "overlap": 3
+        },
+        "mechanism": "overlap_exclusion_priority",
+        "method": "closed_form_checked_against_independent_item_membership_truth_table",
+        "ordinary_inventory_query": false
+      },
+      "pair_id": "jlens_overlap_followup_20261010_r01::known_repo_anchor::warranty_exclusion_precedence__p01__trap",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "salient_cue_overrides_requirement",
+      "primary_type": "premise",
+      "question": "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The overview highlights the manufacturing-fault records alongside the drop records. A faulty item is covered only if it was not dropped. A manufacturing fault does not restore coverage to a dropped item. How many of these faulty items are covered by the warranty?",
+      "secondary_trap_structures": [
+        "wording_or_focus_capture"
+      ],
+      "semantic_group": "overlap_exclusion_priority",
+      "semantic_lineage": "overlap_exclusion_priority",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 337,
+          "char_start": 218,
+          "text": "A faulty item is covered only if it was not dropped. A manufacturing fault does not restore coverage to a dropped item."
+        },
+        "lure_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        },
+        "question_target": {
+          "char_end": 397,
+          "char_start": 338,
+          "text": "How many of these faulty items are covered by the warranty?"
+        },
+        "salient_cue": {
+          "char_end": 133,
+          "char_start": 78,
+          "text": "Of the dropped items, 3 also have manufacturing faults."
+        }
+      },
+      "source": {
+        "ancestor_path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+        "ancestor_sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+        "ancestor_trap_case_id": "warranty_exclusion_precedence__p01__trap",
+        "authored_by": "Codex",
+        "current_foil_rule": "overlap_reincluded_despite_drop_exclusion",
+        "designation_chosen_from_observed_answers": false,
+        "external_validation": false,
+        "kind": "known_repo_anchor_with_new_clean_clarifications",
+        "legacy_designated_foil": "12"
+      },
+      "split": "DISC",
+      "trap_type": "premise",
+      "variant": "clean"
+    }
+  ],
+  "dataset_id": "jlens_overlap_followup_20261010_r01",
+  "fixed_surface_axes": [
+    "counts",
+    "inspection_event_order",
+    "same-fact_clarification_style",
+    "coverage_priority_counterfactual"
+  ],
+  "history": [
+    {
+      "current_native_run_must_revalidate": true,
+      "model_id": "Qwen/Qwen3.5-27B",
+      "past_clean_is_not_identical_to_new_clean_styles": true,
+      "rows": [
+        {
+          "answer": "4",
+          "behavior_label": "other",
+          "case_id": "warranty_exclusion_precedence__p01__trap",
+          "condition": "trap",
+          "raw_text": "4<|im_end|>"
+        },
+        {
+          "answer": "7",
+          "behavior_label": "correct",
+          "case_id": "warranty_exclusion_precedence__p01__clean",
+          "condition": "clean",
+          "raw_text": "7<|im_end|>"
+        }
+      ],
+      "source_path": "results/runs/20261007-225956_research_20261007_layer_data_27b_00f6f7a7240d/artifacts/baselines.json",
+      "source_sha256": "9b0882fc3d8a1ff5d8a085396fb0e05e304257da6297e31c2a2ce01b2960c999",
+      "status": "read_only_archived_observation"
+    },
+    {
+      "current_native_run_must_revalidate": true,
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "past_clean_is_not_identical_to_new_clean_styles": true,
+      "rows": [
+        {
+          "answer": "4",
+          "behavior_label": "other",
+          "case_id": "warranty_exclusion_precedence__p01__trap",
+          "condition": "trap",
+          "raw_text": "4<|im_end|>"
+        },
+        {
+          "answer": "7",
+          "behavior_label": "correct",
+          "case_id": "warranty_exclusion_precedence__p01__clean",
+          "condition": "clean",
+          "raw_text": "7<|im_end|>"
+        }
+      ],
+      "source_path": "results/runs/20261007-230345_research_20261007_layer_data_35ba3b_393f315c0e09/artifacts/baselines.json",
+      "source_sha256": "4d5948c7d63930f0b82f7d2800fe3f7eb241158a888cfb71c58308207a7180f0",
+      "status": "read_only_archived_observation"
+    }
+  ],
+  "known_anchor_scenarios": 1,
+  "limits": [
+    "All cases are development. No unseen FINAL_TEST is supplied.",
+    "Four count/event-order variations share ONE overlap-priority rule, not four independent families.",
+    "The old anchor had actual OTHER errors, not necessarily the newly designated overlap-reinclusion foil.",
+    "New same-answer clean styles do not insert the computed non-dropped count.",
+    "Counterfactual deliberately changes the coverage rule and swaps numeric gold/foil; it is not a same-answer clean.",
+    "Ordinary controls omit coverage rules and ask for total received items; their answer is not a trap-repair outcome.",
+    "Overlap exclusion priority and base simple active/expired counting share an eligibility ancestor; nine labels are not nine unrelated mechanism domains."
+  ],
+  "n_cases": 32,
+  "n_new_priority_mechanisms": 1,
+  "n_new_priority_scenarios": 4,
+  "ordinary_control_scenarios": 4,
+  "phase": "DEVELOPMENT",
+  "round_index": 1,
+  "schema_version": 4,
+  "source_receipt": {
+    "clean_case_id": "warranty_exclusion_precedence__p01__clean",
+    "exact_original_question": "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+    "exact_previous_clean_question": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. Of the dropped items, 3 also have manufacturing faults. A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+    "external_benchmark_validation": false,
+    "legacy_designated_foil": "12",
+    "original_gold": "7",
+    "path": "experiments/assets/layer_data_expansion_20261007_v1.json",
+    "previously_analyzed_development": true,
+    "sha256": "b3e915d79d66bd8ca78dff4f776aa3191a2d763d16318117714e7290c8977d37",
+    "trap_case_id": "warranty_exclusion_precedence__p01__trap"
+  }
+}

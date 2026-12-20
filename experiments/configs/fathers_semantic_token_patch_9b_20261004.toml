@@ -1,0 +1,50 @@
+# Independent surface/answer check: relation and question-boundary positions versus final answer state.
+[run]
+name = "fathers_semantic_token_patch_9b_20261004"
+job = "semantic_token_patching"
+
+[dataset]
+id = "frontier_qwen_matched_candidates_v1"
+pair_id = "frontier_synth_fathers_openai_gpt_5_6_sol_disjoint_role_anglers_04"
+trap_condition = "trap"
+clean_condition = "clean"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[prompt]
+enable_thinking = false
+
+[patch]
+block_layers = [15, 19, 23, 27, 29, 30, 31]
+component_layers = [23]
+
+[[targets]]
+name = "fathers"
+text = "fathers"
+occurrence = 0
+role = "shared_role_cue"
+components = ["block"]
+
+[[targets]]
+name = "caught"
+text = "caught"
+occurrence = 0
+role = "shared_decision_boundary"
+components = ["block"]
+
+[[targets]]
+name = "last_prompt"
+special = "last_prompt"
+role = "answer_state_positive_control"
+components = ["block"]
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

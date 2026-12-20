@@ -1,0 +1,25 @@
+[run]
+name = "jlens_taxonomy_transfer_2b_fullcross"
+job = "jlens_taxonomy_transfer"
+
+[model]
+ids = ["Qwen/Qwen3.5-2B"]
+dtype = "auto"
+
+[lens]
+artifact_path = "/content/jlens_2b_105fit.pt"
+fit_prompts = 105
+source_layers = [11, 17]
+
+[probe]
+seed = 42
+main_per_stratum = 100
+exploratory_per_stratum = 18
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,8 @@
+[suite]
+name = "qwen_recovery_freegen_20261003"
+configs = [
+  "../configs/frontier_matched_freegen_9b_core_seed42.toml",
+  "../configs/frontier_matched_freegen_27b_seed42.toml",
+  "../configs/frontier_matched_freegen_35b_a3b_seed42.toml",
+  "../configs/frontier_matched_freegen_9b_dead_seed42.toml",
+]

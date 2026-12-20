@@ -1,0 +1,79 @@
+# Known DEV norm diagnostic; four conditions are not four independent cases.
+[run]
+name = "research_20261006_greedy_cat_norm_loo74064"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+feature_bank_path = "experiments/assets/greedy_20261006_cat_norm_loo74064_bank.json"
+fractions = [0.9645291377348778]
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+operation = "suppress"
+
+[generation]
+seeds = [42]
+do_sample = false
+num_beams = 1
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+max_new_tokens = 64
+
+[probe]
+split_seed = 20261004
+include_role_extension = true
+case_selection_path = "experiments/assets/greedy_20261006_cat_norm_cases.json"
+include_numeric_controls = true
+include_transfer_probes = true
+evaluate_discovery = true
+discovery_requires_behavior = true
+min_trap_lure = 1
+min_clean_correct = 1
+token_site = "last"
+evaluation_role = "exploratory_development_norm_diagnostic"
+cohort_path = "experiments/assets/greedy_20261006_cat_norm_cohort.json"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_cat_norm_cohort.json"
+cohort_sha256 = "04c61b5ae8c0a125cc87ef2e1293bb564bcfb0f5bd04fd393d8e0b27e4e55862"
+feature_bank_path = "experiments/assets/greedy_20261006_cat_norm_loo74064_bank.json"
+feature_bank_sha256 = "534fd3ad284702febf262fe7d9e09d854fa6d8d4b263e83742f43f3ce01f7619"
+case_selection_path = "experiments/assets/greedy_20261006_cat_norm_cases.json"
+case_selection_sha256 = "2fd40f8bf5b89f07f0c97da7c130c855cbb6d07a49b361b1fa311980b644a1d2"
+source_audit_path = "experiments/assets/greedy_20261006_cat_norm_source_audit.json"
+source_audit_sha256 = "2cbf440b08ecd183b0b704737aac5cdae923ea82e6f84224dcd99fe484c79626"
+feature_selection_allowed = false
+independent_generalization = false
+same_legacy_system_prompt = true
+source_archive_sha256 = "6b25b969a34f3ad7a9b8f5ddc2db65e42d2222f1752f226129a52b562d466004"
+
+[norm_diagnostic]
+source_type = "cat24__leave_out_74064"
+fraction = 0.9645291377348778
+source_alpha1_edit_l2 = 66.03997802734375
+source_active_count = 23
+reference_edit_l2 = 63.69748306274414
+reference_active_count = 23
+count_matched = true
+case_id = "trap_clean_rescue_dev_v1::clean_twin_confirmation_dead_cat_appos_rescue_v1__trap"
+reference_source_type = "cat24__leave_out_80014"
+reference_fraction = 1.0
+relative_norm_tolerance = 0.01
+source_run = "results/runs/20261006-093654_research_20261006_greedy_l55_top24_decompose"
+source_audit_path = "experiments/assets/greedy_20261006_cat_norm_source_audit.json"
+reference_is_existing_development_response = true
+interpret_only_after_post_edit_norm_validation = true
+

@@ -1,0 +1,193 @@
+{
+  "sum_difference": {
+    "worlds": 12,
+    "gold_values": 12,
+    "lure_values": 12,
+    "templates": [
+      "sum_difference_structure_0",
+      "sum_difference_structure_1",
+      "sum_difference_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "work_rate": {
+    "worlds": 12,
+    "gold_values": 6,
+    "lure_values": 10,
+    "templates": [
+      "work_rate_structure_0",
+      "work_rate_structure_1",
+      "work_rate_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "sequential_percentage": {
+    "worlds": 12,
+    "gold_values": 9,
+    "lure_values": 11,
+    "templates": [
+      "sequential_percentage_structure_0",
+      "sequential_percentage_structure_1",
+      "sequential_percentage_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "denominator_switch": {
+    "worlds": 12,
+    "gold_values": 12,
+    "lure_values": 7,
+    "templates": [
+      "denominator_switch_structure_0",
+      "denominator_switch_structure_1",
+      "denominator_switch_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "base_rate": {
+    "worlds": 12,
+    "gold_values": 12,
+    "lure_values": 6,
+    "templates": [
+      "base_rate_structure_0",
+      "base_rate_structure_1",
+      "base_rate_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "irrelevant_number": {
+    "worlds": 12,
+    "gold_values": 12,
+    "lure_values": 12,
+    "templates": [
+      "irrelevant_number_structure_0",
+      "irrelevant_number_structure_1",
+      "irrelevant_number_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "state_tracking": {
+    "worlds": 12,
+    "gold_values": 12,
+    "lure_values": 12,
+    "templates": [
+      "state_tracking_structure_0",
+      "state_tracking_structure_1",
+      "state_tracking_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "reported_claim": {
+    "worlds": 12,
+    "gold_values": 12,
+    "lure_values": 12,
+    "templates": [
+      "reported_claim_structure_0",
+      "reported_claim_structure_1",
+      "reported_claim_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "rule_violation_search": {
+    "worlds": 12,
+    "gold_values": 8,
+    "lure_values": 8,
+    "templates": [
+      "rule_violation_search_structure_0",
+      "rule_violation_search_structure_1",
+      "rule_violation_search_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "finite_set_scope": {
+    "worlds": 12,
+    "gold_values": 12,
+    "lure_values": 12,
+    "templates": [
+      "finite_set_scope_structure_0",
+      "finite_set_scope_structure_1",
+      "finite_set_scope_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "category_binding": {
+    "worlds": 12,
+    "gold_values": 12,
+    "lure_values": 12,
+    "templates": [
+      "category_binding_structure_0",
+      "category_binding_structure_1",
+      "category_binding_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "cf_lure_becomes_gold": 12
+  },
+  "presupposition_entity_substitution": {
+    "worlds": 12,
+    "gold_values": 12,
+    "lure_values": 12,
+    "templates": [
+      "presupposition_entity_substitution_structure_0",
+      "presupposition_entity_substitution_structure_1",
+      "presupposition_entity_substitution_structure_2"
+    ],
+    "cue_positions": [
+      0,
+      1,
+      2
+    ],
+    "cf_lure_becomes_gold": 12
+  }
+}

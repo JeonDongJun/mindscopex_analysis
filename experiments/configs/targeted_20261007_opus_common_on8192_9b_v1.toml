@@ -1,0 +1,46 @@
+[run]
+name = "targeted_20261007_opus_common_on8192_9b_v1"
+job = "targeted_opus_common_budget_20261007"
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seed = 42
+enable_thinking = true
+max_new_tokens = 8192
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+use_cache = true
+max_retries = 0
+
+[probe]
+cohort_path = "experiments/assets/targeted_20261007_opus_common_on8192_9b_v1.json"
+source_budget = 4096
+followup_budget = 8192
+
+[provenance]
+cohort_path = "experiments/assets/targeted_20261007_opus_common_on8192_9b_v1.json"
+cohort_sha256 = "4de6eb0e0651150b0c0d7da29848b887b516b411d8d6677ab4737228e91d0c0d"
+model_revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+model_config_sha256 = "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+job_source_path = "experiments/jobs/targeted_opus_common_budget_20261007.py"
+job_source_sha256 = "2cdc23fac480667f65ec20b6ca8fdd37cca3f5a4e646b61e60b26224cbf9452d"
+builder_source_path = "scripts/prepare_opus_common_budget_20261007.py"
+builder_source_sha256 = "7229fea395ce4b26a4f2558d55c76f7033aa2a313b86dddeb4de54875b07ff1e"
+common_helper_source_path = "experiments/jobs/targeted_multimodel_behavior_v2.py"
+common_helper_source_sha256 = "d241af1538a1ee69db075b2ad19d6fa8556a3093beaa068e2c1d57178ca3704c"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

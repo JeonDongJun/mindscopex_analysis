@@ -1,0 +1,55 @@
+# Exact 50-case selection of the prior plain-format diagnostic, but read with
+# a newly fitted chat-format lens and the original thinking-OFF chat input.
+[run]
+name = "jlens_chatfit_diagnostic_9b_2026_10_04"
+job = "jlens_dataset_sweep"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+
+[lens]
+artifact_path = "/content/mindscopex_artifacts/hagendorff_j_lens_chatfit_9b_105fit_2026_10_04/jacobian_lens.pt"
+fit_prompts = 105
+source_layers = [15, 23]
+positions = [-6, 0]
+top_k = 20
+
+[probe]
+seed = 42
+prompt_format = "chat"
+
+[[datasets]]
+id = "crt_fresh_v2"
+conditions = ["hostile"]
+max_pairs_per_family = 3
+tier = "synthetic_unvalidated"
+comparison = "standalone"
+
+[[datasets]]
+id = "frontier_qwen_matched_candidates_v1"
+conditions = ["trap", "clean"]
+tier = "candidate_with_9b_behavior_labels"
+comparison = "same_answer"
+
+[[datasets]]
+id = "goal_affordance_traps_v1"
+conditions = ["hostile", "explicit"]
+max_pairs_per_family = 1
+tier = "behavior_gate_sparse"
+comparison = "same_answer"
+
+[[datasets]]
+id = "hagendorff_semantic_illusion"
+conditions = ["hostile"]
+max_pairs_per_family = 5
+tier = "premise_rejection_unlabeled_readout"
+comparison = "standalone"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

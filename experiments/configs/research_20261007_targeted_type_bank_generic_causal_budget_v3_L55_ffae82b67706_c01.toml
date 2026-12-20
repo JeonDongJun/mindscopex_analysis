@@ -1,0 +1,69 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01"
+job = "targeted_type_bank_generic_causal_budget_v3"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01.json"
+anchor_path = "experiments/assets/research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01.pt"
+layer_zero_based = 55
+n_cases = 3
+capture_residual_layers = []
+
+[causal]
+alpha = 1.25
+encoder_algorithm = "targeted_27b_L55_ownrow_fp64_accum_fp32_preact_stable_topk50_v1"
+stage = "discovery_causal"
+max_unique_inputs = 8
+paired_CF_inputs = 3
+maximum_condition_slots = 21
+whole96_FULL_required = true
+historical_named_snapshot_claimed = false
+source_model_regime = "generic_pinned_snapshot_bytes_native_consumed_unknown"
+metadata_family_protocol = "source_template_family_exact_scored_row_family_primary_type"
+budget_composite_protocol = "separate_ON8192_recovery_with_unchanged_original_OFF_state_DISC_contrast_v1"
+source_reasoning_budget_qualification = 8192
+original_reasoning_budget = 4096
+causal_generation_budget = 64
+first_token_J_selection = false
+budget_composite_authority_sha256 = "3a79a3506a61a05e93b3ad23425742e9cc662d527162b42a0701ccc7e637e2bb"
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01.json"
+cohort_sha256 = "05bfd7bd13305eba1b055a56271ca8a946e7ad1642ba64a57d862b6a869a6f69"
+anchor_path = "experiments/assets/research_20261007_targeted_type_bank_generic_causal_budget_v3_L55_ffae82b67706_c01.pt"
+anchor_sha256 = "1988e7bfc5631dabdc42a74e86b7b9f29397001aa9938ad2ed0c2cf76195b0cc"
+job_source_path = "experiments/jobs/targeted_type_bank_generic_causal_budget_v3.py"
+builder_source_path = "scripts/prepare_targeted_type_bank_generic_causal_budget_v3_20261007.py"
+scanner_source_path = "src/mindscopex_analysis/targeted_type_feature_scanner.py"
+job_source_sha256 = "f16437e30bac391c36b29130e92d96e7b9f0a748e21a5d3777a61b17049dfcf1"
+builder_source_sha256 = "d1fe79853ff532f18ca79c700c8a982f1e8b90d926d07c60244551fbb5d36d82"
+scanner_source_sha256 = "844d530e443c6a7886a1e298438ce4df2e58e02f44c86dfe1f7c79389ea534d9"
+feature_selection_allowed = false
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

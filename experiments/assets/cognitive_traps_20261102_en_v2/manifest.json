@@ -1,0 +1,248 @@
+{
+  "dataset_id": "cognitive_traps_20261102_en_v2",
+  "schema_version": 2,
+  "language": "en",
+  "screening_status": "unvalidated_candidate",
+  "n_cases": 192,
+  "n_scenario_worlds": 48,
+  "n_template_rule_groups": 12,
+  "split_counts": {
+    "development": 192
+  },
+  "source_dataset_id": "cognitive_traps_20261102_v2",
+  "source_rows_translated": 192,
+  "canonical_oracle_and_answer_label_mapping_unchanged": true,
+  "pack_case_counts": {
+    "numeric": 80,
+    "language": 64,
+    "context": 32,
+    "probability": 16
+  },
+  "correct_answer_counts": {
+    "A": 48,
+    "B": 48,
+    "C": 48,
+    "D": 48
+  },
+  "participant_forms": 16,
+  "rows_per_form": 12,
+  "pilot": {
+    "path": "pilot.json",
+    "n_cases": 48,
+    "n_scenarios": 12,
+    "selection_uses_model_outputs": false,
+    "rule": "Before model outputs, select the first lexicographic source world for each original eight families; select work_rate world 01, sequential_percentage world 02, quantifier_scope world 03, and base_rate world 04. Include all four conditions. This yields twelve gold labels each for A, B, C, and D.",
+    "correct_answer_counts": {
+      "A": 12,
+      "B": 12,
+      "C": 12,
+      "D": 12
+    },
+    "case_ids": [
+      "ct1101_sum_difference_01__trap__en",
+      "ct1101_sum_difference_01__clean__en",
+      "ct1101_sum_difference_01__counterfactual__en",
+      "ct1101_sum_difference_01__counterfactual_clean__en",
+      "ct1101_denominator_switch_01__trap__en",
+      "ct1101_denominator_switch_01__clean__en",
+      "ct1101_denominator_switch_01__counterfactual__en",
+      "ct1101_denominator_switch_01__counterfactual_clean__en",
+      "ct1101_irrelevant_number_01__trap__en",
+      "ct1101_irrelevant_number_01__clean__en",
+      "ct1101_irrelevant_number_01__counterfactual__en",
+      "ct1101_irrelevant_number_01__counterfactual_clean__en",
+      "ct1101_conditional_direction_01__trap__en",
+      "ct1101_conditional_direction_01__clean__en",
+      "ct1101_conditional_direction_01__counterfactual__en",
+      "ct1101_conditional_direction_01__counterfactual_clean__en",
+      "ct1101_belief_bias_01__trap__en",
+      "ct1101_belief_bias_01__clean__en",
+      "ct1101_belief_bias_01__counterfactual__en",
+      "ct1101_belief_bias_01__counterfactual_clean__en",
+      "ct1101_false_premise_01__trap__en",
+      "ct1101_false_premise_01__clean__en",
+      "ct1101_false_premise_01__counterfactual__en",
+      "ct1101_false_premise_01__counterfactual_clean__en",
+      "ct1101_reported_claim_01__trap__en",
+      "ct1101_reported_claim_01__clean__en",
+      "ct1101_reported_claim_01__counterfactual__en",
+      "ct1101_reported_claim_01__counterfactual_clean__en",
+      "ct1101_state_tracking_01__trap__en",
+      "ct1101_state_tracking_01__clean__en",
+      "ct1101_state_tracking_01__counterfactual__en",
+      "ct1101_state_tracking_01__counterfactual_clean__en",
+      "ct1102_work_rate_01__trap__en",
+      "ct1102_work_rate_01__clean__en",
+      "ct1102_work_rate_01__counterfactual__en",
+      "ct1102_work_rate_01__counterfactual_clean__en",
+      "ct1102_sequential_percentage_02__trap__en",
+      "ct1102_sequential_percentage_02__clean__en",
+      "ct1102_sequential_percentage_02__counterfactual__en",
+      "ct1102_sequential_percentage_02__counterfactual_clean__en",
+      "ct1102_quantifier_scope_03__trap__en",
+      "ct1102_quantifier_scope_03__clean__en",
+      "ct1102_quantifier_scope_03__counterfactual__en",
+      "ct1102_quantifier_scope_03__counterfactual_clean__en",
+      "ct1102_base_rate_04__trap__en",
+      "ct1102_base_rate_04__clean__en",
+      "ct1102_base_rate_04__counterfactual__en",
+      "ct1102_base_rate_04__counterfactual_clean__en"
+    ],
+    "source_case_ids": [
+      "ct1101_sum_difference_01__trap",
+      "ct1101_sum_difference_01__clean",
+      "ct1101_sum_difference_01__counterfactual",
+      "ct1101_sum_difference_01__counterfactual_clean",
+      "ct1101_denominator_switch_01__trap",
+      "ct1101_denominator_switch_01__clean",
+      "ct1101_denominator_switch_01__counterfactual",
+      "ct1101_denominator_switch_01__counterfactual_clean",
+      "ct1101_irrelevant_number_01__trap",
+      "ct1101_irrelevant_number_01__clean",
+      "ct1101_irrelevant_number_01__counterfactual",
+      "ct1101_irrelevant_number_01__counterfactual_clean",
+      "ct1101_conditional_direction_01__trap",
+      "ct1101_conditional_direction_01__clean",
+      "ct1101_conditional_direction_01__counterfactual",
+      "ct1101_conditional_direction_01__counterfactual_clean",
+      "ct1101_belief_bias_01__trap",
+      "ct1101_belief_bias_01__clean",
+      "ct1101_belief_bias_01__counterfactual",
+      "ct1101_belief_bias_01__counterfactual_clean",
+      "ct1101_false_premise_01__trap",
+      "ct1101_false_premise_01__clean",
+      "ct1101_false_premise_01__counterfactual",
+      "ct1101_false_premise_01__counterfactual_clean",
+      "ct1101_reported_claim_01__trap",
+      "ct1101_reported_claim_01__clean",
+      "ct1101_reported_claim_01__counterfactual",
+      "ct1101_reported_claim_01__counterfactual_clean",
+      "ct1101_state_tracking_01__trap",
+      "ct1101_state_tracking_01__clean",
+      "ct1101_state_tracking_01__counterfactual",
+      "ct1101_state_tracking_01__counterfactual_clean",
+      "ct1102_work_rate_01__trap",
+      "ct1102_work_rate_01__clean",
+      "ct1102_work_rate_01__counterfactual",
+      "ct1102_work_rate_01__counterfactual_clean",
+      "ct1102_sequential_percentage_02__trap",
+      "ct1102_sequential_percentage_02__clean",
+      "ct1102_sequential_percentage_02__counterfactual",
+      "ct1102_sequential_percentage_02__counterfactual_clean",
+      "ct1102_quantifier_scope_03__trap",
+      "ct1102_quantifier_scope_03__clean",
+      "ct1102_quantifier_scope_03__counterfactual",
+      "ct1102_quantifier_scope_03__counterfactual_clean",
+      "ct1102_base_rate_04__trap",
+      "ct1102_base_rate_04__clean",
+      "ct1102_base_rate_04__counterfactual",
+      "ct1102_base_rate_04__counterfactual_clean"
+    ]
+  },
+  "limitations": [
+    "Translation is a counterpart, not an independent test set or additional mechanisms.",
+    "All rows remain unvalidated development candidates, including the fixed 48-case pilot.",
+    "Natural English wording and English names may change empirical difficulty.",
+    "Canonical oracle strings retain Korean values for exact source-semantic provenance.",
+    "Give each participant only one form; examples.csv and private_key.csv contain answers.",
+    "No model, SAE, or human experiment is run by this data builder."
+  ],
+  "files": {
+    "all.json": {
+      "sha256": "90a2b125f6ad353748917693a9a316cd75e1c95aaa9f2866c76dc0844f7a9cbc",
+      "bytes": 648800
+    },
+    "context.json": {
+      "sha256": "e3137e4f955ff76ed8bacf6521a0196bb08306fa2f4eb41bea2d038ba931e709",
+      "bytes": 102763
+    },
+    "examples.csv": {
+      "sha256": "41510596ccace7c5379c1eff6e624773b98824d3b6249a579c8278ed98d5cf47",
+      "bytes": 130195
+    },
+    "language.json": {
+      "sha256": "c50d5d0ceeb3adc4059727a56fc9c40fdf110e91636544262b6fe342933f0940",
+      "bytes": 227565
+    },
+    "numeric.json": {
+      "sha256": "6193ff4fcad0b072ba062bae258ff6d4eefbc600133bc45599e2bee92ef8c3ce",
+      "bytes": 254466
+    },
+    "participants/form_1.csv": {
+      "sha256": "1aa21dc84b944af230320c6a4a05bec962b9f4db55aca65bd42f3566c21827da",
+      "bytes": 4534
+    },
+    "participants/form_10.csv": {
+      "sha256": "734e18697c81f3d2860c3bef0fc2ee0f451cd1ec412daa9a0dc59ccc77b57b4e",
+      "bytes": 4552
+    },
+    "participants/form_11.csv": {
+      "sha256": "72cb2e1ec19c5db3f4513204c68a31ec9d3bc83b1186a07b2681e9aac0d6a838",
+      "bytes": 4563
+    },
+    "participants/form_12.csv": {
+      "sha256": "fce9f5a648045963c725ed6e49f374c914da91e0bd2126367b8275e38c4bfbc6",
+      "bytes": 4565
+    },
+    "participants/form_13.csv": {
+      "sha256": "255926a64cd227ee45811bd2e5cae2bcca78742632efb0464192e7020ccaf37d",
+      "bytes": 4535
+    },
+    "participants/form_14.csv": {
+      "sha256": "d02eb3965ce2fb7f6c958700aa075aca55039c79b678616212b3facc78290691",
+      "bytes": 4522
+    },
+    "participants/form_15.csv": {
+      "sha256": "47d35199f656b73d96031a677870c227da4e3f35ca94be10d47efff89bf7a456",
+      "bytes": 4535
+    },
+    "participants/form_16.csv": {
+      "sha256": "3164d93fe352f6397d9b215db15e7c0a65bdda63aa1117cc0d5390d4b04bcf7f",
+      "bytes": 4536
+    },
+    "participants/form_2.csv": {
+      "sha256": "705bfe95c5e558c3656f72e9e4c049247f0b9e0af2d4d68e59fefe6842eedb89",
+      "bytes": 4523
+    },
+    "participants/form_3.csv": {
+      "sha256": "ef8de2f10a4e2d35c08720c9f480333cde87d85492c1662263bec1129c3c5af5",
+      "bytes": 4535
+    },
+    "participants/form_4.csv": {
+      "sha256": "8efc57df91f20d1b928b185271657cd2822f789a5d421a1ebb8157a58f22f42d",
+      "bytes": 4534
+    },
+    "participants/form_5.csv": {
+      "sha256": "165022c0ef9562ac01a82991ff6e86ec7c6c7a2721b6df990b1ad315a94f2380",
+      "bytes": 4555
+    },
+    "participants/form_6.csv": {
+      "sha256": "8f61278519474f20922f2cd92b401767b01ed3aef1c8be2839c75cb51b20c2ba",
+      "bytes": 4544
+    },
+    "participants/form_7.csv": {
+      "sha256": "0f4ec62147fc3c57da75a638ef57afaf80b95f8bf49ebc48a1ad4bb9bd023c7f",
+      "bytes": 4557
+    },
+    "participants/form_8.csv": {
+      "sha256": "77446a74f32a330f73d31f810ba9239172caf6da3037d4515d4cbe9c6d19a319",
+      "bytes": 4556
+    },
+    "participants/form_9.csv": {
+      "sha256": "7e785e93c103d8494c60fdd7b17fd7dad71718a959705df480c46b0f39c7cd97",
+      "bytes": 4566
+    },
+    "pilot.json": {
+      "sha256": "fb3b30b8dbadfd2977ccbe41a3a8bcc2a02367031523a4a4b56df62055cf0f45",
+      "bytes": 162442
+    },
+    "private_key.csv": {
+      "sha256": "7d6555b106d19c1af3a1b45afc0b67fd30bb4b408a1a1b4612166c7f17482c50",
+      "bytes": 24692
+    },
+    "probability.json": {
+      "sha256": "c79807fd2d903283326a7ef13f0b4364806183cbed9d3a4d270fd683382e5d49",
+      "bytes": 65247
+    }
+  }
+}

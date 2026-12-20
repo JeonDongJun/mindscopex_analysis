@@ -1,0 +1,27 @@
+[run]
+name = "trap_clean_structural_v2_qwen_small_20261004"
+job = "crt_text_responses"
+
+[dataset]
+preset = "trap_clean_structural_expansion_dev_v2"
+
+[model]
+ids = ["Qwen/Qwen3.5-0.8B", "Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [72, 73, 74, 75]
+thinking_modes = [false]
+output_mode = "free"
+max_new_tokens = 64
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

@@ -1,0 +1,39 @@
+# External-dataset behavior check on the seven disjoint evaluation items that
+# showed a hostile lure with a valid matched control in the 9B J-Lens pilot.
+# They were selected by choice margin, so report this as a screened subset.
+[run]
+name = "hagendorff_behavior_valid_freegen_9b_seed42"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+case_ids = [
+  "hagendorff_crt_difference_015",
+  "hagendorff_crt_difference_029",
+  "hagendorff_crt_difference_044",
+  "hagendorff_crt_difference_048",
+  "hagendorff_crt_difference_050",
+  "hagendorff_crt_growth_035",
+  "hagendorff_crt_rate_048",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false, true]
+output_mode = "free"
+max_new_tokens = 4096
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

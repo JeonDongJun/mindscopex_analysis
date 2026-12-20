@@ -1,0 +1,60 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_targeted_type_bank_layer_causal_L63_de74dd54be56"
+job = "targeted_type_bank_layer_causal"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_targeted_type_bank_layer_causal_L63_de74dd54be56.json"
+anchor_path = "experiments/assets/research_20261007_targeted_type_bank_layer_causal_L63_de74dd54be56.pt"
+layer_zero_based = 63
+n_cases = 4
+capture_residual_layers = []
+
+[causal]
+alpha = 1.25
+encoder_algorithm = "targeted_27b_L63_ownrow_fp64_accum_fp32_preact_stable_topk50_v1"
+stage = "discovery_causal"
+max_unique_inputs = 8
+paired_CF_inputs = 4
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_targeted_type_bank_layer_causal_L63_de74dd54be56.json"
+cohort_sha256 = "167ed8a8bd56a40cfb54a1e1fc6afa2698f49e20039a910039475c60142d9427"
+anchor_path = "experiments/assets/research_20261007_targeted_type_bank_layer_causal_L63_de74dd54be56.pt"
+anchor_sha256 = "7ae33a46156c4ef18778c3cb5c1e5a8caa56e3b7c1067ea0c698ecfdd3e40bc0"
+job_source_path = "experiments/jobs/targeted_type_bank_layer_causal.py"
+builder_source_path = "scripts/prepare_targeted_type_bank_layer_causal_20261007.py"
+scanner_source_path = "src/mindscopex_analysis/targeted_type_feature_scanner.py"
+job_source_sha256 = "6651d21f4103be4359b792df28d2f45e5f3afb01731ef5869122f9dd8c87187e"
+builder_source_sha256 = "36924653364c9bb5e4fadcbad1d5fe8e186a533dd8dabd01e6cb2c2a3fd777db"
+scanner_source_sha256 = "844d530e443c6a7886a1e298438ce4df2e58e02f44c86dfe1f7c79389ea534d9"
+feature_selection_allowed = false
+independent_final_test = false
+multilayer_scanner_source_path = "scripts/scan_targeted_type_features_multilayer_20261007.py"
+multilayer_scanner_source_sha256 = "d88233c6d7efb9b9384c353894c9c8a90119d7499b81583e187d954688eae36a"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

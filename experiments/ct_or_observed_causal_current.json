@@ -1,0 +1,13 @@
+{
+  "experiment_id": "ct_or_observed_causal_20261108",
+  "dataset_version": "1.1.0",
+  "dataset_sha256": "e33be77d66a2566a9bf22dc7267e3fb3e273c0e3875b8e8ee4660a3df61bab0f",
+  "plan_path": "results/ct_or_observed_causal_20261108/plan_v2.json",
+  "plan_sha256": "f16b6bfb2d06094c863c539507ed224dd0bd8dfb0ec740d76ba16d5d27b51980",
+  "summary_path": "results/ct_or_observed_causal_20261108/report/summary.json",
+  "summary_sha256": "a7a8e9350624d6b09425ef6104669cb68519cdeb2ed254d1a8904a7a984648c1",
+  "delivery_manifest_path": "results/ct_or_observed_causal_20261108/delivery_manifest.json",
+  "status": "complete",
+  "method": "residual_state_patching_and_type_contrast_steering_not_SAE_feature_intervention",
+  "owned_runtime_terminated": true
+}

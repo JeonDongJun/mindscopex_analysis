@@ -1,0 +1,72 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261007_route_decode_position_0a398a54c687"
+job = "targeted_route_decode_position_causal"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+revision = "fc05daec18b0a78c049392ed2e771dde82bdf654"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = false
+max_new_tokens = 64
+max_retries = 0
+use_cache = true
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261007_route_decode_position_0a398a54c687.json"
+anchor_path = "experiments/assets/research_20261007_route_decode_position_0a398a54c687.pt"
+layer_zero_based = 55
+n_cases = 3
+capture_residual_layers = []
+
+[causal]
+alpha = 1.25
+encoder_algorithm = "targeted_27b_L55_ownrow_fp64_accum_fp32_preact_stable_topk50_v1"
+stage = "first_vs_later_actual_decode_position_isolation"
+max_unique_inputs = 8
+paired_CF_inputs = 3
+maximum_condition_slots = 30
+whole96_FULL_required = true
+historical_named_snapshot_claimed = false
+source_model_regime = "generic_pinned_snapshot_bytes_native_consumed_unknown"
+metadata_family_protocol = "source_template_family_exact_scored_row_family_primary_type"
+budget_composite_protocol = "separate_ON8192_recovery_with_unchanged_original_OFF_state_DISC_contrast_v1"
+source_reasoning_budget_qualification = 8192
+original_reasoning_budget = 4096
+causal_generation_budget = 64
+first_token_J_selection = false
+budget_composite_authority_sha256 = "3a79a3506a61a05e93b3ad23425742e9cc662d527162b42a0701ccc7e637e2bb"
+phases = ["first_decode_only", "later_decode_only"]
+first_token_value_trigger = false
+trajectory_RD_norm_scope = "this_trajectory_hypothetical_own_K24"
+
+[provenance]
+cohort_path = "experiments/assets/research_20261007_route_decode_position_0a398a54c687.json"
+cohort_sha256 = "a1490aae40c2f8ab085329af30d09676068895d34b52d2145be6ca82150a8ccb"
+anchor_path = "experiments/assets/research_20261007_route_decode_position_0a398a54c687.pt"
+anchor_sha256 = "432cca979155d388be97083b1691251b29ed4853b0a6ca982fd14539a464e0f6"
+job_source_path = "experiments/jobs/targeted_route_decode_position_causal.py"
+builder_source_path = "scripts/prepare_targeted_route_decode_position_causal_20261007.py"
+scanner_source_path = "src/mindscopex_analysis/targeted_type_feature_scanner.py"
+job_source_sha256 = "64fa60b7bd90049279bcd33a3b585b8293f948d97ea29da9d957b7d396b3676a"
+builder_source_sha256 = "fc5bdea2ba785a4a618694e7573a986142fbdf808015b28aea0cccbbe9801d54"
+scanner_source_sha256 = "844d530e443c6a7886a1e298438ce4df2e58e02f44c86dfe1f7c79389ea534d9"
+feature_selection_allowed = false
+independent_final_test = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

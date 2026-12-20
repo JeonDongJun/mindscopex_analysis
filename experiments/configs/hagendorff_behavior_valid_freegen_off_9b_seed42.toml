@@ -1,0 +1,38 @@
+# Stage 1: actual no-thinking outputs for the seven margin-positive external
+# Hagendorff items. Only free-generation lure cases proceed to thinking mode.
+[run]
+name = "hagendorff_behavior_valid_freegen_off_9b_seed42"
+job = "crt_text_responses"
+
+[dataset]
+preset = "hagendorff_full"
+case_ids = [
+  "hagendorff_crt_difference_015",
+  "hagendorff_crt_difference_029",
+  "hagendorff_crt_difference_044",
+  "hagendorff_crt_difference_048",
+  "hagendorff_crt_difference_050",
+  "hagendorff_crt_growth_035",
+  "hagendorff_crt_rate_048",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [42]
+thinking_modes = [false]
+output_mode = "free"
+max_new_tokens = 64
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

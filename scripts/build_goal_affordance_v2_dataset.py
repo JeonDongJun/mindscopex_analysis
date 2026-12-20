@@ -32,7 +32,7 @@ def read_json(path: Path) -> dict[str, Any]:
 
 
 def build_payload() -> dict[str, Any]:
-    source = read_json(SOURCE)
+    source = read_json(SOURCE if SOURCE.exists() else ROOT / "experiments/assets/goal_affordance_v2/selected.json")
     rows = [row for row in source["cases"] if row["pair_id"] == SELECTED_PAIR]
     if len(rows) != 4:
         raise ValueError(f"Expected four selected rows, got {len(rows)}")

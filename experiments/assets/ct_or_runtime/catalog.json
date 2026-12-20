@@ -1,0 +1,68 @@
+{
+  "repositories": [
+    {
+      "model_key": "2b",
+      "repo_id": "Qwen/SAE-Res-Qwen3.5-2B-Base-W32K-L0_100",
+      "revision": "027267657257a8d490296286e8fab41e1c1a1a3d",
+      "d_sae": 32768,
+      "d_model": 2048,
+      "top_k": 100,
+      "entries": [
+        {
+          "layer": 20,
+          "filename": "layer20.sae.pt",
+          "sha256": "19d4bc3ec771a00bc25fe973d53819a7e4021731705a08f275c898d12bbd492b",
+          "bytes": 537012603
+        }
+      ]
+    },
+    {
+      "model_key": "35ba3b",
+      "repo_id": "Qwen/SAE-Res-Qwen3.5-35B-A3B-Base-W128K-L0_100",
+      "revision": "c960d05effbd7e5e5839886ddbe221a6144e8d86",
+      "d_sae": 131072,
+      "d_model": 2048,
+      "top_k": 100,
+      "entries": [
+        {
+          "layer": 34,
+          "filename": "layer34.sae.pt",
+          "sha256": "dce5fb57af99a8f13443dcbf3bff86123d8975964ab477ae31bf90eb09a78f2b",
+          "bytes": 2148018555
+        }
+      ]
+    },
+    {
+      "model_key": "9b",
+      "repo_id": "Qwen/SAE-Res-Qwen3.5-9B-Base-W64K-L0_100",
+      "revision": "82761c1ce15887d3da629340cb9c1826bc71dc21",
+      "d_sae": 65536,
+      "d_model": 4096,
+      "top_k": 100,
+      "entries": [
+        {
+          "layer": 23,
+          "filename": "layer23.sae.pt",
+          "sha256": "32bb683f0240a9a1c053a019d3cd308709873cc4bcf1119922ab24d2157cb717",
+          "bytes": 2147764603
+        }
+      ]
+    },
+    {
+      "model_key": "27b",
+      "repo_id": "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_100",
+      "revision": "82852e98c9b33d02194e92dd514b12fafd09ed25",
+      "d_sae": 81920,
+      "d_model": 5120,
+      "top_k": 100,
+      "entries": [
+        {
+          "layer": 55,
+          "filename": "layer55.sae.pt",
+          "sha256": "85d6d9c95453f6df523f0dfd5ec9cd5beddc7fb1616a9aad356ae6cee86cfc5d",
+          "bytes": 3355793787
+        }
+      ]
+    }
+  ]
+}

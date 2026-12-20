@@ -1,0 +1,33 @@
+# LOW PRIORITY RESERVE: conditional supplemental DEV sampling stability.
+# Gate was exploratory: only TWO initial seeds. Not independent question validation.
+# Freeze source complete pairs; 16 new seeds, unchanged OFF64/ON2048 budgets.
+[run]
+name = "research_20261006_behavior_35b_a3b_common_chunk05_sampling_confirmation"
+job = "cohort_reasoning_behavior"
+resume = true
+
+[model]
+id = "Qwen/Qwen3.5-35B-A3B"
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+seeds = [600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615]
+enable_thinking = [false, true]
+max_new_tokens = 2048
+non_thinking_max_new_tokens = 64
+thinking_max_new_tokens = 2048
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/research_20261006_common_dev_cohort.json"
+case_selection_path = "experiments/assets/overnight_generated/research_20261006_behavior_35b_a3b_common_chunk05_budget2048_lure_pair_cases.json"
+include_numeric_controls = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

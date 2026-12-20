@@ -1,0 +1,50 @@
+# Semantic-position check of 27B late-layer answer-state localization.
+[run]
+name = "race_semantic_token_patch_27b_blockonly_20261004"
+job = "semantic_token_patching"
+
+[dataset]
+id = "frontier_qwen_matched_candidates_v1"
+pair_id = "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06"
+trap_condition = "trap"
+clean_condition = "clean"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[prompt]
+enable_thinking = false
+
+[patch]
+block_layers = [31, 47, 55, 59, 61, 63]
+component_layers = [47]
+
+[[targets]]
+name = "second"
+text = "second"
+occurrence = 0
+role = "shared_position_cue"
+components = ["block"]
+
+[[targets]]
+name = "afterward"
+text = "afterward"
+occurrence = 0
+role = "shared_decision_boundary"
+components = ["block"]
+
+[[targets]]
+name = "last_prompt"
+special = "last_prompt"
+role = "answer_state_positive_control"
+components = ["block"]
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

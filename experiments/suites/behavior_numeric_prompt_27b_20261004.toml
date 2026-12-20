@@ -1,0 +1,6 @@
+[suite]
+name = "behavior_numeric_prompt_27b_20261004"
+configs = [
+  "../configs/behavior_numeric_prompt_off_27b_20261004.toml",
+  "../configs/behavior_numeric_prompt_on_27b_20261004.toml",
+]

@@ -1,0 +1,37 @@
+# Fresh-seed protocol-robustness screen before exploratory 27B SAE work.
+[run]
+name = "behavior_numeric_cohort_off_27b_20261004"
+job = "crt_text_responses"
+
+[dataset]
+preset = "trap_clean_rescue_dev_v1"
+case_ids = [
+  "clean_twin_confirmation_dead_cat_appos_rescue_v1__trap",
+  "clean_twin_confirmation_dead_cat_appos_rescue_v1__clean",
+  "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06_rescue_v1__trap",
+  "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06_rescue_v1__clean",
+  "frontier_synth_months_openai_gpt_5_6_sol_months_wall_planner_10_rescue_v1__trap",
+  "frontier_synth_months_openai_gpt_5_6_sol_months_wall_planner_10_rescue_v1__clean",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+seeds = [92, 93, 94, 95, 96, 97, 98, 99]
+thinking_modes = [false]
+output_mode = "free"
+max_new_tokens = 64
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

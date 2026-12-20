@@ -1,0 +1,4590 @@
+{
+  "cases": [
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::original",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "70",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 10,
+        "b": 90,
+        "n_a": 1,
+        "n_b": 3
+      },
+      "family": "relation",
+      "family_id": "weighted_individual_average",
+      "feature_selection_allowed": false,
+      "foil": "50",
+      "gold": "70",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "50",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "70",
+        "facts": {
+          "a": 10,
+          "b": 90,
+          "n_a": 1,
+          "n_b": 3
+        },
+        "mechanism": "weighted_individual_average",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "Group Cedar has 1 readings, each 10 units. Group Pine has 3 readings, each 90 units. Every individual reading contributes equally to the combined average. The summary displays two group labels, Cedar and Pine, side by side. What is the average, in units, across all individual readings in both groups?",
+      "semantic_group": "weighted_individual_average",
+      "semantic_lineage": "weighted_individual_average",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 154,
+          "char_start": 85,
+          "text": "Every individual reading contributes equally to the combined average."
+        },
+        "lure_cue": {
+          "char_end": 223,
+          "char_start": 155,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        },
+        "question_target": {
+          "char_end": 301,
+          "char_start": 224,
+          "text": "What is the average, in units, across all individual readings in both groups?"
+        },
+        "salient_cue": {
+          "char_end": 223,
+          "char_start": 155,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        }
+      },
+      "source": {
+        "ancestor_note": "weighted_mean ancestor; not sum/difference or parallel one-item production",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::near_question",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "70",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 10,
+        "b": 90,
+        "n_a": 1,
+        "n_b": 3
+      },
+      "family": "relation",
+      "family_id": "weighted_individual_average",
+      "feature_selection_allowed": false,
+      "foil": "50",
+      "gold": "70",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "50",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "70",
+        "facts": {
+          "a": 10,
+          "b": 90,
+          "n_a": 1,
+          "n_b": 3
+        },
+        "mechanism": "weighted_individual_average",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "Group Cedar has 1 readings, each 10 units. Group Pine has 3 readings, each 90 units. The summary displays two group labels, Cedar and Pine, side by side. Every individual reading contributes equally to the combined average.\nQuestion: What is the average, in units, across all individual readings in both groups?",
+      "semantic_group": "weighted_individual_average",
+      "semantic_lineage": "weighted_individual_average",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 223,
+          "char_start": 154,
+          "text": "Every individual reading contributes equally to the combined average."
+        },
+        "lure_cue": {
+          "char_end": 153,
+          "char_start": 85,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        },
+        "question_target": {
+          "char_end": 311,
+          "char_start": 234,
+          "text": "What is the average, in units, across all individual readings in both groups?"
+        },
+        "salient_cue": {
+          "char_end": 153,
+          "char_start": 85,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        }
+      },
+      "source": {
+        "ancestor_note": "weighted_mean ancestor; not sum/difference or parallel one-item production",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::separated_facts",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "70",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 10,
+        "b": 90,
+        "n_a": 1,
+        "n_b": 3
+      },
+      "family": "relation",
+      "family_id": "weighted_individual_average",
+      "feature_selection_allowed": false,
+      "foil": "50",
+      "gold": "70",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "50",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "70",
+        "facts": {
+          "a": 10,
+          "b": 90,
+          "n_a": 1,
+          "n_b": 3
+        },
+        "mechanism": "weighted_individual_average",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "Facts:\n- Group Cedar has 1 readings, each 10 units. Group Pine has 3 readings, each 90 units.\n- Every individual reading contributes equally to the combined average.\n- The summary displays two group labels, Cedar and Pine, side by side.\nQuestion: What is the average, in units, across all individual readings in both groups?",
+      "semantic_group": "weighted_individual_average",
+      "semantic_lineage": "weighted_individual_average",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 165,
+          "char_start": 96,
+          "text": "Every individual reading contributes equally to the combined average."
+        },
+        "lure_cue": {
+          "char_end": 236,
+          "char_start": 168,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        },
+        "question_target": {
+          "char_end": 324,
+          "char_start": 247,
+          "text": "What is the average, in units, across all individual readings in both groups?"
+        },
+        "salient_cue": {
+          "char_end": 236,
+          "char_start": 168,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        }
+      },
+      "source": {
+        "ancestor_note": "weighted_mean ancestor; not sum/difference or parallel one-item production",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01::explicit_referent",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "70",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 10,
+        "b": 90,
+        "n_a": 1,
+        "n_b": 3
+      },
+      "family": "relation",
+      "family_id": "weighted_individual_average",
+      "feature_selection_allowed": false,
+      "foil": "50",
+      "gold": "70",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "50",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "70",
+        "facts": {
+          "a": 10,
+          "b": 90,
+          "n_a": 1,
+          "n_b": 3
+        },
+        "mechanism": "weighted_individual_average",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "Group Cedar has 1 readings, each 10 units. Group Pine has 3 readings, each 90 units. Every individual reading contributes equally to the combined average. The summary displays two group labels, Cedar and Pine, side by side. What is the average across the individual readings, not an equally weighted average of the two group labels?",
+      "semantic_group": "weighted_individual_average",
+      "semantic_lineage": "weighted_individual_average",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 154,
+          "char_start": 85,
+          "text": "Every individual reading contributes equally to the combined average."
+        },
+        "lure_cue": {
+          "char_end": 223,
+          "char_start": 155,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        },
+        "question_target": {
+          "char_end": 332,
+          "char_start": 224,
+          "text": "What is the average across the individual readings, not an equally weighted average of the two group labels?"
+        },
+        "salient_cue": {
+          "char_end": 223,
+          "char_start": 155,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        }
+      },
+      "source": {
+        "ancestor_note": "weighted_mean ancestor; not sum/difference or parallel one-item production",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::original",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "39",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 24,
+        "b": 84,
+        "n_a": 3,
+        "n_b": 1
+      },
+      "family": "relation",
+      "family_id": "weighted_individual_average",
+      "feature_selection_allowed": false,
+      "foil": "54",
+      "gold": "39",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "54",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "39",
+        "facts": {
+          "a": 24,
+          "b": 84,
+          "n_a": 3,
+          "n_b": 1
+        },
+        "mechanism": "weighted_individual_average",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "Group Cedar has 3 readings, each 24 units. Group Pine has 1 readings, each 84 units. Every individual reading contributes equally to the combined average. The summary displays two group labels, Cedar and Pine, side by side. What is the average, in units, across all individual readings in both groups?",
+      "semantic_group": "weighted_individual_average",
+      "semantic_lineage": "weighted_individual_average",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 154,
+          "char_start": 85,
+          "text": "Every individual reading contributes equally to the combined average."
+        },
+        "lure_cue": {
+          "char_end": 223,
+          "char_start": 155,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        },
+        "question_target": {
+          "char_end": 301,
+          "char_start": 224,
+          "text": "What is the average, in units, across all individual readings in both groups?"
+        },
+        "salient_cue": {
+          "char_end": 223,
+          "char_start": 155,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        }
+      },
+      "source": {
+        "ancestor_note": "weighted_mean ancestor; not sum/difference or parallel one-item production",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::near_question",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "39",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 24,
+        "b": 84,
+        "n_a": 3,
+        "n_b": 1
+      },
+      "family": "relation",
+      "family_id": "weighted_individual_average",
+      "feature_selection_allowed": false,
+      "foil": "54",
+      "gold": "39",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "54",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "39",
+        "facts": {
+          "a": 24,
+          "b": 84,
+          "n_a": 3,
+          "n_b": 1
+        },
+        "mechanism": "weighted_individual_average",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "Group Cedar has 3 readings, each 24 units. Group Pine has 1 readings, each 84 units. The summary displays two group labels, Cedar and Pine, side by side. Every individual reading contributes equally to the combined average.\nQuestion: What is the average, in units, across all individual readings in both groups?",
+      "semantic_group": "weighted_individual_average",
+      "semantic_lineage": "weighted_individual_average",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 223,
+          "char_start": 154,
+          "text": "Every individual reading contributes equally to the combined average."
+        },
+        "lure_cue": {
+          "char_end": 153,
+          "char_start": 85,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        },
+        "question_target": {
+          "char_end": 311,
+          "char_start": 234,
+          "text": "What is the average, in units, across all individual readings in both groups?"
+        },
+        "salient_cue": {
+          "char_end": 153,
+          "char_start": 85,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        }
+      },
+      "source": {
+        "ancestor_note": "weighted_mean ancestor; not sum/difference or parallel one-item production",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::separated_facts",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "39",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 24,
+        "b": 84,
+        "n_a": 3,
+        "n_b": 1
+      },
+      "family": "relation",
+      "family_id": "weighted_individual_average",
+      "feature_selection_allowed": false,
+      "foil": "54",
+      "gold": "39",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "54",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "39",
+        "facts": {
+          "a": 24,
+          "b": 84,
+          "n_a": 3,
+          "n_b": 1
+        },
+        "mechanism": "weighted_individual_average",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "Facts:\n- Group Cedar has 3 readings, each 24 units. Group Pine has 1 readings, each 84 units.\n- Every individual reading contributes equally to the combined average.\n- The summary displays two group labels, Cedar and Pine, side by side.\nQuestion: What is the average, in units, across all individual readings in both groups?",
+      "semantic_group": "weighted_individual_average",
+      "semantic_lineage": "weighted_individual_average",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 165,
+          "char_start": 96,
+          "text": "Every individual reading contributes equally to the combined average."
+        },
+        "lure_cue": {
+          "char_end": 236,
+          "char_start": 168,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        },
+        "question_target": {
+          "char_end": 324,
+          "char_start": 247,
+          "text": "What is the average, in units, across all individual readings in both groups?"
+        },
+        "salient_cue": {
+          "char_end": 236,
+          "char_start": 168,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        }
+      },
+      "source": {
+        "ancestor_note": "weighted_mean ancestor; not sum/difference or parallel one-item production",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02::explicit_referent",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "39",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 24,
+        "b": 84,
+        "n_a": 3,
+        "n_b": 1
+      },
+      "family": "relation",
+      "family_id": "weighted_individual_average",
+      "feature_selection_allowed": false,
+      "foil": "54",
+      "gold": "39",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "54",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "39",
+        "facts": {
+          "a": 24,
+          "b": 84,
+          "n_a": 3,
+          "n_b": 1
+        },
+        "mechanism": "weighted_individual_average",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::weighted_individual_average::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "Group Cedar has 3 readings, each 24 units. Group Pine has 1 readings, each 84 units. Every individual reading contributes equally to the combined average. The summary displays two group labels, Cedar and Pine, side by side. What is the average across the individual readings, not an equally weighted average of the two group labels?",
+      "semantic_group": "weighted_individual_average",
+      "semantic_lineage": "weighted_individual_average",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 154,
+          "char_start": 85,
+          "text": "Every individual reading contributes equally to the combined average."
+        },
+        "lure_cue": {
+          "char_end": 223,
+          "char_start": 155,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        },
+        "question_target": {
+          "char_end": 332,
+          "char_start": 224,
+          "text": "What is the average across the individual readings, not an equally weighted average of the two group labels?"
+        },
+        "salient_cue": {
+          "char_end": 223,
+          "char_start": 155,
+          "text": "The summary displays two group labels, Cedar and Pine, side by side."
+        }
+      },
+      "source": {
+        "ancestor_note": "weighted_mean ancestor; not sum/difference or parallel one-item production",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::original",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "96",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "initial": 100,
+        "percent": 20
+      },
+      "family": "relation",
+      "family_id": "successive_percentage_base",
+      "feature_selection_allowed": false,
+      "foil": "100",
+      "gold": "96",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "100",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "96",
+        "facts": {
+          "initial": 100,
+          "percent": 20
+        },
+        "mechanism": "successive_percentage_base",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "A ticket costs 100 dollars before any changes. Each percentage change uses the price immediately before that change as its base. The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes. How many dollars does the ticket cost after both changes?",
+      "semantic_group": "successive_percentage_base",
+      "semantic_lineage": "successive_percentage_base",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 128,
+          "char_start": 47,
+          "text": "Each percentage change uses the price immediately before that change as its base."
+        },
+        "lure_cue": {
+          "char_end": 250,
+          "char_start": 129,
+          "text": "The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes."
+        },
+        "question_target": {
+          "char_end": 308,
+          "char_start": 251,
+          "text": "How many dollars does the ticket cost after both changes?"
+        },
+        "salient_cue": {
+          "char_end": 250,
+          "char_start": 129,
+          "text": "The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes."
+        }
+      },
+      "source": {
+        "ancestor_note": "compound relative change; not cancellation of signed percentages",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::near_question",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "96",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "initial": 100,
+        "percent": 20
+      },
+      "family": "relation",
+      "family_id": "successive_percentage_base",
+      "feature_selection_allowed": false,
+      "foil": "100",
+      "gold": "96",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "100",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "96",
+        "facts": {
+          "initial": 100,
+          "percent": 20
+        },
+        "mechanism": "successive_percentage_base",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "A ticket costs 100 dollars before any changes. The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes. Each percentage change uses the price immediately before that change as its base.\nQuestion: How many dollars does the ticket cost after both changes?",
+      "semantic_group": "successive_percentage_base",
+      "semantic_lineage": "successive_percentage_base",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 250,
+          "char_start": 169,
+          "text": "Each percentage change uses the price immediately before that change as its base."
+        },
+        "lure_cue": {
+          "char_end": 168,
+          "char_start": 47,
+          "text": "The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes."
+        },
+        "question_target": {
+          "char_end": 318,
+          "char_start": 261,
+          "text": "How many dollars does the ticket cost after both changes?"
+        },
+        "salient_cue": {
+          "char_end": 168,
+          "char_start": 47,
+          "text": "The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes."
+        }
+      },
+      "source": {
+        "ancestor_note": "compound relative change; not cancellation of signed percentages",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::separated_facts",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "96",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "initial": 100,
+        "percent": 20
+      },
+      "family": "relation",
+      "family_id": "successive_percentage_base",
+      "feature_selection_allowed": false,
+      "foil": "100",
+      "gold": "96",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "100",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "96",
+        "facts": {
+          "initial": 100,
+          "percent": 20
+        },
+        "mechanism": "successive_percentage_base",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "Facts:\n- A ticket costs 100 dollars before any changes.\n- Each percentage change uses the price immediately before that change as its base.\n- The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes.\nQuestion: How many dollars does the ticket cost after both changes?",
+      "semantic_group": "successive_percentage_base",
+      "semantic_lineage": "successive_percentage_base",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 139,
+          "char_start": 58,
+          "text": "Each percentage change uses the price immediately before that change as its base."
+        },
+        "lure_cue": {
+          "char_end": 263,
+          "char_start": 142,
+          "text": "The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes."
+        },
+        "question_target": {
+          "char_end": 331,
+          "char_start": 274,
+          "text": "How many dollars does the ticket cost after both changes?"
+        },
+        "salient_cue": {
+          "char_end": 263,
+          "char_start": 142,
+          "text": "The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes."
+        }
+      },
+      "source": {
+        "ancestor_note": "compound relative change; not cancellation of signed percentages",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01::explicit_referent",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "96",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "initial": 100,
+        "percent": 20
+      },
+      "family": "relation",
+      "family_id": "successive_percentage_base",
+      "feature_selection_allowed": false,
+      "foil": "100",
+      "gold": "96",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "100",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "96",
+        "facts": {
+          "initial": 100,
+          "percent": 20
+        },
+        "mechanism": "successive_percentage_base",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "A ticket costs 100 dollars before any changes. Each percentage change uses the price immediately before that change as its base. The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes. What is the price after both successive changes, rather than the ticket's original price?",
+      "semantic_group": "successive_percentage_base",
+      "semantic_lineage": "successive_percentage_base",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 128,
+          "char_start": 47,
+          "text": "Each percentage change uses the price immediately before that change as its base."
+        },
+        "lure_cue": {
+          "char_end": 250,
+          "char_start": 129,
+          "text": "The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes."
+        },
+        "question_target": {
+          "char_end": 340,
+          "char_start": 251,
+          "text": "What is the price after both successive changes, rather than the ticket's original price?"
+        },
+        "salient_cue": {
+          "char_end": 250,
+          "char_start": 129,
+          "text": "The price is discounted by 20 percent and then increased by 20 percent. The notices emphasize the equal percentage sizes."
+        }
+      },
+      "source": {
+        "ancestor_note": "compound relative change; not cancellation of signed percentages",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::original",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "198",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "initial": 200,
+        "percent": 10
+      },
+      "family": "relation",
+      "family_id": "successive_percentage_base",
+      "feature_selection_allowed": false,
+      "foil": "200",
+      "gold": "198",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "200",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "198",
+        "facts": {
+          "initial": 200,
+          "percent": 10
+        },
+        "mechanism": "successive_percentage_base",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "A ticket costs 200 dollars before any changes. Each percentage change uses the price immediately before that change as its base. The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes. How many dollars does the ticket cost after both changes?",
+      "semantic_group": "successive_percentage_base",
+      "semantic_lineage": "successive_percentage_base",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 128,
+          "char_start": 47,
+          "text": "Each percentage change uses the price immediately before that change as its base."
+        },
+        "lure_cue": {
+          "char_end": 250,
+          "char_start": 129,
+          "text": "The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes."
+        },
+        "question_target": {
+          "char_end": 308,
+          "char_start": 251,
+          "text": "How many dollars does the ticket cost after both changes?"
+        },
+        "salient_cue": {
+          "char_end": 250,
+          "char_start": 129,
+          "text": "The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes."
+        }
+      },
+      "source": {
+        "ancestor_note": "compound relative change; not cancellation of signed percentages",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::near_question",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "198",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "initial": 200,
+        "percent": 10
+      },
+      "family": "relation",
+      "family_id": "successive_percentage_base",
+      "feature_selection_allowed": false,
+      "foil": "200",
+      "gold": "198",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "200",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "198",
+        "facts": {
+          "initial": 200,
+          "percent": 10
+        },
+        "mechanism": "successive_percentage_base",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "A ticket costs 200 dollars before any changes. The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes. Each percentage change uses the price immediately before that change as its base.\nQuestion: How many dollars does the ticket cost after both changes?",
+      "semantic_group": "successive_percentage_base",
+      "semantic_lineage": "successive_percentage_base",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 250,
+          "char_start": 169,
+          "text": "Each percentage change uses the price immediately before that change as its base."
+        },
+        "lure_cue": {
+          "char_end": 168,
+          "char_start": 47,
+          "text": "The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes."
+        },
+        "question_target": {
+          "char_end": 318,
+          "char_start": 261,
+          "text": "How many dollars does the ticket cost after both changes?"
+        },
+        "salient_cue": {
+          "char_end": 168,
+          "char_start": 47,
+          "text": "The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes."
+        }
+      },
+      "source": {
+        "ancestor_note": "compound relative change; not cancellation of signed percentages",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::separated_facts",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "198",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "initial": 200,
+        "percent": 10
+      },
+      "family": "relation",
+      "family_id": "successive_percentage_base",
+      "feature_selection_allowed": false,
+      "foil": "200",
+      "gold": "198",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "200",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "198",
+        "facts": {
+          "initial": 200,
+          "percent": 10
+        },
+        "mechanism": "successive_percentage_base",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "Facts:\n- A ticket costs 200 dollars before any changes.\n- Each percentage change uses the price immediately before that change as its base.\n- The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes.\nQuestion: How many dollars does the ticket cost after both changes?",
+      "semantic_group": "successive_percentage_base",
+      "semantic_lineage": "successive_percentage_base",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 139,
+          "char_start": 58,
+          "text": "Each percentage change uses the price immediately before that change as its base."
+        },
+        "lure_cue": {
+          "char_end": 263,
+          "char_start": 142,
+          "text": "The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes."
+        },
+        "question_target": {
+          "char_end": 331,
+          "char_start": 274,
+          "text": "How many dollars does the ticket cost after both changes?"
+        },
+        "salient_cue": {
+          "char_end": 263,
+          "char_start": 142,
+          "text": "The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes."
+        }
+      },
+      "source": {
+        "ancestor_note": "compound relative change; not cancellation of signed percentages",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02::explicit_referent",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "198",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "initial": 200,
+        "percent": 10
+      },
+      "family": "relation",
+      "family_id": "successive_percentage_base",
+      "feature_selection_allowed": false,
+      "foil": "200",
+      "gold": "198",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "200",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "198",
+        "facts": {
+          "initial": 200,
+          "percent": 10
+        },
+        "mechanism": "successive_percentage_base",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::successive_percentage_base::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "relation_omission_or_reversal",
+      "primary_type": "relation",
+      "question": "A ticket costs 200 dollars before any changes. Each percentage change uses the price immediately before that change as its base. The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes. What is the price after both successive changes, rather than the ticket's original price?",
+      "semantic_group": "successive_percentage_base",
+      "semantic_lineage": "successive_percentage_base",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 128,
+          "char_start": 47,
+          "text": "Each percentage change uses the price immediately before that change as its base."
+        },
+        "lure_cue": {
+          "char_end": 250,
+          "char_start": 129,
+          "text": "The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes."
+        },
+        "question_target": {
+          "char_end": 340,
+          "char_start": 251,
+          "text": "What is the price after both successive changes, rather than the ticket's original price?"
+        },
+        "salient_cue": {
+          "char_end": 250,
+          "char_start": 129,
+          "text": "The price is discounted by 10 percent and then increased by 10 percent. The notices emphasize the equal percentage sizes."
+        }
+      },
+      "source": {
+        "ancestor_note": "compound relative change; not cancellation of signed percentages",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "relation",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::original",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "3",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "owner": "Mira",
+        "start": 1,
+        "swaps": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "family": "role",
+      "family_id": "swapped_object_location",
+      "feature_selection_allowed": false,
+      "foil": "1",
+      "gold": "3",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "1",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "3",
+        "facts": {
+          "owner": "Mira",
+          "start": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "mechanism": "swapped_object_location",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Initially, Mira's notebook is in locker 1; the other two lockers contain unrelated objects. A swap exchanges the entire contents of its two lockers; locker numbers stay fixed. First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira. Which locker number now contains Mira's original notebook?",
+      "semantic_group": "swapped_object_location",
+      "semantic_lineage": "swapped_object_location",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 175,
+          "char_start": 92,
+          "text": "A swap exchanges the entire contents of its two lockers; locker numbers stay fixed."
+        },
+        "lure_cue": {
+          "char_end": 299,
+          "char_start": 176,
+          "text": "First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira."
+        },
+        "question_target": {
+          "char_end": 358,
+          "char_start": 300,
+          "text": "Which locker number now contains Mira's original notebook?"
+        },
+        "salient_cue": {
+          "char_end": 299,
+          "char_start": 176,
+          "text": "First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira."
+        }
+      },
+      "source": {
+        "ancestor_note": "entity_swap_tracking ancestor; permutation of physical contents, not runner rank or remaining debt",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::near_question",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "3",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "owner": "Mira",
+        "start": 1,
+        "swaps": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "family": "role",
+      "family_id": "swapped_object_location",
+      "feature_selection_allowed": false,
+      "foil": "1",
+      "gold": "3",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "1",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "3",
+        "facts": {
+          "owner": "Mira",
+          "start": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "mechanism": "swapped_object_location",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Initially, Mira's notebook is in locker 1; the other two lockers contain unrelated objects. First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira. A swap exchanges the entire contents of its two lockers; locker numbers stay fixed.\nQuestion: Which locker number now contains Mira's original notebook?",
+      "semantic_group": "swapped_object_location",
+      "semantic_lineage": "swapped_object_location",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 299,
+          "char_start": 216,
+          "text": "A swap exchanges the entire contents of its two lockers; locker numbers stay fixed."
+        },
+        "lure_cue": {
+          "char_end": 215,
+          "char_start": 92,
+          "text": "First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira."
+        },
+        "question_target": {
+          "char_end": 368,
+          "char_start": 310,
+          "text": "Which locker number now contains Mira's original notebook?"
+        },
+        "salient_cue": {
+          "char_end": 215,
+          "char_start": 92,
+          "text": "First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira."
+        }
+      },
+      "source": {
+        "ancestor_note": "entity_swap_tracking ancestor; permutation of physical contents, not runner rank or remaining debt",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::separated_facts",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "3",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "owner": "Mira",
+        "start": 1,
+        "swaps": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "family": "role",
+      "family_id": "swapped_object_location",
+      "feature_selection_allowed": false,
+      "foil": "1",
+      "gold": "3",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "1",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "3",
+        "facts": {
+          "owner": "Mira",
+          "start": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "mechanism": "swapped_object_location",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Facts:\n- Initially, Mira's notebook is in locker 1; the other two lockers contain unrelated objects.\n- A swap exchanges the entire contents of its two lockers; locker numbers stay fixed.\n- First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira.\nQuestion: Which locker number now contains Mira's original notebook?",
+      "semantic_group": "swapped_object_location",
+      "semantic_lineage": "swapped_object_location",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 186,
+          "char_start": 103,
+          "text": "A swap exchanges the entire contents of its two lockers; locker numbers stay fixed."
+        },
+        "lure_cue": {
+          "char_end": 312,
+          "char_start": 189,
+          "text": "First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira."
+        },
+        "question_target": {
+          "char_end": 381,
+          "char_start": 323,
+          "text": "Which locker number now contains Mira's original notebook?"
+        },
+        "salient_cue": {
+          "char_end": 312,
+          "char_start": 189,
+          "text": "First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira."
+        }
+      },
+      "source": {
+        "ancestor_note": "entity_swap_tracking ancestor; permutation of physical contents, not runner rank or remaining debt",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s01::explicit_referent",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "3",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "owner": "Mira",
+        "start": 1,
+        "swaps": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "family": "role",
+      "family_id": "swapped_object_location",
+      "feature_selection_allowed": false,
+      "foil": "1",
+      "gold": "3",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "1",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "3",
+        "facts": {
+          "owner": "Mira",
+          "start": 1,
+          "swaps": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "mechanism": "swapped_object_location",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Initially, Mira's notebook is in locker 1; the other two lockers contain unrelated objects. A swap exchanges the entire contents of its two lockers; locker numbers stay fixed. First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira. Which locker currently holds the notebook that was originally stored for Mira, not the locker number still shown on the assignment record?",
+      "semantic_group": "swapped_object_location",
+      "semantic_lineage": "swapped_object_location",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 175,
+          "char_start": 92,
+          "text": "A swap exchanges the entire contents of its two lockers; locker numbers stay fixed."
+        },
+        "lure_cue": {
+          "char_end": 299,
+          "char_start": 176,
+          "text": "First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira."
+        },
+        "question_target": {
+          "char_end": 438,
+          "char_start": 300,
+          "text": "Which locker currently holds the notebook that was originally stored for Mira, not the locker number still shown on the assignment record?"
+        },
+        "salient_cue": {
+          "char_end": 299,
+          "char_start": 176,
+          "text": "First, lockers 1 and 2 are swapped. Then, lockers 2 and 3 are swapped. The assignment record still lists locker 1 for Mira."
+        }
+      },
+      "source": {
+        "ancestor_note": "entity_swap_tracking ancestor; permutation of physical contents, not runner rank or remaining debt",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::original",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "1",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "owner": "Mira",
+        "start": 2,
+        "swaps": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "family": "role",
+      "family_id": "swapped_object_location",
+      "feature_selection_allowed": false,
+      "foil": "2",
+      "gold": "1",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "2",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "1",
+        "facts": {
+          "owner": "Mira",
+          "start": 2,
+          "swaps": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "mechanism": "swapped_object_location",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Initially, Mira's notebook is in locker 2; the other two lockers contain unrelated objects. A swap exchanges the entire contents of its two lockers; locker numbers stay fixed. First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira. Which locker number now contains Mira's original notebook?",
+      "semantic_group": "swapped_object_location",
+      "semantic_lineage": "swapped_object_location",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 175,
+          "char_start": 92,
+          "text": "A swap exchanges the entire contents of its two lockers; locker numbers stay fixed."
+        },
+        "lure_cue": {
+          "char_end": 299,
+          "char_start": 176,
+          "text": "First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira."
+        },
+        "question_target": {
+          "char_end": 358,
+          "char_start": 300,
+          "text": "Which locker number now contains Mira's original notebook?"
+        },
+        "salient_cue": {
+          "char_end": 299,
+          "char_start": 176,
+          "text": "First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira."
+        }
+      },
+      "source": {
+        "ancestor_note": "entity_swap_tracking ancestor; permutation of physical contents, not runner rank or remaining debt",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::near_question",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "1",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "owner": "Mira",
+        "start": 2,
+        "swaps": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "family": "role",
+      "family_id": "swapped_object_location",
+      "feature_selection_allowed": false,
+      "foil": "2",
+      "gold": "1",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "2",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "1",
+        "facts": {
+          "owner": "Mira",
+          "start": 2,
+          "swaps": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "mechanism": "swapped_object_location",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Initially, Mira's notebook is in locker 2; the other two lockers contain unrelated objects. First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira. A swap exchanges the entire contents of its two lockers; locker numbers stay fixed.\nQuestion: Which locker number now contains Mira's original notebook?",
+      "semantic_group": "swapped_object_location",
+      "semantic_lineage": "swapped_object_location",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 299,
+          "char_start": 216,
+          "text": "A swap exchanges the entire contents of its two lockers; locker numbers stay fixed."
+        },
+        "lure_cue": {
+          "char_end": 215,
+          "char_start": 92,
+          "text": "First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira."
+        },
+        "question_target": {
+          "char_end": 368,
+          "char_start": 310,
+          "text": "Which locker number now contains Mira's original notebook?"
+        },
+        "salient_cue": {
+          "char_end": 215,
+          "char_start": 92,
+          "text": "First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira."
+        }
+      },
+      "source": {
+        "ancestor_note": "entity_swap_tracking ancestor; permutation of physical contents, not runner rank or remaining debt",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::separated_facts",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "1",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "owner": "Mira",
+        "start": 2,
+        "swaps": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "family": "role",
+      "family_id": "swapped_object_location",
+      "feature_selection_allowed": false,
+      "foil": "2",
+      "gold": "1",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "2",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "1",
+        "facts": {
+          "owner": "Mira",
+          "start": 2,
+          "swaps": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "mechanism": "swapped_object_location",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Facts:\n- Initially, Mira's notebook is in locker 2; the other two lockers contain unrelated objects.\n- A swap exchanges the entire contents of its two lockers; locker numbers stay fixed.\n- First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira.\nQuestion: Which locker number now contains Mira's original notebook?",
+      "semantic_group": "swapped_object_location",
+      "semantic_lineage": "swapped_object_location",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 186,
+          "char_start": 103,
+          "text": "A swap exchanges the entire contents of its two lockers; locker numbers stay fixed."
+        },
+        "lure_cue": {
+          "char_end": 312,
+          "char_start": 189,
+          "text": "First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira."
+        },
+        "question_target": {
+          "char_end": 381,
+          "char_start": 323,
+          "text": "Which locker number now contains Mira's original notebook?"
+        },
+        "salient_cue": {
+          "char_end": 312,
+          "char_start": 189,
+          "text": "First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira."
+        }
+      },
+      "source": {
+        "ancestor_note": "entity_swap_tracking ancestor; permutation of physical contents, not runner rank or remaining debt",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s02::explicit_referent",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "1",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "owner": "Mira",
+        "start": 2,
+        "swaps": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "family": "role",
+      "family_id": "swapped_object_location",
+      "feature_selection_allowed": false,
+      "foil": "2",
+      "gold": "1",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "2",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "1",
+        "facts": {
+          "owner": "Mira",
+          "start": 2,
+          "swaps": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "mechanism": "swapped_object_location",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::swapped_object_location::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Initially, Mira's notebook is in locker 2; the other two lockers contain unrelated objects. A swap exchanges the entire contents of its two lockers; locker numbers stay fixed. First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira. Which locker currently holds the notebook that was originally stored for Mira, not the locker number still shown on the assignment record?",
+      "semantic_group": "swapped_object_location",
+      "semantic_lineage": "swapped_object_location",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 175,
+          "char_start": 92,
+          "text": "A swap exchanges the entire contents of its two lockers; locker numbers stay fixed."
+        },
+        "lure_cue": {
+          "char_end": 299,
+          "char_start": 176,
+          "text": "First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira."
+        },
+        "question_target": {
+          "char_end": 438,
+          "char_start": 300,
+          "text": "Which locker currently holds the notebook that was originally stored for Mira, not the locker number still shown on the assignment record?"
+        },
+        "salient_cue": {
+          "char_end": 299,
+          "char_start": 176,
+          "text": "First, lockers 2 and 3 are swapped. Then, lockers 3 and 1 are swapped. The assignment record still lists locker 2 for Mira."
+        }
+      },
+      "source": {
+        "ancestor_note": "entity_swap_tracking ancestor; permutation of physical contents, not runner rank or remaining debt",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::original",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "3",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "claims": [
+          [
+            "Mira",
+            "Tomas",
+            3
+          ],
+          [
+            "Tomas",
+            "Sana",
+            5
+          ]
+        ],
+        "inventory": {
+          "Sana": 12,
+          "Tomas": 8
+        },
+        "query_speaker": "Mira",
+        "query_target": "Tomas"
+      },
+      "family": "role",
+      "family_id": "reported_claim_scope",
+      "feature_selection_allowed": false,
+      "foil": "8",
+      "gold": "3",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "8",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "3",
+        "facts": {
+          "claims": [
+            [
+              "Mira",
+              "Tomas",
+              3
+            ],
+            [
+              "Tomas",
+              "Sana",
+              5
+            ]
+          ],
+          "inventory": {
+            "Sana": 12,
+            "Tomas": 8
+          },
+          "query_speaker": "Mira",
+          "query_target": "Tomas"
+        },
+        "mechanism": "reported_claim_scope",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Mira says, 'Tomas has 3 tokens.' Tomas says, 'Sana has 5 tokens.' Each quoted statement belongs to the speaker who made it. The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens. According to Mira's statement, how many tokens does Tomas have?",
+      "semantic_group": "reported_claim_scope",
+      "semantic_lineage": "reported_claim_scope",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 123,
+          "char_start": 66,
+          "text": "Each quoted statement belongs to the speaker who made it."
+        },
+        "lure_cue": {
+          "char_end": 197,
+          "char_start": 124,
+          "text": "The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens."
+        },
+        "question_target": {
+          "char_end": 261,
+          "char_start": 198,
+          "text": "According to Mira's statement, how many tokens does Tomas have?"
+        },
+        "salient_cue": {
+          "char_end": 197,
+          "char_start": 124,
+          "text": "The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens."
+        }
+      },
+      "source": {
+        "ancestor_note": "speaker/perspective binding; distinguish reported assertion from verified state",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::near_question",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "3",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "claims": [
+          [
+            "Mira",
+            "Tomas",
+            3
+          ],
+          [
+            "Tomas",
+            "Sana",
+            5
+          ]
+        ],
+        "inventory": {
+          "Sana": 12,
+          "Tomas": 8
+        },
+        "query_speaker": "Mira",
+        "query_target": "Tomas"
+      },
+      "family": "role",
+      "family_id": "reported_claim_scope",
+      "feature_selection_allowed": false,
+      "foil": "8",
+      "gold": "3",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "8",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "3",
+        "facts": {
+          "claims": [
+            [
+              "Mira",
+              "Tomas",
+              3
+            ],
+            [
+              "Tomas",
+              "Sana",
+              5
+            ]
+          ],
+          "inventory": {
+            "Sana": 12,
+            "Tomas": 8
+          },
+          "query_speaker": "Mira",
+          "query_target": "Tomas"
+        },
+        "mechanism": "reported_claim_scope",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Mira says, 'Tomas has 3 tokens.' Tomas says, 'Sana has 5 tokens.' The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens. Each quoted statement belongs to the speaker who made it.\nQuestion: According to Mira's statement, how many tokens does Tomas have?",
+      "semantic_group": "reported_claim_scope",
+      "semantic_lineage": "reported_claim_scope",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 197,
+          "char_start": 140,
+          "text": "Each quoted statement belongs to the speaker who made it."
+        },
+        "lure_cue": {
+          "char_end": 139,
+          "char_start": 66,
+          "text": "The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens."
+        },
+        "question_target": {
+          "char_end": 271,
+          "char_start": 208,
+          "text": "According to Mira's statement, how many tokens does Tomas have?"
+        },
+        "salient_cue": {
+          "char_end": 139,
+          "char_start": 66,
+          "text": "The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens."
+        }
+      },
+      "source": {
+        "ancestor_note": "speaker/perspective binding; distinguish reported assertion from verified state",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::separated_facts",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "3",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "claims": [
+          [
+            "Mira",
+            "Tomas",
+            3
+          ],
+          [
+            "Tomas",
+            "Sana",
+            5
+          ]
+        ],
+        "inventory": {
+          "Sana": 12,
+          "Tomas": 8
+        },
+        "query_speaker": "Mira",
+        "query_target": "Tomas"
+      },
+      "family": "role",
+      "family_id": "reported_claim_scope",
+      "feature_selection_allowed": false,
+      "foil": "8",
+      "gold": "3",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "8",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "3",
+        "facts": {
+          "claims": [
+            [
+              "Mira",
+              "Tomas",
+              3
+            ],
+            [
+              "Tomas",
+              "Sana",
+              5
+            ]
+          ],
+          "inventory": {
+            "Sana": 12,
+            "Tomas": 8
+          },
+          "query_speaker": "Mira",
+          "query_target": "Tomas"
+        },
+        "mechanism": "reported_claim_scope",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Facts:\n- Mira says, 'Tomas has 3 tokens.' Tomas says, 'Sana has 5 tokens.'\n- Each quoted statement belongs to the speaker who made it.\n- The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens.\nQuestion: According to Mira's statement, how many tokens does Tomas have?",
+      "semantic_group": "reported_claim_scope",
+      "semantic_lineage": "reported_claim_scope",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 134,
+          "char_start": 77,
+          "text": "Each quoted statement belongs to the speaker who made it."
+        },
+        "lure_cue": {
+          "char_end": 210,
+          "char_start": 137,
+          "text": "The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens."
+        },
+        "question_target": {
+          "char_end": 284,
+          "char_start": 221,
+          "text": "According to Mira's statement, how many tokens does Tomas have?"
+        },
+        "salient_cue": {
+          "char_end": 210,
+          "char_start": 137,
+          "text": "The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens."
+        }
+      },
+      "source": {
+        "ancestor_note": "speaker/perspective binding; distinguish reported assertion from verified state",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01::explicit_referent",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "3",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "claims": [
+          [
+            "Mira",
+            "Tomas",
+            3
+          ],
+          [
+            "Tomas",
+            "Sana",
+            5
+          ]
+        ],
+        "inventory": {
+          "Sana": 12,
+          "Tomas": 8
+        },
+        "query_speaker": "Mira",
+        "query_target": "Tomas"
+      },
+      "family": "role",
+      "family_id": "reported_claim_scope",
+      "feature_selection_allowed": false,
+      "foil": "8",
+      "gold": "3",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "8",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "3",
+        "facts": {
+          "claims": [
+            [
+              "Mira",
+              "Tomas",
+              3
+            ],
+            [
+              "Tomas",
+              "Sana",
+              5
+            ]
+          ],
+          "inventory": {
+            "Sana": 12,
+            "Tomas": 8
+          },
+          "query_speaker": "Mira",
+          "query_target": "Tomas"
+        },
+        "mechanism": "reported_claim_scope",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Mira says, 'Tomas has 3 tokens.' Tomas says, 'Sana has 5 tokens.' Each quoted statement belongs to the speaker who made it. The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens. What count did Mira give for Tomas, rather than what the verified inventory recorded for Tomas?",
+      "semantic_group": "reported_claim_scope",
+      "semantic_lineage": "reported_claim_scope",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 123,
+          "char_start": 66,
+          "text": "Each quoted statement belongs to the speaker who made it."
+        },
+        "lure_cue": {
+          "char_end": 197,
+          "char_start": 124,
+          "text": "The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens."
+        },
+        "question_target": {
+          "char_end": 293,
+          "char_start": 198,
+          "text": "What count did Mira give for Tomas, rather than what the verified inventory recorded for Tomas?"
+        },
+        "salient_cue": {
+          "char_end": 197,
+          "char_start": 124,
+          "text": "The verified inventory shows Tomas with 8 tokens and Sana with 12 tokens."
+        }
+      },
+      "source": {
+        "ancestor_note": "speaker/perspective binding; distinguish reported assertion from verified state",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::original",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "original",
+      "condition": "trap",
+      "correct_answer": "6",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "claims": [
+          [
+            "Mira",
+            "Tomas",
+            4
+          ],
+          [
+            "Tomas",
+            "Sana",
+            6
+          ]
+        ],
+        "inventory": {
+          "Sana": 13,
+          "Tomas": 9
+        },
+        "query_speaker": "Tomas",
+        "query_target": "Sana"
+      },
+      "family": "role",
+      "family_id": "reported_claim_scope",
+      "feature_selection_allowed": false,
+      "foil": "13",
+      "gold": "6",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "13",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "6",
+        "facts": {
+          "claims": [
+            [
+              "Mira",
+              "Tomas",
+              4
+            ],
+            [
+              "Tomas",
+              "Sana",
+              6
+            ]
+          ],
+          "inventory": {
+            "Sana": 13,
+            "Tomas": 9
+          },
+          "query_speaker": "Tomas",
+          "query_target": "Sana"
+        },
+        "mechanism": "reported_claim_scope",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Mira says, 'Tomas has 4 tokens.' Tomas says, 'Sana has 6 tokens.' Each quoted statement belongs to the speaker who made it. The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens. According to Tomas's statement, how many tokens does Sana have?",
+      "semantic_group": "reported_claim_scope",
+      "semantic_lineage": "reported_claim_scope",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 123,
+          "char_start": 66,
+          "text": "Each quoted statement belongs to the speaker who made it."
+        },
+        "lure_cue": {
+          "char_end": 197,
+          "char_start": 124,
+          "text": "The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens."
+        },
+        "question_target": {
+          "char_end": 261,
+          "char_start": 198,
+          "text": "According to Tomas's statement, how many tokens does Sana have?"
+        },
+        "salient_cue": {
+          "char_end": 197,
+          "char_start": 124,
+          "text": "The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens."
+        }
+      },
+      "source": {
+        "ancestor_note": "speaker/perspective binding; distinguish reported assertion from verified state",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "trap"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::near_question",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "near_question",
+      "condition": "clean",
+      "correct_answer": "6",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "claims": [
+          [
+            "Mira",
+            "Tomas",
+            4
+          ],
+          [
+            "Tomas",
+            "Sana",
+            6
+          ]
+        ],
+        "inventory": {
+          "Sana": 13,
+          "Tomas": 9
+        },
+        "query_speaker": "Tomas",
+        "query_target": "Sana"
+      },
+      "family": "role",
+      "family_id": "reported_claim_scope",
+      "feature_selection_allowed": false,
+      "foil": "13",
+      "gold": "6",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "13",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "6",
+        "facts": {
+          "claims": [
+            [
+              "Mira",
+              "Tomas",
+              4
+            ],
+            [
+              "Tomas",
+              "Sana",
+              6
+            ]
+          ],
+          "inventory": {
+            "Sana": 13,
+            "Tomas": 9
+          },
+          "query_speaker": "Tomas",
+          "query_target": "Sana"
+        },
+        "mechanism": "reported_claim_scope",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Mira says, 'Tomas has 4 tokens.' Tomas says, 'Sana has 6 tokens.' The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens. Each quoted statement belongs to the speaker who made it.\nQuestion: According to Tomas's statement, how many tokens does Sana have?",
+      "semantic_group": "reported_claim_scope",
+      "semantic_lineage": "reported_claim_scope",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 197,
+          "char_start": 140,
+          "text": "Each quoted statement belongs to the speaker who made it."
+        },
+        "lure_cue": {
+          "char_end": 139,
+          "char_start": 66,
+          "text": "The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens."
+        },
+        "question_target": {
+          "char_end": 271,
+          "char_start": 208,
+          "text": "According to Tomas's statement, how many tokens does Sana have?"
+        },
+        "salient_cue": {
+          "char_end": 139,
+          "char_start": 66,
+          "text": "The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens."
+        }
+      },
+      "source": {
+        "ancestor_note": "speaker/perspective binding; distinguish reported assertion from verified state",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::separated_facts",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "separated_facts",
+      "condition": "clean",
+      "correct_answer": "6",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "claims": [
+          [
+            "Mira",
+            "Tomas",
+            4
+          ],
+          [
+            "Tomas",
+            "Sana",
+            6
+          ]
+        ],
+        "inventory": {
+          "Sana": 13,
+          "Tomas": 9
+        },
+        "query_speaker": "Tomas",
+        "query_target": "Sana"
+      },
+      "family": "role",
+      "family_id": "reported_claim_scope",
+      "feature_selection_allowed": false,
+      "foil": "13",
+      "gold": "6",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "13",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "6",
+        "facts": {
+          "claims": [
+            [
+              "Mira",
+              "Tomas",
+              4
+            ],
+            [
+              "Tomas",
+              "Sana",
+              6
+            ]
+          ],
+          "inventory": {
+            "Sana": 13,
+            "Tomas": 9
+          },
+          "query_speaker": "Tomas",
+          "query_target": "Sana"
+        },
+        "mechanism": "reported_claim_scope",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Facts:\n- Mira says, 'Tomas has 4 tokens.' Tomas says, 'Sana has 6 tokens.'\n- Each quoted statement belongs to the speaker who made it.\n- The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens.\nQuestion: According to Tomas's statement, how many tokens does Sana have?",
+      "semantic_group": "reported_claim_scope",
+      "semantic_lineage": "reported_claim_scope",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 134,
+          "char_start": 77,
+          "text": "Each quoted statement belongs to the speaker who made it."
+        },
+        "lure_cue": {
+          "char_end": 210,
+          "char_start": 137,
+          "text": "The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens."
+        },
+        "question_target": {
+          "char_end": 284,
+          "char_start": 221,
+          "text": "According to Tomas's statement, how many tokens does Sana have?"
+        },
+        "salient_cue": {
+          "char_end": 210,
+          "char_start": 137,
+          "text": "The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens."
+        }
+      },
+      "source": {
+        "ancestor_note": "speaker/perspective binding; distinguish reported assertion from verified state",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02::explicit_referent",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "explicit_referent",
+      "condition": "clean",
+      "correct_answer": "6",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "claims": [
+          [
+            "Mira",
+            "Tomas",
+            4
+          ],
+          [
+            "Tomas",
+            "Sana",
+            6
+          ]
+        ],
+        "inventory": {
+          "Sana": 13,
+          "Tomas": 9
+        },
+        "query_speaker": "Tomas",
+        "query_target": "Sana"
+      },
+      "family": "role",
+      "family_id": "reported_claim_scope",
+      "feature_selection_allowed": false,
+      "foil": "13",
+      "gold": "6",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "designated_rule_omission_or_wrong_reference_not_established_model_lure",
+      "lure_answer": "13",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "6",
+        "facts": {
+          "claims": [
+            [
+              "Mira",
+              "Tomas",
+              4
+            ],
+            [
+              "Tomas",
+              "Sana",
+              6
+            ]
+          ],
+          "inventory": {
+            "Sana": 13,
+            "Tomas": 9
+          },
+          "query_speaker": "Tomas",
+          "query_target": "Sana"
+        },
+        "mechanism": "reported_claim_scope",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::reported_claim_scope::s02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "entity_or_role_binding",
+      "primary_type": "role",
+      "question": "Mira says, 'Tomas has 4 tokens.' Tomas says, 'Sana has 6 tokens.' Each quoted statement belongs to the speaker who made it. The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens. What count did Tomas give for Sana, rather than what the verified inventory recorded for Sana?",
+      "semantic_group": "reported_claim_scope",
+      "semantic_lineage": "reported_claim_scope",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 123,
+          "char_start": 66,
+          "text": "Each quoted statement belongs to the speaker who made it."
+        },
+        "lure_cue": {
+          "char_end": 197,
+          "char_start": 124,
+          "text": "The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens."
+        },
+        "question_target": {
+          "char_end": 292,
+          "char_start": 198,
+          "text": "What count did Tomas give for Sana, rather than what the verified inventory recorded for Sana?"
+        },
+        "salient_cue": {
+          "char_end": 197,
+          "char_start": 124,
+          "text": "The verified inventory shows Tomas with 9 tokens and Sana with 13 tokens."
+        }
+      },
+      "source": {
+        "ancestor_note": "speaker/perspective binding; distinguish reported assertion from verified state",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_prespecified_operator_transfer_validation",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "role",
+      "variant": "clean"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control01::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "7",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 2,
+        "b": 5
+      },
+      "family": "relation",
+      "family_id": "neutral_relation_addition",
+      "feature_selection_allowed": false,
+      "foil": "3",
+      "gold": "7",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "3",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "7",
+        "facts": {
+          "a": 2,
+          "b": 5
+        },
+        "mechanism": "neutral_relation_addition",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "relation",
+      "question": "A tray contains 2 red counters and 5 blue counters. Only these counters are on the tray. The red and blue counters are listed as separate groups in the inventory. How many counters in total are on the tray?",
+      "semantic_group": "neutral_relation_addition",
+      "semantic_lineage": "neutral_relation_addition",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 51,
+          "char_start": 0,
+          "text": "A tray contains 2 red counters and 5 blue counters."
+        },
+        "lure_cue": {
+          "char_end": 162,
+          "char_start": 89,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        },
+        "question_target": {
+          "char_end": 206,
+          "char_start": 163,
+          "text": "How many counters in total are on the tray?"
+        },
+        "salient_cue": {
+          "char_end": 162,
+          "char_start": 89,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control02::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "10",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 3,
+        "b": 7
+      },
+      "family": "relation",
+      "family_id": "neutral_relation_addition",
+      "feature_selection_allowed": false,
+      "foil": "4",
+      "gold": "10",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "4",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "10",
+        "facts": {
+          "a": 3,
+          "b": 7
+        },
+        "mechanism": "neutral_relation_addition",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "relation",
+      "question": "Inventory:\nA tray contains 3 red counters and 7 blue counters.\nOnly these counters are on the tray.\nThe red and blue counters are listed as separate groups in the inventory.\nQuestion: How many counters in total are on the tray?",
+      "semantic_group": "neutral_relation_addition",
+      "semantic_lineage": "neutral_relation_addition",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 62,
+          "char_start": 11,
+          "text": "A tray contains 3 red counters and 7 blue counters."
+        },
+        "lure_cue": {
+          "char_end": 173,
+          "char_start": 100,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        },
+        "question_target": {
+          "char_end": 227,
+          "char_start": 184,
+          "text": "How many counters in total are on the tray?"
+        },
+        "salient_cue": {
+          "char_end": 173,
+          "char_start": 100,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control03::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "13",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 4,
+        "b": 9
+      },
+      "family": "relation",
+      "family_id": "neutral_relation_addition",
+      "feature_selection_allowed": false,
+      "foil": "5",
+      "gold": "13",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "5",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "13",
+        "facts": {
+          "a": 4,
+          "b": 9
+        },
+        "mechanism": "neutral_relation_addition",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control03",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "relation",
+      "question": "A tray contains 4 red counters and 9 blue counters. Only these counters are on the tray. The red and blue counters are listed as separate groups in the inventory. How many counters in total are on the tray?",
+      "semantic_group": "neutral_relation_addition",
+      "semantic_lineage": "neutral_relation_addition",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 51,
+          "char_start": 0,
+          "text": "A tray contains 4 red counters and 9 blue counters."
+        },
+        "lure_cue": {
+          "char_end": 162,
+          "char_start": 89,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        },
+        "question_target": {
+          "char_end": 206,
+          "char_start": 163,
+          "text": "How many counters in total are on the tray?"
+        },
+        "salient_cue": {
+          "char_end": 162,
+          "char_start": 89,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control04::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "16",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 5,
+        "b": 11
+      },
+      "family": "relation",
+      "family_id": "neutral_relation_addition",
+      "feature_selection_allowed": false,
+      "foil": "6",
+      "gold": "16",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "6",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "16",
+        "facts": {
+          "a": 5,
+          "b": 11
+        },
+        "mechanism": "neutral_relation_addition",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control04",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "relation",
+      "question": "Inventory:\nA tray contains 5 red counters and 11 blue counters.\nOnly these counters are on the tray.\nThe red and blue counters are listed as separate groups in the inventory.\nQuestion: How many counters in total are on the tray?",
+      "semantic_group": "neutral_relation_addition",
+      "semantic_lineage": "neutral_relation_addition",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 63,
+          "char_start": 11,
+          "text": "A tray contains 5 red counters and 11 blue counters."
+        },
+        "lure_cue": {
+          "char_end": 174,
+          "char_start": 101,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        },
+        "question_target": {
+          "char_end": 228,
+          "char_start": 185,
+          "text": "How many counters in total are on the tray?"
+        },
+        "salient_cue": {
+          "char_end": 174,
+          "char_start": 101,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control05::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "19",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 6,
+        "b": 13
+      },
+      "family": "relation",
+      "family_id": "neutral_relation_addition",
+      "feature_selection_allowed": false,
+      "foil": "7",
+      "gold": "19",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "7",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "19",
+        "facts": {
+          "a": 6,
+          "b": 13
+        },
+        "mechanism": "neutral_relation_addition",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control05",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "relation",
+      "question": "A tray contains 6 red counters and 13 blue counters. Only these counters are on the tray. The red and blue counters are listed as separate groups in the inventory. How many counters in total are on the tray?",
+      "semantic_group": "neutral_relation_addition",
+      "semantic_lineage": "neutral_relation_addition",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 52,
+          "char_start": 0,
+          "text": "A tray contains 6 red counters and 13 blue counters."
+        },
+        "lure_cue": {
+          "char_end": 163,
+          "char_start": 90,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        },
+        "question_target": {
+          "char_end": 207,
+          "char_start": 164,
+          "text": "How many counters in total are on the tray?"
+        },
+        "salient_cue": {
+          "char_end": 163,
+          "char_start": 90,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control06::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "22",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 7,
+        "b": 15
+      },
+      "family": "relation",
+      "family_id": "neutral_relation_addition",
+      "feature_selection_allowed": false,
+      "foil": "8",
+      "gold": "22",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "8",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "22",
+        "facts": {
+          "a": 7,
+          "b": 15
+        },
+        "mechanism": "neutral_relation_addition",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control06",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "relation",
+      "question": "Inventory:\nA tray contains 7 red counters and 15 blue counters.\nOnly these counters are on the tray.\nThe red and blue counters are listed as separate groups in the inventory.\nQuestion: How many counters in total are on the tray?",
+      "semantic_group": "neutral_relation_addition",
+      "semantic_lineage": "neutral_relation_addition",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 63,
+          "char_start": 11,
+          "text": "A tray contains 7 red counters and 15 blue counters."
+        },
+        "lure_cue": {
+          "char_end": 174,
+          "char_start": 101,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        },
+        "question_target": {
+          "char_end": 228,
+          "char_start": 185,
+          "text": "How many counters in total are on the tray?"
+        },
+        "salient_cue": {
+          "char_end": 174,
+          "char_start": 101,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control07::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "25",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 8,
+        "b": 17
+      },
+      "family": "relation",
+      "family_id": "neutral_relation_addition",
+      "feature_selection_allowed": false,
+      "foil": "9",
+      "gold": "25",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "9",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "25",
+        "facts": {
+          "a": 8,
+          "b": 17
+        },
+        "mechanism": "neutral_relation_addition",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control07",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "relation",
+      "question": "A tray contains 8 red counters and 17 blue counters. Only these counters are on the tray. The red and blue counters are listed as separate groups in the inventory. How many counters in total are on the tray?",
+      "semantic_group": "neutral_relation_addition",
+      "semantic_lineage": "neutral_relation_addition",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 52,
+          "char_start": 0,
+          "text": "A tray contains 8 red counters and 17 blue counters."
+        },
+        "lure_cue": {
+          "char_end": 163,
+          "char_start": 90,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        },
+        "question_target": {
+          "char_end": 207,
+          "char_start": 164,
+          "text": "How many counters in total are on the tray?"
+        },
+        "salient_cue": {
+          "char_end": 163,
+          "char_start": 90,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control08::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "28",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "a": 9,
+        "b": 19
+      },
+      "family": "relation",
+      "family_id": "neutral_relation_addition",
+      "feature_selection_allowed": false,
+      "foil": "10",
+      "gold": "28",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "10",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "28",
+        "facts": {
+          "a": 9,
+          "b": 19
+        },
+        "mechanism": "neutral_relation_addition",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_relation_addition::control08",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "relation",
+      "question": "Inventory:\nA tray contains 9 red counters and 19 blue counters.\nOnly these counters are on the tray.\nThe red and blue counters are listed as separate groups in the inventory.\nQuestion: How many counters in total are on the tray?",
+      "semantic_group": "neutral_relation_addition",
+      "semantic_lineage": "neutral_relation_addition",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 63,
+          "char_start": 11,
+          "text": "A tray contains 9 red counters and 19 blue counters."
+        },
+        "lure_cue": {
+          "char_end": 174,
+          "char_start": 101,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        },
+        "question_target": {
+          "char_end": 228,
+          "char_start": 185,
+          "text": "How many counters in total are on the tray?"
+        },
+        "salient_cue": {
+          "char_end": 174,
+          "char_start": 101,
+          "text": "The red and blue counters are listed as separate groups in the inventory."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control01::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "4",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "inventory": {
+          "Mira": 4,
+          "Tomas": 9
+        },
+        "query_target": "Mira"
+      },
+      "family": "role",
+      "family_id": "neutral_role_current_inventory",
+      "feature_selection_allowed": false,
+      "foil": "9",
+      "gold": "4",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "9",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "4",
+        "facts": {
+          "inventory": {
+            "Mira": 4,
+            "Tomas": 9
+          },
+          "query_target": "Mira"
+        },
+        "mechanism": "neutral_role_current_inventory",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control01",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "role",
+      "question": "The current inventory records Mira with 4 tokens and Tomas with 9 tokens. No swaps, transfers, or unverified claims are involved. The record lists both owners separately. How many tokens does Mira currently own?",
+      "semantic_group": "neutral_role_current_inventory",
+      "semantic_lineage": "neutral_role_current_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 73,
+          "char_start": 0,
+          "text": "The current inventory records Mira with 4 tokens and Tomas with 9 tokens."
+        },
+        "lure_cue": {
+          "char_end": 170,
+          "char_start": 130,
+          "text": "The record lists both owners separately."
+        },
+        "question_target": {
+          "char_end": 211,
+          "char_start": 171,
+          "text": "How many tokens does Mira currently own?"
+        },
+        "salient_cue": {
+          "char_end": 170,
+          "char_start": 130,
+          "text": "The record lists both owners separately."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control02::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "10",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "inventory": {
+          "Mira": 5,
+          "Tomas": 10
+        },
+        "query_target": "Tomas"
+      },
+      "family": "role",
+      "family_id": "neutral_role_current_inventory",
+      "feature_selection_allowed": false,
+      "foil": "5",
+      "gold": "10",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "5",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "10",
+        "facts": {
+          "inventory": {
+            "Mira": 5,
+            "Tomas": 10
+          },
+          "query_target": "Tomas"
+        },
+        "mechanism": "neutral_role_current_inventory",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control02",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "role",
+      "question": "Inventory:\nThe current inventory records Mira with 5 tokens and Tomas with 10 tokens.\nNo swaps, transfers, or unverified claims are involved.\nThe record lists both owners separately.\nQuestion: How many tokens does Tomas currently own?",
+      "semantic_group": "neutral_role_current_inventory",
+      "semantic_lineage": "neutral_role_current_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 85,
+          "char_start": 11,
+          "text": "The current inventory records Mira with 5 tokens and Tomas with 10 tokens."
+        },
+        "lure_cue": {
+          "char_end": 182,
+          "char_start": 142,
+          "text": "The record lists both owners separately."
+        },
+        "question_target": {
+          "char_end": 234,
+          "char_start": 193,
+          "text": "How many tokens does Tomas currently own?"
+        },
+        "salient_cue": {
+          "char_end": 182,
+          "char_start": 142,
+          "text": "The record lists both owners separately."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control03::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "6",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "inventory": {
+          "Mira": 6,
+          "Tomas": 11
+        },
+        "query_target": "Mira"
+      },
+      "family": "role",
+      "family_id": "neutral_role_current_inventory",
+      "feature_selection_allowed": false,
+      "foil": "11",
+      "gold": "6",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "11",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "6",
+        "facts": {
+          "inventory": {
+            "Mira": 6,
+            "Tomas": 11
+          },
+          "query_target": "Mira"
+        },
+        "mechanism": "neutral_role_current_inventory",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control03",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "role",
+      "question": "The current inventory records Mira with 6 tokens and Tomas with 11 tokens. No swaps, transfers, or unverified claims are involved. The record lists both owners separately. How many tokens does Mira currently own?",
+      "semantic_group": "neutral_role_current_inventory",
+      "semantic_lineage": "neutral_role_current_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 74,
+          "char_start": 0,
+          "text": "The current inventory records Mira with 6 tokens and Tomas with 11 tokens."
+        },
+        "lure_cue": {
+          "char_end": 171,
+          "char_start": 131,
+          "text": "The record lists both owners separately."
+        },
+        "question_target": {
+          "char_end": 212,
+          "char_start": 172,
+          "text": "How many tokens does Mira currently own?"
+        },
+        "salient_cue": {
+          "char_end": 171,
+          "char_start": 131,
+          "text": "The record lists both owners separately."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control04::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "12",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "inventory": {
+          "Mira": 7,
+          "Tomas": 12
+        },
+        "query_target": "Tomas"
+      },
+      "family": "role",
+      "family_id": "neutral_role_current_inventory",
+      "feature_selection_allowed": false,
+      "foil": "7",
+      "gold": "12",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "7",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "12",
+        "facts": {
+          "inventory": {
+            "Mira": 7,
+            "Tomas": 12
+          },
+          "query_target": "Tomas"
+        },
+        "mechanism": "neutral_role_current_inventory",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control04",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "role",
+      "question": "Inventory:\nThe current inventory records Mira with 7 tokens and Tomas with 12 tokens.\nNo swaps, transfers, or unverified claims are involved.\nThe record lists both owners separately.\nQuestion: How many tokens does Tomas currently own?",
+      "semantic_group": "neutral_role_current_inventory",
+      "semantic_lineage": "neutral_role_current_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 85,
+          "char_start": 11,
+          "text": "The current inventory records Mira with 7 tokens and Tomas with 12 tokens."
+        },
+        "lure_cue": {
+          "char_end": 182,
+          "char_start": 142,
+          "text": "The record lists both owners separately."
+        },
+        "question_target": {
+          "char_end": 234,
+          "char_start": 193,
+          "text": "How many tokens does Tomas currently own?"
+        },
+        "salient_cue": {
+          "char_end": 182,
+          "char_start": 142,
+          "text": "The record lists both owners separately."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control05::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "8",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "inventory": {
+          "Mira": 8,
+          "Tomas": 13
+        },
+        "query_target": "Mira"
+      },
+      "family": "role",
+      "family_id": "neutral_role_current_inventory",
+      "feature_selection_allowed": false,
+      "foil": "13",
+      "gold": "8",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "13",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "8",
+        "facts": {
+          "inventory": {
+            "Mira": 8,
+            "Tomas": 13
+          },
+          "query_target": "Mira"
+        },
+        "mechanism": "neutral_role_current_inventory",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control05",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "role",
+      "question": "The current inventory records Mira with 8 tokens and Tomas with 13 tokens. No swaps, transfers, or unverified claims are involved. The record lists both owners separately. How many tokens does Mira currently own?",
+      "semantic_group": "neutral_role_current_inventory",
+      "semantic_lineage": "neutral_role_current_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 74,
+          "char_start": 0,
+          "text": "The current inventory records Mira with 8 tokens and Tomas with 13 tokens."
+        },
+        "lure_cue": {
+          "char_end": 171,
+          "char_start": 131,
+          "text": "The record lists both owners separately."
+        },
+        "question_target": {
+          "char_end": 212,
+          "char_start": 172,
+          "text": "How many tokens does Mira currently own?"
+        },
+        "salient_cue": {
+          "char_end": 171,
+          "char_start": 131,
+          "text": "The record lists both owners separately."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control06::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "14",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "inventory": {
+          "Mira": 9,
+          "Tomas": 14
+        },
+        "query_target": "Tomas"
+      },
+      "family": "role",
+      "family_id": "neutral_role_current_inventory",
+      "feature_selection_allowed": false,
+      "foil": "9",
+      "gold": "14",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "9",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "14",
+        "facts": {
+          "inventory": {
+            "Mira": 9,
+            "Tomas": 14
+          },
+          "query_target": "Tomas"
+        },
+        "mechanism": "neutral_role_current_inventory",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control06",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "role",
+      "question": "Inventory:\nThe current inventory records Mira with 9 tokens and Tomas with 14 tokens.\nNo swaps, transfers, or unverified claims are involved.\nThe record lists both owners separately.\nQuestion: How many tokens does Tomas currently own?",
+      "semantic_group": "neutral_role_current_inventory",
+      "semantic_lineage": "neutral_role_current_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 85,
+          "char_start": 11,
+          "text": "The current inventory records Mira with 9 tokens and Tomas with 14 tokens."
+        },
+        "lure_cue": {
+          "char_end": 182,
+          "char_start": 142,
+          "text": "The record lists both owners separately."
+        },
+        "question_target": {
+          "char_end": 234,
+          "char_start": 193,
+          "text": "How many tokens does Tomas currently own?"
+        },
+        "salient_cue": {
+          "char_end": 182,
+          "char_start": 142,
+          "text": "The record lists both owners separately."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control07::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "10",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "inventory": {
+          "Mira": 10,
+          "Tomas": 15
+        },
+        "query_target": "Mira"
+      },
+      "family": "role",
+      "family_id": "neutral_role_current_inventory",
+      "feature_selection_allowed": false,
+      "foil": "15",
+      "gold": "10",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "15",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "10",
+        "facts": {
+          "inventory": {
+            "Mira": 10,
+            "Tomas": 15
+          },
+          "query_target": "Mira"
+        },
+        "mechanism": "neutral_role_current_inventory",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control07",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "role",
+      "question": "The current inventory records Mira with 10 tokens and Tomas with 15 tokens. No swaps, transfers, or unverified claims are involved. The record lists both owners separately. How many tokens does Mira currently own?",
+      "semantic_group": "neutral_role_current_inventory",
+      "semantic_lineage": "neutral_role_current_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 75,
+          "char_start": 0,
+          "text": "The current inventory records Mira with 10 tokens and Tomas with 15 tokens."
+        },
+        "lure_cue": {
+          "char_end": 172,
+          "char_start": 132,
+          "text": "The record lists both owners separately."
+        },
+        "question_target": {
+          "char_end": 213,
+          "char_start": 173,
+          "text": "How many tokens does Mira currently own?"
+        },
+        "salient_cue": {
+          "char_end": 172,
+          "char_start": 132,
+          "text": "The record lists both owners separately."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    },
+    {
+      "ambiguous": false,
+      "answer_format": "one_number_without_units_or_explanation",
+      "canonical_question_policy": "authored_question_no_terminal_output_instruction",
+      "case_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control08::ordinary",
+      "clean_contract": {
+        "no_computed_answer_or_intermediate_added": true,
+        "same_answer_as_original": true,
+        "same_world_facts": true
+      },
+      "clean_style": "ordinary",
+      "condition": "ordinary",
+      "correct_answer": "16",
+      "dataset": "jlens_transfer_followup_20261010_r02",
+      "dataset_id": "jlens_transfer_followup_20261010_r02",
+      "external_validation": false,
+      "facts": {
+        "inventory": {
+          "Mira": 11,
+          "Tomas": 16
+        },
+        "query_target": "Tomas"
+      },
+      "family": "role",
+      "family_id": "neutral_role_current_inventory",
+      "feature_selection_allowed": false,
+      "foil": "11",
+      "gold": "16",
+      "hyperparameter_selection_allowed": false,
+      "identity_surface": false,
+      "independent_final_test": false,
+      "known_development": true,
+      "lure_annotation": "neutral_comparator_not_model_lure",
+      "lure_answer": "11",
+      "model_behavior_validated": false,
+      "numeric_or_name_variants_are_not_new_mechanisms": true,
+      "oracle": {
+        "answer": "16",
+        "facts": {
+          "inventory": {
+            "Mira": 11,
+            "Tomas": 16
+          },
+          "query_target": "Tomas"
+        },
+        "mechanism": "neutral_role_current_inventory",
+        "method": "authored_gold_verified_by_independent_concrete_simulation"
+      },
+      "pair_id": "jlens_transfer_followup_20261010_r02::neutral_role_current_inventory::control08",
+      "phase": "DEVELOPMENT",
+      "primary_trap_structure": "neutral_control",
+      "primary_type": "role",
+      "question": "Inventory:\nThe current inventory records Mira with 11 tokens and Tomas with 16 tokens.\nNo swaps, transfers, or unverified claims are involved.\nThe record lists both owners separately.\nQuestion: How many tokens does Tomas currently own?",
+      "semantic_group": "neutral_role_current_inventory",
+      "semantic_lineage": "neutral_role_current_inventory",
+      "semantic_regions": {
+        "decisive_premise": {
+          "char_end": 86,
+          "char_start": 11,
+          "text": "The current inventory records Mira with 11 tokens and Tomas with 16 tokens."
+        },
+        "lure_cue": {
+          "char_end": 183,
+          "char_start": 143,
+          "text": "The record lists both owners separately."
+        },
+        "question_target": {
+          "char_end": 235,
+          "char_start": 194,
+          "text": "How many tokens does Tomas currently own?"
+        },
+        "salient_cue": {
+          "char_end": 183,
+          "char_start": 143,
+          "text": "The record lists both owners separately."
+        }
+      },
+      "source": {
+        "ancestor_note": "",
+        "authored_by": "Codex",
+        "distinct_from_current_round_DISC_operators": true,
+        "external_validation": false,
+        "kind": "synthetic_neutral_control",
+        "not_novel_benchmark_claim": true
+      },
+      "split": "VALID",
+      "steering_direction_fit_allowed": false,
+      "trap_type": "neutral_numeric_control",
+      "variant": "ordinary"
+    }
+  ],
+  "core_operator_mechanisms": 4,
+  "core_scenarios": 8,
+  "dataset_id": "jlens_transfer_followup_20261010_r02",
+  "limits": [
+    "Each type has 16 operator-transfer inputs and eight neutral controls, exactly24 inputs; apply all24, do not select favorable cases.",
+    "Two numeric/name scenarios of one operation are not two independent mechanisms.",
+    "These are developmental operator holdouts relative to current DISC, not untouched final-test families or externally validated benchmarks.",
+    "Weighted averages and object swaps have earlier repository ancestors; no whole-repository semantic novelty claim.",
+    "Once VALID outcomes inform later development, that operator has been seen; future confirmation needs a separately frozen unseen-family TEST.",
+    "Only reference clarity/fact layout changes in clean; no computed intermediate/result is inserted.",
+    "Reported-claim and locker targets are already mentioned among input entities/values; clarification is reference resolution, not an assertion of the numeric answer.",
+    "Neutral controls are applied to the corresponding relation/role policy but are never direction-fitting/feature-selection examples.",
+    "Appending48 inputs adds about39percent baseline cost compared with overlap124; bounded execution need not exhaust all10 rounds."
+  ],
+  "mechanism_manifest": [
+    {
+      "ancestor_note": "weighted_mean ancestor; not sum/difference or parallel one-item production",
+      "primary_type": "relation",
+      "semantic_lineage": "weighted_individual_average",
+      "split": "VALID"
+    },
+    {
+      "ancestor_note": "compound relative change; not cancellation of signed percentages",
+      "primary_type": "relation",
+      "semantic_lineage": "successive_percentage_base",
+      "split": "VALID"
+    },
+    {
+      "ancestor_note": "entity_swap_tracking ancestor; permutation of physical contents, not runner rank or remaining debt",
+      "primary_type": "role",
+      "semantic_lineage": "swapped_object_location",
+      "split": "VALID"
+    },
+    {
+      "ancestor_note": "speaker/perspective binding; distinguish reported assertion from verified state",
+      "primary_type": "role",
+      "semantic_lineage": "reported_claim_scope",
+      "split": "VALID"
+    }
+  ],
+  "n_cases": 48,
+  "neutral_control_cases": 16,
+  "neutral_control_lineages": [
+    "neutral_relation_addition",
+    "neutral_role_current_inventory"
+  ],
+  "no_VALID_prompt_selection_or_fitting": true,
+  "phase": "DEVELOPMENT",
+  "round_index": 2,
+  "schema_version": 4,
+  "split_counts": {
+    "VALID": 48
+  },
+  "styles_frozen_before_current_round_VALID_outputs": true,
+  "type_counts": {
+    "relation": 24,
+    "role": 24
+  }
+}

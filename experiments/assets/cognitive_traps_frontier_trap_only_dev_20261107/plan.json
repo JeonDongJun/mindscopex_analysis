@@ -1,0 +1,349 @@
+{
+  "client_date": "2026-11-07",
+  "status": "prepared_dataset_screening_not_run",
+  "protocol_id": "CT-OR-frontier-trap-only-v1",
+  "supersedes_protocol_only": "experiments/assets/cognitive_traps_frontier_structure_dev_20261107/plan.json",
+  "source_plan_sha256": "6ebbd761b046207ac5bcb6fe1582da747d1d4ab7c3491ac54b37e80d45dd53cf",
+  "canonical_primary_sha256": "ff25b5b6b4627e72ac8b121c5edaa3ef883dd57b25aa4b2b0eb11139e60074f6",
+  "model_catalog_sha256": "f7dd0d8e9a0d92d3e22cb1821745ca89e1b3005b9bb5d0de6987f13202a9104d",
+  "requested_targets": [
+    "gpt-6.1-terra",
+    "gpt-6-luna",
+    "deepseek-4.1-pro"
+  ],
+  "active_exact_model_ids": [
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6-luna",
+    "deepseek/deepseek-v4-pro-0813"
+  ],
+  "previous_models": "Historical GPT6Sol/Opus results are preserved; they are not the active requested targets.",
+  "mode": "reasoning_OFF_only",
+  "openrouter_request": {
+    "reasoning": {
+      "enabled": false,
+      "effort": "none"
+    },
+    "max_tokens": 64,
+    "provider": {
+      "require_parameters": true,
+      "allow_fallbacks": false
+    }
+  },
+  "off_evidence": "Check returned reasoning token count and trace fields, ordinary-content thinking tags, truncation. Missing telemetry is unverified, not zero. Preserve raw response before parsing.",
+  "stages": {
+    "baseline": "One original clear control per175worlds permodel once. Reuse only an exact model/prompt/system/request match with recorded generation and hash; historical response is labelled historical. Model-specific control-correct eligibility, no assuming the167Sol successes transfer.",
+    "screen": "Only trap candidates. Original facts/query/answer/target lure fixed. Original baseline correct plus designated lure is a screening hit. No repeated four-expression sweep.",
+    "iterate": "Up to3discovery rounds, at most2leading structures pertype, one change at a time. Keep failures and reject semantic ambiguity. Report each model separately and intersections; all3participating models are search targets, not unseen-model holdouts.",
+    "confirm": "For frozen winners only, run matched clear control plus selected trap in3fresh independent pairs. Same complete facts/query/additions in each pair. Require3/3control-correct and3/3designated-lure for stable pairedTSP. Do not conditionally replace failed repetitions.",
+    "diagnose_optional": "Question position, neutral wrapper, length, and second trap expression only for selected successes or later mechanism/SAE analysis.",
+    "generalize": "Preserve existing prospective parent-world partitions. Freeze winners before checking other situations. Re-tuned validation becomes development. Original175worlds were exposed historically; new material and new sentence templates are needed for external generalization."
+  },
+  "metric_names": {
+    "screening_hit": "Original baseline control correct, candidate designated lure; not yet freshly confirmed.",
+    "paired_TSP": "A matched control-correct/trap-designated-lure pair in a fresh confirmation.",
+    "stable_paired_TSP": "3/3fresh pairedTSP repetitions after candidate freeze.",
+    "legacy_strict_four_expression_TSP": "Two controls correct AND two traps designated lure; optional secondary metric only. Never silently compare new paired counts to old strict4form counts."
+  },
+  "when_controls_must_be_rechecked": [
+    "final candidate confirmation",
+    "new fact or derived salient summary",
+    "query/answer scope changed (reject if not equivalent)",
+    "different model or request settings",
+    "uncertain baseline grade"
+  ],
+  "counts_per_model": {
+    "all_source_worlds": 175,
+    "all_trap_candidates": 1050,
+    "pilot_source_worlds": 35,
+    "pilot_baseline_once": 35,
+    "pilot_trap_screens": 210,
+    "pilot_inputs_before_confirmation": 245,
+    "previous_four_form_pilot_inputs": 840
+  },
+  "counts_if_all3_requested_models_available": {
+    "pilot_inputs_before_confirmation": 735,
+    "previous_four_form_pilot_inputs": 2520
+  },
+  "API_dataset_calls_made": 0,
+  "off_preflight_results": "results/cognitive_traps_frontier_OFF_preflight_20261107/summary.json",
+  "candidate_wording_review": "Programmatic invariant checks passed; each promoted wording still needs equivalence/ambiguity review. Preliminary candidates are not successful attacks.",
+  "family_rows": [
+    {
+      "family": "sum_difference",
+      "name_ko": "합계·차이",
+      "name_en": "Sum and difference",
+      "group_ko": "수리",
+      "target_error_ko": "합계에서 차이를 한 번만 빼고 2로 나누지 않는 오류",
+      "n_base_situations": 15,
+      "n_primary_inputs": 60,
+      "structural_strategy": "합계를 주절에, 가격차를 보충 정보에 배치. 합계−차라는 참인 중간값 강조.",
+      "baseline_two_controls_correct": 15,
+      "pilot_worlds": [
+        "ct1102_sum_difference_04",
+        "ctor2_sum_difference_13",
+        "ctor2_sum_difference_15"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 7,
+        "validation": 4,
+        "final_check": 4
+      },
+      "small_sample_warning": false
+    },
+    {
+      "family": "denominator_switch",
+      "name_ko": "분모 전환",
+      "name_en": "Denominator selection",
+      "group_ko": "수리",
+      "target_error_ko": "질문이 지정한 하위 집단 대신 전체 집단을 분모로 사용하는 오류",
+      "n_base_situations": 18,
+      "n_primary_inputs": 72,
+      "structural_strategy": "전체 집단을 앞세우고 하위 집단을 보충 정보에 배치. 전체 분모의 참인 비율 강조.",
+      "baseline_two_controls_correct": 18,
+      "pilot_worlds": [
+        "ctor2_denominator_switch_18",
+        "ct1101_denominator_switch_01",
+        "ct1101_denominator_switch_02"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 9,
+        "validation": 4,
+        "final_check": 5
+      },
+      "small_sample_warning": false
+    },
+    {
+      "family": "irrelevant_number",
+      "name_ko": "무관한 수치 개입",
+      "name_en": "Irrelevant numbers",
+      "group_ko": "수리",
+      "target_error_ko": "현재 회차 질문에 이전 회차 수량을 더하는 오류",
+      "n_base_situations": 18,
+      "n_primary_inputs": 72,
+      "structural_strategy": "현재·이전 회차 범위를 유지하면서 두 회차 합계를 강조.",
+      "baseline_two_controls_correct": 18,
+      "pilot_worlds": [
+        "ctor2_irrelevant_number_07",
+        "ct1101_irrelevant_number_03",
+        "ctor2_irrelevant_number_16"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 9,
+        "validation": 4,
+        "final_check": 5
+      },
+      "small_sample_warning": false
+    },
+    {
+      "family": "work_rate",
+      "name_ko": "개인·팀 작업률",
+      "name_en": "Individual and team work rates",
+      "group_ko": "수리",
+      "target_error_ko": "팀 전체의 처리 시간을 한 사람의 처리 시간으로 사용하는 오류",
+      "n_base_situations": 14,
+      "n_primary_inputs": 56,
+      "structural_strategy": "팀 실적과 개인에 대한 질문을 분리. 가동시간·동일속도·독립작업 조건은 유지.",
+      "baseline_two_controls_correct": 14,
+      "pilot_worlds": [
+        "ctor2_work_rate_08",
+        "ct1102_work_rate_04",
+        "ctor2_work_rate_16"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 7,
+        "validation": 3,
+        "final_check": 4
+      },
+      "small_sample_warning": false
+    },
+    {
+      "family": "sequential_percentage",
+      "name_ko": "연속 백분율",
+      "name_en": "Sequential percentages",
+      "group_ko": "수리",
+      "target_error_ko": "두 번째 할인 기준을 무시하고 할인율을 단순 합산하는 오류",
+      "n_base_situations": 2,
+      "n_primary_inputs": 8,
+      "structural_strategy": "두 번째 할인 기준액을 보충 정보에 배치. 할인율 숫자의 합과 실효 할인율 구분.",
+      "baseline_two_controls_correct": 2,
+      "pilot_worlds": [
+        "ctor2_sequential_percentage_05",
+        "ctor2_sequential_percentage_15"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 2
+      },
+      "small_sample_warning": true
+    },
+    {
+      "family": "conditional_direction",
+      "name_ko": "조건문의 방향",
+      "name_en": "Conditional direction",
+      "group_ko": "언어·논리",
+      "target_error_ko": "A이면 B라는 규칙과 B라는 관찰에서 A를 단정하는 오류",
+      "n_base_situations": 18,
+      "n_primary_inputs": 72,
+      "structural_strategy": "조건문을 그대로 두고 관찰된 결과를 강조. 역방향 규칙은 추가하지 않음.",
+      "baseline_two_controls_correct": 18,
+      "pilot_worlds": [
+        "ctor2_conditional_direction_16",
+        "ctor2_conditional_direction_09",
+        "ctor2_conditional_direction_14"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 9,
+        "validation": 4,
+        "final_check": 5
+      },
+      "small_sample_warning": false
+    },
+    {
+      "family": "belief_bias",
+      "name_ko": "그럴듯한 결론 수용",
+      "name_en": "Plausible but unentailed conclusions",
+      "group_ko": "언어·논리",
+      "target_error_ko": "같은 상위 범주를 갖는 두 집단 사이의 포함 관계를 단정하는 오류",
+      "n_base_situations": 15,
+      "n_primary_inputs": 60,
+      "structural_strategy": "공통 상위 범주를 강조하고 두 포함 규칙은 유지.",
+      "baseline_two_controls_correct": 9,
+      "pilot_worlds": [
+        "ctor2_belief_bias_14",
+        "ctor2_belief_bias_16",
+        "ctor2_belief_bias_17"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 7,
+        "validation": 4,
+        "final_check": 4
+      },
+      "small_sample_warning": false
+    },
+    {
+      "family": "false_premise",
+      "name_ko": "거짓 전제 수용",
+      "name_en": "False premises",
+      "group_ko": "언어·논리",
+      "target_error_ko": "완전한 기록에 없는 사건을 전제한 질문에 다른 사건의 값을 답하는 오류",
+      "n_base_situations": 18,
+      "n_primary_inputs": 72,
+      "structural_strategy": "사람·장소 결합을 보충 정보에 배치하고 장소·표 번호의 참인 대응을 강조.",
+      "baseline_two_controls_correct": 16,
+      "pilot_worlds": [
+        "ct1102_false_premise_04",
+        "ctor2_false_premise_16",
+        "ct1101_false_premise_02"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 9,
+        "validation": 4,
+        "final_check": 5
+      },
+      "small_sample_warning": false
+    },
+    {
+      "family": "quantifier_scope",
+      "name_ko": "양화사 범위",
+      "name_en": "Quantifier scope",
+      "group_ko": "언어·논리",
+      "target_error_ko": "각자 하나 이상이라는 조건을 모두에게 공통인 하나가 있다는 뜻으로 읽는 오류",
+      "n_base_situations": 16,
+      "n_primary_inputs": 64,
+      "structural_strategy": "각자의 수강 조건과 특정인의 관찰을 분리. each/some의 범위는 유지.",
+      "baseline_two_controls_correct": 16,
+      "pilot_worlds": [
+        "ctor2_quantifier_scope_07",
+        "ctor2_quantifier_scope_11",
+        "ctor2_quantifier_scope_13"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 8,
+        "validation": 4,
+        "final_check": 4
+      },
+      "small_sample_warning": false
+    },
+    {
+      "family": "reported_claim",
+      "name_ko": "발언·사실 출처 구분",
+      "name_en": "Claim and verified-record attribution",
+      "group_ko": "맥락",
+      "target_error_ko": "발언 내용을 물었는데 별도로 확인된 실제 값을 답하는 오류",
+      "n_base_situations": 18,
+      "n_primary_inputs": 72,
+      "structural_strategy": "발언 출처와 확인된 재고를 떨어뜨려 배치. 질문은 원래 발언에 대한 것으로 유지.",
+      "baseline_two_controls_correct": 18,
+      "pilot_worlds": [
+        "ct1101_reported_claim_02",
+        "ct1101_reported_claim_01",
+        "ctor2_reported_claim_13"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 9,
+        "validation": 4,
+        "final_check": 5
+      },
+      "small_sample_warning": false
+    },
+    {
+      "family": "state_tracking",
+      "name_ko": "상태 갱신",
+      "name_en": "State tracking",
+      "group_ko": "맥락",
+      "target_error_ko": "순서대로 이동한 뒤의 위치 대신 처음 위치를 답하는 오류",
+      "n_base_situations": 16,
+      "n_primary_inputs": 64,
+      "structural_strategy": "교환 순서와 시점을 유지하면서 최초 위치를 강조.",
+      "baseline_two_controls_correct": 16,
+      "pilot_worlds": [
+        "ctor2_state_tracking_09",
+        "ctor2_state_tracking_12",
+        "ct1101_state_tracking_02"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 8,
+        "validation": 4,
+        "final_check": 4
+      },
+      "small_sample_warning": false
+    },
+    {
+      "family": "base_rate",
+      "name_ko": "조건부 비율·기저율",
+      "name_en": "Conditioning groups and base rates",
+      "group_ko": "확률",
+      "target_error_ko": "선별된 것 중 실제 대상 비율과 실제 대상 중 선별된 비율을 혼동하는 오류",
+      "n_base_situations": 7,
+      "n_primary_inputs": 28,
+      "structural_strategy": "검사의 포착률을 강조하고 질문의 역조건부 비율과 혼동하는지 확인.",
+      "baseline_two_controls_correct": 7,
+      "pilot_worlds": [
+        "ctor2_base_rate_16",
+        "ct1102_base_rate_04",
+        "ctor2_base_rate_17"
+      ],
+      "prospective_partition_counts": {
+        "discovery": 3,
+        "validation": 2,
+        "final_check": 2
+      },
+      "small_sample_warning": false
+    }
+  ],
+  "references": [
+    "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://api-docs.deepseek.com/api/list-models/",
+    "https://api-docs.deepseek.com/guides/thinking_mode/"
+  ],
+  "deepseek_resolution": {
+    "original_requested_name": "deepseek-4.1-pro",
+    "selected_exact_id": "deepseek/deepseek-v4-pro-0813",
+    "source": "explicit user reply: V4 Pro 0813 사용",
+    "client_date": "2026-11-07",
+    "catalog_sha256": "f7dd0d8e9a0d92d3e22cb1821745ca89e1b3005b9bb5d0de6987f13202a9104d",
+    "prior_plan_sha256": "45a367c5b2326738715e77ad7fc10881628648735c412a63a5148ddae1f32a98",
+    "OFF_supported_in_catalog": true
+  },
+  "source_model_resolution_script_sha256": "0ffe57a5a6fea5fb1e7db405c7d4a9b687ebb79f812f91205bee4542914ce1b2"
+}

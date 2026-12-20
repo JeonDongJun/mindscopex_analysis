@@ -1,0 +1,32 @@
+# New-seed pilot only: the 1024-token run stopped inside reasoning without an answer.
+[run]
+name = "design_gate_reasoning_budget4096_27b_20261004"
+job = "crt_text_responses"
+
+[dataset]
+preset = "trap_clean_rescue_dev_v1"
+case_ids = [
+  "clean_twin_confirmation_dead_cat_appos_rescue_v1__trap",
+  "frontier_synth_months_openai_gpt_5_6_sol_months_payroll_calendar_11_rescue_v1__trap",
+]
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+protocol = "qwen_native"
+seeds = [76, 77]
+thinking_modes = [true]
+output_mode = "free"
+max_new_tokens = 4096
+max_retries = 0
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

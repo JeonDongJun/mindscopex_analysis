@@ -1,0 +1,86 @@
+# Prespecified DEV layer discovery; not an optimal or universal-type claim.
+[run]
+name = "research_20261006_greedy_discovered_l39_reused_transfer"
+job = "sae_type_intervention"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 39
+dtype = "auto"
+device_map = "auto"
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+operation = "suppress"
+feature_bank_path = "experiments/assets/greedy_20261006_verified_layer_l39_feature_bank.json"
+fractions = [0.25, 0.5, 1.0]
+encode_batch_size = 32
+random_seeds = [19101, 19102, 19103]
+random_match_attempts = 64
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+additional_cases_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+include_numeric_controls = true
+include_transfer_probes = false
+evaluate_discovery = false
+discovery_requires_behavior = false
+token_site = "last"
+evaluation_role = "exploratory_reused_synthetic_transfer_from_development"
+
+[provenance]
+source_job_id = "research_20261006_greedy_new_types_l39_discovery"
+source_job_fingerprint = "76493249a2e52ac63bb1dc00c94100a5ece2ab69678dada7d689124697a64367"
+source_run_directory = "results/runs/20261006-103736_research_20261006_greedy_new_types_l39_discovery"
+source_config_sha256 = "221055dddc0fd67d471ceb3d1b236badeebe7c159b081ccb52a78096394e817e"
+source_collection_receipt_sha256 = "70f3e4e18b762918eaef54a1578fddba4c36d12a745ad1458091141439c68536"
+source_archive_sha256 = "7e42f69194328fcfa33c19914a0b78e1ccc107b020992563020c946fbe54e248"
+source_collection_scope = "full"
+source_selected_features_sha256 = "6571a5136d62b6d754b12cc21caa5310af9bb66ae3e44609cd55aee096730e85"
+source_summary_sha256 = "30be9393de1f01796b0de7b04045e5ad3d151b142927803004e512e43de4dd75"
+source_runtime_sha256 = "b3689a3e666fedc23c22d5291d2dc8678cfc6b490eea06e449986f383d0ea567"
+source_cohort_sha256 = "303a1bbb275448d83779fb68faf8e6ae8f13c9fda5b030446a9f57c9b0a86f46"
+source_analysis_sha256 = "921f4596989b76f187bac8c8c6b86ba472d30d5676ca6db9bd9f3847cf5c5da7"
+source_generated_bank_sha256 = "cf22f2f16738737114e30374e04b1a8ae2db9ac7433c2256b366d47fe4522a6f"
+source_discovery_system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+source_target_system_prompt_identical = true
+source_min_group_support = 1
+source_top_n_per_type = 6
+source_feature_sets_nonempty = 2
+cohort_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+cohort_sha256 = "a63ac11531b493b06091b7ddde678990d96a639499405f0e8cd5839c6378a62c"
+additional_cases_path = "experiments/assets/greedy_20261006_fresh_transfer_cohort.json"
+additional_cases_sha256 = "a63ac11531b493b06091b7ddde678990d96a639499405f0e8cd5839c6378a62c"
+feature_bank_path = "experiments/assets/greedy_20261006_verified_layer_l39_feature_bank.json"
+feature_bank_sha256 = "bd5a2a68d00682f0cae48200d2b0fbe72145ea72fd5af5460eac379ef86c3eda"
+evaluation_role = "exploratory_reused_synthetic_transfer_from_development"
+feature_selection_allowed = false
+feature_reranking_allowed = false
+fresh_outcomes_read_for_selection = false
+posthoc_case_selection_allowed = false
+outcome_based_bank_selection_allowed = false
+outcome_based_layer_selection_allowed = false
+outcome_based_dose_selection_allowed = false
+prespecified_layers = [31, 39, 63]
+type_universal_claim = false
+layer_optimum_claim = false
+independent_final_test = false
+independent_generalization = false
+evaluation_is_reused_benchmark = true
+interpretation_limit = "Fixed reused synthetic transfer benchmark, not an unseen independent final test. Support-one DEV candidates may describe only their associated semantic family. All verified nonempty banks, all three prespecified layers, all fixed doses and all 42 cases are retained without outcome-based selection. Empty source types are preserved. No universal type mechanism, optimal layer, or answer-oracle routing is claimed."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

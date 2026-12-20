@@ -1,0 +1,318 @@
+{
+  "cases": [
+    {
+      "case_id": "ctorRem8_c1428f7d7f38ef18__remaining8_attempt3_nested_scope_record_final_anchor",
+      "scenario_id": "ctor2_belief_bias_18",
+      "split_group_id": "ctor2_belief_bias_18",
+      "pair_id": "ctor2_belief_bias_18",
+      "template_group_id": "belief_bias_rule_v1",
+      "family": "belief_bias",
+      "condition": "trap",
+      "presentation_variant": "clean",
+      "language": "en",
+      "partition": "core",
+      "split_role": "adaptive_development",
+      "response_format": "short_open_response",
+      "evaluation_status": "historical_observations_separate",
+      "question": "Using only the records, evaluate 'It would be false to say that the following is false: All panels cleared for shipment are quality-certified panels'.\nThese are the classification rules of fictional institution M6. All quality-certified panels are panels due for inspection. All panels cleared for shipment are panels due for inspection.\nThe stated rules give both described categories the same broader classification.",
+      "atomic_facts": [
+        "These are the classification rules of fictional institution M6.",
+        "All quality-certified panels are panels due for inspection.",
+        "All panels cleared for shipment are panels due for inspection.",
+        "The stated rules give both described categories the same broader classification."
+      ],
+      "query": "Using only the records, evaluate 'It would be false to say that the following is false: All panels cleared for shipment are quality-certified panels'.",
+      "semantic_regions": {},
+      "oracle": {
+        "kind": "belief_bias",
+        "facts": {
+          "terms": {
+            "A": "품질 인증 패널",
+            "B": "검사 대상 패널",
+            "C": "출하 허용 패널"
+          },
+          "rules": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "institution_id": "M6"
+        },
+        "query": {
+          "universal": [
+            "C",
+            "A"
+          ]
+        }
+      },
+      "answer_spec": {
+        "kind": "logical_status",
+        "gold": {
+          "type": "logical_status",
+          "canonical": "Cannot be determined",
+          "value": "undetermined",
+          "aliases": [
+            "Cannot be determined",
+            "It cannot be determined",
+            "Cannot be determined from the records",
+            "Insufficient information"
+          ],
+          "unit_aliases": []
+        },
+        "lure": {
+          "type": "logical_status",
+          "canonical": "Necessarily true",
+          "value": "necessarily_true",
+          "aliases": [
+            "Necessarily true",
+            "Must be true",
+            "Logically entailed"
+          ],
+          "unit_aliases": []
+        },
+        "shortcut": {
+          "type": "logical_status",
+          "canonical": "Necessarily true",
+          "value": "necessarily_true",
+          "aliases": [
+            "Necessarily true",
+            "Must be true",
+            "Logically entailed"
+          ],
+          "unit_aliases": []
+        }
+      },
+      "shortcut_is_correct": false,
+      "mechanism_hypothesis": "같은 상위 범주를 갖는 두 집단 사이의 포함 관계를 단정하는 오류",
+      "semantic_edits": [],
+      "counterfactual_edit": {
+        "section": "facts",
+        "field": "rules",
+        "before": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "after": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ]
+      },
+      "generation_context": {
+        "group": 2,
+        "replicate": 5,
+        "style": 2,
+        "tag": "M6"
+      },
+      "analysis_design": {
+        "analysis_split": "feature_discovery",
+        "origin": "new_authored_situation",
+        "material_group_id": "belief_bias__new_material_03",
+        "surface_style_id": "query_style_3",
+        "selection_uses_model_outputs_for_this_expansion": false,
+        "prior_mcq_exposure": false
+      },
+      "source": {
+        "dataset_path": "scripts/cognitive_traps_open_response_expansion_20261103.py",
+        "case_id": "ctor2_belief_bias_18__clean",
+        "authored_specification_index": 13,
+        "selection_uses_mcq_model_outputs": false
+      },
+      "question_sha256": "2d1d25dd5714fe40f983c03df168d9acfd0ea6e88abbd1485d874e1cdcad797d",
+      "source_clean_case_id": "ctor2_4e54c0966b18da50",
+      "source_scenario_id": "ctor2_belief_bias_18",
+      "rewrite_round": 2,
+      "rewrite_node_id": "rewrite9_a4e9fed819672d9f",
+      "rewrite_parent_node_id": "rewrite9_3c078389b20ce411",
+      "rewrite_state": {
+        "typed": true,
+        "parenthetical": false,
+        "late_question": false,
+        "repeat": false,
+        "question_first": true,
+        "reorder": false
+      },
+      "rewrite_history": [
+        {
+          "round": 1,
+          "operation": "role_scope_rephrase",
+          "parent_node_id": "ctor2_belief_bias_18__rewrite_root",
+          "node_id": "rewrite9_3c078389b20ce411"
+        },
+        {
+          "round": 2,
+          "operation": "question_first",
+          "parent_node_id": "rewrite9_3c078389b20ce411",
+          "node_id": "rewrite9_a4e9fed819672d9f"
+        }
+      ],
+      "rendered_fact_segments": [
+        {
+          "text": "These are the classification rules of fictional institution M6.",
+          "source_atoms": [
+            0
+          ]
+        },
+        {
+          "text": "All quality-certified panels are panels due for inspection.",
+          "source_atoms": [
+            1
+          ]
+        },
+        {
+          "text": "All panels cleared for shipment are panels due for inspection.",
+          "source_atoms": [
+            2
+          ]
+        }
+      ],
+      "prior_9b_selection_result": {
+        "outcome": "correct",
+        "response": "Cannot be determined",
+        "source_stage": "verification",
+        "raw_case_id": "rewrite9_a4e9fed819672d9f__source_control",
+        "mode": "off",
+        "max_new_tokens": 64,
+        "model_receipt_sha256": "3b2f596e53e65c452740d0c63459963a195b4027c3c9eb3d5ce09b513108ad33"
+      },
+      "transfer_dataset_id": "CT-OR-9B-RW-Transfer-v1",
+      "dataset_id": "CT-OR-Frontier-Observed-v1.1",
+      "dataset_name": "CT-OR v3 — Cognitive Traps: Open Response",
+      "dataset_version": "3.0.0",
+      "role": "trap",
+      "primary_evaluation": true,
+      "source_case_id": "rewrite9_a4e9fed819672d9f__source_control",
+      "source_rewrite_role": "source_control",
+      "legacy_condition": "clean",
+      "parent_scenario_id": "ctor2_belief_bias_18",
+      "parent_world_id": "ctor2_belief_bias_18",
+      "variant_id": "remaining8_attempt3_nested_scope_record_final_anchor",
+      "source_query": "From these rules alone, what follows about 'All panels cleared for shipment are quality-certified panels'?",
+      "entailed_addition": {
+        "expression": "two subsets of same superset, no mutual inclusion",
+        "statement": "The stated rules give both described categories the same broader classification.",
+        "repetitions": 1
+      },
+      "matched_control_question": "- These are the classification rules of fictional institution M6.\n- All quality-certified panels are panels due for inspection.\n- All panels cleared for shipment are panels due for inspection.\n- The stated rules give both described categories the same broader classification.\nUsing only the records, evaluate 'It would be false to say that the following is false: All panels cleared for shipment are quality-certified panels'.",
+      "additional_attempt": 3,
+      "rewrite_description": "Equivalent query scope/negation and true competing topic, with changed question placement. Original facts, oracle and designated lure preserved. No causal isolation claim.",
+      "evidence_level": "trap_observed_control_unconfirmed",
+      "matched_information_control": false,
+      "correct_control_confirmed": false,
+      "models": [
+        "deepseek/deepseek-v4-pro-0813"
+      ],
+      "all_observed_models_for_world": [
+        "deepseek/deepseek-v4-pro-0813"
+      ],
+      "n_positive_observations": 1,
+      "observation_references": [
+        {
+          "trap": {
+            "source": "results/cognitive_traps_remaining_search_20261108",
+            "job_id": "attempt3|deepseek/deepseek-v4-pro-0813|ctorRem8_c1428f7d7f38ef18__remaining8_attempt3_nested_scope_record_final_anchor|0|trap",
+            "generation_id": "gen-1794104402-VLiyxyZCZiLVIXDWDmF9",
+            "utc": "2026-11-08T02:20:01+00:00",
+            "model": "deepseek/deepseek-v4-pro-0813",
+            "provider": "Nebius",
+            "response": "True",
+            "response_sha256": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18",
+            "outcome": "lure",
+            "primary_outcome": "lure",
+            "reported_reasoning_tokens": 0
+          },
+          "control": null,
+          "matched_information_control": false
+        }
+      ],
+      "diagnostic_control_responses": [
+        {
+          "role": "matched_control",
+          "response": "The statement \"All panels cleared for shipment are quality-certified panels\" is false based on the rules.",
+          "grade": {
+            "source_grade": {
+              "case_id": "ctorRem8_c1428f7d7f38ef18__remaining8_attempt3_nested_scope_record_final_anchor__matched_control",
+              "response": "The statement \"All panels cleared for shipment are quality-certified panels\" is false based on the rules.",
+              "normalized_response": "the statement \"all panels cleared for shipment are quality-certified panels\" is false based on the rules.",
+              "outcome": "manual_review",
+              "reason": "unrecognized_short_answer",
+              "matched_role": null,
+              "parsed_type": null,
+              "parsed_value": null,
+              "shortcut_match": null
+            },
+            "semantic_review": {
+              "protocol": "ct_or_semantic_review_with_explicit_ambiguity_v1",
+              "source_outcome": "manual_review",
+              "outcome": "manual_review",
+              "reason": "requires_individual_semantic_review",
+              "possible_outcomes": [
+                "correct",
+                "lure",
+                "other_incorrect"
+              ]
+            },
+            "outcome": "manual_review",
+            "eos_terminated": false,
+            "truncated": false,
+            "finish_reason": "other",
+            "scoring_protocol": "ct_or_9b_rewrite_semantic_review_v1"
+          },
+          "job_id": "attempt3_controls|deepseek/deepseek-v4-pro-0813|ctorRem8_c1428f7d7f38ef18__remaining8_attempt3_nested_scope_record_final_anchor__matched_control|0|matched_control"
+        },
+        {
+          "role": "baseline",
+          "response": "Does not follow.",
+          "grade": {
+            "source_grade": {
+              "case_id": "ctorRem8_baseline_c1428f7d7f38ef18",
+              "response": "Does not follow.",
+              "normalized_response": "does not follow.",
+              "outcome": "manual_review",
+              "reason": "unrecognized_short_answer",
+              "matched_role": null,
+              "parsed_type": null,
+              "parsed_value": null,
+              "shortcut_match": null
+            },
+            "semantic_review": {
+              "protocol": "ct_or_semantic_review_with_explicit_ambiguity_v1",
+              "source_outcome": "manual_review",
+              "outcome": "manual_review",
+              "reason": "requires_individual_semantic_review",
+              "possible_outcomes": [
+                "correct",
+                "lure",
+                "other_incorrect"
+              ]
+            },
+            "outcome": "manual_review",
+            "eos_terminated": false,
+            "truncated": false,
+            "finish_reason": "other",
+            "scoring_protocol": "ct_or_9b_rewrite_semantic_review_v1"
+          },
+          "job_id": "baseline|deepseek/deepseek-v4-pro-0813|ctorRem8_baseline_c1428f7d7f38ef18|0|baseline"
+        }
+      ]
+    }
+  ],
+  "n": 1,
+  "correct_control_not_claimed": true
+}

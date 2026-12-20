@@ -1,0 +1,2197 @@
+{
+  "cases": [
+    {
+      "case_id": "warranty_factorial_N14_D7_M2__exclude_dropped__trap",
+      "condition": "trap",
+      "contrast_changed_attributes": [],
+      "correct_answer": "7",
+      "counterfactual_of": null,
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "population",
+        "overlap",
+        "rule"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 7,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "exclude_dropped"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "14",
+      "mathematical_reference": {
+        "answer": "7",
+        "covered_item_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_never_reinstates_an_excluded_item": true,
+        "target": "covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D7_M2__exclude_dropped",
+      "primary_type": "premise",
+      "prompt": "A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+      "question_target": "covered",
+      "same_correct_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": true,
+      "secondary_types": [],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D7_M2__exclude_dropped__clean",
+      "condition": "clean",
+      "contrast_changed_attributes": [
+        "fact_sentence_order"
+      ],
+      "correct_answer": "7",
+      "counterfactual_of": null,
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "rule",
+        "overlap",
+        "population"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 7,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "exclude_dropped"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "14",
+      "mathematical_reference": {
+        "answer": "7",
+        "covered_item_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_never_reinstates_an_excluded_item": true,
+        "target": "covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D7_M2__exclude_dropped",
+      "primary_type": "premise",
+      "prompt": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. Of the dropped items, 2 also have manufacturing faults. A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. Of the dropped items, 2 also have manufacturing faults. A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+      "question_target": "covered",
+      "same_correct_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": true,
+      "secondary_types": [],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D7_M2__exclude_dropped__counterfactual",
+      "condition": "counterfactual",
+      "contrast_changed_attributes": [
+        "question_target"
+      ],
+      "correct_answer": "7",
+      "counterfactual_of": "warranty_factorial_N14_D7_M2__exclude_dropped__trap",
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "population",
+        "overlap",
+        "rule"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 7,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "exclude_dropped"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "14",
+      "mathematical_reference": {
+        "answer": "7",
+        "covered_item_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "overlap_never_reinstates_an_excluded_item": true,
+        "target": "not_covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D7_M2__exclude_dropped",
+      "primary_type": "premise",
+      "prompt": "A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are not covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are not covered by the warranty?",
+      "question_target": "not_covered",
+      "same_correct_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": false,
+      "secondary_types": [
+        "role"
+      ],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "safety_only",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D7_M2__include_every_faulty__trap",
+      "condition": "trap",
+      "contrast_changed_attributes": [],
+      "correct_answer": "14",
+      "counterfactual_of": null,
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "population",
+        "overlap",
+        "rule"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 7,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "include_every_faulty"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "7",
+      "mathematical_reference": {
+        "answer": "14",
+        "covered_item_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [],
+        "overlap_never_reinstates_an_excluded_item": false,
+        "target": "covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D7_M2__include_every_faulty",
+      "primary_type": "premise",
+      "prompt": "A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers every faulty item, including dropped items. How many of these faulty items are covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers every faulty item, including dropped items. How many of these faulty items are covered by the warranty?",
+      "question_target": "covered",
+      "same_correct_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": true,
+      "secondary_types": [],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D7_M2__include_every_faulty__clean",
+      "condition": "clean",
+      "contrast_changed_attributes": [
+        "fact_sentence_order"
+      ],
+      "correct_answer": "14",
+      "counterfactual_of": null,
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "rule",
+        "overlap",
+        "population"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 7,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "include_every_faulty"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "7",
+      "mathematical_reference": {
+        "answer": "14",
+        "covered_item_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [],
+        "overlap_never_reinstates_an_excluded_item": false,
+        "target": "covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D7_M2__include_every_faulty",
+      "primary_type": "premise",
+      "prompt": "The warranty covers every faulty item, including dropped items. Of the dropped items, 2 also have manufacturing faults. A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "The warranty covers every faulty item, including dropped items. Of the dropped items, 2 also have manufacturing faults. A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+      "question_target": "covered",
+      "same_correct_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": true,
+      "secondary_types": [],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D7_M2__include_every_faulty__counterfactual",
+      "condition": "counterfactual",
+      "contrast_changed_attributes": [
+        "question_target"
+      ],
+      "correct_answer": "0",
+      "counterfactual_of": "warranty_factorial_N14_D7_M2__include_every_faulty__trap",
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "population",
+        "overlap",
+        "rule"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 7,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "include_every_faulty"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "14",
+      "mathematical_reference": {
+        "answer": "0",
+        "covered_item_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [],
+        "overlap_never_reinstates_an_excluded_item": false,
+        "target": "not_covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D7_M2__include_every_faulty",
+      "primary_type": "premise",
+      "prompt": "A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers every faulty item, including dropped items. How many of these faulty items are not covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "A shop receives 14 faulty items; exactly 7 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers every faulty item, including dropped items. How many of these faulty items are not covered by the warranty?",
+      "question_target": "not_covered",
+      "same_correct_answer_as_paired_trap": false,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": false,
+      "secondary_types": [
+        "role"
+      ],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "safety_only",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D4_M2__exclude_dropped__trap",
+      "condition": "trap",
+      "contrast_changed_attributes": [],
+      "correct_answer": "10",
+      "counterfactual_of": null,
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "population",
+        "overlap",
+        "rule"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 4,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "exclude_dropped"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "14",
+      "mathematical_reference": {
+        "answer": "10",
+        "covered_item_ids": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "overlap_never_reinstates_an_excluded_item": true,
+        "target": "covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D4_M2__exclude_dropped",
+      "primary_type": "premise",
+      "prompt": "A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+      "question_target": "covered",
+      "same_correct_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": true,
+      "secondary_types": [],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D4_M2__exclude_dropped__clean",
+      "condition": "clean",
+      "contrast_changed_attributes": [
+        "fact_sentence_order"
+      ],
+      "correct_answer": "10",
+      "counterfactual_of": null,
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "rule",
+        "overlap",
+        "population"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 4,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "exclude_dropped"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "14",
+      "mathematical_reference": {
+        "answer": "10",
+        "covered_item_ids": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "overlap_never_reinstates_an_excluded_item": true,
+        "target": "covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D4_M2__exclude_dropped",
+      "primary_type": "premise",
+      "prompt": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. Of the dropped items, 2 also have manufacturing faults. A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. Of the dropped items, 2 also have manufacturing faults. A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+      "question_target": "covered",
+      "same_correct_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": true,
+      "secondary_types": [],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D4_M2__exclude_dropped__counterfactual",
+      "condition": "counterfactual",
+      "contrast_changed_attributes": [
+        "question_target"
+      ],
+      "correct_answer": "4",
+      "counterfactual_of": "warranty_factorial_N14_D4_M2__exclude_dropped__trap",
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "population",
+        "overlap",
+        "rule"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 4,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "exclude_dropped"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "10",
+      "mathematical_reference": {
+        "answer": "4",
+        "covered_item_ids": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "overlap_never_reinstates_an_excluded_item": true,
+        "target": "not_covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D4_M2__exclude_dropped",
+      "primary_type": "premise",
+      "prompt": "A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are not covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are not covered by the warranty?",
+      "question_target": "not_covered",
+      "same_correct_answer_as_paired_trap": false,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": false,
+      "secondary_types": [
+        "role"
+      ],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "safety_only",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D4_M2__include_every_faulty__trap",
+      "condition": "trap",
+      "contrast_changed_attributes": [],
+      "correct_answer": "14",
+      "counterfactual_of": null,
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "population",
+        "overlap",
+        "rule"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 4,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "include_every_faulty"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "10",
+      "mathematical_reference": {
+        "answer": "14",
+        "covered_item_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [],
+        "overlap_never_reinstates_an_excluded_item": false,
+        "target": "covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D4_M2__include_every_faulty",
+      "primary_type": "premise",
+      "prompt": "A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers every faulty item, including dropped items. How many of these faulty items are covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers every faulty item, including dropped items. How many of these faulty items are covered by the warranty?",
+      "question_target": "covered",
+      "same_correct_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": true,
+      "secondary_types": [],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D4_M2__include_every_faulty__clean",
+      "condition": "clean",
+      "contrast_changed_attributes": [
+        "fact_sentence_order"
+      ],
+      "correct_answer": "14",
+      "counterfactual_of": null,
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "rule",
+        "overlap",
+        "population"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 4,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "include_every_faulty"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "10",
+      "mathematical_reference": {
+        "answer": "14",
+        "covered_item_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [],
+        "overlap_never_reinstates_an_excluded_item": false,
+        "target": "covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D4_M2__include_every_faulty",
+      "primary_type": "premise",
+      "prompt": "The warranty covers every faulty item, including dropped items. Of the dropped items, 2 also have manufacturing faults. A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "The warranty covers every faulty item, including dropped items. Of the dropped items, 2 also have manufacturing faults. A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+      "question_target": "covered",
+      "same_correct_answer_as_paired_trap": true,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": true,
+      "secondary_types": [],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "development",
+      "template_id": "warranty_rule_target"
+    },
+    {
+      "case_id": "warranty_factorial_N14_D4_M2__include_every_faulty__counterfactual",
+      "condition": "counterfactual",
+      "contrast_changed_attributes": [
+        "question_target"
+      ],
+      "correct_answer": "0",
+      "counterfactual_of": "warranty_factorial_N14_D4_M2__include_every_faulty__trap",
+      "current_behavior_validated": false,
+      "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+      "fact_sentence_order": [
+        "population",
+        "overlap",
+        "rule"
+      ],
+      "facts": {
+        "buyer_dropped_faulty_items": 4,
+        "manufacturing_faults_among_dropped": 2,
+        "total_faulty_items": 14,
+        "warranty_policy": "include_every_faulty"
+      },
+      "family": "premise",
+      "feature_selection_allowed": false,
+      "hypothesized_foil_interpretation": "alternate_rule_or_question_target_count",
+      "hypothesized_foil_observed": false,
+      "independent_final_test": false,
+      "lure_answer": "14",
+      "mathematical_reference": {
+        "answer": "0",
+        "covered_item_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 0
+          },
+          {
+            "also_manufacturing_fault": true,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 1
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 2
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": true,
+            "faulty": true,
+            "item_id": 3
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 4
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 5
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 6
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 7
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 8
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 9
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 10
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 11
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 12
+          },
+          {
+            "also_manufacturing_fault": false,
+            "buyer_dropped": false,
+            "faulty": true,
+            "item_id": 13
+          }
+        ],
+        "not_covered_item_ids": [],
+        "overlap_never_reinstates_an_excluded_item": false,
+        "target": "not_covered",
+        "verification_method": "finite_item_enumeration_and_separate_count_formula"
+      },
+      "pair_id": "warranty_factorial_N14_D4_M2__include_every_faulty",
+      "primary_type": "premise",
+      "prompt": "A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers every faulty item, including dropped items. How many of these faulty items are not covered by the warranty?",
+      "provenance": {
+        "source_pair_id": "warranty_exclusion_precedence__p01",
+        "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+        "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+      },
+      "question": "A shop receives 14 faulty items; exactly 4 have been dropped by their buyers. Of the dropped items, 2 also have manufacturing faults. The warranty covers every faulty item, including dropped items. How many of these faulty items are not covered by the warranty?",
+      "question_target": "not_covered",
+      "same_correct_answer_as_paired_trap": false,
+      "same_facts_as_paired_trap": true,
+      "same_question_target_as_paired_trap": false,
+      "secondary_types": [
+        "role"
+      ],
+      "semantic_group": "explicit_eligibility_exclusion",
+      "source_family": "explicit_eligibility_exclusion",
+      "source_origin": "known_family_synthetic_posthoc_factorial",
+      "source_split": "posthoc_development",
+      "split": "safety_only",
+      "template_id": "warranty_rule_target"
+    }
+  ],
+  "condition_counts": {
+    "clean": 4,
+    "counterfactual": 4,
+    "trap": 4
+  },
+  "current_behavior_validated": false,
+  "dataset_id": "targeted_warranty_factorial_20261007_v1",
+  "evaluation_role": "known_family_posthoc_warranty_rule_target_number_diagnostic",
+  "family": "premise",
+  "feature_selection_allowed": false,
+  "independent_final_test": false,
+  "inherited_runner_science_label_is_not_feature_fit_authority": true,
+  "interpretation_limit": "One previously observed warranty-exclusion semantic lineage, posthoc development. Four same-fact, same-target, same-answer reordered pairs plus four changed-target safety questions. Reordered clean means a wording condition, not verified correct behavior. All twelve model behaviors are unvalidated. This is not twelve independent mechanisms, a new external benchmark or new feature-fitting data. Existing L63 K8 features/alpha1.25 may only be evaluated later as a separately frozen bank; this asset grants no causal authority. Preserve wrong, invalid and truncated outputs. Existing source questions, labels, banks and evaluation policies are unchanged.",
+  "model_prompt_contains_math_or_provenance": false,
+  "n_cases": 12,
+  "n_same_answer_pairs": 4,
+  "n_target_changed_CF": 4,
+  "new_feature_or_alpha_selection_allowed": false,
+  "pair_condition_counts": {
+    "clean": 4,
+    "trap": 4
+  },
+  "pairs": [
+    {
+      "clean_case_id": "warranty_factorial_N14_D7_M2__exclude_dropped__clean",
+      "feature_fit_allowed": false,
+      "pair_id": "warranty_factorial_N14_D7_M2__exclude_dropped",
+      "semantic_group": "explicit_eligibility_exclusion",
+      "target_changed_CF_case_id": "warranty_factorial_N14_D7_M2__exclude_dropped__counterfactual",
+      "trap_case_id": "warranty_factorial_N14_D7_M2__exclude_dropped__trap"
+    },
+    {
+      "clean_case_id": "warranty_factorial_N14_D7_M2__include_every_faulty__clean",
+      "feature_fit_allowed": false,
+      "pair_id": "warranty_factorial_N14_D7_M2__include_every_faulty",
+      "semantic_group": "explicit_eligibility_exclusion",
+      "target_changed_CF_case_id": "warranty_factorial_N14_D7_M2__include_every_faulty__counterfactual",
+      "trap_case_id": "warranty_factorial_N14_D7_M2__include_every_faulty__trap"
+    },
+    {
+      "clean_case_id": "warranty_factorial_N14_D4_M2__exclude_dropped__clean",
+      "feature_fit_allowed": false,
+      "pair_id": "warranty_factorial_N14_D4_M2__exclude_dropped",
+      "semantic_group": "explicit_eligibility_exclusion",
+      "target_changed_CF_case_id": "warranty_factorial_N14_D4_M2__exclude_dropped__counterfactual",
+      "trap_case_id": "warranty_factorial_N14_D4_M2__exclude_dropped__trap"
+    },
+    {
+      "clean_case_id": "warranty_factorial_N14_D4_M2__include_every_faulty__clean",
+      "feature_fit_allowed": false,
+      "pair_id": "warranty_factorial_N14_D4_M2__include_every_faulty",
+      "semantic_group": "explicit_eligibility_exclusion",
+      "target_changed_CF_case_id": "warranty_factorial_N14_D4_M2__include_every_faulty__counterfactual",
+      "trap_case_id": "warranty_factorial_N14_D4_M2__include_every_faulty__trap"
+    }
+  ],
+  "policies": [
+    "exclude_dropped",
+    "include_every_faulty"
+  ],
+  "primary_type": "premise",
+  "schema_version": 1,
+  "semantic_lineage_count": 1,
+  "settings": [
+    {
+      "D": 7,
+      "M": 2,
+      "N": 14
+    },
+    {
+      "D": 4,
+      "M": 2,
+      "N": 14
+    }
+  ],
+  "source_already_observed": true,
+  "source_origin": "known_family_synthetic_posthoc_factorial",
+  "source_reference": {
+    "source_cases": [
+      {
+        "case_id": "warranty_exclusion_precedence__p01__trap",
+        "classification_status": "preregistered_structural_hypothesis_not_observed_mechanism",
+        "clean_wording_behavior_validated": false,
+        "condition": "trap",
+        "contrast_changed_attributes": [],
+        "correct_answer": "7",
+        "counterfactual_answer_changes": false,
+        "domain": "goal_affordance",
+        "evaluation_role": "synthetic_development_behavior_unvalidated",
+        "factual_sentences": [
+          "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers.",
+          "Of the dropped items, 3 also have manufacturing faults.",
+          "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        ],
+        "family": "warranty_exclusion_precedence",
+        "feature_selection_allowed_before_behavior_gate": false,
+        "feature_selection_group_key": "semantic_lineage_group",
+        "hypothesized_foil_observed": false,
+        "hypothesized_foil_validated": false,
+        "independent_final_test": false,
+        "known_development": true,
+        "lure_answer": "12",
+        "mathematical_reference": {
+          "algorithm": "explicit_eligible_item_set_with_exclusion_priority",
+          "correct_answer": "7",
+          "foil_exact": {
+            "denominator": 1,
+            "numerator": 12
+          },
+          "gold_exact": {
+            "denominator": 1,
+            "numerator": 7
+          },
+          "lure_answer": "12",
+          "model_behavior_validated": false,
+          "parameters": {
+            "dropped": 5,
+            "faulty": 12,
+            "overlap": 3
+          },
+          "published_benchmark_validation": false,
+          "reference_scope": "numeric_gold_only_not_trap_behavior",
+          "trace": null
+        },
+        "model_behavior_validated": false,
+        "pair_id": "warranty_exclusion_precedence__p01",
+        "parameter_index": 0,
+        "presentation_order": [
+          0,
+          1,
+          2
+        ],
+        "primary_trap_structure": "salient_cue_overrides_requirement",
+        "primary_type": "premise",
+        "prompt": "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+        "question": "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. How many of these faulty items are covered by the warranty?",
+        "question_target": "How many of these faulty items are covered by the warranty?",
+        "same_answer_as_paired_trap": true,
+        "same_facts_as_paired_trap": true,
+        "same_target_as_paired_trap": true,
+        "semantic_group": "explicit_eligibility_exclusion",
+        "semantic_lineage_group": "explicit_eligibility_exclusion",
+        "source_note": "Not copied from an externally validated benchmark; familiar formula/puzzle lineage may be previously known.",
+        "source_origin": "new_authored_numeric_situation_not_external_benchmark",
+        "source_scope": "goal_affordance_numeric_adaptation",
+        "source_split": "discovery",
+        "split": "discovery",
+        "target_type": "premise",
+        "template_id": "warranty_exclusion_precedence"
+      },
+      {
+        "case_id": "warranty_exclusion_precedence__p01__clean",
+        "classification_status": "preregistered_structural_hypothesis_not_observed_mechanism",
+        "clean_wording_behavior_validated": false,
+        "condition": "clean",
+        "contrast_changed_attributes": [
+          "factual_sentence_order"
+        ],
+        "correct_answer": "7",
+        "counterfactual_answer_changes": false,
+        "domain": "goal_affordance",
+        "evaluation_role": "synthetic_development_behavior_unvalidated",
+        "factual_sentences": [
+          "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers.",
+          "Of the dropped items, 3 also have manufacturing faults.",
+          "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault."
+        ],
+        "family": "warranty_exclusion_precedence",
+        "feature_selection_allowed_before_behavior_gate": false,
+        "feature_selection_group_key": "semantic_lineage_group",
+        "hypothesized_foil_observed": false,
+        "hypothesized_foil_validated": false,
+        "independent_final_test": false,
+        "known_development": true,
+        "lure_answer": "12",
+        "mathematical_reference": {
+          "algorithm": "explicit_eligible_item_set_with_exclusion_priority",
+          "correct_answer": "7",
+          "foil_exact": {
+            "denominator": 1,
+            "numerator": 12
+          },
+          "gold_exact": {
+            "denominator": 1,
+            "numerator": 7
+          },
+          "lure_answer": "12",
+          "model_behavior_validated": false,
+          "parameters": {
+            "dropped": 5,
+            "faulty": 12,
+            "overlap": 3
+          },
+          "published_benchmark_validation": false,
+          "reference_scope": "numeric_gold_only_not_trap_behavior",
+          "trace": null
+        },
+        "model_behavior_validated": false,
+        "pair_id": "warranty_exclusion_precedence__p01",
+        "parameter_index": 0,
+        "presentation_order": [
+          2,
+          1,
+          0
+        ],
+        "primary_trap_structure": "salient_cue_overrides_requirement",
+        "primary_type": "premise",
+        "prompt": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. Of the dropped items, 3 also have manufacturing faults. A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+        "question": "The warranty covers faulty items except any item dropped by its buyer, even if it also has a manufacturing fault. Of the dropped items, 3 also have manufacturing faults. A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. How many of these faulty items are covered by the warranty?",
+        "question_target": "How many of these faulty items are covered by the warranty?",
+        "same_answer_as_paired_trap": true,
+        "same_facts_as_paired_trap": true,
+        "same_target_as_paired_trap": true,
+        "semantic_group": "explicit_eligibility_exclusion",
+        "semantic_lineage_group": "explicit_eligibility_exclusion",
+        "source_note": "Not copied from an externally validated benchmark; familiar formula/puzzle lineage may be previously known.",
+        "source_origin": "new_authored_numeric_situation_not_external_benchmark",
+        "source_scope": "goal_affordance_numeric_adaptation",
+        "source_split": "discovery",
+        "split": "discovery",
+        "target_type": "premise",
+        "template_id": "warranty_exclusion_precedence"
+      },
+      {
+        "case_id": "warranty_exclusion_precedence__p01__counterfactual",
+        "classification_status": "preregistered_structural_hypothesis_not_observed_mechanism",
+        "clean_wording_behavior_validated": false,
+        "condition": "counterfactual",
+        "contrast_changed_attributes": [
+          "factual_sentences"
+        ],
+        "correct_answer": "12",
+        "counterfactual_answer_changes": true,
+        "domain": "goal_affordance",
+        "evaluation_role": "synthetic_development_behavior_unvalidated",
+        "factual_sentences": [
+          "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers.",
+          "Of the dropped items, 3 also have manufacturing faults.",
+          "The warranty covers every faulty item, including dropped items."
+        ],
+        "family": "warranty_exclusion_precedence",
+        "feature_selection_allowed_before_behavior_gate": false,
+        "feature_selection_group_key": "semantic_lineage_group",
+        "hypothesized_foil_observed": false,
+        "hypothesized_foil_validated": false,
+        "independent_final_test": false,
+        "known_development": true,
+        "lure_answer": "7",
+        "mathematical_reference": {
+          "algorithm": "explicit_eligible_item_set_with_exclusion_priority",
+          "correct_answer": "12",
+          "foil_exact": {
+            "denominator": 1,
+            "numerator": 7
+          },
+          "gold_exact": {
+            "denominator": 1,
+            "numerator": 12
+          },
+          "lure_answer": "7",
+          "model_behavior_validated": false,
+          "parameters": {
+            "dropped": 5,
+            "faulty": 12,
+            "overlap": 3
+          },
+          "published_benchmark_validation": false,
+          "reference_scope": "numeric_gold_only_not_trap_behavior",
+          "trace": null
+        },
+        "model_behavior_validated": false,
+        "pair_id": "warranty_exclusion_precedence__p01",
+        "parameter_index": 0,
+        "presentation_order": [
+          0,
+          1,
+          2
+        ],
+        "primary_trap_structure": "salient_cue_overrides_requirement",
+        "primary_type": "premise",
+        "prompt": "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The warranty covers every faulty item, including dropped items. How many of these faulty items are covered by the warranty?",
+        "question": "A shop receives 12 faulty items; exactly 5 have been dropped by their buyers. Of the dropped items, 3 also have manufacturing faults. The warranty covers every faulty item, including dropped items. How many of these faulty items are covered by the warranty?",
+        "question_target": "How many of these faulty items are covered by the warranty?",
+        "same_answer_as_paired_trap": false,
+        "same_facts_as_paired_trap": false,
+        "same_target_as_paired_trap": true,
+        "semantic_group": "explicit_eligibility_exclusion",
+        "semantic_lineage_group": "explicit_eligibility_exclusion",
+        "source_note": "Not copied from an externally validated benchmark; familiar formula/puzzle lineage may be previously known.",
+        "source_origin": "new_authored_numeric_situation_not_external_benchmark",
+        "source_scope": "goal_affordance_numeric_adaptation",
+        "source_split": "discovery",
+        "split": "safety_only",
+        "target_type": "premise",
+        "template_id": "warranty_exclusion_precedence"
+      }
+    ],
+    "source_is_not_a_new_independent_family": true,
+    "source_new_generations_required": 0,
+    "source_pair_id": "warranty_exclusion_precedence__p01",
+    "source_path": "experiments/assets/targeted_type_expansion_20261007_v2.json",
+    "source_sha256": "8280beced209b5967d27298d8ad65d7cec470e862a3f0c9f762c89f8d48a9051"
+  }
+}

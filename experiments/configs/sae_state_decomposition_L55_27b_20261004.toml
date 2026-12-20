@@ -1,0 +1,33 @@
+[run]
+name = "sae_state_decomposition_L55_27b_20261004"
+job = "sae_state_decomposition"
+
+[dataset]
+id = "trap_clean_rescue_dev_v1"
+pair_ids = [
+  "frontier_synth_race_openai_gpt_5_6_sol_reviewed_runner_position_06_rescue_v1",
+  "clean_twin_confirmation_dead_cat_appos_rescue_v1",
+]
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+dtype = "auto"
+device_map = "auto"
+layer = 55
+
+[sae]
+repo_id = "Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50"
+random_seeds = [9201, 9202, 9203]
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation."
+seeds = [92, 93, 104, 105]
+max_new_tokens = 64
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

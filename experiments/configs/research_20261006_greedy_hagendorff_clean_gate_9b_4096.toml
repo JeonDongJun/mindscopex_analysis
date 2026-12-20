@@ -1,0 +1,61 @@
+# All eleven known-DEV clarification pairs; solving hints remain explicit.
+[run]
+name = "research_20261006_greedy_hagendorff_clean_gate_9b_4096"
+job = "cohort_reasoning_behavior"
+resume = true
+
+[model]
+id = "Qwen/Qwen3.5-9B"
+dtype = "auto"
+device_map = "auto"
+
+[generation]
+do_sample = false
+num_beams = 1
+seeds = [42]
+enable_thinking = [false, true]
+max_new_tokens = 4096
+non_thinking_max_new_tokens = 64
+thinking_max_new_tokens = 4096
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_hagendorff_clean_clarification_dev.json"
+include_numeric_controls = false
+evaluation_role = "development_clarification_behavior_diagnostic"
+additional_cases_path = "src/mindscopex_analysis/data/hagendorff_same_answer_clean_dev_v1.json"
+raw_source_checksum_guard_only = true
+additional_cases_are_evaluated = false
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_hagendorff_clean_clarification_dev.json"
+cohort_sha256 = "6b4f57b1db5ef690d2a2328176e9f3717d185ef33556549ea8002b74a7877639"
+additional_cases_path = "src/mindscopex_analysis/data/hagendorff_same_answer_clean_dev_v1.json"
+additional_cases_sha256 = "63ae32a23c9eb6775b39966a579b3ea8f03ce1c50c5d036c8d7519262b4b1adb"
+evaluation_role = "development_clarification_behavior_diagnostic"
+raw_source_checksum_guard_only = true
+
+[diagnostic]
+known_development = true
+independent_generalization = false
+feature_selection_allowed = false
+automatic_sae_discovery_gate_allowed = false
+clean_feature_contrast_pure_trap_claim = false
+source_pair_count = 11
+source_case_count = 22
+structural_family_count = 3
+clean_contains_solution_hints = true
+common_shared_source_pairs = 2
+common_exact_submitted_duplicate_pairs = 0
+conditional_budget_followup = false
+pool_retry_as_new_cases = false
+preserve_original_denominator = true
+interpretation_limit = "All 11 pairs are previously constructed development items selected after earlier 9B behavior, not an independent final test. Nine price variants share one structure; there are only three structural families. Every clean includes an explicit relation or solving hint. This measures clarification behavior, not a pure trap-specific feature contrast; no automatic SAE feature-discovery gate or common-feature claim. Two source lineages/traps overlap the common cohort, whose cleans were rewritten; they are not exact duplicate submitted pairs. Report all 22 cases, format/protocol failures and truncation separately. Exact ON8192 follow-ups are not new evidence units."
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

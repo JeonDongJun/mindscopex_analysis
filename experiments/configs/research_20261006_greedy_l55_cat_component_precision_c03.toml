@@ -1,0 +1,51 @@
+# Frozen fresh synthetic transfer; no feature selection from these cases.
+[run]
+name = "research_20261006_greedy_l55_cat_component_precision_c03"
+job = "greedy_cat_component_precision"
+
+[model]
+id = "Qwen/Qwen3.5-27B"
+layer = 55
+dtype = "bfloat16"
+device_map = "auto"
+
+[generation]
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+seeds = [42]
+do_sample = false
+num_beams = 1
+max_new_tokens = 64
+
+[probe]
+cohort_path = "experiments/assets/greedy_20261006_cat_component_precision_cases.json"
+evaluation_role = "posthoc_development_known_cat_component_precision_diagnostic"
+feature_selection_allowed = false
+
+[component_precision]
+chunk = 3
+basis_path = "experiments/assets/greedy_20261006_cat_component_precision_basis.pt"
+basis_sha256 = "eeebd1b0dad985e57909546db9295be4bff66dbfbe5857468894d02c8e20e939"
+amplitudes = [1.25, 1.5]
+phases = ["bf16_initial", "fp32_head", "bf16_restored"]
+norm_rtol = 0.03
+source_job_sha256 = "5019373bd80017f408f49028d729877b8abc1e1f52b70644e0fcd104d3798a8a"
+bank_alpha1_physical_then_scale = true
+SAE_reencoding = false
+automatic_feature_selection = false
+automatic_amplitude_selection = false
+
+[provenance]
+cohort_path = "experiments/assets/greedy_20261006_cat_component_precision_cases.json"
+cohort_sha256 = "4c70ff8243442ba878508b369d992240e7e356802bfe5d128d97301dd25b272b"
+evaluation_role = "posthoc_development_known_cat_component_precision_diagnostic"
+feature_selection_allowed = false
+independent_generalization = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

@@ -1,0 +1,100 @@
+[run]
+name = "jlens_dataset_sweep_9b_2026_10_04"
+job = "jlens_dataset_sweep"
+
+[model]
+ids = ["Qwen/Qwen3.5-9B"]
+dtype = "auto"
+
+[lens]
+artifact_path = "/content/jlens_9b_105fit.pt"
+fit_prompts = 105
+source_layers = [15, 23]
+positions = [-6, 0]
+top_k = 20
+
+[probe]
+seed = 42
+
+# External Hagendorff's disjoint 45-case evaluation is already available in
+# 20261003-115538_hagendorff_j_lens_confirm_9b_105fit. It is not re-counted here.
+[[datasets]]
+id = "crt_fresh_v2"
+conditions = ["hostile"]
+max_pairs_per_family = 10
+tier = "synthetic_unvalidated"
+comparison = "standalone"
+
+[[datasets]]
+id = "canonical_traps_v1"
+conditions = ["backgrounded", "focused"]
+tier = "development_selected"
+comparison = "same_answer"
+
+[[datasets]]
+id = "canonical_clean_twins_confirmation_v1"
+conditions = ["trap", "clean_twin"]
+tier = "wording_confirmation_shared_seeds"
+comparison = "same_answer"
+
+[[datasets]]
+id = "frontier_qwen_matched_candidates_v1"
+conditions = ["trap", "clean"]
+tier = "candidate_with_9b_behavior_labels"
+comparison = "same_answer"
+
+[[datasets]]
+id = "goal_affordance_traps_v1"
+conditions = ["hostile", "explicit"]
+tier = "behavior_gate_sparse"
+comparison = "same_answer"
+
+[[datasets]]
+id = "goal_affordance_dose_v2"
+conditions = ["absent", "offered", "immediate"]
+tier = "cue_dose_exploratory"
+comparison = "dose_three_levels"
+
+[[datasets]]
+id = "goal_affordance_traps_v2_micro"
+conditions = ["hostile", "explicit"]
+tier = "one_semantic_cluster_only"
+comparison = "same_answer"
+
+[[datasets]]
+id = "crt7_classic"
+conditions = ["hostile"]
+tier = "public_small_overlap"
+comparison = "standalone"
+
+[[datasets]]
+id = "yax_crt_isomorph"
+conditions = ["hostile"]
+tier = "public_isomorph"
+comparison = "standalone"
+
+[[datasets]]
+id = "crt2"
+conditions = ["hostile"]
+tier = "public_verbal_small"
+comparison = "standalone"
+
+[[datasets]]
+id = "verbal_crt"
+conditions = ["hostile"]
+tier = "public_verbal_small"
+comparison = "standalone"
+
+[[datasets]]
+id = "hagendorff_semantic_illusion"
+conditions = ["hostile"]
+tier = "premise_rejection_unlabeled_readout"
+comparison = "standalone"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

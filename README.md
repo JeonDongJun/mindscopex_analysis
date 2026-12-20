@@ -1,5 +1,12 @@
 # MindScopeX Analysis
 
+**CT-OR 실험 시작**  [새 환경 설치와 실행](docs/ct_or_reproduction.md) | [주요 실험 결과와 해석](docs/ct_or_results.md) | [Unified v0.5 데이터 구성](experiments/assets/ct_or_clear_unified_v050_20261128/README.md)
+
+현재 재실행 기준은 CT-OR Clear Unified v0.5.0-dev입니다. 아래 Frontier-Observed는 별도 선별판입니다.
+
+프론티어 함정 선별판은 [CT-OR Frontier-Observed v1.1](docs/cognitive_traps_current.md)이며, 138상황·12유형의 실제 관찰 문항을 담습니다. 대조 정답이 확인된137상황과 대조 미확정1상황을 구분합니다.
+[선별판 포인터](experiments/datasets/ct_or_frontier_observed_current.json) 또는 원본 175상황 풀인 [CT-OR v3 포인터](experiments/datasets/ct_or_current.json)의 경로와 SHA를 목적에 맞게 고정합니다.
+
 Qwen3.5와 Qwen-Scope SAE를 이용해 reasoning lure를 행동·activation·인과 개입
 관점에서 분석하는 연구 코드입니다. 탐색용 노트북과 재현 가능한 TOML 기반 배치 실험을
 같은 `mindscopex_analysis` 코어 위에서 실행합니다.

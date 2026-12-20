@@ -1,0 +1,130 @@
+{
+  "started_at_utc": "2026-10-10T02:51:20.657462+00:00",
+  "deadline": "2026-10-10T05:51:20.657462+00:00",
+  "session_prefix": "jgen1010v2",
+  "sessions": [
+    "jgen1010v2-a",
+    "jgen1010v2-b",
+    "jgen1010v2-c"
+  ],
+  "adopt_sessions": [],
+  "cleanup_reserve_seconds": 150,
+  "checkpoint_interval_seconds": 120,
+  "queue_extension_grace_seconds": 0,
+  "session_retry_seconds": 300,
+  "collection_retry_delay_seconds": 30,
+  "remote_health_probes": true,
+  "dataset_sha256": "2e2361c627b73751e7ed04ec32fa5958b8e74f1cf7067ada1ca5e149ca111dff",
+  "full100_sha256": "66969e039c2bc294cc9cc4fdd0ef0f0439074802be2fb2f2fd0d445e46460f4d",
+  "jobs": [
+    {
+      "id": "research_20261010_jgen_v2_27b",
+      "config": "experiments/configs/research_20261010_jgen_v2_27b.toml",
+      "model_id": "Qwen/Qwen3.5-27B",
+      "depends_on": [],
+      "timeout_seconds": 5100,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_generalization_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jgen_v2_2b",
+      "config": "experiments/configs/research_20261010_jgen_v2_2b.toml",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "depends_on": [],
+      "timeout_seconds": 5100,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_generalization_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jgen_v2_9b",
+      "config": "experiments/configs/research_20261010_jgen_v2_9b.toml",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "depends_on": [],
+      "timeout_seconds": 5100,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_generalization_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    },
+    {
+      "id": "research_20261010_jgen_v2_35ba3b",
+      "config": "experiments/configs/research_20261010_jgen_v2_35ba3b.toml",
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "depends_on": [],
+      "timeout_seconds": 5100,
+      "max_attempts": 1,
+      "collection_timeout_seconds": 300,
+      "max_collection_attempts": 3,
+      "min_remaining_seconds": 900,
+      "analysis": [
+        {
+          "argv": [
+            "/home/jdj98/.local/share/uv/tools/google-colab-cli/bin/python",
+            "scripts/report_jlens_generalization_20261010.py",
+            "--audit-run",
+            "{run_dir}"
+          ],
+          "timeout_seconds": 300
+        }
+      ]
+    }
+  ],
+  "preregistration": {
+    "OFF": "native_BF16_greedy42_OFF64_one_actual_generation_no_sampling_repeats",
+    "ON": "DISC_solvability1024_only_truncated_rerun2048",
+    "fit": "DISC_only_at_least2_semantic_families_equal_family_weight",
+    "VALID": "17_inputs_net_repairs>=1_no_baseline_correct_nontrap_harm",
+    "candidate_limit": "3_causal_screen_layers_direction_and2_prespecified_SAE_sites",
+    "alpha_grid": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "ties": "largest_VALID_netgain_then_smallest_alpha_then_layer_then_candidateID",
+    "no_safe_candidate": "freeze_identity_not_choose_unsafe_best",
+    "FINAL_TEST": "34_inputs_unopened_until_all4_policies_frozen_and_transport_audited",
+    "final_exploratory_signal": "family_macro_accuracy_gain>=0.05_no_correct_nontrap_harm",
+    "final_random_controls": "5_seeds_own_BF16_norm_within2pct_or_unavailable",
+    "multiple_comparisons": "development_search_only_one_frozen_policy_per_model",
+    "JLens_scope": "2B27B_published_classic_nominalrevision_unverified_9B35B_unavailable",
+    "generalization_claim": "2_new_families_exploratory_not_universal_feature_proof",
+    "gradient_stage": "not_in_first_execution_cannot_claim_full_circuit"
+  }
+}

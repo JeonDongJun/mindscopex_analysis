@@ -1,0 +1,47 @@
+# Separate outcome-conditioned ON8192 follow-up; original4096 unchanged.
+[run]
+name = "targeted_20261007_on8192_35ba3b_0765209597c6"
+job = "targeted_reasoning_budget_followup"
+
+[model]
+id = "Qwen/Qwen3.5-35B-A3B"
+revision = "59d61f3ce65a6d9863b86d2e96597125219dc754"
+dtype = "bfloat16"
+device_map = "auto"
+attn_implementation = "sdpa"
+
+[generation]
+do_sample = false
+num_beams = 1
+seed = 42
+enable_thinking = true
+max_new_tokens = 8192
+system_prompt = "Give the final answer as exactly one number. Do not include units, words, labels, or explanation in the final answer."
+use_cache = true
+max_retries = 0
+
+[probe]
+cohort_path = "experiments/assets/targeted_20261007_on8192_35ba3b_0765209597c6.json"
+source_budget = 4096
+followup_budget = 8192
+
+[provenance]
+cohort_path = "experiments/assets/targeted_20261007_on8192_35ba3b_0765209597c6.json"
+cohort_sha256 = "0765209597c671e48b4f61755de59f0e31956dda2637ad9038654c3db9cb20b8"
+model_revision = "59d61f3ce65a6d9863b86d2e96597125219dc754"
+model_config_sha256 = "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+job_source_path = "experiments/jobs/targeted_reasoning_budget_followup.py"
+job_source_sha256 = "b469aa2680797a8f7bf0b3a4e165dea986047bc8cfe85b9006f5967ad91fed1e"
+builder_source_path = "scripts/append_targeted_reasoning_budget_followup_20261007.py"
+builder_source_sha256 = "7b6a1fd156493eab9cc10a74a3b7839b7e2d1a1a5645a39cad1589ae48ebbe06"
+common_helper_source_path = "experiments/jobs/targeted_multimodel_behavior_v2.py"
+common_helper_source_sha256 = "d241af1538a1ee69db075b2ad19d6fa8556a3093beaa068e2c1d57178ca3704c"
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"
+

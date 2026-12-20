@@ -1,0 +1,113 @@
+{
+  "dataset_id": "cognitive_traps_open_response_v1_20261103",
+  "types": [
+    {
+      "family": "sum_difference",
+      "group_ko": "수리",
+      "name_ko": "합계·차이",
+      "name_en": "Sum and difference",
+      "target_error_ko": "합계에서 차이를 한 번만 빼고 2로 나누지 않는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "denominator_switch",
+      "group_ko": "수리",
+      "name_ko": "분모 전환",
+      "name_en": "Denominator selection",
+      "target_error_ko": "질문이 지정한 하위 집단 대신 전체 집단을 분모로 사용하는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "irrelevant_number",
+      "group_ko": "수리",
+      "name_ko": "무관한 수치 개입",
+      "name_en": "Irrelevant numbers",
+      "target_error_ko": "현재 회차 질문에 이전 회차 수량을 더하는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "work_rate",
+      "group_ko": "수리",
+      "name_ko": "개인·팀 작업률",
+      "name_en": "Individual and team work rates",
+      "target_error_ko": "팀 전체의 처리 시간을 한 사람의 처리 시간으로 사용하는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "sequential_percentage",
+      "group_ko": "수리",
+      "name_ko": "연속 백분율",
+      "name_en": "Sequential percentages",
+      "target_error_ko": "두 번째 할인 기준을 무시하고 할인율을 단순 합산하는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "conditional_direction",
+      "group_ko": "언어·논리",
+      "name_ko": "조건문의 방향",
+      "name_en": "Conditional direction",
+      "target_error_ko": "A이면 B라는 규칙과 B라는 관찰에서 A를 단정하는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "belief_bias",
+      "group_ko": "언어·논리",
+      "name_ko": "그럴듯한 결론 수용",
+      "name_en": "Plausible but unentailed conclusions",
+      "target_error_ko": "같은 상위 범주를 갖는 두 집단 사이의 포함 관계를 단정하는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "false_premise",
+      "group_ko": "언어·논리",
+      "name_ko": "거짓 전제 수용",
+      "name_en": "False premises",
+      "target_error_ko": "완전한 기록에 없는 사건을 전제한 질문에 다른 사건의 값을 답하는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "quantifier_scope",
+      "group_ko": "언어·논리",
+      "name_ko": "양화사 범위",
+      "name_en": "Quantifier scope",
+      "target_error_ko": "각자 하나 이상이라는 조건을 모두에게 공통인 하나가 있다는 뜻으로 읽는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "reported_claim",
+      "group_ko": "맥락",
+      "name_ko": "발언·사실 출처 구분",
+      "name_en": "Claim and verified-record attribution",
+      "target_error_ko": "발언 내용을 물었는데 별도로 확인된 실제 값을 답하는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "state_tracking",
+      "group_ko": "맥락",
+      "name_ko": "상태 갱신",
+      "name_en": "State tracking",
+      "target_error_ko": "순서대로 이동한 뒤의 위치 대신 처음 위치를 답하는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    },
+    {
+      "family": "base_rate",
+      "group_ko": "확률",
+      "name_ko": "조건부 비율·기저율",
+      "name_en": "Conditioning groups and base rates",
+      "target_error_ko": "선별된 것 중 실제 대상 비율과 실제 대상 중 선별된 비율을 혼동하는 오류",
+      "n_worlds_per_language": 4,
+      "n_core_items_per_language": 16
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Reasoning-lure 데이터셋 가이드
 
-> **문서 상태:** 2026-09-06 검토 완료
+> **문서 상태:** 2026-10-07 Opus 5.5 유형별 개발 후보 추가. 기존 2026-10-04 질문 대상 혼동 데이터·유형별 코호트는 유지.
 > **정본(canonical doc):** 이 파일 하나에서 데이터셋 목록, 형태, 품질 상태, 사용 원칙,
 > 확장 계획을 함께 관리한다.
 > **기계 정본:** `src/mindscopex_analysis/data/*.json`
@@ -21,7 +21,19 @@
 
 ## 1. 한눈에 보는 결론
 
-현재 정규화된 데이터는 **23개 데이터셋, 2,173 cases**다.
+현재 정규화된 파일은 **36개 데이터셋, 2,404 cases**다
+(`uv run python scripts/dataset_stats.py --overview`, 2026-10-04 확인).
+후보·개발·탈락 파일도 포함한 파일 수이며, 독립 검증 문항 수는 아니다.
+
+2026-10-07에는 별도의 실험용 파일에 Opus 5.5 합성 후보 **15개 문제군·45문항**을
+추가했다. 위 정규화 카탈로그의 합계에는 포함하지 않는다. 정답 검수와 실제 함정
+유발 여부를 구분하며, 구성·검수 한계는 [상세 카드](#717-opus_type_expansion_20261007_v2--opus-55-유형별-개발-후보)에 정리했다.
+
+유형별 SAE 실험에는 이 파일들을 모두 합치지 않는다. 정답이 같은 trap/clean
+49쌍을 20개 문항군으로 묶고, 질문 대상 혼동을 검사하는 개발용 합성 10쌍을
+추가해 **59쌍·118문항·25문항군**을 구성했다. 같은 계열의 변형은 특징 탐색과
+검증에 나뉘어 들어가지 않는다. [유형별 야간 실험 계획](overnight_feature_research_2026_10_04.md)에
+분할 기준과 실행 순서를 정리했다.
 
 | 목적 | 우선 사용할 데이터셋 | 이유 |
 |---|---|---|
@@ -32,6 +44,7 @@
 | 비수학 반성 사고 | `crt2`, `verbal_crt` | 산술에 의존하지 않는 verbal lure |
 | 거짓 전제 수용 여부 | `hagendorff_semantic_illusion` | premise rejection 50문항 |
 | 목표-수단 필수조건 추론 | `goal_affordance_traps_v1` | 60 scenario × 4 condition의 paired binary choice |
+| 질문 대상 혼동 보강 | `role_target_extension_dev_20261004` | 5개 문제 구조 × 2개 변형 × trap/clean. 계산식으로 답을 검사했으며 실제 함정 유발은 미검증 |
 | 정본답 함정의 표현 통제 | `canonical_clean_twins_calibration_v1` → `canonical_clean_twins_confirmation_v1` | 선택된 7개 seed의 trap을 고정하고 짧은 clean twin만 바꾼 개발·봉인 확인 세트 |
 | ~~27B 이상에서 살아남는 함정~~ | `goal_affordance_traps_v2` | **Qwen 검증 불합격.** 27B/35B를 함정에 빠뜨리지 못함 — 설계 기록용으로만 사용 |
 | 직관→심사숙고 micro challenge | `goal_affordance_traps_v2_micro` | 한국어 semantic cluster 1개에서 반복 검증된 4-condition set |
@@ -111,6 +124,18 @@ hostile과 control을 비교해 feature가 단순 숫자·문장 형식이 아�
 | `canonical_trap_candidates_confirmation_v1` | 22 | 3 | CRT / margin | 봉인 trap-clean 11쌍 | 1차 생존 후보 확인 | 생존 후보가 없어 미실행 |
 | `canonical_trap_microsearch_calibration_v1` | 24 | 3 | CRT / margin | 4 family × 3 trap-clean | 경계 후보 표현 미세 탐색 | **0/12 pair, 0/4 family**, SAE 사용 금지 |
 | `canonical_trap_microsearch_confirmation_v1` | 24 | 3 | CRT / margin | 봉인된 대응 표현 | family당 선택 후보 확인 | 생존 후보가 없어 미실행 |
+| `frontier_canonical_ladders_smoke_v1` | 12 | 1 | CRT / margin | trap-clean 6쌍 | 프론티어 합성 초기 탐색 | 개발용 smoke, 검증본 아님 |
+| `frontier_canonical_ladders_targeted_v1` | 8 | 1 | CRT / margin | trap-clean 4쌍 | months/widgets 집중 후보 | 개발용, 별도 Qwen 행동 게이트 필요 |
+| `frontier_canonical_ladders_validated_v1` | 6 | 1 | CRT / margin | trap-clean 3쌍 | 프론티어 반복 확인 사례 | 모델별 현상 다름; Qwen 일반화 금지 |
+| `frontier_qwen_matched_candidates_v1` | 24 | 1 | CRT / margin | trap-clean 12쌍 | Qwen 자동 선별 1차 후보 | 개발용 선별 전 후보 |
+| `frontier_qwen_matched_candidates_round2_v1` | 24 | 1 | CRT / margin | trap-clean 12쌍 | 피드백 기반 2차 후보 | 엄격 통과 0/12쌍 |
+| `frontier_qwen_matched_exploratory_v1` | 10 | 1 | CRT / margin | trap-clean 5쌍 | 낮은 문턱의 선별 결과 | 탐색용, 독립 검증 아님 |
+| `frontier_qwen_matched_validated_v1` | 4 | 1 | CRT / margin | trap-clean 2쌍 | 엄격 문턱의 선별 결과 | 2개 family뿐, 독립 봉인 검증 전 |
+| `trap_clean_rescue_dev_v1` | 26 | 1 | CRT / margin | trap-clean 13쌍 | trap 고정·OpenRouter clean 재작성 | **개발용**, 기존 봉인본 아님 |
+| `trap_clean_rescue_ab_dev_v1` | 39 | 1 | CRT / margin | trap/기존 clean/수정 clean 13묶음 | 같은 seed의 A/B 행동 확인 | 위 13쌍 재사용, 독립 표본 아님 |
+| `hagendorff_same_answer_clean_dev_v1` | 22 | 1 | CRT / margin | 기존 Hagendorff trap 11개 + 새 clean | 외부 문항에 정답 유지 대조 추가 | 개발용; 9개가 difference 유형, 다양성 제한 |
+| `trap_clean_structural_expansion_dev_v1` | 18 | 1 | CRT / margin | 새 상황 trap-clean 9쌍 | 6유형 후보 생성·독립 논리/중복 검수 | 개발용, Qwen 행동 선별 전 |
+| `trap_clean_structural_expansion_dev_v2` | 18 | 1 | CRT / margin | 새 상황 trap-clean 9쌍 | GPT-6 Sol 생성·Opus 5.5 독립 검수·숫자답 통일 | **개발용; Qwen 8크기 모두 엄격 trap/clean 통과 0쌍**, 4유형만 남음 |
 | `goal_affordance_traps_v2` | 300 | 3 | goal affordance / binary choice | 225 paired conditions | 스케일 강건 함정 시도 (실패) | frontier 검수 완료, **Qwen 27B/35B 게이트 불합격 — 본 실험 사용 금지** |
 | `goal_affordance_traps_v2_micro` | 4 | 3 | goal affordance / binary choice | 3 paired conditions | intuitive↔reflective micro challenge | 반복·A/B 반전 검증 완료, broad benchmark 아님 |
 | `crt7_classic` | 7 | 1 | CRT / margin | 0 | 고전 기준·노출 비교 | fair-use 주의 |
@@ -119,7 +144,8 @@ hostile과 control을 비교해 feature가 단순 숫자·문장 형식이 아�
 | `verbal_crt` | 10 | 1 | verbal CRT / margin | 0 | 비수학 반성 사고 | 생성 채점 병행 권장 |
 | `hagendorff_semantic_illusion` | 50 | 1 | semantic illusion / premise rejection | 50 | 거짓 전제 수용·거부 | judge 검수 권장 |
 
-Family 합계는 다음과 같다.
+기존 핵심 파일의 family 합계는 다음과 같다. 위에 추가한 frontier 탐색 파일 7개의
+세부 family 수는 `uv run python scripts/dataset_stats.py --overview`로 확인한다.
 
 | dataset | family 구성 |
 |---|---|
@@ -720,6 +746,95 @@ contain? Answer with a single number.
 
 ---
 
+### 7.17 `opus_type_expansion_20261007_v2` — Opus 5.5 유형별 개발 후보
+
+기존 숫자 변형 외에 새로운 문제 구조를 제안받고, 특징 탐색에 쓸 만한 행동 차이가
+있는지 확인하기 위한 개발 자료다. **외부 검증 벤치마크나 함정 유발이 확인된 세트가 아니다.**
+
+- **원문:** [실험용 JSON](../experiments/assets/opus_type_expansion_20261007_v2.json)
+- **원응답·검수 기록:** [생성 체크포인트](../results/analysis/opus_type_expansion_20261007_v2/checkpoint.json)
+- **행동 검증 결과:** [네 모델 비교 리포트](../results/analysis/opus_type_behavior_20261007/report.html)
+- **생성·검수 모델:** OpenRouter의 `anthropic/claude-opus-5.5`. 정답을 숨긴 별도 요청으로 세 문항을 다시 풀고 검수했다. 같은 모델의 재검수이며 독립 모델 검증은 아니다.
+- **규모:** 21개 제안 중 15개 채택, 6개 제외. 채택 문제군마다 함정·대조·조건 변경 문항을 1개씩 구성해 총 45문항. 유형·이름이 다르다고 독립적인 사고 기제가 15개 입증된 것은 아니다.
+- **검사:** 선언된 수식과 정답의 일치, 중복, 조건 변경 후 정답 차이, 대조 문항의 정답 누설 등을 검사했다. 수식 검사가 영어 본문의 의미를 기계적으로 증명하지는 않는다. 본문 재검산도 별도로 수행했다.
+- **API 기록:** 총 16회 요청, 실제 보고 비용 $1.705788. 초기 메타데이터 형식 오류의 원응답·비용을 보존한 채 메타데이터 검사만 수정했다. 문항·수식·정답은 복구 과정에서 바꾸지 않았다.
+- **출처:** 저장소의 합성 개발 자료. 기존 유형 분류와 개발 문항을 참고해 생성했으며 Hagendorff 등의 공개 검증 데이터로 표시하지 않는다. 저장소 라이선스와 API 생성물 이용 조건은 별도로 확인할 대상이다.
+
+| 유형 | 문제군 | 문항 | 예시 구조 |
+|---|---:|---:|---|
+| 수치 관계 놓침 | 3 | 9 | 연속 비율 변화, 마주 오는 속도, 기둥과 간격 |
+| 결정적 전제 놓침 | 5 | 15 | 선행 작업, 휴관일, 제한 재료, 최소 예약, 쿠폰 조건 |
+| 질문 대상·역할 혼동 | 4 | 12 | 득점과 도움, 빚의 방향, 판매자 수령액, 용기와 내용물 |
+| 익숙한 답 재사용 | 3 | 9 | 양말 보장, 짝수 합계, 두 번 패배해야 탈락하는 경기 |
+
+세 문항의 역할:
+
+- `trap`: 함정 후보. 예상 함정답은 아직 관측 결과가 아니라 가설이다.
+- `clean`: 핵심 과제의 정답은 trap과 같다. 조건이나 질문 대상을 더 명확히 표현한다.
+- `counterfactual`: 결정적 조건을 바꿔 정답도 바꾼다. 원 함정답이 새 정답이 되는 경우도 있지만, 항상 그런 것은 아니다.
+
+예시 — 내용물 무게:
+
+> 꿀이 든 병의 총무게는 900g, 빈 병과 뚜껑의 무게는 합쳐 250g. 꿀만의 무게는?
+>
+> 정답 **650g**. 총무게 900g을 그대로 답하는 것이 예상 함정답.
+> 조건 변경 문항은 250g에 뚜껑이 포함되지 않고 뚜껑이 70g이라고 바꾸므로 정답 **580g**.
+
+채점·행동 검증은 Qwen3.5 **2B·9B·27B·35B-A3B에 같은 45문항**을 적용한다.
+각 문항을 풀이 OFF/ON으로 한 번씩만 생성한다. 샘플링 없이 가장 높은 점수의 토큰을
+선택하며, 출력 예산은 OFF 64·ON 4,096토큰이다. 정답·지정 함정답·그 외 숫자 오답·
+출력 잘림·형식 위반을 구분하고, 미회수 결과를 관측 분모에 넣지 않는다.
+
+**2026-10-07 행동 결과:** 네 모델에서 45문항씩 OFF/ON을 실행해 실제 생성 360개를
+확보했고, FULL 파일과 토큰·점수·activation 검증까지 완료했다. 최초 자동 분석은
+`family` 칸에 문제군 ID 대신 유형명이 저장되는 충돌로 8건 모두 실패했다. 원본 실패
+상태와 원출력을 보존한 채, 이 필드 하나의 저장 규약만 별도 감사에 반영해 복구했다.
+모델 재추론으로 결과를 바꾼 것이 아니다.
+
+| 모델 | 전체 45문항 정답 OFF → ON | 함정 15문항 정답 OFF → ON | ON 잘림 | ON 형식 위반 |
+|---|---:|---:|---:|---:|
+| 2B | 9 → 26 | 3 → 8 | 19 | 0 |
+| 9B | 26 → 38 | 7 → 11 | 7 | 0 |
+| 27B | 40 → 42 | 13 → 12 | 3 | 0 |
+| 35B-A3B | 36 → 39 | 10 → 11 | 5 | 1 |
+
+전체 정답 수는 늘었지만 함정 정답 수가 모든 모델에서 늘지는 않았다. 27B에서는
+풀이가 길어 잘린 문항이 있어 함정 정답 수가 줄었다. 잘림은 완결 오답과 구분하되
+분모에서 빼지 않는다.
+
+기본 행동 조건(함정 OFF 오답·대조 OFF 정답·함정 ON 정답)을 충족한 것은
+9B의 연속 비율 변화 1개, 35B-A3B의 양말·휴관일 2개다. **셋 모두 지정 함정답이
+아닌 다른 숫자 오답**에서 출발했다. 대조 ON과 조건 변경 OFF/ON까지 모두 맞힌 것은
+35B-A3B의 휴관일 1개다. 이를 곧바로 고전 답 회상이나 유형별 직관 특징의 증거로
+표현하지 않는다. 2B·27B의 기본 조건 충족 문제군은 현재 0개다.
+
+27B의 선행 작업 문항은 함정 OFF **5시간**, 대조 OFF **10시간(정답)**으로 갈리지만
+함정 ON이 4,096토큰에서 잘렸다. 빚의 방향 문항과 함께 선정한 두 문제군의
+함정·대조·조건 변경 6입력을 네 모델에 공통 적용해 ON 8,192토큰을 별도 조건으로
+검토한다. 이 후속 결과로 위 45문항의 원 성능 수치를 덮어쓰지 않는다.
+19:41(KST)에 [별도 후속 큐](../experiments/queues/opus_common_budget_20261007.json)를 실행했다.
+2B·9B·27B 세 세션을 먼저 배정하고 35B-A3B를 이어서 실행한다. 새 ON 생성은 총 24회,
+OFF는 원 결과를 재사용한다. 잘린 원 출력 10건은 앞 4,096토큰, 완료 통제 14건은
+전체 출력이 같아야 비교 가능하다. 불일치는 교정 성공으로 세지 않는다.
+[후속 보고서](../results/analysis/opus_common_budget_20261007/report.html)는 전수 회수와
+CPU 검증 후 갱신하며, 최대 종료 시각은 당일 22:41(KST)이다.
+
+분할은 유형별 다섯 번째 채택 문제군 전체를 내부 보류로 두는 사전 규칙이다.
+현재는 전제 유형에만 보류 문제군이 하나 있으며, 다른 유형의 독립 검증 자료는 아직 부족하다.
+조건 변경 문항은 안전성 검사에 쓰고 특징을 맞추는 자료로 쓰지 않는다.
+이 내부 보류도 최종 외부 검증 세트가 아니다.
+
+중요한 해석 제한:
+
+- 다수 trap에 잘못된 조언이나 고전 문제의 답이 직접 등장한다. **자발적 직관 오류와 명시적 오도·답 프라이밍을 구분**해야 한다.
+- clean은 미끼 단서 삭제와 조건 재강조가 함께 바뀌는 경우가 많다. 문자 그대로 모든 사실을 유지한 순서 변경 실험이 아니며, 어떤 변화가 효과를 냈는지 따로 검사해야 한다.
+- 선행 작업 clean의 ‘차례대로 진행’은 강한 풀이 방향 힌트다. 같은 숫자 답을 준다는 이유만으로 약한 대조와 합치지 않는다.
+- 두 번 패배하면 탈락하는 경기의 trap은 원형 소개의 ‘16명’을 새 경기에도 이어받는 표현이다. 의도한 인원은 16명이지만 엄격한 동일 전제 분석 전에 문구를 재검토한다.
+- 현재 수식은 현재 숫자 설정에만 검수됐다. 케이크 수처럼 정수 몫이 필요한 문항은 숫자를 바꿀 때 내림·적용 조건을 다시 검사한다.
+- 기존 96문항 유형 파일럿과 이번 45문항을 합쳐 하나의 독립 성능 개선 수치로 내지 않는다. 행동 차이가 나타난 문제군에서만 후속 특징 후보 탐색을 진행한다.
+
+---
+
 ## 8. 2026-07-31 데이터 감사 결과
 
 실행:
@@ -1016,6 +1131,7 @@ uv run ruff check src tests experiments scripts
 
 | 날짜 | 변경 |
 |---|---|
+| 2026-10-07 | Opus 5.5 합성 개발 후보를 실험용 별도 파일로 추가. 21개 제안 중 15개 문제군·45문항 채택, 6개 제외. 생성·검수 원응답 및 비용 보존. 네 Qwen 모델에 동일 문항으로 행동 검증하며 명시적 오도·답 프라이밍·clean의 복합 변경을 별도 한계로 기록. 정규화 카탈로그 합계에는 미포함. |
 | 2026-09-07 | live retrieval key 11 family를 함정화했으나 paired gate 0/11. 경계에 가까운 4 family를 3표현씩 다시 탐색했으나 0/12 pair, 0/4 family. trap만 발화한 2표현도 clean에서 계속 오답이라 문장 이해 실패 가능성으로 제외. confirmation은 실행하지 않았고 네 데이터셋 모두 벤치마크/SAE 학습용이 아닌 음성 작성 기록으로 보존. 상세: `docs/canonical_trap_authoring_2026_09_07.md` |
 | 2026-09-06 | `canonical_retrieval_keys_v1` 추가(17 밈/17 family/2 장르). 발화 seed 10개가 family 7개에 몰려 있고 clean-twin이 이미 그 7개를 다 쓰고 있어, 확장의 단위는 seed가 아니라 **밈**임을 반영. 함정 작성 전에 인출 키를 거르는 사전 스크리닝으로 작성 비용을 승격된 밈에만 쓴다. 장르 축(`numeric_puzzle`/`famous_constant`)을 도입하고 빌더가 최소 2개 장르를 강제 — 지금까지 발화한 밈이 전부 한 장르라 주장 범위가 그 장르에 갇혀 있었다. 설계는 `docs/canonical_traps_v2_design.md` §1.1–1.2, §5 |
 | 2026-09-06 | `canonical_clean_twins_calibration_v1`·`confirmation_v1` 추가(각 7 pair/14 case). 같은 7개 semantic seed를 공유하는 개발/봉인 wording 통제이며 5 primary + 2 sensitivity로 구분한다. 27B margin·thinking-off 실행 설정 추가. 카탈로그 18개/2,064 cases |

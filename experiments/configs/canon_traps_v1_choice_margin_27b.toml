@@ -1,0 +1,32 @@
+# Re-measure the original 64-case trap set under the protocol-aligned choice margin.
+#
+# Why this matters for the structure analysis: every known positive lives in
+# canonical_traps_v1 and was scored by full-string log-probability, while all 46
+# authored negatives from 2026-09-06/07 were scored by the first-branch choice
+# logit. Those are different quantities, so positives and negatives cannot be
+# pooled -- `trap_structure.compare_groups` refuses the mix by default.
+#
+# One run here puts ~110 cases on one protocol and roughly triples the n of the
+# fired/not-fired contrast, which is currently 10 vs 13.
+[run]
+name = "canon_traps_v1_choice_margin_27b"
+job = "crt_choice_margins"
+
+[model]
+ids = ["Qwen/Qwen3.5-27B"]
+dtype = "auto"
+device_map = "auto"
+
+[dataset]
+id = "canonical_traps_v1"
+
+[prompt]
+enable_thinking = false
+
+[colab]
+gpu = "G4"
+
+[remote]
+source = "archive"
+repo_dir = "/content/mindscopex_analysis"
+output_root = "/content/mindscopex_artifacts"

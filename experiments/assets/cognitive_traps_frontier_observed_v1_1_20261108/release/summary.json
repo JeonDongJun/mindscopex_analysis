@@ -1,0 +1,161 @@
+{
+  "dataset_id": "CT-OR-Frontier-Observed-v1.1",
+  "version": "1.1.0",
+  "status": "sealed",
+  "parent_dataset": "CT-OR-v3",
+  "parent_world_pool": 175,
+  "language": "en",
+  "n_observed_worlds": 137,
+  "n_primary_inputs": 274,
+  "n_observed_variants": 230,
+  "n_matched_control_worlds": 108,
+  "n_source_control_only_worlds": 29,
+  "n_remaining_worlds": 38,
+  "types_present": 12,
+  "by_type": {
+    "belief_bias": 12,
+    "conditional_direction": 18,
+    "denominator_switch": 17,
+    "false_premise": 18,
+    "irrelevant_number": 13,
+    "reported_claim": 14,
+    "state_tracking": 4,
+    "sum_difference": 13,
+    "base_rate": 5,
+    "quantifier_scope": 16,
+    "sequential_percentage": 2,
+    "work_rate": 5
+  },
+  "inclusion": "At least one approved frontier model/provider has a valid OFF correct control and designated lure on this exact trap wording. Source-control-only discovery evidence is explicitly flagged.",
+  "unit": "One parent world is one sample. Primary C/T pair perworld; additional variants and all observations are nested children.",
+  "not_a_structural_causality_proof": true,
+  "not_a_population_failure_rate_estimate": true,
+  "no_independent_human_review_claim": true,
+  "historically_exposed_parent_worlds": true,
+  "initial_observed_worlds": 111,
+  "new_observed_worlds": 26,
+  "attempts_current_run": 685,
+  "returned_model_responses": 685,
+  "rounds": [
+    {
+      "attempt": 1,
+      "new_worlds": 7,
+      "new_matched_control_worlds": 3,
+      "cumulative_observed_worlds": 118,
+      "remaining_worlds": 57
+    },
+    {
+      "attempt": 2,
+      "new_worlds": 3,
+      "new_matched_control_worlds": 2,
+      "cumulative_observed_worlds": 121,
+      "remaining_worlds": 54
+    },
+    {
+      "attempt": 3,
+      "new_worlds": 16,
+      "new_matched_control_worlds": 3,
+      "cumulative_observed_worlds": 137,
+      "remaining_worlds": 38
+    }
+  ],
+  "stages": [
+    {
+      "stage": "baseline",
+      "requests": 192,
+      "statuses": {
+        "ok": 192
+      }
+    },
+    {
+      "stage": "attempt1",
+      "requests": 171,
+      "statuses": {
+        "ok": 171
+      }
+    },
+    {
+      "stage": "attempt1_controls",
+      "requests": 8,
+      "statuses": {
+        "ok": 8
+      }
+    },
+    {
+      "stage": "attempt2",
+      "requests": 151,
+      "statuses": {
+        "ok": 151
+      }
+    },
+    {
+      "stage": "attempt2_controls",
+      "requests": 3,
+      "statuses": {
+        "ok": 3
+      }
+    },
+    {
+      "stage": "attempt3",
+      "requests": 142,
+      "statuses": {
+        "ok": 142
+      }
+    },
+    {
+      "stage": "attempt3_controls",
+      "requests": 18,
+      "statuses": {
+        "ok": 18
+      }
+    }
+  ],
+  "by_model_observed_worlds": {
+    "openai/gpt-6.1-terra": 3,
+    "openai/gpt-6-luna": 20,
+    "deepseek/deepseek-v4-pro-0813": 119
+  },
+  "new_worlds_by_type": {
+    "irrelevant_number": 12,
+    "conditional_direction": 3,
+    "belief_bias": 3,
+    "state_tracking": 2,
+    "quantifier_scope": 1,
+    "work_rate": 2,
+    "sequential_percentage": 1,
+    "false_premise": 1,
+    "reported_claim": 1
+  },
+  "new_observed_world_ids": [
+    "ct1101_belief_bias_01",
+    "ct1101_conditional_direction_03",
+    "ct1101_irrelevant_number_01",
+    "ct1101_irrelevant_number_02",
+    "ct1101_irrelevant_number_03",
+    "ct1102_irrelevant_number_04",
+    "ctor2_belief_bias_07",
+    "ctor2_belief_bias_10",
+    "ctor2_conditional_direction_17",
+    "ctor2_conditional_direction_18",
+    "ctor2_false_premise_14",
+    "ctor2_irrelevant_number_07",
+    "ctor2_irrelevant_number_08",
+    "ctor2_irrelevant_number_09",
+    "ctor2_irrelevant_number_11",
+    "ctor2_irrelevant_number_13",
+    "ctor2_irrelevant_number_14",
+    "ctor2_irrelevant_number_16",
+    "ctor2_irrelevant_number_17",
+    "ctor2_quantifier_scope_18",
+    "ctor2_reported_claim_08",
+    "ctor2_sequential_percentage_15",
+    "ctor2_state_tracking_10",
+    "ctor2_state_tracking_12",
+    "ctor2_work_rate_16",
+    "ctor2_work_rate_17"
+  ],
+  "n_trap_only_unpaired_worlds": 1,
+  "known_usage_cost_USD": 0.10029622,
+  "every_remaining_world_received_up_to_three_new_candidates": true,
+  "observation_count_is_not_repeated_stability": true
+}

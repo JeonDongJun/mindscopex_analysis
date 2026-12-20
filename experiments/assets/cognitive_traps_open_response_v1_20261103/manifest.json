@@ -1,0 +1,143 @@
+{
+  "dataset_id": "cognitive_traps_open_response_v1_20261103",
+  "name": "CT-OR v1 — Cognitive Traps: Open Response",
+  "version": "1.0",
+  "response_format": "short_open_response",
+  "evaluation_status": "not_run_open_response",
+  "n_core_worlds": 48,
+  "n_types": 12,
+  "partitions": {
+    "en/core": {
+      "n_cases": 192,
+      "n_unique_questions": 192,
+      "n_source_worlds": 48,
+      "families": {
+        "sum_difference": 16,
+        "denominator_switch": 16,
+        "irrelevant_number": 16,
+        "conditional_direction": 16,
+        "belief_bias": 16,
+        "false_premise": 16,
+        "reported_claim": 16,
+        "state_tracking": 16,
+        "work_rate": 16,
+        "sequential_percentage": 16,
+        "quantifier_scope": 16,
+        "base_rate": 16
+      },
+      "conditions": {
+        "trap": 48,
+        "clean": 48,
+        "counterfactual": 48,
+        "counterfactual_clean": 48
+      }
+    },
+    "ko/core": {
+      "n_cases": 192,
+      "n_unique_questions": 192,
+      "n_source_worlds": 48,
+      "families": {
+        "sum_difference": 16,
+        "denominator_switch": 16,
+        "irrelevant_number": 16,
+        "work_rate": 16,
+        "sequential_percentage": 16,
+        "conditional_direction": 16,
+        "belief_bias": 16,
+        "false_premise": 16,
+        "quantifier_scope": 16,
+        "reported_claim": 16,
+        "state_tracking": 16,
+        "base_rate": 16
+      },
+      "conditions": {
+        "trap": 48,
+        "clean": 48,
+        "counterfactual": 48,
+        "counterfactual_clean": 48
+      }
+    },
+    "en/adaptive_development": {
+      "n_cases": 120,
+      "n_unique_questions": 120,
+      "n_source_worlds": 24,
+      "families": {
+        "belief_bias": 10,
+        "conditional_direction": 20,
+        "denominator_switch": 15,
+        "false_premise": 15,
+        "reported_claim": 20,
+        "state_tracking": 10,
+        "sum_difference": 5,
+        "base_rate": 5,
+        "quantifier_scope": 15,
+        "sequential_percentage": 5
+      },
+      "conditions": {
+        "clean": 48,
+        "trap": 72
+      }
+    },
+    "en/iterative_development": {
+      "n_cases": 126,
+      "n_unique_questions": 126,
+      "n_source_worlds": 21,
+      "families": {
+        "belief_bias": 12,
+        "conditional_direction": 24,
+        "denominator_switch": 12,
+        "false_premise": 18,
+        "reported_claim": 18,
+        "state_tracking": 12,
+        "sum_difference": 6,
+        "base_rate": 6,
+        "quantifier_scope": 12,
+        "sequential_percentage": 6
+      },
+      "conditions": {
+        "trap": 126
+      }
+    }
+  },
+  "n_unique_english_questions_across_partitions": 391,
+  "n_excluded_source_rows": 10,
+  "n_explicit_full_utilization_edits": 32,
+  "source_files_sha256": {
+    "experiments/assets/cognitive_traps_20261102_en_v2/all.json": "90a2b125f6ad353748917693a9a316cd75e1c95aaa9f2866c76dc0844f7a9cbc",
+    "experiments/assets/cognitive_traps_20261102_v2/numeric.json": "18722d1561d929acc1502b8cbf970fbea88a5e9bd9cb2c6e895e2b4df061f4ae",
+    "experiments/assets/cognitive_traps_20261102_v2/language.json": "67bca1252cd96ef169e92e4ab09df297c22eebbc46b5f2a4346fcc7c7461e253",
+    "experiments/assets/cognitive_traps_20261102_v2/context.json": "55bbe0481d006d8e57ac5bda6bfac4fb650d6609e437f049eab8d067b9369579",
+    "experiments/assets/cognitive_traps_20261102_v2/probability.json": "a25fc01cd7920d5d526122d302cde819ea2f51b6fde8ddfbc0e7f435abf15a16",
+    "experiments/assets/cognitive_traps_adaptive_dev_20261103/all.json": "472cf9aedd7cee906ab860ef9d8b9752aa23432634a4664d4577a892b0ae3bce",
+    "experiments/assets/cognitive_traps_iterative_dev_20261103/round1/all.json": "1240c1bdeb03ea6fa269eb3a6bae3501425a1aed13f0740f939066a671f7accb",
+    "experiments/assets/cognitive_traps_iterative_dev_20261103/round2/all.json": "1c96f9feba71c690b784be7920540d98d510e3a968f4b9be4649790283aca0a9",
+    "experiments/assets/cognitive_traps_iterative_dev_20261103/round3/all.json": "3d7c9d257e42031a1a9926037843a78691dc74e99ec3d5cee335129a90752709",
+    "scripts/build_cognitive_traps_20261101.py": "39d9039f70680b87e35d0399c924a4e372656b9a3e0eb4290dfb694b6401cffa",
+    "scripts/build_cognitive_traps_20261102.py": "257ae1ac0455fc5c2e4007d8df2ac171637a751f40d8e5818aae7266611f7049",
+    "scripts/cognitive_trap_extensions_20261102.py": "fc19f0b7c401a590a5a96f17780c60f06df789025deaf8d4200d47e472929f37"
+  },
+  "builder_sha256": "88074e461470ea588d5b16312616cfcdb21909b4b5a444719dcf290ca1c6328a",
+  "output_files_sha256": {
+    "en/core.json": "75310b0f52f3b2e5ae6d223f6cdb0650a761415df8982d7a78e2d81784cd8e8f",
+    "en/core_inputs.jsonl": "96b9382c50891f9e90a20c700c9b50452f12b97fe49502041c7828487f6830bb",
+    "en/core_responses.csv": "d4f07aebd9a98768519ee4a0cc1c3da05e7f92b6ee26ccb9dc368c544644a64d",
+    "en/core_answer_key.csv": "2b3dda9dd315ff3fa0d3d0799d2d094fc36d1e347747235ff19103a57cd403b4",
+    "ko/core.json": "18a5dd89cd7ffedcc31c8e7e4f094a106076aa375f1719f87cbc56a5a8bb0355",
+    "ko/core_inputs.jsonl": "307614c29dca38fa0ba31937b30c2d0196235dde2651d2cc67e449f703280522",
+    "ko/core_responses.csv": "a3ed8edef933c0df60ffa68da07582d535daa7c897e1998b0d1743cf010fac2a",
+    "ko/core_answer_key.csv": "072de0a39d131b7ad114d0a5c3d48a2b86dd80152fa0710cbdb342679f306317",
+    "en/adaptive_development.json": "39657e86728b4f20941ea23de4fd6f709a91475c1c0e00f2a9d92755223ca166",
+    "en/adaptive_development_inputs.jsonl": "7fd2771b47d33bd0b909d3b0234a8cf088057e9f8e2461276c9340c6bcc2399a",
+    "en/adaptive_development_responses.csv": "3d092510f3f440383eaa8e0ab5515349a2abd0649a0acec55d61df0a3e2188ea",
+    "en/adaptive_development_answer_key.csv": "025e2591b9c832c0b37f773110570c5747293e3d4d0fb42ba49767c5139ea2ce",
+    "en/iterative_development.json": "dc703fbbc12af78456cda50dd5ebd965c9dfd05ff39cd0fab93dc110ba69e14d",
+    "en/iterative_development_inputs.jsonl": "cb08be11220e4fb1ab9d8f031962e3759f3735296021e516514a5701bc8e7bd0",
+    "en/iterative_development_responses.csv": "f9cae34d0be55a55117b69b49c3b03054785cd7670b1a491cfbeba80ab307cc3",
+    "en/iterative_development_answer_key.csv": "a06e2aff7310e952e6d82b2c1442437d87e86842399d43005d3297d13718c758",
+    "taxonomy.json": "56df35bad539b9083789972614df5b6465eb63cae6962f9bf40bd5378edddfcc",
+    "source_exclusions.json": "4900c04a92ee59cd48a85b510cda88ec6fbc8f6cd460dbb1a37a7f9d09450f07",
+    "CATALOG.ko.md": "0c33281c6ff3871490b7528e5b8cd8327f0bb5b7dec9aaffb0b23d4390b4c8a6",
+    "README.ko.md": "2b024a5f559ec44a7064785fc37c8e99ad0542daa6ab70ac2dfb2c2b8bef3e4f"
+  },
+  "legacy_observations_transferred": false
+}
